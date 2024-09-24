@@ -7,6 +7,7 @@ using Microsoft.VisualBasic.ApplicationServices;
 using cibusAddFoodsToDatabase.core.db_mysql;
 using cibusAddFoodsToDatabase.core.db_mysql.models;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
+using System.Text;
 //using User = cibusAddFoodsToDatabase.core.db_mysql.models.User;
 //using var userContext = new UserContext(Environment.GetEnvironmentVariable("Connection"));
 /*
@@ -25,7 +26,7 @@ namespace cibusAddFoodsToDatabase
         static void Main()
         {
             cOptions.Init();
-            var conn_info = $"server={cOptions.MySQLIPAddress};port=3306;database=ptiszai_foods;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
+            string conn_info = $"server={cOptions.MySQLIPAddress};port=3306;database=ptiszai_foods;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
             //string? conn_info = cOptions.MySQLConnectionString;
             using (var context = new CibusContext(conn_info!))
             {
@@ -35,17 +36,20 @@ namespace cibusAddFoodsToDatabase
             //------------------------
             // cuser table
             //------------------------
-            cUserService userService = new cUserService();
-            // bool result = userService.CreateUser("User3", "User3 Pista", 2, "barmi");
-            // bool result = userService.DeleteUser(1);
-            // bool result = userService.UpdateUser("User2", "User2 Józsi", 2, "nahát");
-            int sumTotal, countRow;
-            bool result = userService.CountUser(out sumTotal, out countRow);
-            Console.WriteLine($"sumTotal: {sumTotal}, countRow: {countRow}");             
-            userService.GetcUserAllList().ForEach(c => Console.WriteLine(c.Uname));              
-            userService.GetUserList("ptiszai").ForEach(c => Console.WriteLine(c.Uname));                                     
-
-
+            /*  cUserService userService = new cUserService();
+              // bool result = userService.CreateUser("User3", "User3 Pista", 2, "barmi");
+              // bool result = userService.DeleteUser(1);
+              // bool result = userService.UpdateUser("User2", "User2 Józsi", 2, "nahát");
+              int sumTotal, countRow;
+              bool result = userService.CountUser(out sumTotal, out countRow);
+              Console.WriteLine($"sumTotal: {sumTotal}, countRow: {countRow}");             
+              userService.GetcUserAllList().ForEach(c => Console.WriteLine(c.Uname));              
+              userService.GetUserList("ptiszai").ForEach(c => Console.WriteLine(c.Uname));                                     
+            */
+            //------------------------
+            // egyseg table
+            //------------------------
+            PrintTESTEgysegData(conn_info);
 
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
@@ -88,19 +92,44 @@ namespace cibusAddFoodsToDatabase
                 return;
             }
 
-         /*   using (var context = new titanEntities(Options.MySQLIPAddress))
-            {
-                if (!context.Database.Exists())
-                {
-                    MessageBox.Show("HIBA2:Nem fut a MySQL adatbázis!");
-                    return;
-                }
-                Console.WriteLine("SUCCESS : Exit titanEntities");
-                context.Database.Initialize(true);
-            }*/
-
             ApplicationConfiguration.Initialize();
             Application.Run(new cMainForm());
+        }
+
+        static private void PrintTESTEgysegData(string conn_info_a)
+        {
+            // Gets and prints all books in database
+            using (var context = new CibusContext(conn_info_a!))
+            {
+                var egysegek = context.cegysegek
+                  .Include(e => e.cuser);
+              /*  var eegysegek = context.cegysegek
+               .Include(s => s.cUseres) //Eager Load the Related Courses
+               .ToList();*/
+                foreach (var egyseg in egysegek)
+                {
+                    var data = new StringBuilder();
+                    data.AppendLine($"egyseg.neve: {egyseg.Neve}");
+                    data.AppendLine($"egyseg.leiras: {egyseg.Leiras}");                    
+                    data.AppendLine($"cusers:uname {egyseg.cuser!.uname}");
+                    Console.WriteLine(data.ToString());
+
+              /*      if (egyseg.cUseres.Any())
+                    {
+                        Console.WriteLine("Enrolled in the following courses:");
+                        foreach (var user in egyseg.cUseres)
+                        {
+                            Console.WriteLine($"\tCoure Id:{user.Uid}, Name:{user.Uname}");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("No courses enrolled.");
+                    }
+                    Console.WriteLine(); // For spacing
+              */
+                }            
+            }
         }
         //------------------------------------------------
         public static bool checkDB_Conn()

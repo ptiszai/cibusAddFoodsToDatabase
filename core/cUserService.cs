@@ -135,7 +135,7 @@ namespace cibusAddFoodsToDatabase.core
                 {
                     
                     //return db.User.FromSqlRaw( "SELECT * FROM cusers").ToList();
-                    return context.User.FromSqlRaw("CALL SelectUserAll()").ToList();
+                    return context.cusers.FromSqlRaw("CALL SelectUserAll()").ToList();
                    // return  db.User.ExecuteSqlRawAsync("SELECT * FROM cusers").ToString();
                 }
             }
@@ -165,7 +165,7 @@ namespace cibusAddFoodsToDatabase.core
                 };
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
-                    var rslt = context.User.FromSqlRaw("CALL SelectOneUser(@userName)",
+                    var rslt = context.cusers.FromSqlRaw("CALL SelectOneUser(@userName)",
                     parameters: param);
                     return rslt.ToList();
                 }

@@ -1,12 +1,13 @@
 ﻿namespace cibusAddFoodsToDatabase.core.db_mysql.models
 {
-    public class cUser
+    public class cUser // publisher
     {
-        public int Uid { get; set; }
-        public string? Uname { get; set; }
-        public string? Ufullname { get; set; }
-        public int Ulevel { get; set; }
-        public string? Ucomment { get; set; }
+        public int uid { get; set; }
+        public string? uname { get; set; }
+        public string? ufullname { get; set; }
+        public int ulevel { get; set; }
+        public string? ucomment { get; set; }
+        public ICollection<cEgyseg>? cEgysegek { get; set; }
         public cUser() { }
     }
 }
