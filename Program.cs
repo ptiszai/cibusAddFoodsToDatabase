@@ -49,7 +49,12 @@ namespace cibusAddFoodsToDatabase
             //------------------------
             // egyseg table
             //------------------------
-            PrintTESTEgysegData(conn_info);
+            cEgysegServicecs egysegServices = new cEgysegServicecs();
+            //egysegServices.PrintEgysegData(conn_info);
+            //egysegServices.GetcEgysegAllList().ForEach(e => Console.WriteLine($"{e.Neve!},{e.Leiras},{e.cuser!.uname}"));
+            //egysegServices.GetEgysegList("ml").ForEach(e => Console.WriteLine($"{e.Neve!},{e.Leiras},{e.cuser!.uname}"));
+            cEgyseg _e = egysegServices.GetEgysegSingle("ml");
+            Console.WriteLine($"{_e.Neve!},{_e.Leiras},{_e.cuser!.uname}");
 
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
@@ -96,16 +101,14 @@ namespace cibusAddFoodsToDatabase
             Application.Run(new cMainForm());
         }
 
-        static private void PrintTESTEgysegData(string conn_info_a)
+     /*   static private void PrintTESTEgysegData(string conn_info_a)
         {
             // Gets and prints all books in database
             using (var context = new CibusContext(conn_info_a!))
             {
                 var egysegek = context.cegysegek
                   .Include(e => e.cuser);
-              /*  var eegysegek = context.cegysegek
-               .Include(s => s.cUseres) //Eager Load the Related Courses
-               .ToList();*/
+           
                 foreach (var egyseg in egysegek)
                 {
                     var data = new StringBuilder();
@@ -113,24 +116,9 @@ namespace cibusAddFoodsToDatabase
                     data.AppendLine($"egyseg.leiras: {egyseg.Leiras}");                    
                     data.AppendLine($"cusers:uname {egyseg.cuser!.uname}");
                     Console.WriteLine(data.ToString());
-
-              /*      if (egyseg.cUseres.Any())
-                    {
-                        Console.WriteLine("Enrolled in the following courses:");
-                        foreach (var user in egyseg.cUseres)
-                        {
-                            Console.WriteLine($"\tCoure Id:{user.Uid}, Name:{user.Uname}");
-                        }
-                    }
-                    else
-                    {
-                        Console.WriteLine("No courses enrolled.");
-                    }
-                    Console.WriteLine(); // For spacing
-              */
                 }            
             }
-        }
+        }*/
         //------------------------------------------------
         public static bool checkDB_Conn()
         {

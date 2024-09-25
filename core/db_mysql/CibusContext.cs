@@ -29,7 +29,6 @@ public class CibusContext : DbContext
     public DbSet<cUser> cusers { get; set; }
     public DbSet<cEgyseg> cegysegek { get; set; }
 
-    //public int temp = 0;
  
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -46,25 +45,13 @@ public class CibusContext : DbContext
             entity.Property(u => u.ufullname);
             entity.Property(u => u.ulevel).IsRequired();
             entity.Property(u => u.ucomment);
-           // entity.HasMany(o => o.cEgyseg)
-            //.WithOne(oi => oi.Useres)    // Each OrderItem has one Order
-           // .HasForeignKey(oi => oi.cusers_uid);
-        });
-        /*modelBuilder.Entity<cEgyseg>()
-               .HasMany(s => s.Useres) // Student can enroll in many Courses
-               .WithMany(c => c.Egyseg) // Course can have many Students
-               .UsingEntity(j => j.ToTable("egyseg_has_cusers"));  //Explicitly set the join table name
-        */
+        });       
         modelBuilder.Entity<cEgyseg>(entity =>
         {
             entity.HasKey(e => e.Idegyseg);
-            entity.Property(e => e.Neve).IsRequired();
-            entity.Property(e => e.Leiras);
-          //  entity.HasMany(s => s.cUseres) // Student can enroll in many Courses
-             //  .WithMany(c => c.cEgyseg) // Course can have many Students
-             //  .UsingEntity(j => j.ToTable("cusers_has_cegysegek"));
-          //   entity.HasKey(e => e.cusers_uid); //???????????????????
-             entity.HasOne(e => e.cuser).WithMany(u => u.cEgysegek);
+            entity.Property(e => e.Neve).IsRequired();                      
+            entity.HasOne(e => e.cuser).
+            WithMany(u => u.cEgysegek);
         });
         
     }

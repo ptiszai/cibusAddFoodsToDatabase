@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 //https://andrewhalil.com/2021/04/24/using-sql-stored-procedures-with-entity-framework-core/
 namespace cibusAddFoodsToDatabase.core
 {
-    public class cUserService : IcUserService
+    public class cUserService : cUserInterface
     {
         //private CibusContext db;
 
@@ -144,7 +144,6 @@ namespace cibusAddFoodsToDatabase.core
                 MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Users listázni.");
                 return new List<cUser>();
             }
-
         }
 
         //-------------------------------------------------------
@@ -175,8 +174,7 @@ namespace cibusAddFoodsToDatabase.core
                 MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Users egy name-re (nem talalja) listázni.");
                 return new List<cUser>();
             }
-        }
-       
+        }       
     }
 }
 /*var productList = (from e in db.ProductEntry

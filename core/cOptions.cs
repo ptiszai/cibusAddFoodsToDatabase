@@ -28,13 +28,7 @@ namespace cibusAddFoodsToDatabase.core
             MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port=3306;database=ptiszai_foods;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
             CultureInfo = "hu-HU";
             CulturinfoIndex = 0;
-           
-          /*  Timer_elapsedTime_ms = 500;          
-            TimerDecs_max_ini_Count = 10;
-            TimerDecs_max_fullDispay_Count = 4;
-            TimerDecs_max_selectedGrid = 1;
-            TimerDecs_asking = 120; // 60 sec 
-          */
+             
         }
         #endregion
     }
