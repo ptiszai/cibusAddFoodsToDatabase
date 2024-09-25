@@ -1,8 +1,6 @@
 ﻿using cibusAddFoodsToDatabase.core.db_mysql.models;
 using Microsoft.EntityFrameworkCore;
-using System.Linq;
 using System.Text;
-
 
 namespace cibusAddFoodsToDatabase.core.db_mysql
 {
@@ -71,6 +69,8 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 return new cEgyseg();
             }
         }
+
+        //-------------------------------------------------------
         public void PrintEgysegData(string conn_info_a)
         {            
             using (var context = new CibusContext(conn_info_a!))

@@ -1,15 +1,5 @@
 ﻿using cibusAddFoodsToDatabase.core.db_mysql.models;
-using cibusAddFoodsToDatabase.core;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Linq;
-using System.Security.Policy;
-using System.Text;
-using System.Threading.Tasks;
-using Mysqlx.Crud;
-using System.Reflection.Metadata.Ecma335;
 namespace cibusAddFoodsToDatabase.core.db_mysql;
 
 public class CibusContext : DbContext
@@ -28,8 +18,9 @@ public class CibusContext : DbContext
     }
     public DbSet<cUser> cusers { get; set; }
     public DbSet<cEgyseg> cegysegek { get; set; }
+    public DbSet<cKategoria> ckategoria { get; set; }
 
- 
+
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         optionsBuilder.UseMySQL(connectionString);
@@ -53,7 +44,13 @@ public class CibusContext : DbContext
             entity.HasOne(e => e.cuser).
             WithMany(u => u.cEgysegek);
         });
-        
+        modelBuilder.Entity<cKategoria>(entity =>
+        {
+            entity.HasKey(k => k.Idkategoria);
+            entity.Property(k => k.Neve).IsRequired();
+
+        });
+
     }
 }
 

@@ -55,6 +55,17 @@ namespace cibusAddFoodsToDatabase
             //egysegServices.GetEgysegList("ml").ForEach(e => Console.WriteLine($"{e.Neve!},{e.Leiras},{e.cuser!.uname}"));
             cEgyseg _e = egysegServices.GetEgysegSingle("ml");
             Console.WriteLine($"{_e.Neve!},{_e.Leiras},{_e.cuser!.uname}");
+            //------------------------
+            // kategoria table
+            //------------------------
+            cKategoriaServics kategoriaServics = new cKategoriaServics();
+            //kategoriaServics.PrintKategoriaData(conn_info);
+            //kategoriaServics.GetKategoriaList(conn_info);
+            //kategoriaServics.GetKategoriaList("fûszerek (gyógynövények, egyéb)").ForEach(k => Console.WriteLine($"{k.Idkategoria},{k.Neve}"));
+            cKategoria _k = kategoriaServics.GetKategoriaSingle("uszonyos hal és kagyló");
+            Console.WriteLine($"{_k.Idkategoria},{_k.Neve!}");
+
+
 
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
