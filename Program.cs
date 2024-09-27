@@ -50,21 +50,25 @@ namespace cibusAddFoodsToDatabase
             // egyseg table
             //------------------------
             cEgysegServicecs egysegServices = new cEgysegServicecs();
-            //egysegServices.PrintEgysegData(conn_info);
+            egysegServices.PrintEgysegData(conn_info);
             //egysegServices.GetcEgysegAllList().ForEach(e => Console.WriteLine($"{e.Neve!},{e.Leiras},{e.cuser!.uname}"));
             //egysegServices.GetEgysegList("ml").ForEach(e => Console.WriteLine($"{e.Neve!},{e.Leiras},{e.cuser!.uname}"));
-            cEgyseg _e = egysegServices.GetEgysegSingle("ml");
-            Console.WriteLine($"{_e.Neve!},{_e.Leiras},{_e.cuser!.uname}");
+            //cEgyseg _e = egysegServices.GetEgysegSingle("ml");
+            //Console.WriteLine($"{_e.Neve!},{_e.Leiras},{_e.cuser!.uname}");
             //------------------------
             // kategoria table
             //------------------------
-            cKategoriaServics kategoriaServics = new cKategoriaServics();
+            //cKategoriaServics kategoriaServics = new cKategoriaServics();
             //kategoriaServics.PrintKategoriaData(conn_info);
             //kategoriaServics.GetKategoriaList(conn_info);
             //kategoriaServics.GetKategoriaList("fûszerek (gyógynövények, egyéb)").ForEach(k => Console.WriteLine($"{k.Idkategoria},{k.Neve}"));
-            cKategoria _k = kategoriaServics.GetKategoriaSingle("uszonyos hal és kagyló");
-            Console.WriteLine($"{_k.Idkategoria},{_k.Neve!}");
-
+            //cKategoria _k = kategoriaServics.GetKategoriaSingle("uszonyos hal és kagyló");
+            //Console.WriteLine($"{_k.Idkategoria},{_k.Neve!}");
+            //------------------------
+            // gyarto_forgalmazo table
+            //------------------------
+            cGyarto_ForgalmazoService gyarto_ForgalmazoService = new cGyarto_ForgalmazoService();
+            gyarto_ForgalmazoService.PrintGyarto_ForgalmazoData(conn_info);
 
 
             // To customize application configuration such as set high DPI settings or default font,

@@ -17,7 +17,8 @@ public class CibusContext : DbContext
         return String.Format(connString!, mysql_IP);
     }
     public DbSet<cUser> cusers { get; set; }
-    public DbSet<cEgyseg> cegysegek { get; set; }
+    public DbSet<cEgyseg> cegysegek { get; set; }    
+    public DbSet<cGyarto_Forgalmazo> cgyarto_forgalmazo { get; set; }
     public DbSet<cKategoria> ckategoria { get; set; }
 
 
@@ -41,14 +42,26 @@ public class CibusContext : DbContext
         {
             entity.HasKey(e => e.Idegyseg);
             entity.Property(e => e.Neve).IsRequired();                      
-            entity.HasOne(e => e.cuser).
-            WithMany(u => u.cEgysegek);
+            entity.HasOne(e => e.cuser).WithMany(u => u.cEgysegek);
         });
         modelBuilder.Entity<cKategoria>(entity =>
         {
             entity.HasKey(k => k.Idkategoria);
             entity.Property(k => k.Neve).IsRequired();
 
+        });
+        modelBuilder.Entity<cGyarto_Forgalmazo>(entity =>
+        {
+            entity.HasKey(gy => gy.Idgyarto);
+            entity.Property(gy => gy.Gyartonev);
+            entity.Property(gy => gy.Gyartocim);
+            entity.Property(gy => gy.GyartoURL);
+            entity.Property(gy => gy.Gyartoadoszam);
+            entity.Property(gy => gy.Forgalmazonev);
+            entity.Property(gy => gy.ForgalmazoURL);
+            entity.Property(gy => gy.Engedelyszam);
+            entity.Property(gy => gy.FELIR);
+            entity.HasOne(gy => gy.cuser).WithMany(u => u.cGyarto_Forgalmazo);
         });
 
     }
