@@ -57,7 +57,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
         }*/
 
         //-------------------------------------------------------
-        static public bool UpdateUser(string uname_a, string ufullname_a, int ulevel_a, string ucomment_a)
+     /*   static public bool UpdateUser(string uname_a, string ufullname_a, int ulevel_a, string ucomment_a)
         {
             var uname = new MySqlParameter("uname", uname_a);
             var ufullname = new MySqlParameter("ufullname", ufullname_a);
@@ -77,10 +77,10 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudta az új User-t update-elni/frissíteni.");
                 return false;
             }
-        }
+        }*/
 
         //-------------------------------------------------------
-        static public bool CountUser(out int sumTotal_a, out int countRow_a)
+     /*   static public bool CountUser(out int sumTotal_a, out int countRow_a)
         {
             var param = new MySqlParameter[]
             {
@@ -117,7 +117,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a User számot.");
                 return false;
             }
-        }
+        }*/
 
         //-------------------------------------------------------
      /*   static public List<cUser> SelectUsersAll()

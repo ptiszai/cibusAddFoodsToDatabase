@@ -8,6 +8,7 @@ using cibusAddFoodsToDatabase.core.db_mysql;
 using cibusAddFoodsToDatabase.core.db_mysql.models;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using System.Text;
+using System.Security.Policy;
 //using User = cibusAddFoodsToDatabase.core.db_mysql.models.User;
 //using var userContext = new UserContext(Environment.GetEnvironmentVariable("Connection"));
 /*
@@ -33,6 +34,7 @@ namespace cibusAddFoodsToDatabase
                 // Creates the database if not exists
                 context.Database.EnsureCreated();
             }
+            bool result;
             //------------------------
             // cuser table
             //------------------------
@@ -49,8 +51,8 @@ namespace cibusAddFoodsToDatabase
             //------------------------
             // egyseg table
             //------------------------
-            cEgysegServicecs egysegServices = new cEgysegServicecs();
-            egysegServices.PrintEgysegData(conn_info);
+            //cEgysegServicecs egysegServices = new cEgysegServicecs();
+            //egysegServices.PrintEgysegData(conn_info);
             //egysegServices.GetcEgysegAllList().ForEach(e => Console.WriteLine($"{e.Neve!},{e.Leiras},{e.cuser!.uname}"));
             //egysegServices.GetEgysegList("ml").ForEach(e => Console.WriteLine($"{e.Neve!},{e.Leiras},{e.cuser!.uname}"));
             //cEgyseg _e = egysegServices.GetEgysegSingle("ml");
@@ -65,11 +67,33 @@ namespace cibusAddFoodsToDatabase
             //cKategoria _k = kategoriaServics.GetKategoriaSingle("uszonyos hal és kagyló");
             //Console.WriteLine($"{_k.Idkategoria},{_k.Neve!}");
             //------------------------
-            // gyarto_forgalmazo table
-            //------------------------
-            cGyarto_ForgalmazoService gyarto_ForgalmazoService = new cGyarto_ForgalmazoService();
-            gyarto_ForgalmazoService.PrintGyarto_ForgalmazoData(conn_info);
+            // gyarto table
+            //------------------------            
+            cGyartoServices gyartoServices = new cGyartoServices();
+           // gyartoServices.CreateGyarto("Teszt Gyártó Kft", "1001.Budapest, Teszt utca 5", "Teszt.hu", "13345678-1-12", "12345679", "XY1234568", 4);
+            //result = gyartoServices.UpdateGyarto("Teszt Gyártó Kft", "1024. Budapest, Teszt utca 20", "Teszt.hu", "13345678-1-12", "12345679", "XY1234568", 4);
 
+            //gyartoServices.GetGyartoList("Teszt Gyártó Kft").ForEach(gy => Console.WriteLine($"{gy.nev!},{gy.cim},{gy.URL},{gy.cuser!.uname}"));
+            int sumTotal, countRow;
+            result = gyartoServices.CountGyarto(out sumTotal, out countRow);
+            Console.WriteLine($"gyarto sumTotal: {sumTotal}, countRow: {countRow}");
+            //gyartoServices.DeleteGyarto("Teszt Gyártó Kft");
+            //gyartoServices.GetGyartoList("Teszt Gyártó Kft").ForEach(gy => Console.WriteLine($"{gy.nev!},{gy.cim},{gy.URL},{gy.cuser!.uname}"));            
+            gyartoServices.PrintGyartoData(conn_info);
+            //gyartoServices.GetGyartoAllList().ForEach(gy => Console.WriteLine($"{gy.nev!},{gy.cim},{gy.URL},{gy.cuser!.uname}"));
+            //gyartoServices.GetGyartoList("Próba Gyártó Kft").ForEach(gy => Console.WriteLine($"{gy.nev!},{gy.cim},{gy.URL},{gy.cuser!.uname}"));
+            //cGyarto _gy = gyartoServices.GetGyartoSingle("Próba Gyártó Kft");
+            //Console.WriteLine($"{_gy.nev!},{_gy.cim},{_gy.URL},{_gy.cuser!.uname}");
+
+            //------------------------
+            // forgalmazo table
+            //------------------------
+            //cForgalmazoServices forgalmazoServices = new cForgalmazoServices();
+            //forgalmazoServices.PrintForgalmazoData(conn_info);
+            //forgalmazoServices.GetForgalmazoAllList().ForEach(gy => Console.WriteLine($"{gy.nev!},{gy.cim},{gy.URL},{gy.cuser!.uname}"));
+            //forgalmazoServices.GetForgalmazoList("Kifli Kft").ForEach(gy => Console.WriteLine($"{gy.nev!},{gy.cim},{gy.URL},{gy.cuser!.uname}"));
+            //cForgalmazo _f = forgalmazoServices.GetForgalmazoSingle("Kifli Kft");
+            //Console.WriteLine($"{_f.nev!},{_f.cim},{_f.URL},{_f.cuser!.uname}");
 
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.

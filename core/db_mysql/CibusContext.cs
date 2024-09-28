@@ -18,7 +18,8 @@ public class CibusContext : DbContext
     }
     public DbSet<cUser> cusers { get; set; }
     public DbSet<cEgyseg> cegysegek { get; set; }    
-    public DbSet<cGyarto_Forgalmazo> cgyarto_forgalmazo { get; set; }
+    public DbSet<cGyarto> cgyarto { get; set; }
+    public DbSet<cForgalmazo> cforgalmazo { get; set; }
     public DbSet<cKategoria> ckategoria { get; set; }
 
 
@@ -50,20 +51,26 @@ public class CibusContext : DbContext
             entity.Property(k => k.Neve).IsRequired();
 
         });
-        modelBuilder.Entity<cGyarto_Forgalmazo>(entity =>
+        modelBuilder.Entity<cGyarto>(entity =>
         {
             entity.HasKey(gy => gy.Idgyarto);
-            entity.Property(gy => gy.Gyartonev);
-            entity.Property(gy => gy.Gyartocim);
-            entity.Property(gy => gy.GyartoURL);
-            entity.Property(gy => gy.Gyartoadoszam);
-            entity.Property(gy => gy.Forgalmazonev);
-            entity.Property(gy => gy.ForgalmazoURL);
+            entity.Property(gy => gy.nev);
+            entity.Property(gy => gy.cim);
+            entity.Property(gy => gy.URL);
+            entity.Property(gy => gy.adoszam);
             entity.Property(gy => gy.Engedelyszam);
             entity.Property(gy => gy.FELIR);
-            entity.HasOne(gy => gy.cuser).WithMany(u => u.cGyarto_Forgalmazo);
+            entity.HasOne(gy => gy.cuser).WithMany(u => u.cGyarto);
         });
-
+        modelBuilder.Entity<cForgalmazo>(entity =>
+        {
+            entity.HasKey(f => f.Idforgalmazo);
+            entity.Property(f => f.nev);
+            entity.Property(f => f.cim);
+            entity.Property(f => f.URL);
+            entity.Property(f => f.adoszam);  
+            entity.HasOne(f => f.cuser).WithMany(u => u.cForgalmazo);
+        });
     }
 }
 

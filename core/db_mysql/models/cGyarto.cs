@@ -8,21 +8,19 @@ using System.Threading.Tasks;
 
 namespace cibusAddFoodsToDatabase.core.db_mysql.models
 {
-    public class cGyarto_Forgalmazo
+    public class cGyarto
     {
         [Key]
         public int Idgyarto { get; set; }
-        public string? Gyartonev { get; set; }
-        public string? Gyartocim { get; set; }
-        public string? GyartoURL { get; set; }
-        public string? Forgalmazonev { get; set; }
-        public string? ForgalmazoURL { get; set; }
-        public string? Gyartoadoszam { get; set; }
+        public string? nev { get; set; }
+        public string? cim { get; set; }
+        public string? URL { get; set; }       
+        public string? adoszam { get; set; }
         public string? Engedelyszam { get; set; }
         public string? FELIR { get; set; }
         [ForeignKey("cusers_uid")]
         public cUser? cuser { get; set; }
-        public cGyarto_Forgalmazo() { }
+        public cGyarto() { }
 
     }
 }

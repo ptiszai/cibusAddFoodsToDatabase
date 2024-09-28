@@ -1,0 +1,213 @@
+﻿using cibusAddFoodsToDatabase.core.db_mysql;
+using cibusAddFoodsToDatabase.core.db_mysql.models;
+using Microsoft.EntityFrameworkCore;
+using MySql.Data.MySqlClient;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace cibusAddFoodsToDatabase.core
+{
+    public class cGyartoServices : cGyartoInterface
+    {
+        //-------------------------------------------------------
+        public bool CountGyarto(out int sumTotal_a, out int countRow_a)
+        {
+            var param = new MySqlParameter[]
+            {
+                new MySqlParameter()
+                {
+                    ParameterName = "@SumTotal",
+                    MySqlDbType = MySqlDbType.Int32,
+                    Direction = System.Data.ParameterDirection.Output,
+                    Value = 0,
+                },
+                new MySqlParameter()
+                {
+                    ParameterName = "@CountRow",
+                    MySqlDbType = MySqlDbType.Int32,
+                    Direction = System.Data.ParameterDirection.Output,
+                    Value = 0,
+                }
+            };
+            sumTotal_a = 0;
+            countRow_a = 0;
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    int tt = context.Database.ExecuteSqlRaw("CALL CountGyarto(@SumTotal, @CountRow)",
+                           parameters: param);
+                    sumTotal_a = Convert.ToInt32(param[0].Value);
+                    countRow_a = Convert.ToInt32(param[1].Value);
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Gyarto számot.");
+                return false;
+            }
+        }
+        //-------------------------------------------------------
+          public bool CreateGyarto(string nev_a, string cim_a, string url_a, string adoszam_a, string engedelyszam_a, string felir_a, int uid_a)
+          {
+              var nev = new MySqlParameter("nev", nev_a);
+              var cim = new MySqlParameter("cim", cim_a);
+              var URL = new MySqlParameter("URL", url_a);
+              var adoszam = new MySqlParameter("adoszam", adoszam_a);
+              var engedelyszam = new MySqlParameter("engedelyszam", engedelyszam_a);
+              var FELIR = new MySqlParameter("FELIR", felir_a);             
+              var cusers_uid = new MySqlParameter()
+                {
+                    ParameterName = "@users_uid",
+                    MySqlDbType = MySqlDbType.Int32,
+                    Direction = System.Data.ParameterDirection.Input,
+                    Value = 4,
+                };
+            try
+              {
+                  using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                  {
+                      context.Database.ExecuteSqlRaw("CALL CreateGyarto(@nev, @cim, @URL, @adoszam, @engedelyszam, @FELIR, @users_uid)", 
+                             parameters: new[] { nev, cim, URL, adoszam, engedelyszam, FELIR, cusers_uid });
+                  }
+                  return true;
+              }
+              catch (Exception ex)
+              {
+                  MessageBox.Show(ex.Message + "\nAdatbázis\nNem tudta az új Gyartot hozzáadni\nMár van hasonló nevü.");
+                  return false;
+              }
+          }
+
+        //-------------------------------------------------------
+        public bool UpdateGyarto(string nev_a, string cim_a, string url_a, string adoszam_a, string engedelyszam_a, string felir_a, int uid_a)
+        {
+            var nev = new MySqlParameter("nev", nev_a);
+            var cim = new MySqlParameter("cim", cim_a);
+            var URL = new MySqlParameter("URL", url_a);
+            var adoszam = new MySqlParameter("adoszam", adoszam_a);
+            var engedelyszam = new MySqlParameter("engedelyszam", engedelyszam_a);
+            var FELIR = new MySqlParameter("FELIR", felir_a);
+            var cusers_uid = new MySqlParameter()
+            {
+                ParameterName = "@users_uid",
+                MySqlDbType = MySqlDbType.Int32,
+                Direction = System.Data.ParameterDirection.Input,
+                Value = 4,
+            };
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    context.Database.ExecuteSqlRaw("CALL UpdateGyarto(@nev, @cim, @URL, @adoszam, @engedelyszam, @FELIR, @users_uid)",
+                           parameters: new[] { nev, cim, URL, adoszam, engedelyszam, FELIR, cusers_uid });
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis\nNem tudta az Gyartot updatelni.");
+                return false;
+            }
+        }
+
+        public bool DeleteGyarto(string nev_a)
+        {
+            var nev = new MySqlParameter("nev", nev_a);            
+             try
+             {
+                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                 {
+                     context.Database.ExecuteSqlRaw("CALL DeleteGyarto(@nev)",
+                       parameters: new[] { nev });
+                 }
+                 return true;
+             }
+             catch (Exception ex)
+             {
+                 MessageBox.Show(ex.Message + $"\nAdatbázis HIBA\nNem tudta a Gyartot törölni nev: {nev_a}");
+                 return false;
+             }
+        }
+
+
+        //-------------------------------------------------------
+        public List<cGyarto> GetGyartoAllList()
+        {
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    var gyartoList = context.cgyarto
+                                    .Include(e => e.cuser).ToList();
+                    return gyartoList;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Gyartok listázni.");
+                return new List<cGyarto>();
+            }
+        }
+        //-------------------------------------------------------
+        public List<cGyarto> GetGyartoList(string? Neve_a)
+        {
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    var gyarto = context.cgyarto
+                                    .Where(gy => gy.nev == Neve_a)  
+                                    .Include(gy => gy.cuser).ToList();                    
+                    return gyarto;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Gyartok listázni.");
+                return new List<cGyarto>();
+            }
+        }
+        //-------------------------------------------------------
+        public cGyarto GetGyartoSingle(string? Neve_a)
+        {
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {                    
+                    var gyartoList = context.cgyarto.Include(gy => gy.cuser)
+                            .Single(gy => gy.nev == Neve_a);
+                    return gyartoList;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Gyarto.");
+                return new cGyarto();
+            }
+        }
+        //-------------------------------------------------------
+        public void PrintGyartoData(string conn_info_a)
+        {
+            using (var context = new CibusContext(conn_info_a!))
+            {
+                var gyartok = context.cgyarto
+                  .Include(e => e.cuser);
+
+                foreach (var gyarto in gyartok)
+                {
+                    var data = new StringBuilder();
+                    data.AppendLine($"neve: {gyarto.nev}");
+                    data.AppendLine($"gyarto.cime: {gyarto.cim}");
+                    data.AppendLine($"gyarto.URL: {gyarto.URL}");
+                    data.AppendLine($"gyarto.adoszam: {gyarto.adoszam}");                    
+                    data.AppendLine($"gyarto.engedelyszam: {gyarto.Engedelyszam}");
+                    data.AppendLine($"gyarto.FELIR: {gyarto.FELIR}");
+                    data.AppendLine($"cusers.uname {gyarto.cuser!.uname}");
+                    Console.WriteLine(data.ToString());
+                }
+            }
+        }
+    }
+}
