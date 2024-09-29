@@ -1,5 +1,6 @@
 ﻿using cibusAddFoodsToDatabase.core.db_mysql.models;
 using Microsoft.EntityFrameworkCore;
+using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,6 +11,114 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
 {
     public class cForgalmazoServices : cForgalmazoInterface
     {
+        public bool CountForgalmazo(out int sumTotal_a)
+        {
+            var param = new MySqlParameter[]
+            {
+                new MySqlParameter()
+                {
+                    ParameterName = "@SumTotal",
+                    MySqlDbType = MySqlDbType.Int32,
+                    Direction = System.Data.ParameterDirection.Output,
+                    Value = 0,
+                }
+            };
+            sumTotal_a = 0;          
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    int tt = context.Database.ExecuteSqlRaw("CALL CountForgalmazo(@SumTotal)",
+                           parameters: param);
+                    sumTotal_a = Convert.ToInt32(param[0].Value);                   
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Forgalmazo számát.");
+                return false;
+            }
+        }
+        //-------------------------------------------------------
+        public bool CreateForgalmazo(string nev_a, string cim_a, string url_a, string adoszam_a, int uid_a)
+        {
+            var nev = new MySqlParameter("nev", nev_a);
+            var cim = new MySqlParameter("cim", cim_a);
+            var URL = new MySqlParameter("URL", url_a);
+            var adoszam = new MySqlParameter("adoszam", adoszam_a);            
+            var cusers_uid = new MySqlParameter()
+            {
+                ParameterName = "@users_uid",
+                MySqlDbType = MySqlDbType.Int32,
+                Direction = System.Data.ParameterDirection.Input,
+                Value = 4,
+            };
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    context.Database.ExecuteSqlRaw("CALL CreateForgalmazo(@nev, @cim, @URL, @adoszam, @users_uid)",
+                           parameters: new[] { nev, cim, URL, adoszam, cusers_uid });
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis\nNem tudta az új Forgalmazot hozzáadni\nMár van hasonló nevü.");
+                return false;
+            }
+        }
+        //-------------------------------------------------------
+        public bool UpdateForgalmazo(string nev_a, string cim_a, string url_a, string adoszam_a)
+        {
+            var nev = new MySqlParameter("nev", nev_a);
+            var cim = new MySqlParameter("cim", cim_a);
+            var URL = new MySqlParameter("URL", url_a);
+            var adoszam = new MySqlParameter("adoszam", adoszam_a);;
+            var cusers_uid = new MySqlParameter()
+            {
+                ParameterName = "@users_uid",
+                MySqlDbType = MySqlDbType.Int32,
+                Direction = System.Data.ParameterDirection.Input,
+                Value = 4,
+            };
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    context.Database.ExecuteSqlRaw("CALL UpdateForgalmazo(@nev, @cim, @URL, @adoszam)",
+                           parameters: new[] {nev, cim, URL, adoszam });
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis\nNem tudta az Forgalmazot updatelni.");
+                return false;
+            }
+        }
+        //-------------------------------------------------------
+        public bool DeleteForgalmazo(string nev_a)
+        {
+            var nev = new MySqlParameter("nev", nev_a);
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    context.Database.ExecuteSqlRaw("CALL DeleteForgalmazo(@nev)",
+                      parameters: new[] { nev });
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + $"\nAdatbázis HIBA\nNem tudta a Forgalmazot törölni nev: {nev_a}");
+                return false;
+            }
+        }
+
+
         //-------------------------------------------------------
         public List<cForgalmazo> GetForgalmazoAllList()
         {

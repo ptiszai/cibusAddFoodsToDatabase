@@ -25,7 +25,7 @@ namespace cibusAddFoodsToDatabase.core
         {
             Log_info_tofile = false;
             MySQLIPAddress = "localhost";
-            MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port=3306;database=ptiszai_foods;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
+            MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port=3306;database=cibushungaricus_db2;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
             CultureInfo = "hu-HU";
             CulturinfoIndex = 0;
              

@@ -21,6 +21,7 @@ public class CibusContext : DbContext
     public DbSet<cGyarto> cgyarto { get; set; }
     public DbSet<cForgalmazo> cforgalmazo { get; set; }
     public DbSet<cKategoria> ckategoria { get; set; }
+    public DbSet<cTermek> ctermek { get; set; }
 
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
@@ -43,12 +44,12 @@ public class CibusContext : DbContext
         {
             entity.HasKey(e => e.Idegyseg);
             entity.Property(e => e.Neve).IsRequired();                      
-            entity.HasOne(e => e.cuser).WithMany(u => u.cEgysegek);
+            entity.HasOne(e => e.cuser).WithMany(u => u.cEgyseg);
         });
         modelBuilder.Entity<cKategoria>(entity =>
         {
-            entity.HasKey(k => k.Idkategoria);
-            entity.Property(k => k.Neve).IsRequired();
+            entity.HasKey(k => k.idkategoria);
+            entity.Property(k => k.neve).IsRequired();
 
         });
         modelBuilder.Entity<cGyarto>(entity =>
@@ -70,6 +71,17 @@ public class CibusContext : DbContext
             entity.Property(f => f.URL);
             entity.Property(f => f.adoszam);  
             entity.HasOne(f => f.cuser).WithMany(u => u.cForgalmazo);
+        });
+        modelBuilder.Entity<cTermek>(entity =>
+        {
+            entity.HasKey(t => t.Idtermek);
+            entity.Property(t => t.Neve).IsRequired();
+            entity.Property(t => t.NeveShort);
+            entity.Property(t => t.JogszabalyiNeve);
+            entity.Property(t => t.Image);
+            entity.HasOne(t => t.cuser).WithMany(u => u.cTermek);
+            entity.HasOne(t => t.ckategoria).WithMany(k => k.cTermek);
+            entity.HasOne(t => t.cegysegek).WithMany(e => e.cTermek);
         });
     }
 }

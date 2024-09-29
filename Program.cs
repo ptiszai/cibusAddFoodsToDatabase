@@ -27,8 +27,8 @@ namespace cibusAddFoodsToDatabase
         static void Main()
         {
             cOptions.Init();
-            string conn_info = $"server={cOptions.MySQLIPAddress};port=3306;database=ptiszai_foods;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
-            //string? conn_info = cOptions.MySQLConnectionString;
+            //string conn_info = $"server={cOptions.MySQLIPAddress};port=3306;database=cibushungaricus_db2;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
+            string? conn_info = cOptions.MySQLConnectionString;
             using (var context = new CibusContext(conn_info!))
             {
                 // Creates the database if not exists
@@ -69,31 +69,47 @@ namespace cibusAddFoodsToDatabase
             //------------------------
             // gyarto table
             //------------------------            
-            cGyartoServices gyartoServices = new cGyartoServices();
-           // gyartoServices.CreateGyarto("Teszt Gyártó Kft", "1001.Budapest, Teszt utca 5", "Teszt.hu", "13345678-1-12", "12345679", "XY1234568", 4);
+            //cGyartoServices gyartoServices = new cGyartoServices();
+            // gyartoServices.CreateGyarto("Teszt Gyártó Kft", "1001.Budapest, Teszt utca 5", "Teszt.hu", "13345678-1-12", "12345679", "XY1234568", 4);
             //result = gyartoServices.UpdateGyarto("Teszt Gyártó Kft", "1024. Budapest, Teszt utca 20", "Teszt.hu", "13345678-1-12", "12345679", "XY1234568", 4);
 
             //gyartoServices.GetGyartoList("Teszt Gyártó Kft").ForEach(gy => Console.WriteLine($"{gy.nev!},{gy.cim},{gy.URL},{gy.cuser!.uname}"));
-            int sumTotal, countRow;
-            result = gyartoServices.CountGyarto(out sumTotal, out countRow);
-            Console.WriteLine($"gyarto sumTotal: {sumTotal}, countRow: {countRow}");
+            //int sumTotal, countRow;
+            //result = gyartoServices.CountGyarto(out sumTotal, out countRow);
+            //Console.WriteLine($"gyarto sumTotal: {sumTotal}, countRow: {countRow}");
             //gyartoServices.DeleteGyarto("Teszt Gyártó Kft");
             //gyartoServices.GetGyartoList("Teszt Gyártó Kft").ForEach(gy => Console.WriteLine($"{gy.nev!},{gy.cim},{gy.URL},{gy.cuser!.uname}"));            
-            gyartoServices.PrintGyartoData(conn_info);
+            //gyartoServices.PrintGyartoData(conn_info);
             //gyartoServices.GetGyartoAllList().ForEach(gy => Console.WriteLine($"{gy.nev!},{gy.cim},{gy.URL},{gy.cuser!.uname}"));
             //gyartoServices.GetGyartoList("Próba Gyártó Kft").ForEach(gy => Console.WriteLine($"{gy.nev!},{gy.cim},{gy.URL},{gy.cuser!.uname}"));
             //cGyarto _gy = gyartoServices.GetGyartoSingle("Próba Gyártó Kft");
             //Console.WriteLine($"{_gy.nev!},{_gy.cim},{_gy.URL},{_gy.cuser!.uname}");
-
             //------------------------
             // forgalmazo table
             //------------------------
             //cForgalmazoServices forgalmazoServices = new cForgalmazoServices();
-            //forgalmazoServices.PrintForgalmazoData(conn_info);
+            //forgalmazoServices.PrintForgalmazoData(conn_info);            
+            //forgalmazoServices.CreateForgalmazo("Csoki Kft","Pitypang utca 11","csoki.hu", "13345679-1-14", 4);
+            //forgalmazoServices.UpdateForgalmazo("Csoki Kft", "Pitypang utca 101", "csoki.hu", "13345679-1-14");
+            //forgalmazoServices.DeleteForgalmazo("Csoki Kft");
+            //int sumTotal;
+            //forgalmazoServices.CountForgalmazo(out sumTotal);
+            //Console.WriteLine($"forgalmazo sumTotal: {sumTotal}");
             //forgalmazoServices.GetForgalmazoAllList().ForEach(gy => Console.WriteLine($"{gy.nev!},{gy.cim},{gy.URL},{gy.cuser!.uname}"));
             //forgalmazoServices.GetForgalmazoList("Kifli Kft").ForEach(gy => Console.WriteLine($"{gy.nev!},{gy.cim},{gy.URL},{gy.cuser!.uname}"));
             //cForgalmazo _f = forgalmazoServices.GetForgalmazoSingle("Kifli Kft");
             //Console.WriteLine($"{_f.nev!},{_f.cim},{_f.URL},{_f.cuser!.uname}");
+            //forgalmazoServices.PrintForgalmazoData(conn_info);
+            //------------------------
+            // termek table
+            //------------------------
+          //  int sumTotal;
+           // cTermekServices termekServices = new cTermekServices();
+           // termekServices.CountTermek(out sumTotal);
+           // Console.WriteLine($"termek sumTotal: {sumTotal}");
+           // termekServices.GetTermekList("nincs").ForEach(t => Console.WriteLine($"{t.Neve!},{t.NeveShort},{t.JogszabalyiNeve},"));            
+            //termekServices.PrintTermekData(conn_info);            
+
 
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.

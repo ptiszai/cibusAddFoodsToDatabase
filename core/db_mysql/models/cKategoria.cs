@@ -6,8 +6,9 @@ namespace cibusAddFoodsToDatabase.core.db_mysql.models
     public class cKategoria
     {
         [Key]
-        public int Idkategoria { get; set; }
-        public string? Neve { get; set; }
+        public int idkategoria { get; set; }
+        public string? neve { get; set; }
+        public ICollection<cTermek>? cTermek { get; set; }
         public cKategoria() { }
     }
 }

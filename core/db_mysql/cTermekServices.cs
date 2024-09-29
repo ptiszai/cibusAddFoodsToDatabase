@@ -1,0 +1,111 @@
+﻿using cibusAddFoodsToDatabase.core.db_mysql.models;
+using Microsoft.EntityFrameworkCore;
+using MySql.Data.MySqlClient;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace cibusAddFoodsToDatabase.core.db_mysql
+{
+    public class cTermekServices : cTermekInterface
+    {
+        //-------------------------------------------------------
+        public bool CountTermek(out int sumTotal_a)
+        {
+            var param = new MySqlParameter[]
+            {
+                new MySqlParameter()
+                {
+                    ParameterName = "@SumTotal",
+                    MySqlDbType = MySqlDbType.Int32,
+                    Direction = System.Data.ParameterDirection.Output,
+                    Value = 0,
+                }
+            };
+            sumTotal_a = 0;
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    int tt = context.Database.ExecuteSqlRaw("CALL CountTermek(@SumTotal)",
+                           parameters: param);
+                    sumTotal_a = Convert.ToInt32(param[0].Value);
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Termek számát.");
+                return false;
+            }
+        }
+        //-------------------------------------------------------
+        public List<cTermek> GetTermekList(string? Neve_a)
+        {
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    var termek = context.ctermek
+                                    .Where(t => t.Neve == Neve_a)
+                                    .Include(t => t.ckategoria)                  
+                                    .Include(t => t.cuser).ToList();
+                    return termek;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a cTermekek listázni.");
+                return new List<cTermek>();
+            }
+        }
+
+        //-------------------------------------------------------
+        public cTermek GetTermekSingle(string? Neve_a)
+        {
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    var termek = context.ctermek
+                        .Include(t => t.ckategoria)
+                        .Include(t => t.cuser)
+                        .Single(t => t.Neve == Neve_a);
+                    return termek;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Termeket.");
+                return new cTermek();
+            }
+        }
+        //-------------------------------------------------------
+        public void PrintTermekData(string conn_info_a)
+        {
+            using (var context = new CibusContext(conn_info_a!))
+            {
+                var termekek = context.ctermek
+                  .Include(t => t.ckategoria)
+                  .Include(t => t.cegysegek)
+                  .Include(t => t.cuser) 
+                  .ToList();
+                  ;
+
+                foreach (var termek in termekek)
+                {
+                    var data = new StringBuilder();
+                    data.AppendLine($"neve: {termek.Neve}");
+                    data.AppendLine($"termek.neveShort: {termek.NeveShort}");
+                    data.AppendLine($"termek.JogszabalyNeve: {termek.JogszabalyiNeve}");                    
+                    data.AppendLine($"cusers.uname {termek.cuser!.uname}");                    
+                    data.AppendLine($"ckategoria.neve {termek.ckategoria!.neve}");
+                    data.AppendLine($"cegyseg.neve {termek.cegysegek!.Neve}");
+                    Console.WriteLine(data.ToString());
+                }
+            }
+        }
+    }
+}

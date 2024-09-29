@@ -44,7 +44,7 @@ namespace cibusAddFoodsToDatabase.core
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Gyarto számot.");
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Gyarto számát.");
                 return false;
             }
         }
@@ -79,7 +79,6 @@ namespace cibusAddFoodsToDatabase.core
                   return false;
               }
           }
-
         //-------------------------------------------------------
         public bool UpdateGyarto(string nev_a, string cim_a, string url_a, string adoszam_a, string engedelyszam_a, string felir_a, int uid_a)
         {
@@ -111,7 +110,7 @@ namespace cibusAddFoodsToDatabase.core
                 return false;
             }
         }
-
+        //-------------------------------------------------------
         public bool DeleteGyarto(string nev_a)
         {
             var nev = new MySqlParameter("nev", nev_a);            
