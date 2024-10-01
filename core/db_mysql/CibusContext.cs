@@ -54,14 +54,15 @@ public class CibusContext : DbContext
         });
         modelBuilder.Entity<cGyarto>(entity =>
         {
-            entity.HasKey(gy => gy.Idgyarto);
+            entity.HasKey(gy => gy.idgyarto);
             entity.Property(gy => gy.nev);
             entity.Property(gy => gy.cim);
             entity.Property(gy => gy.URL);
             entity.Property(gy => gy.adoszam);
             entity.Property(gy => gy.Engedelyszam);
             entity.Property(gy => gy.FELIR);
-            entity.HasOne(gy => gy.cuser).WithMany(u => u.cGyarto);
+          //  entity.Property(gy => gy.cusers_uid);
+            entity.HasOne(gy => gy.cusers).WithMany(u => u.cGyarto);
         });
         modelBuilder.Entity<cForgalmazo>(entity =>
         {
@@ -79,9 +80,10 @@ public class CibusContext : DbContext
             entity.Property(t => t.NeveShort);
             entity.Property(t => t.JogszabalyiNeve);
             entity.Property(t => t.Image);
-            entity.HasOne(t => t.cuser).WithMany(u => u.cTermek);
+            entity.HasOne(t => t.cusers).WithMany(u => u.cTermek);
             entity.HasOne(t => t.ckategoria).WithMany(k => k.cTermek);
             entity.HasOne(t => t.cegysegek).WithMany(e => e.cTermek);
+            entity.HasOne(t => t.cgyarto).WithMany(e => e.cTermek);
         });
     }
 }

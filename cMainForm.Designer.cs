@@ -29,7 +29,16 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(cMainForm));
+            termekdataGridView = new DataGridView();
+            Neve = new DataGridViewTextBoxColumn();
+            neveShort = new DataGridViewTextBoxColumn();
+            gyartoNev = new DataGridViewTextBoxColumn();
+            image = new DataGridViewImageColumn();
+            id = new DataGridViewTextBoxColumn();
             exitBtn = new Button();
             aboutBtn = new Button();
             tabControl1 = new TabControl();
@@ -37,15 +46,81 @@
             termekdeleteBtn = new Button();
             termekmodifyBtn = new Button();
             termekaddBtn = new Button();
-            termekdataGridView = new DataGridView();
             forgalmazokPage = new TabPage();
             gyartokPage = new TabPage();
             kategoriakPage = new TabPage();
             toolTip = new ToolTip(components);
+            ((System.ComponentModel.ISupportInitialize)termekdataGridView).BeginInit();
             tabControl1.SuspendLayout();
             termekekPage.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)termekdataGridView).BeginInit();
             SuspendLayout();
+            // 
+            // termekdataGridView
+            // 
+            termekdataGridView.AllowUserToAddRows = false;
+            termekdataGridView.AllowUserToResizeColumns = false;
+            termekdataGridView.AllowUserToResizeRows = false;
+            dataGridViewCellStyle1.BackColor = SystemColors.Info;
+            dataGridViewCellStyle1.ForeColor = Color.Black;
+            dataGridViewCellStyle1.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            termekdataGridView.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            termekdataGridView.BorderStyle = BorderStyle.Fixed3D;
+            termekdataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            termekdataGridView.Columns.AddRange(new DataGridViewColumn[] { Neve, neveShort, gyartoNev, image, id });
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = SystemColors.ButtonFace;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
+            termekdataGridView.DefaultCellStyle = dataGridViewCellStyle3;
+            termekdataGridView.Location = new Point(5, 5);
+            termekdataGridView.MultiSelect = false;
+            termekdataGridView.Name = "termekdataGridView";
+            termekdataGridView.Size = new Size(1297, 630);
+            termekdataGridView.TabIndex = 0;
+            termekdataGridView.CellFormatting += termekdataGridView_CellFormatting;
+            // 
+            // Neve
+            // 
+            Neve.DataPropertyName = "Neve";
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.GradientInactiveCaption;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.WindowText;
+            Neve.DefaultCellStyle = dataGridViewCellStyle2;
+            Neve.HeaderText = "név";
+            Neve.Name = "Neve";
+            Neve.Resizable = DataGridViewTriState.False;
+            Neve.ToolTipText = "termék neve";
+            Neve.Width = 128;
+            // 
+            // neveShort
+            // 
+            neveShort.DataPropertyName = "NeveShort";
+            neveShort.HeaderText = "rövid név";
+            neveShort.Name = "neveShort";
+            // 
+            // gyartoNev
+            // 
+            gyartoNev.DataPropertyName = "cgyarto.neve";
+            gyartoNev.HeaderText = "gyártó neve";
+            gyartoNev.Name = "gyartoNev";
+            gyartoNev.SortMode = DataGridViewColumnSortMode.Programmatic;
+            gyartoNev.Width = 128;
+            // 
+            // image
+            // 
+            image.HeaderText = "image";
+            image.Name = "image";
+            image.Visible = false;
+            // 
+            // id
+            // 
+            id.DataPropertyName = "Idtermek";
+            id.HeaderText = "id";
+            id.Name = "id";
+            id.Visible = false;
             // 
             // exitBtn
             // 
@@ -123,14 +198,6 @@
             termekaddBtn.TabIndex = 1;
             termekaddBtn.UseVisualStyleBackColor = true;
             // 
-            // termekdataGridView
-            // 
-            termekdataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            termekdataGridView.Location = new Point(5, 5);
-            termekdataGridView.Name = "termekdataGridView";
-            termekdataGridView.Size = new Size(1297, 630);
-            termekdataGridView.TabIndex = 0;
-            // 
             // forgalmazokPage
             // 
             forgalmazokPage.Location = new Point(4, 24);
@@ -172,9 +239,9 @@
             Name = "cMainForm";
             Text = "CibusForm";
             Load += cMainForm_Load;
+            ((System.ComponentModel.ISupportInitialize)termekdataGridView).EndInit();
             tabControl1.ResumeLayout(false);
             termekekPage.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)termekdataGridView).EndInit();
             ResumeLayout(false);
         }
 
@@ -192,5 +259,10 @@
         private Button termekdeleteBtn;
         private Button termekmodifyBtn;
         private ToolTip toolTip;
+        private DataGridViewTextBoxColumn Neve;
+        private DataGridViewTextBoxColumn neveShort;
+        private DataGridViewTextBoxColumn gyartoNev;
+        private DataGridViewImageColumn image;
+        private DataGridViewTextBoxColumn id;
     }
 }

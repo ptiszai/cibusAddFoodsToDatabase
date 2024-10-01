@@ -14,7 +14,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
         //bool DeleteTermek(string nev_a);
         //bool UpdateTermek(string nev_a, string cim_a, string url_a, string adoszam_a);
         List<cTermek> GetTermekList(string Neve_a);
-        //List<cTermek> GetTermekAllList();
+        List<cTermek> GetTermekAllList();
         cTermek GetTermekSingle(string? Neve_a);
         void PrintTermekData(string conn_info_a);
     }

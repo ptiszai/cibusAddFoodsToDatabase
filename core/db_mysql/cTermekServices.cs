@@ -41,6 +41,28 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 return false;
             }
         }
+
+        //-------------------------------------------------------
+        public List<cTermek> GetTermekAllList()
+        {
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    var termekList = context.ctermek
+                                    .Include(t => t.cusers)
+                                    .Include(t => t.cgyarto)
+                                    .AsNoTracking()
+                                    .ToList();
+                    return termekList;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Termekeket listázni.");
+                return new List<cTermek>();
+            }
+        }
         //-------------------------------------------------------
         public List<cTermek> GetTermekList(string? Neve_a)
         {
@@ -51,7 +73,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                     var termek = context.ctermek
                                     .Where(t => t.Neve == Neve_a)
                                     .Include(t => t.ckategoria)                  
-                                    .Include(t => t.cuser).ToList();
+                                    .Include(t => t.cusers).ToList();
                     return termek;
                 }
             }
@@ -71,7 +93,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 {
                     var termek = context.ctermek
                         .Include(t => t.ckategoria)
-                        .Include(t => t.cuser)
+                        .Include(t => t.cusers)
                         .Single(t => t.Neve == Neve_a);
                     return termek;
                 }
@@ -90,7 +112,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 var termekek = context.ctermek
                   .Include(t => t.ckategoria)
                   .Include(t => t.cegysegek)
-                  .Include(t => t.cuser) 
+                  .Include(t => t.cusers) 
                   .ToList();
                   ;
 
@@ -99,8 +121,9 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                     var data = new StringBuilder();
                     data.AppendLine($"neve: {termek.Neve}");
                     data.AppendLine($"termek.neveShort: {termek.NeveShort}");
-                    data.AppendLine($"termek.JogszabalyNeve: {termek.JogszabalyiNeve}");                    
-                    data.AppendLine($"cusers.uname {termek.cuser!.uname}");                    
+                    data.AppendLine($"termek.JogszabalyNeve: {termek.JogszabalyiNeve}");
+                    data.AppendLine($"cegyseg.neve {termek.cgyarto!.nev}");
+                    data.AppendLine($"cusers.uname {termek.cusers!.uname}");                    
                     data.AppendLine($"ckategoria.neve {termek.ckategoria!.neve}");
                     data.AppendLine($"cegyseg.neve {termek.cegysegek!.Neve}");
                     Console.WriteLine(data.ToString());

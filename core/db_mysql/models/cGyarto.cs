@@ -11,16 +11,17 @@ namespace cibusAddFoodsToDatabase.core.db_mysql.models
     public class cGyarto
     {
         [Key]
-        public int Idgyarto { get; set; }
+        public int idgyarto { get; set; }
         public string? nev { get; set; }
         public string? cim { get; set; }
         public string? URL { get; set; }       
         public string? adoszam { get; set; }
         public string? Engedelyszam { get; set; }
         public string? FELIR { get; set; }
-        [ForeignKey("cusers_uid")]
-        public cUser? cuser { get; set; }
+        [ForeignKey("cusers_uid")]        
+        public cUser? cusers { get; set; }        
+        public ICollection<cTermek>? cTermek { get; set; }
         public cGyarto() { }
-
+        //public int cusers_uid { get; set; }
     }
 }

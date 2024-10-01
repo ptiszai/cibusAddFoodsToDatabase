@@ -15,9 +15,11 @@ namespace cibusAddFoodsToDatabase.core.db_mysql.models
         public string? Neve { get; set; }
         public string? NeveShort { get; set; }
         public string? JogszabalyiNeve { get; set; }
-        public byte[]? Image { get; set; }       
+        public byte[]? Image { get; set; }
+        [ForeignKey("cgyarto_idgyarto")]       
+        public cGyarto? cgyarto { get; set; }
         [ForeignKey("cusers_uid")]
-        public cUser? cuser { get; set; }
+        public cUser? cusers { get; set; }
         [ForeignKey("ckategoria_idkategoria")]        
         public cKategoria? ckategoria { get; set; }
         [ForeignKey("cegysegek_idegyseg")]
