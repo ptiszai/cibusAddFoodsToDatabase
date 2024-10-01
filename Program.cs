@@ -69,7 +69,7 @@ namespace cibusAddFoodsToDatabase
             //------------------------
             // gyarto table
             //------------------------            
-            cGyartoServices gyartoServices = new cGyartoServices();
+            //cGyartoServices gyartoServices = new cGyartoServices();
             // gyartoServices.CreateGyarto("Teszt Gyártó Kft", "1001.Budapest, Teszt utca 5", "Teszt.hu", "13345678-1-12", "12345679", "XY1234568", 4);
             //result = gyartoServices.UpdateGyarto("Teszt Gyártó Kft", "1024. Budapest, Teszt utca 20", "Teszt.hu", "13345678-1-12", "12345679", "XY1234568", 4);
 
@@ -79,7 +79,7 @@ namespace cibusAddFoodsToDatabase
             //Console.WriteLine($"gyarto sumTotal: {sumTotal}, countRow: {countRow}");
             //gyartoServices.DeleteGyarto("Teszt Gyártó Kft");
             //gyartoServices.GetGyartoList("Teszt Gyártó Kft").ForEach(gy => Console.WriteLine($"{gy.nev!},{gy.cim},{gy.URL},{gy.cuser!.uname}"));            
-            gyartoServices.PrintGyartoData(conn_info);
+            //gyartoServices.PrintGyartoData(conn_info);
             //gyartoServices.GetGyartoAllList().ForEach(gy => Console.WriteLine($"{gy.nev!},{gy.cim},{gy.URL},{gy.cuser!.uname}"));
             //gyartoServices.GetGyartoList("Próba Gyártó Kft").ForEach(gy => Console.WriteLine($"{gy.nev!},{gy.cim},{gy.URL},{gy.cuser!.uname}"));
             //cGyarto _gy = gyartoServices.GetGyartoSingle("Próba Gyártó Kft");
@@ -104,14 +104,17 @@ namespace cibusAddFoodsToDatabase
             // termek table
             //------------------------
             //  int sumTotal;
-             cTermekServices termekServices = new cTermekServices();
+            // cTermekServices termekServices = new cTermekServices();
             // termekServices.CountTermek(out sumTotal);
             // Console.WriteLine($"termek sumTotal: {sumTotal}");
-             termekServices.GetTermekAllList().ForEach(t => Console.WriteLine($"{t.Neve!},{t.NeveShort},{t.JogszabalyiNeve},{t.cgyarto!.nev}"));
+            // termekServices.GetTermekAllList().ForEach(t => Console.WriteLine($"{t.Neve!},{t.NeveShort},{t.JogszabalyiNeve},{t.cgyarto!.nev},{t.cforgalmazo!.nev},{t.ckategoria!.neve},{t.cegysegek!.Neve},"));
             // termekServices.GetTermekList("nincs").ForEach(t => Console.WriteLine($"{t.Neve!},{t.NeveShort},{t.JogszabalyiNeve},"));            
             //termekServices.PrintTermekData(conn_info);            
-
-
+            //------------------------
+            // logisztika table
+            //------------------------
+            cLogisztikaServices logisztikaServices = new cLogisztikaServices();
+            logisztikaServices.GetLogisztikaAllList().ForEach(l => Console.WriteLine($"{l.EAN!},{l.VTSZ},{l.AFA},{l.MinRendeles},{l.MinosegMegorziTimeStamp},{l.TeljesIdotartamNap},{l.AtadasGarantaltNapTimeStamp},{l.CsomagolasElsodleges},{l.CsomagolasMasodlagos},{l.CsomagolasHarmadlagos},{l.cusers!.uname}"));
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             CultureInfo ci = new CultureInfo("hu-HU", true);

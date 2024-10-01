@@ -15,6 +15,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql.models
         public string? adoszam { get; set; }
         [ForeignKey("cusers_uid")]
         public cUser? cuser { get; set; }
+        public ICollection<cTermek>? cTermek { get; set; }
         public cForgalmazo() { }
     }
 }

@@ -21,6 +21,7 @@ public class CibusContext : DbContext
     public DbSet<cGyarto> cgyarto { get; set; }
     public DbSet<cForgalmazo> cforgalmazo { get; set; }
     public DbSet<cKategoria> ckategoria { get; set; }
+    public DbSet<cLogisztika> clogisztika { get; set; }
     public DbSet<cTermek> ctermek { get; set; }
 
 
@@ -73,6 +74,26 @@ public class CibusContext : DbContext
             entity.Property(f => f.adoszam);  
             entity.HasOne(f => f.cuser).WithMany(u => u.cForgalmazo);
         });
+        modelBuilder.Entity<cLogisztika>(entity =>
+        {
+            entity.HasKey(l => l.Idlogisztika);
+            entity.Property(l => l.EAN);
+            entity.Property(l => l.VTSZ);
+            entity.Property(l => l.AFA);
+            entity.Property(l => l.MinRendeles);
+            entity.Property(l => l.RendelesIdoTimestamp);
+            entity.Property(l => l.MinosegMegorziTimeStamp);
+            entity.Property(l => l.TeljesIdotartamNap);
+            entity.Property(l => l.AtadasGarantaltNapTimeStamp);
+            entity.Property(l => l.CsomagolasElsodleges);
+            entity.Property(l => l.CsomagolasElsodleges);
+            entity.Property(l => l.TeljesIdotartamNap);
+            entity.Property(l => l.CsomagolasElsodleges);            
+            entity.Property(l => l.CsomagolasMasodlagos);
+            entity.Property(l => l.CsomagolasHarmadlagos);
+            entity.HasOne(l => l.cusers).WithMany(u => u.cLogisztika);
+        });
+
         modelBuilder.Entity<cTermek>(entity =>
         {
             entity.HasKey(t => t.Idtermek);
@@ -83,7 +104,9 @@ public class CibusContext : DbContext
             entity.HasOne(t => t.cusers).WithMany(u => u.cTermek);
             entity.HasOne(t => t.ckategoria).WithMany(k => k.cTermek);
             entity.HasOne(t => t.cegysegek).WithMany(e => e.cTermek);
-            entity.HasOne(t => t.cgyarto).WithMany(e => e.cTermek);
+            entity.HasOne(t => t.clogisztika).WithMany(l => l.cTermek);
+            entity.HasOne(t => t.cgyarto).WithMany(gy => gy.cTermek);
+            entity.HasOne(t => t.cforgalmazo).WithMany(f => f.cTermek);
         });
     }
 }

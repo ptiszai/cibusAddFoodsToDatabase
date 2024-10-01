@@ -1,12 +1,21 @@
+using cibusAddFoodsToDatabase.core;
 using cibusAddFoodsToDatabase.core.db_mysql;
 using cibusAddFoodsToDatabase.core.db_mysql.models;
 using System.Windows.Forms;
+using System.Xml.Linq;
 namespace cibusAddFoodsToDatabase
 {
     public partial class cMainForm : Form
     {
         private BindingSource termekbindingSource = new BindingSource();
-        List<cTermek> termeklist;
+        private List<cTermek> termekList;
+        private BindingSource forgalmazobindingSource = new BindingSource();
+        private List<cForgalmazo> forgalmazoList;
+        private BindingSource gyartobindingSource = new BindingSource();
+        private List<cGyarto> gyartoList;
+        private BindingSource kategoriabindingSource = new BindingSource();
+        private List<cKategoria> kategoriaList;
+        private List<cEgyseg> egysegList;
         public cMainForm()
         {
             InitializeComponent();
@@ -34,8 +43,9 @@ namespace cibusAddFoodsToDatabase
                            $"Copyright@Tiszaii\n" +
                            $"Tiszai István programozó mérnök.\n" +
                            $"Hiba esetén ide kell írni: tiszaii@hotmail.com\n" +
-                           $"Version: 1.0.8 \n" +
-                           $"2024.09.30\n";
+                           $"https://ptiszai.com/ \n" +
+                           $"Version: 1.0.9 \n" +
+                           $"2024.10.01\n";
             DialogResult _result = MessageBox.Show(_text, "Kik vagyunk?", MessageBoxButtons.OKCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
             if (_result == DialogResult.Yes)
             {
@@ -50,31 +60,91 @@ namespace cibusAddFoodsToDatabase
             //I like the solution that uses the CellFormatting event.
             termekdataGridView.AutoGenerateColumns = false;
             cTermekServices termekServices = new cTermekServices();
-            termeklist = termekServices.GetTermekAllList();
-            termekbindingSource.DataSource = termeklist;
-            // termekbindingSource.DataMember = "cgyarto";
+            termekList = termekServices.GetTermekAllList();
+            termekbindingSource.DataSource = termekList;            
             termekdataGridView.DataSource = termekbindingSource;
-           // termekdataGridView.AutoGenerateColumns = false;
-            /*DataGridViewColumn column = new DataGridViewTextBoxColumn();
-            column.DataPropertyName = "NeveShort";
-            column.Name = "cccccc";
-            termekdataGridView.Columns.Add(column);*/
+
+           // forgalmazodataGridView.AutoGenerateColumns = false;
+            cForgalmazoServices forgalmazoServices = new cForgalmazoServices();
+            forgalmazoList = forgalmazoServices.GetForgalmazoAllList();
+            forgalmazobindingSource.DataSource = forgalmazoList;
+            forgalmazodataGridView.DataSource = forgalmazobindingSource;
+
+            // gyartodataGridView.AutoGenerateColumns = false;
+            cGyartoServices gyartoServices = new cGyartoServices();
+            gyartoList = gyartoServices.GetGyartoAllList();
+            gyartobindingSource.DataSource = gyartoList;
+            gyartodataGridView.DataSource = gyartobindingSource;
+
+            // kategoriadataGridView.AutoGenerateColumns = false;
+            cKategoriaServics kategoriaServices = new cKategoriaServics();
+            kategoriaList = kategoriaServices.GetKategoriaAllList();
+            kategoriabindingSource.DataSource = kategoriaList;
+            kategoriadataGridView.DataSource = kategoriabindingSource;
+
+            /*   cEgysegServicecs egysegServices = new cEgysegServicecs();            
+               egysegList = egysegServices.GetcEgysegAllList();
+               DataGridViewComboBoxColumn _egyseg = new DataGridViewComboBoxColumn();
+               //DataGridViewComboBoxColumn _egyseg = termekdataGridView.Columns[0] as DataGridViewComboBoxColumn;
+               _egyseg.DataSource = egysegList;
+               _egyseg.HeaderText = "egyseg";
+               _egyseg.DataPropertyName = "neve";
+            //   _egyseg.ValueMember = "idegyseg";
+               termekdataGridView.Columns.AddRange( _egyseg);
+            */
+
             return;
         }
 
         private void termekdataGridView_CellFormatting(object sender, DataGridViewCellFormattingEventArgs ev)
         {
-            // if (e.ColumnIndex == 5)
-            //{
-            // termekdataGridView.Columns[3].DataPropertyName.Contains(".")
-            if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("gyartoNev"))
-                {
-                int tt = ev.RowIndex ;               
-                ev.Value = termeklist[0].cgyarto.nev;
-                
-                return;
+            try
+            {
+                if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("gyartoNev"))
+                {                                  
+                    ev.Value = termekList[ev.RowIndex].cgyarto!.nev + "\n" + termekList[ev.RowIndex].cgyarto!.URL;                   
                 }
-           // }
+                else
+                if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("image"))
+                {
+                    ev.Value = (termekList[ev.RowIndex].Image != null) ? "van klikk" : "nincs";                    
+                }
+                else
+                if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("forgalmazoNev"))
+                {
+                    ev.Value = termekList[ev.RowIndex].cforgalmazo!.nev;
+                    return;
+                }
+                else
+                if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("kategoriaNev"))
+                {
+                    ev.Value = termekList[ev.RowIndex].ckategoria!.neve;
+                    return;
+                }
+               /* else
+                if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("egysegNeve"))
+                {
+                    egysegNeve.DataSource = egysegList;
+                    //ev.Value = termekList[ev.RowIndex].cegysegek!.Neve;
+
+                    return;
+                }*/
+                else
+                if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("jeloles"))
+                {
+                    ev.Value = "klikk";
+                }
+                else
+                if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("logisztikaAFA"))
+                {
+                    ev.Value = termekList[ev.RowIndex].clogisztika!.AFA;
+                    return;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nERROR:termekdataGridView_CellFormatting");                
+            }
             return;
         }
     }

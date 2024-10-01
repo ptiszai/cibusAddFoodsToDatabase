@@ -52,6 +52,10 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                     var termekList = context.ctermek
                                     .Include(t => t.cusers)
                                     .Include(t => t.cgyarto)
+                                    .Include(t => t.cforgalmazo)
+                                    .Include(t => t.ckategoria)
+                                    .Include(t => t.cegysegek)
+                                    .Include(t => t.clogisztika)
                                     .AsNoTracking()
                                     .ToList();
                     return termekList;

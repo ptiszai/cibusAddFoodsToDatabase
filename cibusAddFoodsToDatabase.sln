@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TitanApp", "..\..\..\Titan\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "sqlite-gui", "..\..\..\sqlite-gui-master\src\sqlite-gui.csproj", "{09B0F43E-D159-47E3-BE29-193957A05A8A}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DataGridViewComboBoxCore", "..\..\..\datagridview-combobox-master\DataGridViewComboBoxCore\DataGridViewComboBoxCore.csproj", "{0C8A7738-7A4B-401B-86BA-195B0E61F7BB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -54,6 +56,18 @@ Global
 		{09B0F43E-D159-47E3-BE29-193957A05A8A}.Release|x64.Build.0 = Release|x86
 		{09B0F43E-D159-47E3-BE29-193957A05A8A}.Release|x86.ActiveCfg = Release|x86
 		{09B0F43E-D159-47E3-BE29-193957A05A8A}.Release|x86.Build.0 = Release|x86
+		{0C8A7738-7A4B-401B-86BA-195B0E61F7BB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0C8A7738-7A4B-401B-86BA-195B0E61F7BB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0C8A7738-7A4B-401B-86BA-195B0E61F7BB}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{0C8A7738-7A4B-401B-86BA-195B0E61F7BB}.Debug|x64.Build.0 = Debug|Any CPU
+		{0C8A7738-7A4B-401B-86BA-195B0E61F7BB}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{0C8A7738-7A4B-401B-86BA-195B0E61F7BB}.Debug|x86.Build.0 = Debug|Any CPU
+		{0C8A7738-7A4B-401B-86BA-195B0E61F7BB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0C8A7738-7A4B-401B-86BA-195B0E61F7BB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0C8A7738-7A4B-401B-86BA-195B0E61F7BB}.Release|x64.ActiveCfg = Release|Any CPU
+		{0C8A7738-7A4B-401B-86BA-195B0E61F7BB}.Release|x64.Build.0 = Release|Any CPU
+		{0C8A7738-7A4B-401B-86BA-195B0E61F7BB}.Release|x86.ActiveCfg = Release|Any CPU
+		{0C8A7738-7A4B-401B-86BA-195B0E61F7BB}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
