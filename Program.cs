@@ -9,6 +9,7 @@ using cibusAddFoodsToDatabase.core.db_mysql.models;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using System.Text;
 using System.Security.Policy;
+
 //using User = cibusAddFoodsToDatabase.core.db_mysql.models.User;
 //using var userContext = new UserContext(Environment.GetEnvironmentVariable("Connection"));
 /*
@@ -26,9 +27,17 @@ namespace cibusAddFoodsToDatabase
         [STAThread]
         static void Main()
         {
-            cOptions.Init();
-            //string conn_info = $"server={cOptions.MySQLIPAddress};port=3306;database=cibushungaricus_db2;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
+            cCreateLogFiles.Init(cOptions.Base_dir + "cibus.log", 1);
+            cOptions.Init();           
+
             string? conn_info = cOptions.MySQLConnectionString;
+            if (!checkDB_Conn(conn_info!))
+            {
+                MessageBox.Show("HIBA1:Nem fut a MySQL adatbázis!");
+                return;
+            }
+            //string conn_info = $"server={cOptions.MySQLIPAddress};port=3306;database=cibushungaricus_db2;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
+            //string? conn_info = cOptions.MySQLConnectionString;
             using (var context = new CibusContext(conn_info!))
             {
                 // Creates the database if not exists
@@ -121,7 +130,7 @@ namespace cibusAddFoodsToDatabase
             ci.NumberFormat.NumberDecimalSeparator = ".";
             Thread.CurrentThread.CurrentCulture = ci;
             //cOptions.Init();
-            cCreateLogFiles.Init(cOptions.Base_dir + "cibus.log", 1);
+           // cCreateLogFiles.Init(cOptions.Base_dir + "cibus.log", 1);
             if (!File.Exists(cOptions.Base_dir + @"cibus.ini"))
             {
                 string _message = "Not founded the  'cibus.ini' file!" + Environment.NewLine + "Exit the program!";
@@ -150,11 +159,11 @@ namespace cibusAddFoodsToDatabase
                 return;
             }
             Console.WriteLine($"Options.Base_dir : {cOptions.Base_dir}");
-            if (!checkDB_Conn())
+            /*if (!checkDB_Conn())
             {
                 MessageBox.Show("HIBA1:Nem fut a MySQL adatbázis!");
                 return;
-            }
+            }*/
 
             ApplicationConfiguration.Initialize();
             Application.Run(new cMainForm());
@@ -179,17 +188,18 @@ namespace cibusAddFoodsToDatabase
             }
         }*/
         //------------------------------------------------
-        public static bool checkDB_Conn()
+        public static bool checkDB_Conn(string conn_info_a)
         {
            // return true;
             // network SSH/SSL DB
             //var conn_info = $"server=192.168.1.4;port=3306;database=titan;uid=schmetzkemence;persistsecurityinfo=True;allowuservariables=True;AllowBatch=True;password=Kalapos59Harkaly41@";
             // var conn_info = $"Data Source=.;server={Options.MySQLIPAddress};port=3306;database=titan;uid=schmetzkemence;persistsecurityinfo=True;database=titan;allowuservariables=True;password=Kalapos59Harkaly41@";
             // local DB
-            var conn_info = $"server={cOptions.MySQLIPAddress};port=3306;database=ptiszai_foods;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
+            //var conn_info = $"server={cOptions.MySQLIPAddress};port=3306;database=ptiszai_foods;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
 
             bool isConn = false;
-            MySqlConnection conn = new MySqlConnection(conn_info);
+            Console.WriteLine("WAITING : Connection cibus to the server!");
+            MySqlConnection conn = new MySqlConnection(conn_info_a);
             try
             {
                 //conn = new MySqlConnection(conn_info);
@@ -233,5 +243,6 @@ namespace cibusAddFoodsToDatabase
             }
             return isConn;
         }
+       
     }
 }

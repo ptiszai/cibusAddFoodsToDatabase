@@ -31,8 +31,9 @@ namespace cibusAddFoodsToDatabase.core
             {
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
-                    context.Database.ExecuteSqlRaw("CALL CreateUser(@uname, @ufullname, @ulevel, @ucomment)",
+              /*      context.Database.ExecuteSqlRaw("CALL CreateUser(@uname, @ufullname, @ulevel, @ucomment)",
                            parameters: new[] { uname, ufullname, ulevel, ucomment });
+              */
                 }
                 return true;
             }
@@ -51,8 +52,9 @@ namespace cibusAddFoodsToDatabase.core
             {
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
-                    context.Database.ExecuteSqlRaw("CALL DeleteUser(@uid)",
+               /*     context.Database.ExecuteSqlRaw("CALL DeleteUser(@uid)",
                       parameters: new[] { uid });
+               */
                 }
                 return true;
             }
@@ -74,8 +76,9 @@ namespace cibusAddFoodsToDatabase.core
             {
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
-                    context.Database.ExecuteSqlRaw("CALL UpdateUser(@uname, @ufullname, @ulevel, @ucomment)",
+               /*     context.Database.ExecuteSqlRaw("CALL UpdateUser(@uname, @ufullname, @ulevel, @ucomment)",
                            parameters: new[] { uname, ufullname, ulevel, ucomment });
+               */
                 }
                 return true;
             }
@@ -112,10 +115,11 @@ namespace cibusAddFoodsToDatabase.core
             {
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
-                    int tt = context.Database.ExecuteSqlRaw("CALL CountUser(@SumTotal, @CountRow)",
+                 /*   int tt = context.Database.ExecuteSqlRaw("CALL CountUser(@SumTotal, @CountRow)",
                            parameters: param);
                     sumTotal_a = Convert.ToInt32(param[0].Value);
                     countRow_a = Convert.ToInt32(param[1].Value);
+                 */
                 }
                 return true;
             }
@@ -133,10 +137,11 @@ namespace cibusAddFoodsToDatabase.core
             {
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
-                    
+
                     //return db.User.FromSqlRaw( "SELECT * FROM cusers").ToList();
-                    return context.cusers.FromSqlRaw("CALL SelectUserAll()").ToList();
-                   // return  db.User.ExecuteSqlRawAsync("SELECT * FROM cusers").ToString();
+                    // return context.cusers.FromSqlRaw("CALL SelectUserAll()").ToList();
+                    // return  db.User.ExecuteSqlRawAsync("SELECT * FROM cusers").ToString();
+                    return new List<cUser>();
                 }
             }
             catch (Exception ex)
@@ -164,9 +169,10 @@ namespace cibusAddFoodsToDatabase.core
                 };
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
-                    var rslt = context.cusers.FromSqlRaw("CALL SelectOneUser(@userName)",
-                    parameters: param);
-                    return rslt.ToList();
+                    /* var rslt = context.cusers.FromSqlRaw("CALL SelectOneUser(@userName)",
+                     parameters: param);
+                     return rslt.ToList();*/
+                    return new List<cUser>();
                 }
             }
             catch (Exception ex)

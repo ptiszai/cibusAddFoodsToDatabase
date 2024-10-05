@@ -35,10 +35,11 @@ namespace cibusAddFoodsToDatabase.core
             {
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
-                    int tt = context.Database.ExecuteSqlRaw("CALL CountGyarto(@SumTotal, @CountRow)",
+                  /*  int tt = context.Database.ExecuteSqlRaw("CALL CountGyarto(@SumTotal, @CountRow)",
                            parameters: param);
                     sumTotal_a = Convert.ToInt32(param[0].Value);
                     countRow_a = Convert.ToInt32(param[1].Value);
+                  */
                 }
                 return true;
             }
@@ -68,8 +69,9 @@ namespace cibusAddFoodsToDatabase.core
               {
                   using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                   {
-                      context.Database.ExecuteSqlRaw("CALL CreateGyarto(@nev, @cim, @URL, @adoszam, @engedelyszam, @FELIR, @users_uid)", 
+              /*        context.Database.ExecuteSqlRaw("CALL CreateGyarto(@nev, @cim, @URL, @adoszam, @engedelyszam, @FELIR, @users_uid)", 
                              parameters: new[] { nev, cim, URL, adoszam, engedelyszam, FELIR, cusers_uid });
+              */
                   }
                   return true;
               }
@@ -99,8 +101,9 @@ namespace cibusAddFoodsToDatabase.core
             {
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
-                    context.Database.ExecuteSqlRaw("CALL UpdateGyarto(@nev, @cim, @URL, @adoszam, @engedelyszam, @FELIR, @users_uid)",
+                /*    context.Database.ExecuteSqlRaw("CALL UpdateGyarto(@nev, @cim, @URL, @adoszam, @engedelyszam, @FELIR, @users_uid)",
                            parameters: new[] { nev, cim, URL, adoszam, engedelyszam, FELIR, cusers_uid });
+                */
                 }
                 return true;
             }
@@ -118,8 +121,9 @@ namespace cibusAddFoodsToDatabase.core
              {
                  using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                  {
-                     context.Database.ExecuteSqlRaw("CALL DeleteGyarto(@nev)",
+                  /*   context.Database.ExecuteSqlRaw("CALL DeleteGyarto(@nev)",
                        parameters: new[] { nev });
+                  */
                  }
                  return true;
              }

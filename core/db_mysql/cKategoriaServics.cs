@@ -74,7 +74,7 @@ namespace cibusAddFoodsToDatabase.core
                 foreach (var kategoria in kategoriak)
                 {
                     var data = new StringBuilder();
-                    data.AppendLine($"kategoria.neve: {kategoria.Neve}");                   
+                    data.AppendLine($"kategoria.neve: {kategoria.neve}");                   
                     Console.WriteLine(data.ToString());
                 }
             }

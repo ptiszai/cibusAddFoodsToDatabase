@@ -29,8 +29,9 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             {
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
-                    int tt = context.Database.ExecuteSqlRaw("CALL CountTermek(@SumTotal)",
+                  /*  int tt = context.Database.ExecuteSqlRaw("CALL CountTermek(@SumTotal)",
                            parameters: param);
+                  */
                     sumTotal_a = Convert.ToInt32(param[0].Value);
                 }
                 return true;
@@ -109,6 +110,32 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             }
         }
         //-------------------------------------------------------
+        public bool TermeksingleOrDefaultRecordExists(string? Neve_a)
+        {
+            using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+            {
+                try
+                {
+                    var track = context.ctermek
+                        .Where(t => t.Neve == Neve_a).SingleOrDefault();
+                    if (track != null)
+                    {
+                        return true;
+                    }
+                    else
+                    {
+                        return false;
+                    }
+
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Track not found but exception thrown " + ex.Message);
+                    return false;
+                }
+            }
+        }
+        //-------------------------------------------------------
         public void PrintTermekData(string conn_info_a)
         {
             using (var context = new CibusContext(conn_info_a!))
@@ -129,7 +156,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                     data.AppendLine($"cegyseg.neve {termek.cgyarto!.nev}");
                     data.AppendLine($"cusers.uname {termek.cusers!.uname}");                    
                     data.AppendLine($"ckategoria.neve {termek.ckategoria!.neve}");
-                    data.AppendLine($"cegyseg.neve {termek.cegysegek!.Neve}");
+                    data.AppendLine($"cegyseg.neve {termek.cegysegek!.neve}");
                     Console.WriteLine(data.ToString());
                 }
             }

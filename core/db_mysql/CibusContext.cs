@@ -43,8 +43,8 @@ public class CibusContext : DbContext
         });       
         modelBuilder.Entity<cEgyseg>(entity =>
         {
-            entity.HasKey(e => e.Idegyseg);
-            entity.Property(e => e.Neve).IsRequired();                      
+            entity.HasKey(e => e.idegyseg);
+            entity.Property(e => e.neve).IsRequired();                      
             entity.HasOne(e => e.cuser).WithMany(u => u.cEgyseg);
         });
         modelBuilder.Entity<cKategoria>(entity =>

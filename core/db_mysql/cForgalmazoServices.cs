@@ -28,9 +28,10 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             {
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
-                    int tt = context.Database.ExecuteSqlRaw("CALL CountForgalmazo(@SumTotal)",
+                 /*   int tt = context.Database.ExecuteSqlRaw("CALL CountForgalmazo(@SumTotal)",
                            parameters: param);
-                    sumTotal_a = Convert.ToInt32(param[0].Value);                   
+                    sumTotal_a = Convert.ToInt32(param[0].Value);  
+                 */
                 }
                 return true;
             }
@@ -58,8 +59,10 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             {
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
+                 /*
                     context.Database.ExecuteSqlRaw("CALL CreateForgalmazo(@nev, @cim, @URL, @adoszam, @users_uid)",
                            parameters: new[] { nev, cim, URL, adoszam, cusers_uid });
+                 */
                 }
                 return true;
             }
@@ -87,8 +90,9 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             {
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
-                    context.Database.ExecuteSqlRaw("CALL UpdateForgalmazo(@nev, @cim, @URL, @adoszam)",
+               /*     context.Database.ExecuteSqlRaw("CALL UpdateForgalmazo(@nev, @cim, @URL, @adoszam)",
                            parameters: new[] {nev, cim, URL, adoszam });
+               */
                 }
                 return true;
             }
@@ -106,8 +110,9 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             {
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
-                    context.Database.ExecuteSqlRaw("CALL DeleteForgalmazo(@nev)",
+             /*       context.Database.ExecuteSqlRaw("CALL DeleteForgalmazo(@nev)",
                       parameters: new[] { nev });
+             */
                 }
                 return true;
             }

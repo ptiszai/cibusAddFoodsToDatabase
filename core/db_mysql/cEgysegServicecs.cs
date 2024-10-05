@@ -4,10 +4,10 @@ using System.Text;
 
 namespace cibusAddFoodsToDatabase.core.db_mysql
 {
-    public class cEgysegServicecs : cEgysegInterface
+    public class cEgysegServices : cEgysegInterface
     {
         //-------------------------------------------------------
-        public List<cEgyseg> GetcEgysegAllList()
+        public List<cEgyseg> GetEgysegAllList()
         {
             try
             {
@@ -37,7 +37,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
                     var egysegList = context.cegysegek.Include(e => e.cuser)
-                            .Where(e => e.Neve == Neve_a)
+                            .Where(e => e.neve == Neve_a)
                             .ToList();
                 /*    var egyseg = context.cegysegek.Include(e => e.cuser)
                             .Single(e => e.Neve == Neve_a);
@@ -59,7 +59,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {                   
                     var egyseg = context.cegysegek.Include(e => e.cuser)
-                            .Single(e => e.Neve == Neve_a);                    
+                            .Single(e => e.neve == Neve_a);                    
                     return egyseg;
                 }
             }
@@ -81,8 +81,8 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 foreach (var egyseg in egysegek)
                 {
                     var data = new StringBuilder();
-                    data.AppendLine($"egyseg.neve: {egyseg.Neve}");
-                    data.AppendLine($"egyseg.leiras: {egyseg.Leiras}");
+                    data.AppendLine($"egyseg.neve: {egyseg.neve}");
+                    data.AppendLine($"egyseg.leiras: {egyseg.leiras}");
                     data.AppendLine($"cusers:uname {egyseg.cuser!.uname}");
                     Console.WriteLine(data.ToString());
                 }

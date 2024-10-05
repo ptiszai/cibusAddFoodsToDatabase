@@ -4,5 +4,14 @@
     <Compile Update="cMainForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="forgalmazoForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="gyartoForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="termekForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
   </ItemGroup>
 </Project>

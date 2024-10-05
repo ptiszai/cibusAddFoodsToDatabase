@@ -16,6 +16,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
         List<cTermek> GetTermekList(string Neve_a);
         List<cTermek> GetTermekAllList();
         cTermek GetTermekSingle(string? Neve_a);
+        bool TermeksingleOrDefaultRecordExists(string? Neve_a);
         void PrintTermekData(string conn_info_a);
     }
 }
