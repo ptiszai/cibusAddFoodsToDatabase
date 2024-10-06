@@ -161,7 +161,8 @@ namespace cibusAddFoodsToDatabase.core
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
                     var gyarto = context.cgyarto
-                                    .Where(gy => gy.nev == Neve_a)  
+                                    .Where(gy => gy.nev == Neve_a)
+                                    .AsNoTracking()
                                     .Include(gy => gy.cusers).ToList();                    
                     return gyarto;
                 }
@@ -180,6 +181,7 @@ namespace cibusAddFoodsToDatabase.core
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {                    
                     var gyartoList = context.cgyarto.Include(gy => gy.cusers)
+                            .AsNoTracking()
                             .Single(gy => gy.nev == Neve_a);
                     return gyartoList;
                 }

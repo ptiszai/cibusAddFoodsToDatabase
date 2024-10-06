@@ -8,7 +8,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql.models
     public class cForgalmazo
     {
         [Key]
-        public int Idforgalmazo { get; set; }
+        public int idforgalmazo { get; set; }
         public string? nev { get; set; }
         public string? cim { get; set; }
         public string? URL { get; set; }

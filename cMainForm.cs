@@ -94,7 +94,7 @@ namespace cibusAddFoodsToDatabase
             forgalmazoNev.DropDownWidth = 300;
             forgalmazoNev.DisplayStyle = DataGridViewComboBoxDisplayStyle.Nothing;
 
-            cKategoriaServics kategoriaServices = new cKategoriaServics();
+            cKategoriaServices kategoriaServices = new cKategoriaServices();
             kategoriaList = kategoriaServices.GetKategoriaAllList();
             kategoriabindingSourceCB.DataSource = kategoriaList;
             kategoriaNev.DataSource = kategoriabindingSourceCB;
@@ -154,6 +154,7 @@ namespace cibusAddFoodsToDatabase
                 else
                 if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("forgalmazoNev"))
                 {
+
                     cForgalmazo _fnev = (cForgalmazo)forgalmazoNev.Items[ev.RowIndex];
                     ev.Value = _fnev.nev;
                     //ev.Value = termekList[ev.RowIndex].cforgalmazo!.nev;
@@ -189,8 +190,8 @@ namespace cibusAddFoodsToDatabase
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message + "\nERROR:termekdataGridView_CellFormatting");
-                Application.ExitThread();
+                //MessageBox.Show(ex.Message + "\nERROR:termekdataGridView_CellFormatting");
+                //Application.ExitThread();
             }
             return;
         }

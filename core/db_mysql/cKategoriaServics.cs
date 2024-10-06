@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace cibusAddFoodsToDatabase.core
 {
-    public class cKategoriaServics : cKategoriaInterface
+    public class cKategoriaServices : cKategoriaInterface
     {
         //-------------------------------------------------------
         public List<cKategoria> GetKategoriaAllList()

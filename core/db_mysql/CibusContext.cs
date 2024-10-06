@@ -67,7 +67,7 @@ public class CibusContext : DbContext
         });
         modelBuilder.Entity<cForgalmazo>(entity =>
         {
-            entity.HasKey(f => f.Idforgalmazo);
+            entity.HasKey(f => f.idforgalmazo);
             entity.Property(f => f.nev);
             entity.Property(f => f.cim);
             entity.Property(f => f.URL);
@@ -101,13 +101,15 @@ public class CibusContext : DbContext
             entity.Property(t => t.NeveShort);
             entity.Property(t => t.JogszabalyiNeve);
             entity.Property(t => t.Image);
+            entity.HasOne(t => t.cgyarto).WithMany(gy => gy.cTermek);
             entity.HasOne(t => t.cusers).WithMany(u => u.cTermek);
             entity.HasOne(t => t.ckategoria).WithMany(k => k.cTermek);
             entity.HasOne(t => t.cegysegek).WithMany(e => e.cTermek);
             entity.HasOne(t => t.clogisztika).WithMany(l => l.cTermek);
-            entity.HasOne(t => t.cgyarto).WithMany(gy => gy.cTermek);
             entity.HasOne(t => t.cforgalmazo).WithMany(f => f.cTermek);
-        });
+        }
+        );
     }
 }
+
 

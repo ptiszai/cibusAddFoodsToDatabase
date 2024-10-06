@@ -77,7 +77,8 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 {
                     var termek = context.ctermek
                                     .Where(t => t.Neve == Neve_a)
-                                    .Include(t => t.ckategoria)                  
+                                    .Include(t => t.ckategoria)
+                                    .AsNoTracking()
                                     .Include(t => t.cusers).ToList();
                     return termek;
                 }
