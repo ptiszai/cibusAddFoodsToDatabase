@@ -7,6 +7,7 @@ namespace cibusAddFoodsToDatabase
 {
     public partial class cMainForm : Form
     {
+        private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
 
@@ -33,7 +34,7 @@ namespace cibusAddFoodsToDatabase
             FormBorderStyle = FormBorderStyle.None;
             toolTip.SetToolTip(termekaddBtn, "Új termék hozzáadás");
             toolTip.SetToolTip(termekdeleteBtn, "Termék törlés");// termekmodifyBtn
-            toolTip.SetToolTip(termeksaveBtn, "Termék módosítása");
+
         }
 
         private void exitBtn_Click(object sender, EventArgs e)
@@ -54,8 +55,8 @@ namespace cibusAddFoodsToDatabase
                            $"Tiszai István programozó mérnök.\n" +
                            $"Hiba esetén ide kell írni: tiszaii@hotmail.com\n" +
                            $"https://ptiszai.com/ \n" +
-                           $"Version: 1.0.10 \n" +
-                           $"2024.10.04\n";
+                           $"Version: 1.0.12 \n" +
+                           $"2024.10.06\n";
             DialogResult _result = MessageBox.Show(_text, "Kik vagyunk?", MessageBoxButtons.OKCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
             if (_result == DialogResult.Yes)
             {
@@ -137,10 +138,12 @@ namespace cibusAddFoodsToDatabase
 
         private void termekdataGridView_CellFormatting(object sender, DataGridViewCellFormattingEventArgs ev)
         {
+            DebugText = "";
             try
             {
                 if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("gyartoNev"))
                 {
+                    DebugText = "gyartoNev";
                     cGyarto _gynev = (cGyarto)gyartoNev.Items[ev.RowIndex];
                     ev.Value = _gynev.nev;// = termekList[ev.RowIndex].cgyarto!.nev;
                     //ev.Value = termekList[ev.RowIndex].cgyarto!.nev + "\n" + termekList[ev.RowIndex].cgyarto!.URL;
@@ -149,12 +152,13 @@ namespace cibusAddFoodsToDatabase
                 else
                 if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("image"))
                 {
+                    DebugText = "image";
                     ev.Value = (termekList[ev.RowIndex].Image != null) ? "van klikk" : "nincs";
                 }
                 else
                 if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("forgalmazoNev"))
                 {
-
+                    DebugText = "forgalmazoNev";
                     cForgalmazo _fnev = (cForgalmazo)forgalmazoNev.Items[ev.RowIndex];
                     ev.Value = _fnev.nev;
                     //ev.Value = termekList[ev.RowIndex].cforgalmazo!.nev;
@@ -163,6 +167,7 @@ namespace cibusAddFoodsToDatabase
                 else
                 if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("kategoriaNev"))
                 {
+                    DebugText = "kategoriaNev";
                     cKategoria _knev = (cKategoria)kategoriaNev.Items[ev.RowIndex];
                     ev.Value = _knev.neve;
                     //ev.Value = termekList[ev.RowIndex].ckategoria!.neve;
@@ -171,6 +176,7 @@ namespace cibusAddFoodsToDatabase
                 else
                 if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("egysegNev"))
                 {
+                    DebugText = "egysegNev";
                     cEgyseg _enev = (cEgyseg)egysegNeve.Items[ev.RowIndex];
                     ev.Value = _enev.neve;
                     //ev.Value = termekList[ev.RowIndex].ckategoria!.neve;
@@ -179,17 +185,20 @@ namespace cibusAddFoodsToDatabase
                 else
                 if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("jeloles"))
                 {
+                    DebugText = "jeloles";
                     ev.Value = "klikk";
                 }
                 else
                 if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("logisztikaAFA"))
                 {
+                    DebugText = "logisztikaAFA";
                     ev.Value = termekList[ev.RowIndex].clogisztika!.AFA;
                     return;
                 }
             }
             catch (Exception ex)
             {
+                Console.WriteLine($"sumTotal: {ex.Message}\nERROR:gyartodataGridView_CellFormatting: {DebugText}");
                 //MessageBox.Show(ex.Message + "\nERROR:termekdataGridView_CellFormatting");
                 //Application.ExitThread();
             }
@@ -334,11 +343,32 @@ namespace cibusAddFoodsToDatabase
             return;
         }
 
-        private void termekaddBtn_Click(object sender, EventArgs e)
+        private void addBtn_Click(object sender, EventArgs e)
         {
             termekForm _termek = new termekForm();
             {
                 _termek.Show();
+            }
+        }
+
+        private void gyartoaddBtn_Click(object sender, EventArgs e)
+        {
+            gyartoForm _gyarto = new gyartoForm();
+            {
+                _gyarto.Show();
+            }
+        }
+
+        private void gyartominuszBtn_Click(object sender, EventArgs e)
+        {
+            //
+        }
+
+        private void forgalmazoaddBtn_Click(object sender, EventArgs e)
+        {
+            forgalmazoForm _forgalmazo = new forgalmazoForm();
+            {
+                _forgalmazo.Show();
             }
         }
     }

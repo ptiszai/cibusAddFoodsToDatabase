@@ -34,7 +34,7 @@ namespace cibusAddFoodsToDatabase
             if (!checkDB_Conn(conn_info!))
             {
                 MessageBox.Show("HIBA1:Nem fut a MySQL adatbázis!");
-                return;
+                //return;
             }
             //string conn_info = $"server={cOptions.MySQLIPAddress};port=3306;database=cibushungaricus_db2;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
             //string? conn_info = cOptions.MySQLConnectionString;
@@ -110,15 +110,15 @@ namespace cibusAddFoodsToDatabase
             //Console.WriteLine($"{_f.nev!},{_f.cim},{_f.URL},{_f.cuser!.uname}");
             //forgalmazoServices.PrintForgalmazoData(conn_info);
             //------------------------
-            // termek table
+            // gyarto table
             //------------------------
             //  int sumTotal;
-            // cTermekServices termekServices = new cTermekServices();
-            // termekServices.CountTermek(out sumTotal);
-            // Console.WriteLine($"termek sumTotal: {sumTotal}");
-            // termekServices.GetTermekAllList().ForEach(t => Console.WriteLine($"{t.Neve!},{t.NeveShort},{t.JogszabalyiNeve},{t.cgyarto!.nev},{t.cforgalmazo!.nev},{t.ckategoria!.neve},{t.cegysegek!.Neve},"));
-            // termekServices.GetTermekList("nincs").ForEach(t => Console.WriteLine($"{t.Neve!},{t.NeveShort},{t.JogszabalyiNeve},"));            
-            //termekServices.PrintTermekData(conn_info);            
+            // cTermekServices gyartoServices = new cTermekServices();
+            // gyartoServices.CountTermek(out sumTotal);
+            // Console.WriteLine($"gyarto sumTotal: {sumTotal}");
+            // gyartoServices.GetTermekAllList().ForEach(t => Console.WriteLine($"{t.Neve!},{t.NeveShort},{t.JogszabalyiNeve},{t.cgyarto!.nev},{t.cforgalmazo!.nev},{t.ckategoria!.neve},{t.cegysegek!.Neve},"));
+            // gyartoServices.GetTermekList("nincs").ForEach(t => Console.WriteLine($"{t.Neve!},{t.NeveShort},{t.JogszabalyiNeve},"));            
+            //gyartoServices.PrintTermekData(conn_info);            
             //------------------------
             // logisztika table
             //------------------------

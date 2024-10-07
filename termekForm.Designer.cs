@@ -91,7 +91,7 @@
             termekgrpBx.Size = new Size(940, 380);
             termekgrpBx.TabIndex = 0;
             termekgrpBx.TabStop = false;
-            termekgrpBx.Text = "Termék";
+            termekgrpBx.Text = "Termék hozádása az adatbázishoz";
             // 
             // jelolesNevcbb
             // 

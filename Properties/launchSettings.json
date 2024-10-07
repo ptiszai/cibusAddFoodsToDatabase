@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "cibusAddFoodsToDatabase": {
+      "commandName": "Project",
+      "nativeDebugging": true
+    }
+  }
+}
