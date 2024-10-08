@@ -75,6 +75,7 @@
             forgalmazoAdoszamtextBx.Name = "forgalmazoAdoszamtextBx";
             forgalmazoAdoszamtextBx.Size = new Size(380, 27);
             forgalmazoAdoszamtextBx.TabIndex = 24;
+            forgalmazoAdoszamtextBx.KeyPress += textBx_KeyPress;
             // 
             // forgalmazoNev0lbl
             // 
@@ -215,7 +216,7 @@
             Controls.Add(exitbtn);
             Controls.Add(forgalmazogrpBx);
             Name = "forgalmazoForm";
-            Text = "gyártó";
+            Text = "forgalmazó";
             Load += forgalmazoForm_Load;
             forgalmazogrpBx.ResumeLayout(false);
             forgalmazogrpBx.PerformLayout();

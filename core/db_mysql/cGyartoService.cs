@@ -143,7 +143,7 @@ namespace cibusAddFoodsToDatabase.core
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
                     var gyartoList = context.cgyarto
-                                    .Include(e => e.cusers).ToList();
+                                    .Include(e => e.cuser).ToList();
                     return gyartoList;
                 }
             }
@@ -163,7 +163,7 @@ namespace cibusAddFoodsToDatabase.core
                     var gyarto = context.cgyarto
                                     .Where(gy => gy.nev == Neve_a)
                                     .AsNoTracking()
-                                    .Include(gy => gy.cusers).ToList();                    
+                                    .Include(gy => gy.cuser).ToList();                    
                     return gyarto;
                 }
             }
@@ -180,7 +180,7 @@ namespace cibusAddFoodsToDatabase.core
             {
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {                    
-                    var gyartoList = context.cgyarto.Include(gy => gy.cusers)
+                    var gyartoList = context.cgyarto.Include(gy => gy.cuser)
                             .AsNoTracking()
                             .Single(gy => gy.nev == Neve_a);
                     return gyartoList;
@@ -198,7 +198,7 @@ namespace cibusAddFoodsToDatabase.core
             using (var context = new CibusContext(conn_info_a!))
             {
                 var gyartok = context.cgyarto
-                  .Include(e => e.cusers);
+                  .Include(e => e.cuser);
 
                 foreach (var gyarto in gyartok)
                 {
@@ -209,7 +209,7 @@ namespace cibusAddFoodsToDatabase.core
                     data.AppendLine($"gyarto.adoszam: {gyarto.adoszam}");                    
                     data.AppendLine($"gyarto.engedelyszam: {gyarto.Engedelyszam}");
                     data.AppendLine($"gyarto.FELIR: {gyarto.FELIR}");
-                    data.AppendLine($"cusers.uname {gyarto.cusers!.uname}");
+                    data.AppendLine($"cusers.uname {gyarto.cuser!.uname}");
                     Console.WriteLine(data.ToString());
                 }
             }

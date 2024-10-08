@@ -64,7 +64,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Termekeket listázni.");
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Termekeket listázni 1.");
                 return new List<cTermek>();
             }
         }
@@ -85,7 +85,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a cTermekek listázni.");
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a cTermekek listázni 2.");
                 return new List<cTermek>();
             }
         }
@@ -106,7 +106,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Termeket.");
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Termeket 3.");
                 return new cTermek();
             }
         }

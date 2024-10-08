@@ -34,7 +34,7 @@ namespace cibusAddFoodsToDatabase
             if (!checkDB_Conn(conn_info!))
             {
                 MessageBox.Show("HIBA1:Nem fut a MySQL adatbázis!");
-                //return;
+                return;
             }
             //string conn_info = $"server={cOptions.MySQLIPAddress};port=3306;database=cibushungaricus_db2;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
             //string? conn_info = cOptions.MySQLConnectionString;

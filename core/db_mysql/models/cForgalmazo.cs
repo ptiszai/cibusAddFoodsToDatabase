@@ -8,14 +8,15 @@ namespace cibusAddFoodsToDatabase.core.db_mysql.models
     public class cForgalmazo
     {
         [Key]
-        public int idforgalmazo { get; set; }
+        //public int idforgalmazo { get; set; }
         public string? nev { get; set; }
         public string? cim { get; set; }
         public string? URL { get; set; }
         public string? adoszam { get; set; }
-        [ForeignKey("cusers_uid")]
+        public int cusers_uid { get; set; }
+        [ForeignKey("cusers_uid")]       
         public cUser? cuser { get; set; }
-        public ICollection<cTermek>? cTermek { get; set; }
+      //  public ICollection<cTermek>? cTermek { get; set; }
         public cForgalmazo() { }
     }
 }

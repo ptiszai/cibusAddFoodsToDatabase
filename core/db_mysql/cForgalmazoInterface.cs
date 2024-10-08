@@ -15,6 +15,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql.models
         List<cForgalmazo> GetForgalmazoList(string Neve_a);
         List<cForgalmazo> GetForgalmazoAllList();
         cForgalmazo GetForgalmazoSingle(string? Neve_a);
+        public bool ForgalmazosingleOrDefaultRecordExists(string? Neve_a);
         void PrintForgalmazoData(string conn_info_a);
     }
 }

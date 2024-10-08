@@ -138,7 +138,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Forgalmazokat listázni.");
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Forgalmazokat listázni 1.");
                 return new List<cForgalmazo>();
             }
         }
@@ -157,7 +157,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a cForgalmazok listázni.");
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a cForgalmazok listázni 2.");
                 return new List<cForgalmazo>();
 
             }
@@ -178,6 +178,32 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             {
                 MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Forgalmazot.");
                 return new cForgalmazo();
+            }
+        }
+        //-------------------------------------------------------
+        public bool ForgalmazosingleOrDefaultRecordExists(string? Neve_a)
+        {
+            using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+            {
+                try
+                {
+                    var track = context.cforgalmazo
+                        .Where(f => f.nev == Neve_a).SingleOrDefault();
+                    if (track != null)
+                    {
+                        return true;
+                    }
+                    else
+                    {
+                        return false;
+                    }
+
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Track not found but exception thrown " + ex.Message);
+                    return false;
+                }
             }
         }
 

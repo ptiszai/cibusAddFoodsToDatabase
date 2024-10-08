@@ -7,6 +7,7 @@ namespace cibusAddFoodsToDatabase
 {
     public partial class cMainForm : Form
     {
+        private string version = "1.0.13";
         private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
@@ -31,10 +32,30 @@ namespace cibusAddFoodsToDatabase
         {
             InitializeComponent();
             CenterToScreen();
+            toplbl.Text = "Cibus adatbázis feltöltõ program. Version: " + version;
             FormBorderStyle = FormBorderStyle.None;
             toolTip.SetToolTip(termekaddBtn, "Új termék hozzáadás");
             toolTip.SetToolTip(termekdeleteBtn, "Termék törlés");// termekmodifyBtn
+        }
 
+        public bool LoadTables()
+        {
+            try
+            {
+                cTermekServices termekServices = new cTermekServices();
+                termekList = termekServices.GetTermekAllList();
+                cForgalmazoServices forgalmazoServices = new cForgalmazoServices();
+                forgalmazoList = forgalmazoServices.GetForgalmazoAllList();
+                forgalmazobindingSourceCB.DataSource = forgalmazoList;
+                forgalmazobindingSource.DataSource = forgalmazoList;
+                forgalmazodataGridView.DataSource = forgalmazobindingSource;
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Forgalmazokat listázni 1.");
+                return false;
+            }
         }
 
         private void exitBtn_Click(object sender, EventArgs e)
@@ -55,8 +76,8 @@ namespace cibusAddFoodsToDatabase
                            $"Tiszai István programozó mérnök.\n" +
                            $"Hiba esetén ide kell írni: tiszaii@hotmail.com\n" +
                            $"https://ptiszai.com/ \n" +
-                           $"Version: 1.0.12 \n" +
-                           $"2024.10.06\n";
+                           $"Version: {version}\n" +
+                           $"2024.10.07\n";
             DialogResult _result = MessageBox.Show(_text, "Kik vagyunk?", MessageBoxButtons.OKCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
             if (_result == DialogResult.Yes)
             {
@@ -71,11 +92,14 @@ namespace cibusAddFoodsToDatabase
             //I like the solution that uses the CellFormatting event.
 
 
-
+            if (!LoadTables())
+            {
+                return;
+            }
 
             termekdataGridView.AutoGenerateColumns = false;
-            cTermekServices termekServices = new cTermekServices();
-            termekList = termekServices.GetTermekAllList();
+           // cTermekServices termekServices = new cTermekServices();
+          //  termekList = termekServices.GetTermekAllList();
             termekbindingSource.DataSource = termekList;
             termekdataGridView.DataSource = termekbindingSource;
 
@@ -87,8 +111,8 @@ namespace cibusAddFoodsToDatabase
             gyartoNev.DropDownWidth = 300;
             gyartoNev.DisplayStyle = DataGridViewComboBoxDisplayStyle.Nothing;
 
-            cForgalmazoServices forgalmazoServices = new cForgalmazoServices();
-            forgalmazoList = forgalmazoServices.GetForgalmazoAllList();
+            //cForgalmazoServices forgalmazoServices = new cForgalmazoServices();
+            //forgalmazoList = forgalmazoServices.GetForgalmazoAllList();
             forgalmazobindingSourceCB.DataSource = forgalmazoList;
             forgalmazoNev.DataSource = forgalmazobindingSourceCB;
             forgalmazoNev.DisplayMember = "nev";
@@ -114,9 +138,9 @@ namespace cibusAddFoodsToDatabase
 
 
             forgalmazodataGridView.AutoGenerateColumns = false;
-            forgalmazoList = forgalmazoServices.GetForgalmazoAllList();
-            forgalmazobindingSource.DataSource = forgalmazoList;
-            forgalmazodataGridView.DataSource = forgalmazobindingSource;
+           // forgalmazoList = forgalmazoServices.GetForgalmazoAllList();
+            //forgalmazobindingSource.DataSource = forgalmazoList;
+            //forgalmazodataGridView.DataSource = forgalmazobindingSource;
 
             gyartodataGridView.AutoGenerateColumns = false;
             gyartobindingSource.DataSource = gyartoList;
@@ -276,22 +300,22 @@ namespace cibusAddFoodsToDatabase
             {
                 if (forgalmazodataGridView.Columns[ev.ColumnIndex].Name.Contains("forgalmazoNev1"))
                 {
-                    ev.Value = gyartoList[ev.RowIndex].nev;
+                    ev.Value = forgalmazoList[ev.RowIndex].nev;
                 }
                 else
                 if (forgalmazodataGridView.Columns[ev.ColumnIndex].Name.Contains("forgalmazoCim1"))
                 {
-                    ev.Value = gyartoList[ev.RowIndex].cim;
+                    ev.Value = forgalmazoList[ev.RowIndex].cim;
                 }
                 else
                 if (forgalmazodataGridView.Columns[ev.ColumnIndex].Name.Contains("forgalmazoUrl1"))
                 {
-                    ev.Value = gyartoList[ev.RowIndex].URL;
+                    ev.Value = forgalmazoList[ev.RowIndex].URL;
                 }
                 else
                 if (forgalmazodataGridView.Columns[ev.ColumnIndex].Name.Contains("forgalmazoAdoszam1"))
                 {
-                    ev.Value = gyartoList[ev.RowIndex].adoszam;
+                    ev.Value = forgalmazoList[ev.RowIndex].adoszam;
                 }
             }
             catch (Exception ex)
@@ -366,7 +390,7 @@ namespace cibusAddFoodsToDatabase
 
         private void forgalmazoaddBtn_Click(object sender, EventArgs e)
         {
-            forgalmazoForm _forgalmazo = new forgalmazoForm();
+            forgalmazoForm _forgalmazo = new forgalmazoForm(this);
             {
                 _forgalmazo.Show();
             }
