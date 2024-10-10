@@ -103,22 +103,28 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             }
         }
         //-------------------------------------------------------
-        public bool DeleteForgalmazo(string nev_a)
+        public bool DeleteForgalmazo(string? Neve_a)
         {
-            var nev = new MySqlParameter("nev", nev_a);
+            //var nev = new MySqlParameter("nev", nev_a);
             try
             {
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
-             /*       context.Database.ExecuteSqlRaw("CALL DeleteForgalmazo(@nev)",
-                      parameters: new[] { nev });
-             */
+                    if (ForgalmazosingleOrDefaultRecordExists(Neve_a))
+                    {
+                        var value = context.cforgalmazo
+                            .Include(f => f.cuser)
+                            .Single(f => f.nev == Neve_a);
+                        context.Remove(value);
+                        context.SaveChanges();
+                        return true;
+                    }     
                 }
                 return true;
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message + $"\nAdatbázis HIBA\nNem tudta a Forgalmazot törölni nev: {nev_a}");
+                MessageBox.Show(ex.Message + $"\nAdatbázis HIBA\nNem tudta a Forgalmazot törölni nev: {Neve_a}");
                 return false;
             }
         }

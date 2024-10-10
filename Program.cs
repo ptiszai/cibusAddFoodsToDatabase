@@ -10,6 +10,9 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using System.Text;
 using System.Security.Policy;
 
+// MariaDB connctore = MySQL connector:
+// https://mariadb.com/kb/en/other-net-connectors/
+// https://dev.mysql.com/downloads/connector/net/
 //using User = cibusAddFoodsToDatabase.core.db_mysql.models.User;
 //using var userContext = new UserContext(Environment.GetEnvironmentVariable("Connection"));
 /*
@@ -110,20 +113,25 @@ namespace cibusAddFoodsToDatabase
             //Console.WriteLine($"{_f.nev!},{_f.cim},{_f.URL},{_f.cuser!.uname}");
             //forgalmazoServices.PrintForgalmazoData(conn_info);
             //------------------------
-            // gyarto table
+            // OsszetevokLista table
             //------------------------
-            //  int sumTotal;
-            // cTermekServices gyartoServices = new cTermekServices();
-            // gyartoServices.CountTermek(out sumTotal);
+            cOsszetevokListaServices osszetevokListaServices = new cOsszetevokListaServices();
+            osszetevokListaServices.PrintOsszetevokListaData(conn_info);
+            //------------------------
+            // termek table
+            //------------------------
+           // int sumTotal;
+             //cTermekServices termekServices = new cTermekServices();
+            //termekServices.CountTermek(out sumTotal);
             // Console.WriteLine($"gyarto sumTotal: {sumTotal}");
-            // gyartoServices.GetTermekAllList().ForEach(t => Console.WriteLine($"{t.Neve!},{t.NeveShort},{t.JogszabalyiNeve},{t.cgyarto!.nev},{t.cforgalmazo!.nev},{t.ckategoria!.neve},{t.cegysegek!.Neve},"));
-            // gyartoServices.GetTermekList("nincs").ForEach(t => Console.WriteLine($"{t.Neve!},{t.NeveShort},{t.JogszabalyiNeve},"));            
-            //gyartoServices.PrintTermekData(conn_info);            
+            //termekServices.GetTermekAllList().ForEach(t => Console.WriteLine($"{t.Neve!},{t.NeveShort},{t.JogszabalyiNeve},{t.cgyarto!.nev},{t.cforgalmazo!.nev},{t.ckategoria!.neve},{t.cegysegek!.Neve},"));
+            // termekServices.GetTermekList("nincs").ForEach(t => Console.WriteLine($"{t.Neve!},{t.NeveShort},{t.JogszabalyiNeve},"));            
+            //termekServices.PrintTermekData(conn_info);            
             //------------------------
             // logisztika table
             //------------------------
-            cLogisztikaServices logisztikaServices = new cLogisztikaServices();
-            logisztikaServices.GetLogisztikaAllList().ForEach(l => Console.WriteLine($"{l.EAN!},{l.VTSZ},{l.AFA},{l.MinRendeles},{l.MinosegMegorziTimeStamp},{l.TeljesIdotartamNap},{l.AtadasGarantaltNapTimeStamp},{l.CsomagolasElsodleges},{l.CsomagolasMasodlagos},{l.CsomagolasHarmadlagos},{l.cusers!.uname}"));
+            //cLogisztikaServices logisztikaServices = new cLogisztikaServices();
+            //logisztikaServices.GetLogisztikaAllList().ForEach(l => Console.WriteLine($"{l.EAN!},{l.VTSZ},{l.AFA},{l.MinRendeles},{l.MinosegMegorziTimeStamp},{l.TeljesIdotartamNap},{l.AtadasGarantaltNapTimeStamp},{l.CsomagolasElsodleges},{l.CsomagolasMasodlagos},{l.CsomagolasHarmadlagos},{l.cusers!.uname}"));
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             CultureInfo ci = new CultureInfo("hu-HU", true);

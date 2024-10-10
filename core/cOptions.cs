@@ -26,13 +26,14 @@ namespace cibusAddFoodsToDatabase.core
             Log_info_tofile = false;
             MySQLIPAddress = "localhost";
             //MySQLIPAddress = "80.64.64.30"; // ptiszai
-            //MySQLIPAddress = "localhost";//"185.33.55.23"; // cibushungaricus.hu
+            //MySQLIPAddress = "185.33.55.23"; // cibushungaricus.hu
             // localhost
             MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port=3306;database=cibushungaricus_db2;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
             // ptiszai
             //MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port=3306;database=ptiszai_foods;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
-            // cibushungaricus.hu
+            // cibushungaricus.hu 
             //MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port=3306;database=cibushungaricus_db2;uid=cibushungaricus_dbuser;persistsecurityinfo=True;allowuservariables=True;password=SzuHfHjjGpik";
+            //MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port=3306;database=cibushungaricus_db2;uid=cibushungaricus_dbuser;persistsecurityinfo=True;allowuservariables=True;password=CibusPuttySsh";
             CultureInfo = "hu-HU";
             CulturinfoIndex = 0;
              

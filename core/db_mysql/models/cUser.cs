@@ -11,8 +11,7 @@
         public ICollection<cEgyseg>? cEgyseg { get; set; }
         public ICollection<cGyarto>? cGyarto { get; set; }
         public ICollection<cForgalmazo>? cForgalmazo { get; set; }
-        public ICollection<cTermek>? cTermek { get; set; }
-        public ICollection<cLogisztika>? cLogisztika { get; set; }
+        public ICollection<cTermek>? cTermek { get; set; }       
         public cUser() { }
     }
 }

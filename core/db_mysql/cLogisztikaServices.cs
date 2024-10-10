@@ -11,7 +11,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
     public class cLogisztikaServices : cLogisztikaInterface
     {
         //-------------------------------------------------------
-        public List<cLogisztika> GetLogisztikaAllList()
+      /*  public List<cLogisztika> GetLogisztikaAllList()
         {
             try
             {
@@ -29,6 +29,6 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Logisztikat listázni.");
                 return new List<cLogisztika>();
             }
-        }
+        }*/
     }
 }

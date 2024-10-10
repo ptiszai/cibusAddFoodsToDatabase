@@ -3,11 +3,12 @@ using cibusAddFoodsToDatabase.core.db_mysql;
 using cibusAddFoodsToDatabase.core.db_mysql.models;
 using System.Windows.Forms;
 using System.Xml.Linq;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
 namespace cibusAddFoodsToDatabase
 {
     public partial class cMainForm : Form
     {
-        private string version = "1.0.13";
+        private string version = "1.0.14";
         private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
@@ -44,6 +45,8 @@ namespace cibusAddFoodsToDatabase
             {
                 cTermekServices termekServices = new cTermekServices();
                 termekList = termekServices.GetTermekAllList();
+
+                forgalmazodataGridView.AutoGenerateColumns = false;
                 cForgalmazoServices forgalmazoServices = new cForgalmazoServices();
                 forgalmazoList = forgalmazoServices.GetForgalmazoAllList();
                 forgalmazobindingSourceCB.DataSource = forgalmazoList;
@@ -77,7 +80,7 @@ namespace cibusAddFoodsToDatabase
                            $"Hiba esetén ide kell írni: tiszaii@hotmail.com\n" +
                            $"https://ptiszai.com/ \n" +
                            $"Version: {version}\n" +
-                           $"2024.10.07\n";
+                           $"2024.10.10\n";
             DialogResult _result = MessageBox.Show(_text, "Kik vagyunk?", MessageBoxButtons.OKCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
             if (_result == DialogResult.Yes)
             {
@@ -98,10 +101,11 @@ namespace cibusAddFoodsToDatabase
             }
 
             termekdataGridView.AutoGenerateColumns = false;
-           // cTermekServices termekServices = new cTermekServices();
-          //  termekList = termekServices.GetTermekAllList();
+            // cTermekServices termekServices = new cTermekServices();
+            //  termekList = termekServices.GetTermekAllList();
             termekbindingSource.DataSource = termekList;
             termekdataGridView.DataSource = termekbindingSource;
+
 
             cGyartoServices gyartoServices = new cGyartoServices();
             gyartoList = gyartoServices.GetGyartoAllList();
@@ -138,7 +142,7 @@ namespace cibusAddFoodsToDatabase
 
 
             forgalmazodataGridView.AutoGenerateColumns = false;
-           // forgalmazoList = forgalmazoServices.GetForgalmazoAllList();
+            // forgalmazoList = forgalmazoServices.GetForgalmazoAllList();
             //forgalmazobindingSource.DataSource = forgalmazoList;
             //forgalmazodataGridView.DataSource = forgalmazobindingSource;
 
@@ -207,16 +211,18 @@ namespace cibusAddFoodsToDatabase
                     return;
                 }
                 else
-                if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("jeloles"))
+                if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("jelolesNev"))
                 {
-                    DebugText = "jeloles";
-                    ev.Value = "klikk";
+                    DebugText = "jelolesNev";
+                    //cOsszetevokLista _oszetevonev = (cOsszetevokLista)jelolesNev.Items[ev.RowIndex];
+                    //ev.Value = "klikk";
+                    ev.Value = termekList[ev.RowIndex].cosszetevokLista!.Osszetevokbazis;
                 }
                 else
                 if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("logisztikaAFA"))
                 {
                     DebugText = "logisztikaAFA";
-                    ev.Value = termekList[ev.RowIndex].clogisztika!.AFA;
+                 //   ev.Value = termekList[ev.RowIndex].clogisztika!.AFA;
                     return;
                 }
             }
@@ -393,6 +399,58 @@ namespace cibusAddFoodsToDatabase
             forgalmazoForm _forgalmazo = new forgalmazoForm(this);
             {
                 _forgalmazo.Show();
+            }
+        }
+
+        private void forgalmazodataGridView_SelectionChanged(object sender, EventArgs e)
+        {
+            return;
+        }
+
+        private void forgalmazominuszBtn_Click(object sender, EventArgs e)
+        {
+            int _rindex = -1;
+            try
+            {
+                int selectedRowCount = forgalmazodataGridView.Rows.GetRowCount(DataGridViewElementStates.Selected);               
+                if (selectedRowCount == 1)
+                {
+                    string _nev = "";
+                    _rindex = forgalmazodataGridView.SelectedRows[0].Index;
+                    DataGridViewRow row = forgalmazodataGridView.Rows[_rindex];
+                    if (forgalmazodataGridView.Columns[0].Name.Contains("forgalmazoNev1"))
+                    {
+                        _nev = forgalmazodataGridView.Rows[_rindex].Cells[0].FormattedValue as string;
+
+                        if (_nev!.Equals("nincs"))
+                        {
+                            MessageBox.Show("Nem törölhetõ a 'nincs' nevû cég.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                            return ;
+                        }
+                        cTermekServices termekServices = new cTermekServices();
+                        if (termekServices.ForgalmazoSingleOrDefaultRecordExists(_nev))
+                        {// nem jó.
+                            MessageBox.Show("Nem törli a forgalmazó céget.\nTermék(ekhez) használják a cég nevét.\nElõször törölje a termékeket.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                            return;
+                        }
+
+                        cForgalmazoServices forgalmazoServices = new cForgalmazoServices();
+                      /*  if (forgalmazoServices.DeleteForgalmazo(_nev))
+                        {
+                            MessageBox.Show("Törölte.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);                            
+                        }
+                        else
+                        {
+                            MessageBox.Show("Nem törölte.", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                            return;
+                        } */                      
+                    }
+                    LoadTables();
+                }
+            }
+            catch 
+            {
+                MessageBox.Show( $"Row mumber: {_rindex},Column number: {0} cella ERROR.", "Cella HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);                               
             }
         }
     }

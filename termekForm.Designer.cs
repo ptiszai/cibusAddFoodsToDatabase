@@ -100,7 +100,8 @@
             jelolesNevcbb.Location = new Point(185, 301);
             jelolesNevcbb.Name = "jelolesNevcbb";
             jelolesNevcbb.Size = new Size(380, 28);
-            jelolesNevcbb.TabIndex = 22;
+            jelolesNevcbb.TabIndex = 7;
+            jelolesNevcbb.Visible = false;
             // 
             // jeloleslbl
             // 
@@ -112,6 +113,7 @@
             jeloleslbl.Size = new Size(60, 20);
             jeloleslbl.TabIndex = 21;
             jeloleslbl.Text = "Jelölés:";
+            jeloleslbl.Visible = false;
             // 
             // egysegNevcbb
             // 
@@ -119,7 +121,7 @@
             egysegNevcbb.Location = new Point(185, 264);
             egysegNevcbb.Name = "egysegNevcbb";
             egysegNevcbb.Size = new Size(380, 28);
-            egysegNevcbb.TabIndex = 20;
+            egysegNevcbb.TabIndex = 6;
             // 
             // egyseglbl
             // 
@@ -137,7 +139,7 @@
             kategoriaNevcbb.Location = new Point(185, 230);
             kategoriaNevcbb.Name = "kategoriaNevcbb";
             kategoriaNevcbb.Size = new Size(380, 28);
-            kategoriaNevcbb.TabIndex = 18;
+            kategoriaNevcbb.TabIndex = 5;
             // 
             // kategorialbl
             // 
@@ -179,6 +181,7 @@
             imagepicBx.Size = new Size(320, 240);
             imagepicBx.TabIndex = 14;
             imagepicBx.TabStop = false;
+            imagepicBx.Visible = false;
             // 
             // imageLoadbtn
             // 
@@ -191,6 +194,7 @@
             imageLoadbtn.TabIndex = 13;
             imageLoadbtn.Text = "töltés";
             imageLoadbtn.UseVisualStyleBackColor = true;
+            imageLoadbtn.Visible = false;
             imageLoadbtn.Click += imageLoadbtn_Click;
             // 
             // imagelbl
@@ -203,6 +207,7 @@
             imagelbl.Size = new Size(102, 20);
             imagelbl.TabIndex = 12;
             imagelbl.Text = "Kép feltöltés:";
+            imagelbl.Visible = false;
             // 
             // forgalmazoNevcbb
             // 
@@ -210,7 +215,7 @@
             forgalmazoNevcbb.Location = new Point(185, 196);
             forgalmazoNevcbb.Name = "forgalmazoNevcbb";
             forgalmazoNevcbb.Size = new Size(380, 28);
-            forgalmazoNevcbb.TabIndex = 11;
+            forgalmazoNevcbb.TabIndex = 4;
             // 
             // forgalmazoNevlbl
             // 
@@ -228,7 +233,7 @@
             gyartoNevcbb.Location = new Point(185, 164);
             gyartoNevcbb.Name = "gyartoNevcbb";
             gyartoNevcbb.Size = new Size(380, 28);
-            gyartoNevcbb.TabIndex = 9;
+            gyartoNevcbb.TabIndex = 3;
             // 
             // gyartoNevlbl
             // 
@@ -276,7 +281,7 @@
             termekJogszabalyiLtextBx.Location = new Point(185, 131);
             termekJogszabalyiLtextBx.Name = "termekJogszabalyiLtextBx";
             termekJogszabalyiLtextBx.Size = new Size(380, 27);
-            termekJogszabalyiLtextBx.TabIndex = 4;
+            termekJogszabalyiLtextBx.TabIndex = 2;
             termekJogszabalyiLtextBx.KeyPress += textBx_KeyPress;
             // 
             // termekShortnamelbl
@@ -294,7 +299,7 @@
             termekShortnametextBx.Location = new Point(185, 98);
             termekShortnametextBx.Name = "termekShortnametextBx";
             termekShortnametextBx.Size = new Size(380, 27);
-            termekShortnametextBx.TabIndex = 2;
+            termekShortnametextBx.TabIndex = 1;
             termekShortnametextBx.KeyPress += textBx_KeyPress;
             // 
             // termekNevlbl

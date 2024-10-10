@@ -30,13 +30,13 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(forgalmazoForm));
             forgalmazogrpBx = new GroupBox();
+            forgalmazoURLtextBx = new TextBox();
             forgalmazoAdoszamtextBx = new TextBox();
             forgalmazoNev0lbl = new Label();
             label1 = new Label();
             forgalmazoNevchecklbl = new Label();
             forgalmazoNevcheckbtn = new Button();
             forgalmazoURLlbl = new Label();
-            forgalmazoURLtextBx = new TextBox();
             forgalmazoCimlbl = new Label();
             forgalmazoCimtextBx = new TextBox();
             forgalmazoAdoszamlbl = new Label();
@@ -49,13 +49,13 @@
             // 
             // forgalmazogrpBx
             // 
+            forgalmazogrpBx.Controls.Add(forgalmazoURLtextBx);
             forgalmazogrpBx.Controls.Add(forgalmazoAdoszamtextBx);
             forgalmazogrpBx.Controls.Add(forgalmazoNev0lbl);
             forgalmazogrpBx.Controls.Add(label1);
             forgalmazogrpBx.Controls.Add(forgalmazoNevchecklbl);
             forgalmazogrpBx.Controls.Add(forgalmazoNevcheckbtn);
             forgalmazogrpBx.Controls.Add(forgalmazoURLlbl);
-            forgalmazogrpBx.Controls.Add(forgalmazoURLtextBx);
             forgalmazogrpBx.Controls.Add(forgalmazoCimlbl);
             forgalmazogrpBx.Controls.Add(forgalmazoCimtextBx);
             forgalmazogrpBx.Controls.Add(forgalmazoAdoszamlbl);
@@ -69,12 +69,20 @@
             forgalmazogrpBx.TabStop = false;
             forgalmazogrpBx.Text = "Forgalmazó cég hozzáadása az adatbázishoz";
             // 
+            // forgalmazoURLtextBx
+            // 
+            forgalmazoURLtextBx.Location = new Point(185, 130);
+            forgalmazoURLtextBx.Name = "forgalmazoURLtextBx";
+            forgalmazoURLtextBx.Size = new Size(380, 27);
+            forgalmazoURLtextBx.TabIndex = 2;
+            forgalmazoURLtextBx.KeyPress += textBx_KeyPress;
+            // 
             // forgalmazoAdoszamtextBx
             // 
             forgalmazoAdoszamtextBx.Location = new Point(185, 164);
             forgalmazoAdoszamtextBx.Name = "forgalmazoAdoszamtextBx";
             forgalmazoAdoszamtextBx.Size = new Size(380, 27);
-            forgalmazoAdoszamtextBx.TabIndex = 24;
+            forgalmazoAdoszamtextBx.TabIndex = 3;
             forgalmazoAdoszamtextBx.KeyPress += textBx_KeyPress;
             // 
             // forgalmazoNev0lbl
@@ -129,14 +137,6 @@
             forgalmazoURLlbl.TabIndex = 5;
             forgalmazoURLlbl.Text = "URL:";
             // 
-            // forgalmazoURLtextBx
-            // 
-            forgalmazoURLtextBx.Location = new Point(185, 131);
-            forgalmazoURLtextBx.Name = "forgalmazoURLtextBx";
-            forgalmazoURLtextBx.Size = new Size(380, 27);
-            forgalmazoURLtextBx.TabIndex = 4;
-            forgalmazoURLtextBx.KeyPress += textBx_KeyPress;
-            // 
             // forgalmazoCimlbl
             // 
             forgalmazoCimlbl.AutoSize = true;
@@ -152,7 +152,7 @@
             forgalmazoCimtextBx.Location = new Point(185, 98);
             forgalmazoCimtextBx.Name = "forgalmazoCimtextBx";
             forgalmazoCimtextBx.Size = new Size(380, 27);
-            forgalmazoCimtextBx.TabIndex = 2;
+            forgalmazoCimtextBx.TabIndex = 1;
             forgalmazoCimtextBx.KeyPress += textBx_KeyPress;
             // 
             // forgalmazoAdoszamlbl
@@ -231,7 +231,6 @@
         private Label forgalmazoCimlbl;
         private TextBox forgalmazoCimtextBx;
         private Label forgalmazoURLlbl;
-        private TextBox forgalmazoURLtextBx;
         private Button forgalmazoNevcheckbtn;
         private Label forgalmazoNevchecklbl;
         private Label forgalmazoAdoszamlbl;
@@ -240,5 +239,6 @@
         private Label label1;
         private Label forgalmazoNev0lbl;
         private TextBox forgalmazoAdoszamtextBx;
+        private TextBox forgalmazoURLtextBx;
     }
 }

@@ -51,12 +51,13 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
                     var termekList = context.ctermek
+                                    .Include(t => t.cosszetevokLista)
                                     .Include(t => t.cusers)
                                     .Include(t => t.cgyarto)
                                     .Include(t => t.cforgalmazo)
                                     .Include(t => t.ckategoria)
-                                    .Include(t => t.cegysegek)
-                                    .Include(t => t.clogisztika)
+                                    .Include(t => t.cegysegek)                                   
+                                    //   .Include(t => t.clogisztika)
                                     .AsNoTracking()
                                     .ToList();
                     return termekList;
@@ -110,6 +111,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 return new cTermek();
             }
         }
+
         //-------------------------------------------------------
         public bool TermeksingleOrDefaultRecordExists(string? Neve_a)
         {
@@ -137,6 +139,40 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             }
         }
         //-------------------------------------------------------
+        public bool ForgalmazoSingleOrDefaultRecordExists(string? fNeve_a)
+        {
+            using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+            {
+                try
+                {
+                    var termekek = context.ctermek
+                         //  .Include(t => t.cforgalmazo)
+                           .ToList();
+                    return false;
+
+                    var track = context.ctermek
+                        .Include(f => f.cforgalmazo)
+                        .Where(f => f.cforgalmazo!.nev == fNeve_a).SingleOrDefault();
+                    if (track != null)
+                    {
+                        return true;
+                    }
+                    else
+                    {
+                       
+                        return true;
+                    }
+
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("ForgalmazoSingleOrDefaultRecordExists:" + ex.Message+"\n"+ex.StackTrace, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                   // Console.WriteLine("Track not found but exception thrown " + ex.Message);
+                    return false;
+                }
+            }
+        }
+        //-------------------------------------------------------
         public void PrintTermekData(string conn_info_a)
         {
             using (var context = new CibusContext(conn_info_a!))
@@ -144,7 +180,8 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 var termekek = context.ctermek
                   .Include(t => t.ckategoria)
                   .Include(t => t.cegysegek)
-                  .Include(t => t.cusers) 
+                  .Include(t => t.cusers)
+                  .Include(t => t.cforgalmazo)
                   .ToList();
                   ;
 
@@ -158,6 +195,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                     data.AppendLine($"cusers.uname {termek.cusers!.uname}");                    
                     data.AppendLine($"ckategoria.neve {termek.ckategoria!.neve}");
                     data.AppendLine($"cegyseg.neve {termek.cegysegek!.neve}");
+                    data.AppendLine($"cforgalom.neve {termek.cforgalmazo!.nev}");
                     Console.WriteLine(data.ToString());
                 }
             }

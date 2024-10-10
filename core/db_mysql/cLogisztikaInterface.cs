@@ -9,6 +9,6 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
 {
     public interface cLogisztikaInterface
     {
-        List<cLogisztika> GetLogisztikaAllList();
+       // List<cLogisztika> GetLogisztikaAllList();
     }
 }

@@ -64,10 +64,10 @@ namespace cibusAddFoodsToDatabase
             }
         }
 
-       /* private void imageLoadbtn_Click(object sender, EventArgs e)
-        {
-            DialogResult _result = MessageBox.Show("Fejlesztés alatt!", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
-        }*/
+        /* private void imageLoadbtn_Click(object sender, EventArgs e)
+         {
+             DialogResult _result = MessageBox.Show("Fejlesztés alatt!", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+         }*/
 
         private void exitbtn_Click(object sender, EventArgs e)
         {
@@ -107,25 +107,25 @@ namespace cibusAddFoodsToDatabase
                 string _cim = forgalmazoCimtextBx.Text;
                 string _URL = forgalmazoURLtextBx.Text;
                 string _adoszam = forgalmazoAdoszamtextBx.Text;
-               
-                
+
+
                 try
                 {
                     using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                     {
                         var _forgalmazo = new cForgalmazo
                         {
-                           // idforgalmazo = 6,
+                            // idforgalmazo = 6,
                             nev = _nev,
                             cim = _cim,
                             URL = _URL,
                             adoszam = _adoszam,
                             cusers_uid = 4,
-                        };                        
+                        };
                         context.cforgalmazo.Add(_forgalmazo);
                         context.SaveChanges();
                     }
-                    parent.LoadTables();    
+                    parent.LoadTables();
                 }
                 catch (Exception ex)
                 {
@@ -133,20 +133,17 @@ namespace cibusAddFoodsToDatabase
                     return;
                     //return new List<cforgalmazo>();
                 }
-
-
-                _result = MessageBox.Show("Mentve.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
-
+                MessageBox.Show("Mentve.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                 Close();
             }
             else
-            {               
-            }            
+            {
+            }
         }
-        
+
         private void forgalmazoForm_Load(object sender, EventArgs e)
         {
-
+            
         }
     }
 }

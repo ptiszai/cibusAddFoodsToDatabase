@@ -30,6 +30,10 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(gyartoForm));
             gyartogrpBx = new GroupBox();
+            gyartoFelirtextBx = new TextBox();
+            gyartoEngedelyszamtextBx = new TextBox();
+            gyartoAdoszamtextBx = new TextBox();
+            gyartoNev0lbl = new Label();
             gyartoFelirlbl = new Label();
             label1 = new Label();
             gyartoEngedelyszamlbl = new Label();
@@ -44,10 +48,6 @@
             gyartoNevlbl = new Label();
             exitbtn = new Button();
             savebtn = new Button();
-            gyartoNev0lbl = new Label();
-            gyartoAdoszamtextBx = new TextBox();
-            gyartoEngedelyszamtextBx = new TextBox();
-            gyartoFelirtextBx = new TextBox();
             gyartogrpBx.SuspendLayout();
             SuspendLayout();
             // 
@@ -76,6 +76,37 @@
             gyartogrpBx.TabIndex = 0;
             gyartogrpBx.TabStop = false;
             gyartogrpBx.Text = "Gyártó cég hozzáadása az adatbázishoz";
+            // 
+            // gyartoFelirtextBx
+            // 
+            gyartoFelirtextBx.Location = new Point(185, 233);
+            gyartoFelirtextBx.Name = "gyartoFelirtextBx";
+            gyartoFelirtextBx.Size = new Size(380, 27);
+            gyartoFelirtextBx.TabIndex = 6;
+            // 
+            // gyartoEngedelyszamtextBx
+            // 
+            gyartoEngedelyszamtextBx.Location = new Point(185, 197);
+            gyartoEngedelyszamtextBx.Name = "gyartoEngedelyszamtextBx";
+            gyartoEngedelyszamtextBx.Size = new Size(380, 27);
+            gyartoEngedelyszamtextBx.TabIndex = 5;
+            // 
+            // gyartoAdoszamtextBx
+            // 
+            gyartoAdoszamtextBx.Location = new Point(185, 164);
+            gyartoAdoszamtextBx.Name = "gyartoAdoszamtextBx";
+            gyartoAdoszamtextBx.Size = new Size(380, 27);
+            gyartoAdoszamtextBx.TabIndex = 4;
+            // 
+            // gyartoNev0lbl
+            // 
+            gyartoNev0lbl.AutoSize = true;
+            gyartoNev0lbl.ForeColor = SystemColors.ControlText;
+            gyartoNev0lbl.Location = new Point(20, 70);
+            gyartoNev0lbl.Name = "gyartoNev0lbl";
+            gyartoNev0lbl.Size = new Size(49, 20);
+            gyartoNev0lbl.TabIndex = 23;
+            gyartoNev0lbl.Text = "Neve:";
             // 
             // gyartoFelirlbl
             // 
@@ -144,7 +175,7 @@
             gyartoURLtextBx.Location = new Point(185, 131);
             gyartoURLtextBx.Name = "gyartoURLtextBx";
             gyartoURLtextBx.Size = new Size(380, 27);
-            gyartoURLtextBx.TabIndex = 4;
+            gyartoURLtextBx.TabIndex = 3;
             gyartoURLtextBx.KeyPress += textBx_KeyPress;
             // 
             // gyartoCimlbl
@@ -216,37 +247,6 @@
             savebtn.Text = "mentés";
             savebtn.UseVisualStyleBackColor = true;
             savebtn.Click += savebtn_Click;
-            // 
-            // gyartoNev0lbl
-            // 
-            gyartoNev0lbl.AutoSize = true;
-            gyartoNev0lbl.ForeColor = SystemColors.ControlText;
-            gyartoNev0lbl.Location = new Point(20, 70);
-            gyartoNev0lbl.Name = "gyartoNev0lbl";
-            gyartoNev0lbl.Size = new Size(49, 20);
-            gyartoNev0lbl.TabIndex = 23;
-            gyartoNev0lbl.Text = "Neve:";
-            // 
-            // gyartoAdoszamtextBx
-            // 
-            gyartoAdoszamtextBx.Location = new Point(185, 164);
-            gyartoAdoszamtextBx.Name = "gyartoAdoszamtextBx";
-            gyartoAdoszamtextBx.Size = new Size(380, 27);
-            gyartoAdoszamtextBx.TabIndex = 24;
-            // 
-            // gyartoEngedelyszamtextBx
-            // 
-            gyartoEngedelyszamtextBx.Location = new Point(185, 197);
-            gyartoEngedelyszamtextBx.Name = "gyartoEngedelyszamtextBx";
-            gyartoEngedelyszamtextBx.Size = new Size(380, 27);
-            gyartoEngedelyszamtextBx.TabIndex = 25;
-            // 
-            // gyartoFelirtextBx
-            // 
-            gyartoFelirtextBx.Location = new Point(185, 233);
-            gyartoFelirtextBx.Name = "gyartoFelirtextBx";
-            gyartoFelirtextBx.Size = new Size(380, 27);
-            gyartoFelirtextBx.TabIndex = 26;
             // 
             // gyartoForm
             // 
