@@ -145,22 +145,17 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             {
                 try
                 {
-                    var termekek = context.ctermek
-                         //  .Include(t => t.cforgalmazo)
-                           .ToList();
-                    return false;
-
                     var track = context.ctermek
                         .Include(f => f.cforgalmazo)
+                        .AsNoTracking()
                         .Where(f => f.cforgalmazo!.nev == fNeve_a).SingleOrDefault();
                     if (track != null)
                     {
                         return true;
                     }
                     else
-                    {
-                       
-                        return true;
+                    {                       
+                        return false;
                     }
 
                 }
@@ -168,6 +163,34 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 {
                     MessageBox.Show("ForgalmazoSingleOrDefaultRecordExists:" + ex.Message+"\n"+ex.StackTrace, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                    // Console.WriteLine("Track not found but exception thrown " + ex.Message);
+                    return false;
+                }
+            }
+        }
+        //-------------------------------------------------------
+        public bool GyartoSingleOrDefaultRecordExists(string? gyNeve_a)
+        {
+            using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+            {
+                try
+                {
+                    var track = context.ctermek
+                        .Include(f => f.cgyarto)
+                        .AsNoTracking()
+                        .Where(f => f.cgyarto!.nev == gyNeve_a).SingleOrDefault();
+                    if (track != null)
+                    {
+                        return true;
+                    }
+                    else
+                    {
+                        return false;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("GyartoSingleOrDefaultRecordExists:" + ex.Message + "\n" + ex.StackTrace, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                    // Console.WriteLine("Track not found but exception thrown " + ex.Message);
                     return false;
                 }
             }

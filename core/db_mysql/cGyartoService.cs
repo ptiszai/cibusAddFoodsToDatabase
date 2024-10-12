@@ -114,16 +114,16 @@ namespace cibusAddFoodsToDatabase.core
             }
         }
         //-------------------------------------------------------
-        public bool DeleteGyarto(string nev_a)
+    /*    public bool DeleteGyarto(string nev_a)
         {
             var nev = new MySqlParameter("nev", nev_a);            
              try
              {
                  using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                  {
-                  /*   context.Database.ExecuteSqlRaw("CALL DeleteGyarto(@nev)",
+                     context.Database.ExecuteSqlRaw("CALL DeleteGyarto(@nev)",
                        parameters: new[] { nev });
-                  */
+                  
                  }
                  return true;
              }
@@ -132,8 +132,7 @@ namespace cibusAddFoodsToDatabase.core
                  MessageBox.Show(ex.Message + $"\nAdatbázis HIBA\nNem tudta a Gyartot törölni nev: {nev_a}");
                  return false;
              }
-        }
-
+        }*/
 
         //-------------------------------------------------------
         public List<cGyarto> GetGyartoAllList()
@@ -192,6 +191,60 @@ namespace cibusAddFoodsToDatabase.core
                 return new cGyarto();
             }
         }
+        //-------------------------------------------------------
+        public bool GyartosingleOrDefaultRecordExists(string? Neve_a)
+        {
+            using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+            {
+                try
+                {
+                    var track = context.cgyarto
+                        .Where(f => f.nev == Neve_a).SingleOrDefault();
+                    if (track != null)
+                    {
+                        return true;
+                    }
+                    else
+                    {
+                        return false;
+                    }
+
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Track not found but exception thrown " + ex.Message);
+                    return false;
+                }
+            }
+        }
+
+        //-------------------------------------------------------
+        public bool DeleteGyarto(string? Neve_a)
+        {
+            //var nev = new MySqlParameter("nev", nev_a);
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    if (GyartosingleOrDefaultRecordExists(Neve_a))
+                    {
+                        var value = context.cgyarto
+                            .Include(f => f.cuser)
+                            .Single(f => f.nev == Neve_a);
+                        context.Remove(value);
+                        context.SaveChanges();
+                        return true;
+                    }
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + $"\nAdatbázis HIBA\nNem tudta a Gyártót törölni nev: {Neve_a}");
+                return false;
+            }
+        }
+
         //-------------------------------------------------------
         public void PrintGyartoData(string conn_info_a)
         {

@@ -12,13 +12,16 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
 
 namespace cibusAddFoodsToDatabase
 {
     public partial class gyartoForm : Form
     {
-        public gyartoForm()
+        private cMainForm parent = null;
+        public gyartoForm(cMainForm parent_a)
         {
+            this.parent = parent_a;
             InitializeComponent();
             CenterToScreen();
         }
@@ -27,8 +30,8 @@ namespace cibusAddFoodsToDatabase
         {
             if (!string.IsNullOrWhiteSpace(gyartoNevtextBx.Text))
             {
-              /*  cGyartoServices gyartoServices = new cGyartoServices();
-                if (gyartoServices.gyartosingleOrDefaultRecordExists(gyartoNevtextBx.Text))
+                cGyartoServices gyartoServices = new cGyartoServices();
+                if (gyartoServices.GyartosingleOrDefaultRecordExists(gyartoNevtextBx.Text))
                 {
                     MessageBox.Show("Van már hasonló nevű termék, írj másikat!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                     gyartoNevchecklbl.ForeColor = Color.Red;
@@ -38,7 +41,7 @@ namespace cibusAddFoodsToDatabase
                 {
                     gyartoNevchecklbl.ForeColor = SystemColors.ControlText;
                     gyartoNevchecklbl.Text = "----";
-                }*/
+                }
             }
             else
             {
@@ -72,23 +75,19 @@ namespace cibusAddFoodsToDatabase
 
         private void savebtn_Click(object sender, EventArgs e)
         {
-         /*   DialogResult _result = MessageBox.Show("Akarod az új teméket az adatbázsba menteni?", "Mentés?", MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+            DialogResult _result = MessageBox.Show("Akarod az új gyártót az adatbázsba menteni?", "Mentés?", MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
             if (_result == DialogResult.Yes)
             {
                 if (!string.IsNullOrWhiteSpace(gyartoNevtextBx.Text))
                 {
-                    cgyartoServices gyartoServices = new cgyartoServices();
-                    if (gyartoServices.gyartosingleOrDefaultRecordExists(gyartoNevtextBx.Text))
+                    cGyartoServices gyartoServices = new cGyartoServices();
+                    if (gyartoServices.GyartosingleOrDefaultRecordExists(gyartoNevtextBx.Text))
                     {
-                        MessageBox.Show("Van már hasonló nevű termék, írj másikat!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                        gyartoNevchecklbl.ForeColor = Color.Red;
-                        gyartoNevchecklbl.Text = "Van már hasonló";
+                        MessageBox.Show("Van már hasonló nevű gyártó, írj másikat!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);                        
                         return;
                     }
                     else
-                    {
-                        gyartoNevchecklbl.ForeColor = SystemColors.ControlText;
-                        gyartoNevchecklbl.Text = "----";
+                    {                       
                     }
                 }
                 else
@@ -100,51 +99,32 @@ namespace cibusAddFoodsToDatabase
                 }
                 // mentes idejon
                 string _nev = gyartoNevtextBx.Text;
-                string _shortName = gyartoShortnametextBx.Text;
-                string _jogszabalyiNev = gyartoJogszabalyiLtextBx.Text;
-                string _gyartoNev = gyartoNevcbb.Text;
-                string _forgalmazoNev = forgalmazoNevcbb.Text;
-                string _kategoriaNev = kategoriaNevcbb.Text;
-                string _egysegNev = egysegNevcbb.Text;
-                string _jelolesNev = jelolesNevcbb.Text;
-                byte[] _image = new byte[1];
+                string _cim = gyartoCimtextBx.Text;
+                string _URL = gyartoURLtextBx.Text;
+                string _adoszam = gyartoAdoszamtextBx.Text;
+                string _engedely = gyartoEngedelyszamtextBx.Text;
+                string _FELIR = gyartoFelirtextBx.Text;                
                 try
                 {
                     using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                     {
-                        cgyarto _gyarto = new cgyarto();
-                        _gyarto.Neve = _nev;
-                        _gyarto.NeveShort = _shortName;
-                        _gyarto.JogszabalyiNeve = _jogszabalyiNev;
-                        //context.cgyarto.Find
-                        if (!string.IsNullOrWhiteSpace(_gyartoNev))
-                        {
-                            cGyarto gyarto = context.cgyarto
-                                            .Single(t => t.nev == _gyartoNev);
-                            if (gyarto.cgyarto == null)
-                            {
-                                gyarto.cgyarto = new List<cgyarto>();
-                            }
-                            //cGyarto gyartonew = new cGyarto();
-                            //gyartonew.nev = _gyartoNev;
-                            //_gyarto.cgyarto = new cGyarto();
-                            gyarto.cgyarto.Add(_gyarto);
-                            
-                        }
-                        else
-                        {
-                        //    _gyarto!.cgyarto!.idgyarto = 1;
-                        }
-
-
-                        context.BulkInsert(context.cgyarto);
-
- 
+                        var _gyarto = new cGyarto
+                        {                            
+                            nev = _nev,
+                            cim = _cim,
+                            URL = _URL,
+                            adoszam = _adoszam,
+                            FELIR = _FELIR,
+                            cusers_uid = 4,
+                        };
+                        context.cgyarto.Add(_gyarto);
+                        context.SaveChanges();
                     }
+                    parent.LoadTables();
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a cgyartoek listázni.");
+                    MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a gyártókat listázni.");
                     //return new List<cgyarto>();
                 }
 
@@ -155,8 +135,7 @@ namespace cibusAddFoodsToDatabase
             }
             else
             {               
-            }
-            */
+            }            
         }
         
         private void gyartoForm_Load(object sender, EventArgs e)

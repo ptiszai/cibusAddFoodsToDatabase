@@ -14,6 +14,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml.Linq;
 using static Mysqlx.Notice.Warning.Types;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace cibusAddFoodsToDatabase
 {
@@ -25,6 +26,7 @@ namespace cibusAddFoodsToDatabase
             parent = parent_a;
             InitializeComponent();
             CenterToScreen();
+           
         }
 
         private void forgalmazoNevcheckbtn_Click(object sender, EventArgs e)
@@ -85,21 +87,20 @@ namespace cibusAddFoodsToDatabase
                     if (forgalmazoServices.ForgalmazosingleOrDefaultRecordExists(forgalmazoNevtextBx.Text))
                     {
                         MessageBox.Show("Van már hasonló nevű forgalmazó, írj másikat!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                        forgalmazoNevchecklbl.ForeColor = Color.Red;
-                        forgalmazoNevchecklbl.Text = "Van már hasonló";
+                      //  forgalmazoNevchecklbl.ForeColor = Color.Red;
+                      //  forgalmazoNevchecklbl.Text = "Van már hasonló";
                         return;
                     }
                     else
-                    {
-                        forgalmazoNevchecklbl.ForeColor = SystemColors.ControlText;
-                        forgalmazoNevchecklbl.Text = "----";
+                    { // nincs, jo
+                      
                     }
                 }
                 else
                 {
                     _result = MessageBox.Show("Üres a Megnevezés!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                    forgalmazoNevchecklbl.ForeColor = Color.Red;
-                    forgalmazoNevchecklbl.Text = "Üres";
+                 //   forgalmazoNevchecklbl.ForeColor = Color.Red;
+                 //   forgalmazoNevchecklbl.Text = "Üres";
                     return;
                 }
                 // mentes idejon
@@ -107,7 +108,6 @@ namespace cibusAddFoodsToDatabase
                 string _cim = forgalmazoCimtextBx.Text;
                 string _URL = forgalmazoURLtextBx.Text;
                 string _adoszam = forgalmazoAdoszamtextBx.Text;
-
 
                 try
                 {

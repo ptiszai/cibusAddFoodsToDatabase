@@ -102,6 +102,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 return false;
             }
         }
+
         //-------------------------------------------------------
         public bool DeleteForgalmazo(string? Neve_a)
         {
@@ -128,7 +129,6 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 return false;
             }
         }
-
 
         //-------------------------------------------------------
         public List<cForgalmazo> GetForgalmazoAllList()

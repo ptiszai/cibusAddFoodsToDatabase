@@ -15,10 +15,7 @@ using System.Security.Policy;
 // https://dev.mysql.com/downloads/connector/net/
 //using User = cibusAddFoodsToDatabase.core.db_mysql.models.User;
 //using var userContext = new UserContext(Environment.GetEnvironmentVariable("Connection"));
-/*
- *   UserName = "sadmin";
- *   Password = "sadmin";
- */
+
 
 namespace cibusAddFoodsToDatabase
 {
@@ -115,8 +112,8 @@ namespace cibusAddFoodsToDatabase
             //------------------------
             // OsszetevokLista table
             //------------------------
-            cOsszetevokListaServices osszetevokListaServices = new cOsszetevokListaServices();
-            osszetevokListaServices.PrintOsszetevokListaData(conn_info);
+            //cOsszetevokListaServices osszetevokListaServices = new cOsszetevokListaServices();
+            //osszetevokListaServices.PrintOsszetevokListaData(conn_info);
             //------------------------
             // termek table
             //------------------------

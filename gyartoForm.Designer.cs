@@ -147,7 +147,7 @@
             gyartoNevchecklbl.Location = new Point(620, 75);
             gyartoNevchecklbl.Name = "gyartoNevchecklbl";
             gyartoNevchecklbl.Size = new Size(23, 17);
-            gyartoNevchecklbl.TabIndex = 7;
+            gyartoNevchecklbl.TabIndex = 10;
             gyartoNevchecklbl.Text = "---";
             // 
             // gyartoNevcheckbtn
@@ -156,7 +156,7 @@
             gyartoNevcheckbtn.Location = new Point(580, 64);
             gyartoNevcheckbtn.Name = "gyartoNevcheckbtn";
             gyartoNevcheckbtn.Size = new Size(32, 32);
-            gyartoNevcheckbtn.TabIndex = 6;
+            gyartoNevcheckbtn.TabIndex = 9;
             gyartoNevcheckbtn.UseVisualStyleBackColor = true;
             gyartoNevcheckbtn.Click += gyartoNevcheckbtn_Click;
             // 
@@ -212,7 +212,7 @@
             gyartoNevtextBx.Location = new Point(185, 65);
             gyartoNevtextBx.Name = "gyartoNevtextBx";
             gyartoNevtextBx.Size = new Size(380, 27);
-            gyartoNevtextBx.TabIndex = 0;
+            gyartoNevtextBx.TabIndex = 1;
             gyartoNevtextBx.KeyPress += textBx_KeyPress;
             // 
             // gyartoNevlbl
@@ -231,7 +231,7 @@
             exitbtn.Location = new Point(612, 329);
             exitbtn.Name = "exitbtn";
             exitbtn.Size = new Size(75, 25);
-            exitbtn.TabIndex = 1;
+            exitbtn.TabIndex = 8;
             exitbtn.Text = "kilép";
             exitbtn.UseVisualStyleBackColor = true;
             exitbtn.Click += exitbtn_Click;
@@ -243,7 +243,7 @@
             savebtn.Location = new Point(531, 329);
             savebtn.Name = "savebtn";
             savebtn.Size = new Size(75, 25);
-            savebtn.TabIndex = 2;
+            savebtn.TabIndex = 7;
             savebtn.Text = "mentés";
             savebtn.UseVisualStyleBackColor = true;
             savebtn.Click += savebtn_Click;

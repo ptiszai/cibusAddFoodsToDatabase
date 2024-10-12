@@ -24,7 +24,8 @@ namespace cibusAddFoodsToDatabase.core
         static public void Init()
         {
             Log_info_tofile = false;
-            MySQLIPAddress = "localhost";
+            MySQLIPAddress = "188.157.56.99"; // my PC.
+            //MySQLIPAddress = "localhost";
             //MySQLIPAddress = "80.64.64.30"; // ptiszai
             //MySQLIPAddress = "185.33.55.23"; // cibushungaricus.hu
             // localhost

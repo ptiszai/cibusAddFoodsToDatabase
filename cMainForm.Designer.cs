@@ -33,14 +33,25 @@
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(cMainForm));
             DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             termekdataGridView = new DataGridView();
+            Neve = new DataGridViewTextBoxColumn();
+            neveShort = new DataGridViewTextBoxColumn();
+            egysegNeve = new DataGridViewComboBoxColumn();
+            image = new DataGridViewTextBoxColumn();
+            forgalmazoNev = new DataGridViewComboBoxColumn();
+            gyartoNev = new DataGridViewComboBoxColumn();
+            kategoriaNev = new DataGridViewComboBoxColumn();
+            jelolesNev = new DataGridViewTextBoxColumn();
+            logisztikaAFA = new DataGridViewTextBoxColumn();
+            jeloles = new DataGridViewTextBoxColumn();
+            id = new DataGridViewTextBoxColumn();
             exitBtn = new Button();
             aboutBtn = new Button();
             tabControl = new TabControl();
@@ -76,17 +87,6 @@
             construkcion2Lbl = new Label();
             toolTip = new ToolTip(components);
             toplbl = new Label();
-            Neve = new DataGridViewTextBoxColumn();
-            neveShort = new DataGridViewTextBoxColumn();
-            egysegNeve = new DataGridViewComboBoxColumn();
-            image = new DataGridViewTextBoxColumn();
-            forgalmazoNev = new DataGridViewComboBoxColumn();
-            gyartoNev = new DataGridViewComboBoxColumn();
-            kategoriaNev = new DataGridViewComboBoxColumn();
-            jelolesNev = new DataGridViewTextBoxColumn();
-            logisztikaAFA = new DataGridViewTextBoxColumn();
-            jeloles = new DataGridViewTextBoxColumn();
-            id = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)termekdataGridView).BeginInit();
             tabControl.SuspendLayout();
             termekekPage.SuspendLayout();
@@ -145,8 +145,97 @@
             termekdataGridView.CellContentDoubleClick += termekdataGridView_CellContentDoubleClick;
             termekdataGridView.CellDoubleClick += termekdataGridView_CellDoubleClick;
             termekdataGridView.CellFormatting += termekdataGridView_CellFormatting;
+            termekdataGridView.DataError += termekdataGridView_DataError;
             termekdataGridView.RowsAdded += termekdataGridView_RowsAdded;
             termekdataGridView.RowsRemoved += termekdataGridView_RowsRemoved;
+            // 
+            // Neve
+            // 
+            Neve.DataPropertyName = "Neve";
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.GradientInactiveCaption;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.WindowText;
+            Neve.DefaultCellStyle = dataGridViewCellStyle2;
+            Neve.HeaderText = "név";
+            Neve.Name = "Neve";
+            Neve.Resizable = DataGridViewTriState.False;
+            Neve.ToolTipText = "termék neve";
+            Neve.Width = 128;
+            // 
+            // neveShort
+            // 
+            neveShort.DataPropertyName = "NeveShort";
+            neveShort.HeaderText = "rövid név";
+            neveShort.Name = "neveShort";
+            // 
+            // egysegNeve
+            // 
+            egysegNeve.HeaderText = "egység";
+            egysegNeve.Name = "egysegNeve";
+            egysegNeve.Resizable = DataGridViewTriState.True;
+            egysegNeve.SortMode = DataGridViewColumnSortMode.Programmatic;
+            egysegNeve.Width = 50;
+            // 
+            // image
+            // 
+            image.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+            image.HeaderText = "kép";
+            image.Name = "image";
+            image.Resizable = DataGridViewTriState.False;
+            image.SortMode = DataGridViewColumnSortMode.Programmatic;
+            image.Width = 60;
+            // 
+            // forgalmazoNev
+            // 
+            forgalmazoNev.HeaderText = "forgalmazó név";
+            forgalmazoNev.Name = "forgalmazoNev";
+            forgalmazoNev.Resizable = DataGridViewTriState.True;
+            forgalmazoNev.SortMode = DataGridViewColumnSortMode.Automatic;
+            forgalmazoNev.Width = 200;
+            // 
+            // gyartoNev
+            // 
+            gyartoNev.HeaderText = "gyártó neve";
+            gyartoNev.Name = "gyartoNev";
+            gyartoNev.Resizable = DataGridViewTriState.True;
+            gyartoNev.SortMode = DataGridViewColumnSortMode.Automatic;
+            gyartoNev.Width = 200;
+            // 
+            // kategoriaNev
+            // 
+            kategoriaNev.HeaderText = "kategória";
+            kategoriaNev.Name = "kategoriaNev";
+            kategoriaNev.Resizable = DataGridViewTriState.True;
+            kategoriaNev.SortMode = DataGridViewColumnSortMode.Programmatic;
+            kategoriaNev.Width = 150;
+            // 
+            // jelolesNev
+            // 
+            jelolesNev.HeaderText = "tápérték adatok";
+            jelolesNev.Name = "jelolesNev";
+            jelolesNev.Width = 150;
+            // 
+            // logisztikaAFA
+            // 
+            logisztikaAFA.HeaderText = "ÁFA";
+            logisztikaAFA.Name = "logisztikaAFA";
+            logisztikaAFA.Resizable = DataGridViewTriState.False;
+            logisztikaAFA.SortMode = DataGridViewColumnSortMode.Programmatic;
+            logisztikaAFA.Visible = false;
+            logisztikaAFA.Width = 40;
+            // 
+            // jeloles
+            // 
+            jeloles.HeaderText = "Jelölése";
+            jeloles.Name = "jeloles";
+            jeloles.Visible = false;
+            jeloles.Width = 70;
+            // 
+            // id
+            // 
+            id.DataPropertyName = "Idtermek";
+            id.HeaderText = "id";
+            id.Name = "id";
+            id.Visible = false;
             // 
             // exitBtn
             // 
@@ -208,6 +297,7 @@
             termekdeleteBtn.Size = new Size(32, 32);
             termekdeleteBtn.TabIndex = 3;
             termekdeleteBtn.UseVisualStyleBackColor = true;
+            termekdeleteBtn.Click += termekdeleteBtn_Click;
             // 
             // termekaddBtn
             // 
@@ -519,94 +609,6 @@
             toplbl.TabIndex = 2;
             toplbl.Text = "toplbl";
             toplbl.TextAlign = ContentAlignment.TopCenter;
-            // 
-            // Neve
-            // 
-            Neve.DataPropertyName = "Neve";
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.GradientInactiveCaption;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.WindowText;
-            Neve.DefaultCellStyle = dataGridViewCellStyle2;
-            Neve.HeaderText = "név";
-            Neve.Name = "Neve";
-            Neve.Resizable = DataGridViewTriState.False;
-            Neve.ToolTipText = "termék neve";
-            Neve.Width = 128;
-            // 
-            // neveShort
-            // 
-            neveShort.DataPropertyName = "NeveShort";
-            neveShort.HeaderText = "rövid név";
-            neveShort.Name = "neveShort";
-            // 
-            // egysegNeve
-            // 
-            egysegNeve.HeaderText = "egység";
-            egysegNeve.Name = "egysegNeve";
-            egysegNeve.Resizable = DataGridViewTriState.True;
-            egysegNeve.SortMode = DataGridViewColumnSortMode.Programmatic;
-            egysegNeve.Width = 50;
-            // 
-            // image
-            // 
-            image.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-            image.HeaderText = "kép";
-            image.Name = "image";
-            image.Resizable = DataGridViewTriState.False;
-            image.SortMode = DataGridViewColumnSortMode.Programmatic;
-            image.Width = 60;
-            // 
-            // forgalmazoNev
-            // 
-            forgalmazoNev.HeaderText = "forgalmazó név";
-            forgalmazoNev.Name = "forgalmazoNev";
-            forgalmazoNev.Resizable = DataGridViewTriState.True;
-            forgalmazoNev.SortMode = DataGridViewColumnSortMode.Automatic;
-            forgalmazoNev.Width = 200;
-            // 
-            // gyartoNev
-            // 
-            gyartoNev.HeaderText = "gyártó neve";
-            gyartoNev.Name = "gyartoNev";
-            gyartoNev.Resizable = DataGridViewTriState.True;
-            gyartoNev.SortMode = DataGridViewColumnSortMode.Automatic;
-            gyartoNev.Width = 200;
-            // 
-            // kategoriaNev
-            // 
-            kategoriaNev.HeaderText = "kategória";
-            kategoriaNev.Name = "kategoriaNev";
-            kategoriaNev.Resizable = DataGridViewTriState.True;
-            kategoriaNev.SortMode = DataGridViewColumnSortMode.Programmatic;
-            kategoriaNev.Width = 150;
-            // 
-            // jelolesNev
-            // 
-            jelolesNev.HeaderText = "tápérték adatok";
-            jelolesNev.Name = "jelolesNev";
-            jelolesNev.Width = 150;
-            // 
-            // logisztikaAFA
-            // 
-            logisztikaAFA.HeaderText = "ÁFA";
-            logisztikaAFA.Name = "logisztikaAFA";
-            logisztikaAFA.Resizable = DataGridViewTriState.False;
-            logisztikaAFA.SortMode = DataGridViewColumnSortMode.Programmatic;
-            logisztikaAFA.Visible = false;
-            logisztikaAFA.Width = 40;
-            // 
-            // jeloles
-            // 
-            jeloles.HeaderText = "Jelölése";
-            jeloles.Name = "jeloles";
-            jeloles.Visible = false;
-            jeloles.Width = 70;
-            // 
-            // id
-            // 
-            id.DataPropertyName = "Idtermek";
-            id.HeaderText = "id";
-            id.Name = "id";
-            id.Visible = false;
             // 
             // cMainForm
             // 
