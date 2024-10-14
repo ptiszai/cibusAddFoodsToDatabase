@@ -3,6 +3,8 @@ using cibusAddFoodsToDatabase.core.db_mysql;
 using cibusAddFoodsToDatabase.core.db_mysql.models;
 //using Microsoft.EntityFrameworkCore;
 using EFCore.BulkExtensions;
+using EntityFramework.Exceptions.Common;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -72,32 +74,29 @@ namespace cibusAddFoodsToDatabase
 
         private void savebtn_Click(object sender, EventArgs e)
         {
+            // Handle duplicate key violations in EntityFramework Core
+            //https://stackoverflow.com/questions/44229695/handle-duplicate-key-violations-in-entityframework-core
             DialogResult _result = MessageBox.Show("Akarod az új teméket az adatbázsba menteni?", "Mentés?", MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
             if (_result == DialogResult.Yes)
             {
-                if (!string.IsNullOrWhiteSpace(termekNevtextBx.Text))
+              /*  if (!string.IsNullOrWhiteSpace(termekNevtextBx.Text))
                 {
                     cTermekServices termekServices = new cTermekServices();
                     if (termekServices.TermeksingleOrDefaultRecordExists(termekNevtextBx.Text))
                     {
-                        MessageBox.Show("Van már hasonló nevű termék, írj másikat!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                        termekNevchecklbl.ForeColor = Color.Red;
-                        termekNevchecklbl.Text = "Van már hasonló";
+                        MessageBox.Show("Van már hasonló nevű termék, írj másikat!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);                        
                         return;
                     }
                     else
-                    {
-                        termekNevchecklbl.ForeColor = SystemColors.ControlText;
-                        termekNevchecklbl.Text = "----";
+                    {                       
                     }
                 }
                 else
                 {
                     _result = MessageBox.Show("Üres a Megnevezés!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                    termekNevchecklbl.ForeColor = Color.Red;
-                    termekNevchecklbl.Text = "Üres";
+                 
                     return;
-                }
+                }*/
                 // mentes idejon
                 string _nev = termekNevtextBx.Text;
                 string _shortName = termekShortnametextBx.Text;
@@ -108,61 +107,73 @@ namespace cibusAddFoodsToDatabase
                 string _egysegNev = egysegNevcbb.Text;
                 string _jelolesNev = jelolesNevcbb.Text;
                 byte[] _image = new byte[1];
+               // cTermek _termek = new cTermek();
                 try
-                {
+                {                   
+                    cGyarto _gyarto;
+                    _gyarto = new cGyarto();
+
+                    cGyartoServices gyartoServices = new cGyartoServices();
+                    if (!string.IsNullOrWhiteSpace(_gyartoNev))
+                    { // gyarto                           
+                        _gyarto = gyartoServices.GetGyartoSingle(_gyartoNev);
+                        if (_gyarto == null)
+                        {
+                            _gyarto = gyartoServices.GetGyartoSingle("nincs");
+                            if (_gyarto == null)
+                            {
+                                throw new Exception();
+                            }
+                        }
+                        
+                    }
+
+                    // users
+                    // cUserService userService = new cUserService();
+                    // cUser  _user = userService.UsersingleOrDefaultRecord("user1");
+                    //if (_user == null) 
+                    //{
+                    //   throw new Exception("cuser == null");
+                    //}
+
                     using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                     {
-                        cTermek _termek = new cTermek();
-                        _termek.Neve = _nev;
-                        _termek.NeveShort = _shortName;
-                        _termek.JogszabalyiNeve = _jogszabalyiNev;
-                        //context.cgyarto.Find
-                        if (!string.IsNullOrWhiteSpace(_gyartoNev))
+                        cTermek _termek = new cTermek
                         {
-                            cGyarto gyarto = context.cgyarto
-                                            .Single(t => t.nev == _gyartoNev);
-                            if (gyarto.cTermek == null)
-                            {
-                                gyarto.cTermek = new List<cTermek>();
-                            }
-                            //cGyarto gyartonew = new cGyarto();
-                            //gyartonew.nev = _gyartoNev;
-                            //_termek.cgyarto = new cGyarto();
-                            gyarto.cTermek.Add(_termek);
-                            
-                        }
-                        else
-                        {
-                        //    _termek!.cgyarto!.idgyarto = 1;
-                        }
-                        /*if (!string.IsNullOrWhiteSpace(_forgalmazoNev))
-                        {
-                            cForgalmazo forgalmazo = context.cforgalmazo
-                                            .Single(t => t.nev == _forgalmazoNev);
-                            _termek!.cforgalmazo!.idforgalmazo = forgalmazo.idforgalmazo;
-                        }
-                        else
-                        {
-                            _termek!.cforgalmazo!.idforgalmazo = 1;
-                        }*/
+                            Neve = _nev,
+                            NeveShort = _shortName,
+                            JogszabalyiNeve = _jogszabalyiNev,
+                          //  Image = _image,                           
+                            cuser = context.cusers.FirstOrDefault(x => x.uid == 4),                           
+                            cgyarto = _gyarto,
+                            cgyartoid = _gyarto.id,
+                            //cforgalmazo_idforgalmazo = 2,
+                           /* ckategoria_idkategoria = 3,
+                            cegysegek_idegyseg = 2,
+                            cosszetevoklista_idosszetevok = 1,*/
+                            //  cforgalmazo = new cForgalmazo(),
+                            //  ckategoria = new cKategoria(),
+                            //  cegysegek = new cEgyseg(),
+                            // cosszetevokLista = new cOsszetevokLista(),
+                            cusers_uid = 4,
+                        };
+                        
 
-                        context.BulkInsert(context.ctermek);
-
-                        /*  var termek = context.ctermek
-                                          .Where(t => t.Neve == Neve_a)
-                                          .Include(t => t.ckategoria)
-                                          .Include(t => t.cusers).ToList();
-                          return termek;*/
+                        context.ctermek.Add(_termek);
+                        context.SaveChanges();                        
                     }
+                    _result = MessageBox.Show("Mentve.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                 }
-                catch (Exception ex)
+                catch (UniqueConstraintException ex)
                 {
+                    Console.WriteLine($"ERROR:Termek saveing \n: {ex.InnerException.Message}");
+                    Console.WriteLine($"Unique constraint {ex.ConstraintName} violated. Duplicate value for {ex.ConstraintProperties[0]}");
                     MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a cTermekek listázni.");
-                    //return new List<cTermek>();
+                   
                 }
 
 
-                _result = MessageBox.Show("Mentve.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+              
 
                 Close();
             }

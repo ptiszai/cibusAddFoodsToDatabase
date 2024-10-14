@@ -1,4 +1,5 @@
 ﻿using cibusAddFoodsToDatabase.core.db_mysql.models;
+using EntityFramework.Exceptions.MySQL;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection.Metadata;
 namespace cibusAddFoodsToDatabase.core.db_mysql;
@@ -21,15 +22,15 @@ public class CibusContext : DbContext
     public DbSet<cEgyseg> cegysegek { get; set; }    
     public DbSet<cGyarto> cgyarto { get; set; }
     public DbSet<cForgalmazo> cforgalmazo { get; set; }
-    public DbSet<cKategoria> ckategoria { get; set; }
-   // public DbSet<cLogisztika> clogisztika { get; set; }
+    public DbSet<cKategoria> ckategoria { get; set; } 
     public DbSet<cTermek> ctermek { get; set; }
     public DbSet<cOsszetevokLista> cosszetevokLista { get; set; }
 
-
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        optionsBuilder.UseMySQL(connectionString);
+        optionsBuilder.UseMySQL(connectionString)
+            .EnableSensitiveDataLogging()
+            .UseExceptionProcessor();
     }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -42,79 +43,87 @@ public class CibusContext : DbContext
             entity.Property(u => u.ufullname);
             entity.Property(u => u.ulevel).IsRequired();
             entity.Property(u => u.ucomment);
+            entity.HasMany(u => u.cForgalmazo) // Order has many OrderItems
+                  .WithOne(f => f.cuser)    // Each OrderItem has one Order
+                  .HasForeignKey(f => f.cusers_uid); // OrderId is the FK in OrderItem
+            entity.HasMany(u => u.cGyarto) 
+                  .WithOne(gy => gy.cuser)    
+                  .HasForeignKey(gy => gy.cusers_uid); 
+            entity.HasMany(u => u.cTermek) 
+                  .WithOne(t => t.cuser)    
+                  .HasForeignKey(t => t.cusers_uid);
+            entity.HasMany(u => u.cEgyseg)
+                  .WithOne(e => e.cuser)
+                  .HasForeignKey(e => e.cusers_uid);
+
         });       
         modelBuilder.Entity<cEgyseg>(entity =>
         {
-            entity.HasKey(e => e.idegyseg);
-            entity.Property(e => e.neve).IsRequired();                      
-            entity.HasOne(e => e.cuser).WithMany(u => u.cEgyseg);
+            entity.HasKey(e => e.id);
+            entity.Property(e => e.neve).IsRequired();
+            entity.Property(f => f.cusers_uid).IsRequired();
+            //  entity.HasOne(e => e.cuser).WithMany(u => u.cEgyseg);
         });
         modelBuilder.Entity<cKategoria>(entity =>
         {
-            entity.HasKey(k => k.idkategoria);
+            entity.HasKey(k => k.id);
             entity.Property(k => k.neve).IsRequired();
 
         });
         modelBuilder.Entity<cGyarto>(entity =>
         {
-            entity.HasKey(gy => gy.idgyarto);
+            entity.HasKey(gy => gy.id);
             entity.Property(gy => gy.nev);
             entity.Property(gy => gy.cim);
             entity.Property(gy => gy.URL);
             entity.Property(gy => gy.adoszam);
             entity.Property(gy => gy.Engedelyszam);
             entity.Property(gy => gy.FELIR);
-          //  entity.Property(gy => gy.cusers_uid);
-            entity.HasOne(gy => gy.cuser).WithMany(u => u.cGyarto);
+
+            entity.Property(gy => gy.cusers_uid).IsRequired();
+           // entity.HasOne(gy => gy.cuser).WithMany(u => u.cGyarto);
+            
+            
         });
         modelBuilder.Entity<cForgalmazo>(entity =>
         {
-            entity.HasKey(f => f.idforgalmazo);
+            entity.HasKey(f => f.id);
             entity.Property(f => f.nev);
             entity.Property(f => f.cim);
             entity.Property(f => f.URL);
             entity.Property(f => f.adoszam);
-            entity.Property(f => f.cusers_uid);           
-            entity.HasOne(f => f.cuser).WithMany(u => u.cForgalmazo);
+            entity.Property(f => f.cusers_uid).IsRequired();           
+          //  entity.HasOne(f => f.cuser).WithMany(u => u.cForgalmazo);
             
         });
-      /*  modelBuilder.Entity<cLogisztika>(entity =>
-        {
-            entity.HasKey(l => l.Idlogisztika);
-            entity.Property(l => l.EAN);
-            entity.Property(l => l.VTSZ);
-            entity.Property(l => l.AFA);
-            entity.Property(l => l.MinRendeles);
-            entity.Property(l => l.RendelesIdoTimestamp);
-            entity.Property(l => l.MinosegMegorziTimeStamp);
-            entity.Property(l => l.TeljesIdotartamNap);
-            entity.Property(l => l.AtadasGarantaltNapTimeStamp);
-            entity.Property(l => l.CsomagolasElsodleges);
-            entity.Property(l => l.CsomagolasElsodleges);
-            entity.Property(l => l.TeljesIdotartamNap);
-            entity.Property(l => l.CsomagolasElsodleges);            
-            entity.Property(l => l.CsomagolasMasodlagos);
-            entity.Property(l => l.CsomagolasHarmadlagos);
-            entity.HasOne(l => l.cusers).WithMany(u => u.cLogisztika);
-        });*/
-/*HasOne(e => e.Header)
-  .WithOne(e => e.Blog)
-  .HasForeignKey<BlogHeader>(e => e.BlogId)
-  .IsRequired();*/
+
   modelBuilder.Entity<cTermek>(entity =>
   {
       entity.HasKey(t => t.Idtermek);
       entity.Property(t => t.Neve).IsRequired();
       entity.Property(t => t.NeveShort);
-      entity.Property(t => t.JogszabalyiNeve);     
       entity.Property(t => t.Image);
-      entity.HasOne(t => t.cgyarto).WithMany(gy => gy.cTermek);
-      entity.HasOne(t => t.cusers).WithMany(u => u.cTermek);
-      entity.HasOne(t => t.ckategoria).WithMany(k => k.cTermek);
-      entity.HasOne(t => t.cegysegek).WithMany(e => e.cTermek);
-   //   entity.HasOne(t => t.clogisztika).WithMany(l => l.cTermek);
-      entity.HasOne(t => t.cforgalmazo).WithMany(f => f.cTermek);
+      entity.Property(t => t.JogszabalyiNeve);                        
+          
+      entity.Property(t => t.cosszetevoklistaid);                                                  
       entity.HasOne(t => t.cosszetevokLista).WithMany(o => o.cTermek);
+
+      entity.Property(t => t.cusers_uid);
+      entity.HasOne(t => t.cuser).WithMany(u => u.cTermek);
+
+      entity.Property(t => t.cgyartoid);
+      entity.HasOne(t => t.cgyarto).WithMany(u => u.cTermek);
+
+      entity.Property(t => t.cforgalmazoid);
+      entity.HasOne(t => t.cforgalmazo).WithMany(u => u.cTermek);
+
+      entity.Property(t => t.cegysegekid);
+      entity.HasOne(t => t.cegysegek).WithMany(e => e.cTermek);
+
+      entity.Property(t => t.ckategoriaid);
+      entity.HasOne(t => t.ckategoria).WithMany(k => k.cTermek);
+
+
       //entity.HasOne(t => t.cosszetevokLista).WithOne().HasForeignKey<cOsszetevokLista>(o => o.Idtermek).IsRequired(); ;
   });
    /*     modelBuilder.Entity<BlogHeader>()
@@ -124,7 +133,7 @@ public class CibusContext : DbContext
     .IsRequired();*/
      modelBuilder.Entity<cOsszetevokLista>(entity =>
     {
-        entity.HasKey(o => o.Idosszetevok);
+        entity.HasKey(o => o.Id);
         entity.Property(o => o.Nev).IsRequired();
         entity.Property(o => o.Mennyiseg_egyseg).IsRequired();
         entity.Property(o => o.Osszetevokbazis).IsRequired();

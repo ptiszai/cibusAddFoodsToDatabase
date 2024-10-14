@@ -81,9 +81,12 @@ namespace cibusAddFoodsToDatabase
             DialogResult _result = MessageBox.Show("Akarod az új fotgalmazót az adatbázsba menteni?", "Mentés?", MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
             if (_result == DialogResult.Yes)
             {
+
+                
                 if (!string.IsNullOrWhiteSpace(forgalmazoNevtextBx.Text))
                 {
                     cForgalmazoServices forgalmazoServices = new cForgalmazoServices();
+                    //forgalmazoServices.GetForgalmazoAllList();
                     if (forgalmazoServices.ForgalmazosingleOrDefaultRecordExists(forgalmazoNevtextBx.Text))
                     {
                         MessageBox.Show("Van már hasonló nevű forgalmazó, írj másikat!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
@@ -121,6 +124,7 @@ namespace cibusAddFoodsToDatabase
                             URL = _URL,
                             adoszam = _adoszam,
                             cusers_uid = 4,
+                            cuser = context.cusers.FirstOrDefault(x => x.uid == 4),
                         };
                         context.cforgalmazo.Add(_forgalmazo);
                         context.SaveChanges();

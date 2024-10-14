@@ -9,7 +9,7 @@ namespace cibusAddFoodsToDatabase
 {
     public partial class cMainForm : Form
     {
-        private string version = "1.0.15";
+        private string version = "1.0.16";
         private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
@@ -95,7 +95,7 @@ namespace cibusAddFoodsToDatabase
                            $"Hiba esetén ide kell írni: tiszaii@hotmail.com\n" +
                            $"https://ptiszai.com/ \n" +
                            $"Version: {version}\n" +
-                           $"2024.10.11\n";
+                           $"2024.10.13\n";
             DialogResult _result = MessageBox.Show(_text, "Kik vagyunk?", MessageBoxButtons.OKCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
             if (_result == DialogResult.Yes)
             {
@@ -230,8 +230,8 @@ namespace cibusAddFoodsToDatabase
                 {
                     DebugText = "jelolesNev";
                     //cOsszetevokLista _oszetevonev = (cOsszetevokLista)jelolesNev.Items[ev.RowIndex];
-                    //ev.Value = "klikk";
-                    ev.Value = termekList[ev.RowIndex].cosszetevokLista!.Osszetevokbazis;
+                    ev.Value = "klikk";
+                 //   ev.Value = termekList[ev.RowIndex].cosszetevokLista!.Osszetevokbazis;
                 }
                 else
                 if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("logisztikaAFA"))
@@ -392,13 +392,7 @@ namespace cibusAddFoodsToDatabase
             return;
         }
 
-        private void addBtn_Click(object sender, EventArgs e)
-        {
-            termekForm _termek = new termekForm();
-            {
-                _termek.Show();
-            }
-        }
+
 
         private void gyartoaddBtn_Click(object sender, EventArgs e)
         {
@@ -590,6 +584,13 @@ namespace cibusAddFoodsToDatabase
                 DataGridView view = (DataGridView)sender;
                 view.Rows[ev.RowIndex].ErrorText = "an error"; view.Rows[ev.RowIndex].Cells[ev.ColumnIndex].ErrorText = "an  error";
                 ev.ThrowException = false;
+            }
+        }
+        private void addBtn_Click(object sender, EventArgs e)
+        {
+            termekForm _termek = new termekForm();
+            {
+                _termek.Show();
             }
         }
 

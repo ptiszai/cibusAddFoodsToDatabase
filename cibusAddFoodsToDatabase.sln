@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TitanApp", "..\..\..\Titan\
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DataGridViewComboBoxCore", "..\..\..\datagridview-combobox-master\DataGridViewComboBoxCore\DataGridViewComboBoxCore.csproj", "{0C8A7738-7A4B-401B-86BA-195B0E61F7BB}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MySqlClientTest", "..\MySqlClientTest\MySqlClientTest.csproj", "{D63AB064-3AC5-4787-821E-4C8B1211C1C8}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -51,6 +53,18 @@ Global
 		{0C8A7738-7A4B-401B-86BA-195B0E61F7BB}.Release|x64.Build.0 = Release|Any CPU
 		{0C8A7738-7A4B-401B-86BA-195B0E61F7BB}.Release|x86.ActiveCfg = Release|Any CPU
 		{0C8A7738-7A4B-401B-86BA-195B0E61F7BB}.Release|x86.Build.0 = Release|Any CPU
+		{D63AB064-3AC5-4787-821E-4C8B1211C1C8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D63AB064-3AC5-4787-821E-4C8B1211C1C8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D63AB064-3AC5-4787-821E-4C8B1211C1C8}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{D63AB064-3AC5-4787-821E-4C8B1211C1C8}.Debug|x64.Build.0 = Debug|Any CPU
+		{D63AB064-3AC5-4787-821E-4C8B1211C1C8}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{D63AB064-3AC5-4787-821E-4C8B1211C1C8}.Debug|x86.Build.0 = Debug|Any CPU
+		{D63AB064-3AC5-4787-821E-4C8B1211C1C8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D63AB064-3AC5-4787-821E-4C8B1211C1C8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D63AB064-3AC5-4787-821E-4C8B1211C1C8}.Release|x64.ActiveCfg = Release|Any CPU
+		{D63AB064-3AC5-4787-821E-4C8B1211C1C8}.Release|x64.Build.0 = Release|Any CPU
+		{D63AB064-3AC5-4787-821E-4C8B1211C1C8}.Release|x86.ActiveCfg = Release|Any CPU
+		{D63AB064-3AC5-4787-821E-4C8B1211C1C8}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

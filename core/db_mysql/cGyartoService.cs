@@ -179,10 +179,11 @@ namespace cibusAddFoodsToDatabase.core
             {
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {                    
-                    var gyartoList = context.cgyarto.Include(gy => gy.cuser)
+                    var _gyarto = context.cgyarto
+                            .Include(gy => gy.cuser)
                             .AsNoTracking()
-                            .Single(gy => gy.nev == Neve_a);
-                    return gyartoList;
+                            .SingleOrDefault(gy => gy.nev == Neve_a);
+                    return _gyarto;
                 }
             }
             catch (Exception ex)

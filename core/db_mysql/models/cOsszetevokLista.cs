@@ -14,7 +14,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql.models
     {//BlogHeader
         // [Required(ErrorMessage = "{0} is a mandatory field")]
         [Key]
-        public int Idosszetevok { get; set; }//Id       
+        public int Id { get; set; }//Id       
         public string? Nev { get; set; }        
         public string? Mennyiseg_egyseg { get; set; } // kcla 120      
         public string? Osszetevokbazis { get; set; } // 100 mg v. 100 ml. stb.      

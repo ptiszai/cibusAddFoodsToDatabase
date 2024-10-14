@@ -180,7 +180,34 @@ namespace cibusAddFoodsToDatabase.core
                 MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Users egy name-re (nem talalja) listázni.");
                 return new List<cUser>();
             }
-        }       
+        }
+        //-------------------------------------------------------
+        public cUser UsersingleOrDefaultRecord(string? Uname_a)
+        {
+            using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+            {
+                try
+                {
+                    var track = context.cusers
+                        .AsNoTracking()
+                        .Where(t => t.uname == Uname_a).SingleOrDefault();
+                    if (track != null)
+                    {
+                        return track;
+                    }
+                    else
+                    {
+                        return track;
+                    }
+
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Track not found but exception thrown " + ex.Message);
+                    return null;
+                }
+            }
+        }
     }
 }
 /*var productList = (from e in db.ProductEntry

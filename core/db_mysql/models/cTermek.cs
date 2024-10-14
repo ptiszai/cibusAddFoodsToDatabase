@@ -17,22 +17,29 @@ namespace cibusAddFoodsToDatabase.core.db_mysql.models
         public string? Neve { get; set; }
         public string? NeveShort { get; set; }
         public string? JogszabalyiNeve { get; set; }       
-        public byte[]? Image { get; set; }
-        [ForeignKey("cgyarto_idgyarto")]       
-        public cGyarto? cgyarto { get; set; }
-        [ForeignKey("cforgalmazo_idforgalmazo")]
-        public cForgalmazo? cforgalmazo { get; set; }
-        [ForeignKey("cusers_uid")]
-        public cUser? cusers { get; set; }
-        [ForeignKey("ckategoria_idkategoria")]        
+        public byte[]? Image { get; set; }        
+        [ForeignKey("cgyartoid")]
+        public int cgyartoid { get; set; }
+        public cGyarto? cgyarto { get; set; }       
+        [ForeignKey("cforgalmazoid")]
+        public int cforgalmazoid { get; set; }
+        public cForgalmazo? cforgalmazo { get; set; }        
+       
+        [ForeignKey("ckategoriaid")]
+        public int ckategoriaid { get; set; }
         public cKategoria? ckategoria { get; set; }
-        [ForeignKey("cegysegek_idegyseg")]
+       
+        [ForeignKey("cegysegekid")]
+        public int cegysegekid { get; set; }
         public cEgyseg? cegysegek { get; set; } // Navigation property
-        [ForeignKey("cosszetevoklista_idosszetevok")]
+        
+        [ForeignKey("cosszetevoklistaid")]
+        public int cosszetevoklistaid { get; set; }
         public cOsszetevokLista? cosszetevokLista { get; set; }  // Navigation property
 
-        //[ForeignKey("clogisztika_idlogisztika")]
-        // public cLogisztika? clogisztika { get; set; }
+        [ForeignKey("cusers_uid")]
+        public int cusers_uid { get; set; }       
+        public cUser? cuser { get; set; }
         public cTermek() { }
     }
     // Principal (parent)
