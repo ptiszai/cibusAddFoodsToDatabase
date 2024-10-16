@@ -14,13 +14,16 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
 
 namespace cibusAddFoodsToDatabase
 {
     public partial class termekForm : Form
     {
-        public termekForm()
+        private cMainForm parent;
+        public termekForm(cMainForm parent_a)
         {
+            this.parent = parent_a;
             InitializeComponent();
             CenterToScreen();
         }
@@ -79,7 +82,7 @@ namespace cibusAddFoodsToDatabase
             DialogResult _result = MessageBox.Show("Akarod az új teméket az adatbázsba menteni?", "Mentés?", MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
             if (_result == DialogResult.Yes)
             {
-              /*  if (!string.IsNullOrWhiteSpace(termekNevtextBx.Text))
+                if (!string.IsNullOrWhiteSpace(termekNevtextBx.Text))
                 {
                     cTermekServices termekServices = new cTermekServices();
                     if (termekServices.TermeksingleOrDefaultRecordExists(termekNevtextBx.Text))
@@ -96,7 +99,7 @@ namespace cibusAddFoodsToDatabase
                     _result = MessageBox.Show("Üres a Megnevezés!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                  
                     return;
-                }*/
+                }
                 // mentes idejon
                 string _nev = termekNevtextBx.Text;
                 string _shortName = termekShortnametextBx.Text;
@@ -107,34 +110,96 @@ namespace cibusAddFoodsToDatabase
                 string _egysegNev = egysegNevcbb.Text;
                 string _jelolesNev = jelolesNevcbb.Text;
                 byte[] _image = new byte[1];
+                string? _osszetevokListaNev = "semmi";
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    var _ctermek = context!.ctermek.FirstOrDefault(x => x.Neve == _nev);
+                    if (_ctermek != null)
+                    {
+                        _osszetevokListaNev = _ctermek.Neve;
+                    }
+                }
                // cTermek _termek = new cTermek();
                 try
                 {                   
                     cGyarto _gyarto;
                     _gyarto = new cGyarto();
-
-                    cGyartoServices gyartoServices = new cGyartoServices();
+                    cGyartoServices _gyartoServices = new cGyartoServices();
                     if (!string.IsNullOrWhiteSpace(_gyartoNev))
                     { // gyarto                           
-                        _gyarto = gyartoServices.GetGyartoSingle(_gyartoNev);
+                        _gyarto = _gyartoServices.GetGyartoSingle(_gyartoNev);
                         if (_gyarto == null)
                         {
-                            _gyarto = gyartoServices.GetGyartoSingle("nincs");
+                            _gyarto = _gyartoServices.GetGyartoSingle("nincs");
                             if (_gyarto == null)
                             {
                                 throw new Exception();
                             }
+                        }                        
+                    }
+                    cForgalmazo _forgalmazo;
+                    _forgalmazo = new cForgalmazo();
+                    cForgalmazoServices _forgalmazoServices = new cForgalmazoServices();
+                    if (!string.IsNullOrWhiteSpace(_forgalmazoNev))
+                    { // gyarto                           
+                        _forgalmazo = _forgalmazoServices.GetForgalmazoSingle(_forgalmazoNev);
+                        if (_forgalmazo == null)
+                        {
+                            _forgalmazo = _forgalmazoServices.GetForgalmazoSingle("nincs");
+                            if (_forgalmazo == null)
+                            {
+                                throw new Exception();
+                            }
                         }
-                        
                     }
 
-                    // users
-                    // cUserService userService = new cUserService();
-                    // cUser  _user = userService.UsersingleOrDefaultRecord("user1");
-                    //if (_user == null) 
-                    //{
-                    //   throw new Exception("cuser == null");
-                    //}
+                    cKategoria? _kategoria;
+                    _kategoria = new cKategoria();
+                    cKategoriaServices _kategoriaServices = new cKategoriaServices();
+                    if (!string.IsNullOrWhiteSpace(_kategoriaNev))
+                    { // kategoria                           
+                        _kategoria = _kategoriaServices.GetKategoriaSingle(_kategoriaNev);
+                        if (_kategoria == null)
+                        {
+                            _kategoria = _kategoriaServices.GetKategoriaSingle("nincs");
+                            if (_kategoria == null)
+                            {
+                                throw new Exception();
+                            }
+                        }
+                    }
+
+                    cEgyseg _egyseg;
+                    _egyseg = new cEgyseg();
+                    cEgysegServices _egysegServices = new cEgysegServices();
+                    if (!string.IsNullOrWhiteSpace(_egysegNev))
+                    { // egyseg                           
+                        _egyseg = _egysegServices.GetEgysegSingle(_egysegNev);
+                        if (_egyseg == null)
+                        {
+                            _egyseg = _egysegServices.GetEgysegSingle("nincs");
+                            if (_egyseg == null)
+                            {
+                                throw new Exception();
+                            }
+                        }
+                    }
+
+                    cOsszetevokLista? _osszetevokLista;
+                    _osszetevokLista = new cOsszetevokLista();
+                    cOsszetevokListaServices _osszetevokListaServices = new cOsszetevokListaServices();
+                    if (!string.IsNullOrWhiteSpace(_egysegNev))
+                    { // OsszetevokLista                          
+                        _osszetevokLista = _osszetevokListaServices.GetOsszetevokListaSingle(_osszetevokListaNev);
+                        if (_osszetevokLista == null)
+                        {
+                            _osszetevokLista = _osszetevokListaServices.GetOsszetevokListaSingle("nincs");
+                            if (_osszetevokLista == null)
+                            {
+                                throw new Exception();
+                            }
+                        }
+                    }
 
                     using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                     {
@@ -144,37 +209,28 @@ namespace cibusAddFoodsToDatabase
                             NeveShort = _shortName,
                             JogszabalyiNeve = _jogszabalyiNev,
                           //  Image = _image,                           
-                            cuser = context.cusers.FirstOrDefault(x => x.uid == 4),                           
-                            cgyarto = _gyarto,
+                           // cuser = context.cusers.FirstOrDefault(x => x.uid == 4),                           
+                            //cgyarto = _gyarto,
                             cgyartoid = _gyarto.id,
-                            //cforgalmazo_idforgalmazo = 2,
-                           /* ckategoria_idkategoria = 3,
-                            cegysegek_idegyseg = 2,
-                            cosszetevoklista_idosszetevok = 1,*/
-                            //  cforgalmazo = new cForgalmazo(),
-                            //  ckategoria = new cKategoria(),
-                            //  cegysegek = new cEgyseg(),
-                            // cosszetevokLista = new cOsszetevokLista(),
+                            cforgalmazoid = _forgalmazo.id,
+                            ckategoriaid = _kategoria.id,
+                            cegysegekid = _egyseg.id,
+                            cosszetevoklistaid = _osszetevokLista.Id,                           
                             cusers_uid = 4,
-                        };
-                        
-
+                        };                        
                         context.ctermek.Add(_termek);
                         context.SaveChanges();                        
                     }
                     _result = MessageBox.Show("Mentve.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                    parent.LoadTables();
                 }
                 catch (UniqueConstraintException ex)
                 {
                     Console.WriteLine($"ERROR:Termek saveing \n: {ex.InnerException.Message}");
-                    Console.WriteLine($"Unique constraint {ex.ConstraintName} violated. Duplicate value for {ex.ConstraintProperties[0]}");
+                    //Console.WriteLine($"Unique constraint {ex.ConstraintName} violated. Duplicate value for {ex.ConstraintProperties[0]}");
                     MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a cTermekek listázni.");
                    
-                }
-
-
-              
-
+                }              
                 Close();
             }
             else

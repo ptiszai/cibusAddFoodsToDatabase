@@ -9,25 +9,25 @@ namespace cibusAddFoodsToDatabase
 {
     public partial class cMainForm : Form
     {
-        private string version = "1.0.16";
+        private string version = "1.0.17";
         private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
 
         private BindingSource forgalmazobindingSource = new BindingSource();
-        private BindingSource forgalmazobindingSourceCB = new BindingSource();
+        //private BindingSource forgalmazobindingSourceCB = new BindingSource();
         private List<cForgalmazo> forgalmazoList;
 
         private BindingSource gyartobindingSource = new BindingSource();
-        private BindingSource gyartobindingSourceCB = new BindingSource();
+        //private BindingSource gyartobindingSourceCB = new BindingSource();
         private List<cGyarto> gyartoList;
 
         private BindingSource kategoriabindingSource = new BindingSource();
-        private BindingSource kategoriabindingSourceCB = new BindingSource();
+        //private BindingSource kategoriabindingSourceCB = new BindingSource();
         private List<cKategoria> kategoriaList;
 
         private BindingSource egysegbindingSource = new BindingSource();
-        private BindingSource egysegbindingSourceCB = new BindingSource();
+        //private BindingSource egysegbindingSourceCB = new BindingSource();
         private List<cEgyseg> egysegList;
         private readonly BindingSource gyartocomboBoxBindingSource = new();
         public cMainForm()
@@ -48,24 +48,45 @@ namespace cibusAddFoodsToDatabase
         {
             try
             {
+                termekdataGridView.AutoGenerateColumns = false;
                 cTermekServices termekServices = new cTermekServices();
                 termekList = termekServices.GetTermekAllList();
+                termekbindingSource.DataSource = termekList;
+                termekdataGridView.DataSource = termekbindingSource;
 
                 forgalmazodataGridView.AutoGenerateColumns = false;
                 cForgalmazoServices forgalmazoServices = new cForgalmazoServices();
                 forgalmazoList = forgalmazoServices.GetForgalmazoAllList();
-                forgalmazobindingSourceCB.DataSource = forgalmazoList;
+                //forgalmazobindingSourceCB.DataSource = forgalmazoList;
                 forgalmazobindingSource.DataSource = forgalmazoList;
                 forgalmazodataGridView.DataSource = forgalmazobindingSource;
-                forgalmazoNev.DataSource = forgalmazobindingSourceCB;
+                //forgalmazoNev.DataSource = forgalmazobindingSourceCB;
 
                 gyartodataGridView.AutoGenerateColumns = false;
                 cGyartoServices gyartoServices = new cGyartoServices();
                 gyartoList = gyartoServices.GetGyartoAllList();
-                gyartobindingSourceCB.DataSource = gyartoList;
-                gyartoNev.DataSource = gyartobindingSourceCB;
+                //gyartobindingSourceCB.DataSource = gyartoList;
+                //gyartoNev.DataSource = gyartobindingSourceCB;
                 gyartobindingSource.DataSource = gyartoList;
                 gyartodataGridView.DataSource = gyartobindingSource;
+
+                kategoriadataGridView.AutoGenerateColumns = false;
+                cKategoriaServices kategoriaServices = new cKategoriaServices();
+                kategoriaList = kategoriaServices.GetKategoriaAllList();
+                kategoriabindingSource.DataSource = kategoriaList;
+                kategoriadataGridView.DataSource = kategoriabindingSource;
+                //kategoriabindingSourceCB.DataSource = kategoriaList;
+                //kategoriaNev.DataSource = kategoriabindingSourceCB;
+
+                egysegdataGridView.AutoGenerateColumns = false;
+                cEgysegServices egysegServices = new cEgysegServices();
+                egysegList = egysegServices.GetEgysegAllList();
+                //egysegbindingSourceCB.DataSource = egysegList;
+                //egysegNeve.DataSource = egysegbindingSourceCB;
+                //egysegList = egysegServices.GetEgysegAllList();
+                //egysegdataGridView.AutoGenerateColumns = false;
+                egysegbindingSource.DataSource = egysegList;
+                egysegdataGridView.DataSource = egysegbindingSource;
 
                 return true;
             }
@@ -95,7 +116,7 @@ namespace cibusAddFoodsToDatabase
                            $"Hiba esetén ide kell írni: tiszaii@hotmail.com\n" +
                            $"https://ptiszai.com/ \n" +
                            $"Version: {version}\n" +
-                           $"2024.10.13\n";
+                           $"2024.10.14\n";
             DialogResult _result = MessageBox.Show(_text, "Kik vagyunk?", MessageBoxButtons.OKCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
             if (_result == DialogResult.Yes)
             {
@@ -114,42 +135,33 @@ namespace cibusAddFoodsToDatabase
             {
                 return;
             }
-
-            termekdataGridView.AutoGenerateColumns = false;
+            //termekdataGridView.AutoGenerateColumns = false;
             // cTermekServices termekServices = new cTermekServices();
             //  termekList = termekServices.GetTermekAllList();
-            termekbindingSource.DataSource = termekList;
-            termekdataGridView.DataSource = termekbindingSource;
-
+            //termekbindingSource.DataSource = termekList;
+            //termekdataGridView.DataSource = termekbindingSource;
 
             // cGyartoServices gyartoServices = new cGyartoServices();
             //  gyartoList = gyartoServices.GetGyartoAllList();
             // gyartobindingSourceCB.DataSource = gyartoList;
             // gyartoNev.DataSource = gyartobindingSourceCB;
-            gyartoNev.DisplayMember = "nev";
-            gyartoNev.DropDownWidth = 300;
-            gyartoNev.DisplayStyle = DataGridViewComboBoxDisplayStyle.Nothing;
+            //gyartoNev.DisplayMember = "nev";
+            //gyartoNev.DropDownWidth = 300;
+            //gyartoNev.DisplayStyle = DataGridViewComboBoxDisplayStyle.Nothing;
 
-            forgalmazoNev.DisplayMember = "nev";
-            forgalmazoNev.DropDownWidth = 300;
-            forgalmazoNev.DisplayStyle = DataGridViewComboBoxDisplayStyle.Nothing;
+            //forgalmazoNev.DisplayMember = "nev";
+            //forgalmazoNev.DropDownWidth = 300;
+            //forgalmazoNev.DisplayStyle = DataGridViewComboBoxDisplayStyle.Nothing;
 
-            cKategoriaServices kategoriaServices = new cKategoriaServices();
-            kategoriaList = kategoriaServices.GetKategoriaAllList();
-            kategoriabindingSourceCB.DataSource = kategoriaList;
-            kategoriaNev.DataSource = kategoriabindingSourceCB;
-            kategoriaNev.DisplayMember = "neve";
-            kategoriaNev.DropDownWidth = 300;
-            kategoriaNev.DisplayStyle = DataGridViewComboBoxDisplayStyle.Nothing;
 
-            egysegdataGridView.AutoGenerateColumns = false;
-            cEgysegServices egysegServices = new cEgysegServices();
-            egysegList = egysegServices.GetEgysegAllList();
-            egysegbindingSourceCB.DataSource = egysegList;
-            egysegNeve.DataSource = egysegbindingSourceCB;
-            egysegNeve.DisplayMember = "neve";
-            egysegNeve.DropDownWidth = 300;
-            egysegNeve.DisplayStyle = DataGridViewComboBoxDisplayStyle.Nothing;
+            //kategoriaNev.DisplayMember = "neve";
+            //kategoriaNev.DropDownWidth = 300;
+            //kategoriaNev.DisplayStyle = DataGridViewComboBoxDisplayStyle.Nothing;
+
+
+            //egysegNeve.DisplayMember = "neve";
+            //egysegNeve.DropDownWidth = 300;
+            //egysegNeve.DisplayStyle = DataGridViewComboBoxDisplayStyle.Nothing;
 
 
             //forgalmazodataGridView.AutoGenerateColumns = false;
@@ -162,19 +174,19 @@ namespace cibusAddFoodsToDatabase
             //  gyartodataGridView.DataSource = gyartobindingSource;
             //gyartocomboBoxBindingSource.DataSource = gyartoList;
 
-            gyartoNev.DisplayMember = "nev";
-            gyartoNev.DropDownWidth = 300;
-            gyartoNev.DisplayStyle = DataGridViewComboBoxDisplayStyle.Nothing;
+            //gyartoNev.DisplayMember = "nev";
+            //gyartoNev.DropDownWidth = 300;
+            //gyartoNev.DisplayStyle = DataGridViewComboBoxDisplayStyle.Nothing;
 
-            kategoriadataGridView.AutoGenerateColumns = false;
-            kategoriabindingSource.DataSource = kategoriaList;
-            kategoriadataGridView.DataSource = kategoriabindingSource;
+            /*  kategoriadataGridView.AutoGenerateColumns = false;
+              kategoriabindingSource.DataSource = kategoriaList;
+              kategoriadataGridView.DataSource = kategoriabindingSource;*/
 
 
             //egysegList = egysegServices.GetEgysegAllList();
-            egysegdataGridView.AutoGenerateColumns = false;
-            egysegbindingSource.DataSource = egysegList;
-            egysegdataGridView.DataSource = egysegbindingSource;
+            //egysegdataGridView.AutoGenerateColumns = false;
+            //egysegbindingSource.DataSource = egysegList;
+            //egysegdataGridView.DataSource = egysegbindingSource;
 
             return;
         }
@@ -187,8 +199,9 @@ namespace cibusAddFoodsToDatabase
                 if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("gyartoNev"))
                 {
                     DebugText = "gyartoNev";
-                    cGyarto _gynev = (cGyarto)gyartoNev.Items[ev.RowIndex];
-                    ev.Value = _gynev.nev;// = termekList[ev.RowIndex].cgyarto!.nev;
+                    //cGyarto _gynev = (cGyarto)gyartoNev.Items[ev.RowIndex];
+                    //ev.Value = _gynev.nev;
+                    ev.Value = termekList[ev.RowIndex].cgyarto!.nev;
                     //ev.Value = termekList[ev.RowIndex].cgyarto!.nev + "\n" + termekList[ev.RowIndex].cgyarto!.URL;
                     return;
                 }
@@ -202,27 +215,27 @@ namespace cibusAddFoodsToDatabase
                 if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("forgalmazoNev"))
                 {
                     DebugText = "forgalmazoNev";
-                    cForgalmazo _fnev = (cForgalmazo)forgalmazoNev.Items[ev.RowIndex];
-                    ev.Value = _fnev.nev;
-                    //ev.Value = termekList[ev.RowIndex].cforgalmazo!.nev;
+                    //cForgalmazo _fnev = (cForgalmazo)forgalmazoNev.Items[ev.RowIndex];
+                    //ev.Value = _fnev.nev;
+                    ev.Value = termekList[ev.RowIndex].cforgalmazo!.nev;
                     return;
                 }
                 else
                 if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("kategoriaNev"))
                 {
                     DebugText = "kategoriaNev";
-                    cKategoria _knev = (cKategoria)kategoriaNev.Items[ev.RowIndex];
-                    ev.Value = _knev.neve;
-                    //ev.Value = termekList[ev.RowIndex].ckategoria!.neve;
+                    //cKategoria _knev = (cKategoria)kategoriaNev.Items[ev.RowIndex];
+                    //ev.Value = _knev.neve;
+                    ev.Value = termekList[ev.RowIndex].ckategoria!.neve;
                     return;
                 }
                 else
                 if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("egysegNev"))
                 {
                     DebugText = "egysegNev";
-                    cEgyseg _enev = (cEgyseg)egysegNeve.Items[ev.RowIndex];
-                    ev.Value = _enev.neve;
-                    //ev.Value = termekList[ev.RowIndex].ckategoria!.neve;
+                    //cEgyseg _enev = (cEgyseg)egysegNeve.Items[ev.RowIndex];
+                    //ev.Value = _enev.neve;
+                    ev.Value = termekList[ev.RowIndex].cegysegek!.neve;
                     return;
                 }
                 else
@@ -231,21 +244,27 @@ namespace cibusAddFoodsToDatabase
                     DebugText = "jelolesNev";
                     //cOsszetevokLista _oszetevonev = (cOsszetevokLista)jelolesNev.Items[ev.RowIndex];
                     ev.Value = "klikk";
-                 //   ev.Value = termekList[ev.RowIndex].cosszetevokLista!.Osszetevokbazis;
+                    //   ev.Value = termekList[ev.RowIndex].cosszetevokLista!.Osszetevokbazis;
                 }
                 else
-                if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("logisztikaAFA"))
+                if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("JogszabalyiNeve"))
                 {
-                    DebugText = "logisztikaAFA";
-                    //   ev.Value = termekList[ev.RowIndex].clogisztika!.AFA;
-                    return;
+                    DebugText = "JogszabalyiNeve";
+                    ev.Value = termekList[ev.RowIndex].JogszabalyiNeve;
                 }
+                /*   else
+                   if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("logisztikaAFA"))
+                   {
+                       DebugText = "logisztikaAFA";
+                       //   ev.Value = termekList[ev.RowIndex].clogisztika!.AFA;
+                       return;
+                   }*/
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"sumTotal: {ex.Message}\nERROR:gyartodataGridView_CellFormatting: {DebugText}");
+                Console.WriteLine($"{DebugText}: {ex.Message}\nERROR:termekdataGridView_CellFormatting: {DebugText}");
                 //MessageBox.Show(ex.Message + "\nERROR:termekdataGridView_CellFormatting");
-                Application.ExitThread();
+                //   Application.ExitThread();
             }
             return;
         }
@@ -392,8 +411,6 @@ namespace cibusAddFoodsToDatabase
             return;
         }
 
-
-
         private void gyartoaddBtn_Click(object sender, EventArgs e)
         {
             gyartoForm _gyarto = new gyartoForm(this);
@@ -404,6 +421,11 @@ namespace cibusAddFoodsToDatabase
 
         private void gyartominuszBtn_Click(object sender, EventArgs e)
         {
+            DialogResult _result = MessageBox.Show("Akarod a gyártót az adatbázisból kitörölni?", "Törlés?", MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+            if (_result != DialogResult.Yes)
+            {
+                return;
+            }
             int _rindex = -1;
             try
             {
@@ -492,6 +514,11 @@ namespace cibusAddFoodsToDatabase
 
         private void forgalmazominuszBtn_Click(object sender, EventArgs e)
         {
+            DialogResult _result = MessageBox.Show("Akarod a forgalmazót az adatbázisból kitörölni?", "Törlés?", MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+            if (_result != DialogResult.Yes)
+            {
+                return;
+            }
             int _rindex = -1;
             try
             {
@@ -588,7 +615,7 @@ namespace cibusAddFoodsToDatabase
         }
         private void addBtn_Click(object sender, EventArgs e)
         {
-            termekForm _termek = new termekForm();
+            termekForm _termek = new termekForm(this);
             {
                 _termek.Show();
             }
@@ -596,7 +623,138 @@ namespace cibusAddFoodsToDatabase
 
         private void termekdeleteBtn_Click(object sender, EventArgs e)
         {
-            //
+            DialogResult _result = MessageBox.Show("Akarod a terméket az adatbázisból kitörölni?", "Törlés?", MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+            if (_result != DialogResult.Yes)
+            {
+                return;
+            }
+            int _rindex = -1;
+            try
+            {
+                int selectedRowCount = termekdataGridView.Rows.GetRowCount(DataGridViewElementStates.Selected);
+                if (selectedRowCount == 1)
+                {
+                    string _nev = "";
+                    //string _nev1 = "";
+                    _rindex = termekdataGridView.SelectedRows[0].Index;
+                    //   DataGridViewRow row = forgalmazodataGridView.Rows[_rindex];
+                    if (termekdataGridView.Columns[0].Name.Contains("Neve"))
+                    {
+                        _nev = termekdataGridView.Rows[_rindex].Cells[0].FormattedValue as string;
+
+                        if (_nev!.Equals("nincs"))
+                        {
+                            MessageBox.Show("Nem törölhetõ a 'nincs' nevû termék.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                            return;
+                        }
+                       /* cTermekServices termekServices = new cTermekServices();
+                        if (termekServices.ForgalmazoSingleOrDefaultRecordExists(_nev))
+                        {
+                            MessageBox.Show("Nem törli a forgalmazó céget.\nTermék(ekhez) használják a cég nevét.\nElõször törölje a termékeket.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                            return;
+                        }*/
+
+                        //_nev1 = forgalmazodataGridView.Rows[_rindex].Cells[0].FormattedValue as string;
+
+                       /* if (termekdataGridView.Rows.Count > 0)
+                        {
+                            for (int i = 0; i < termekdataGridView.Rows.Count; i++)
+                            {
+                                _nev1 = termekdataGridView.Rows[i].Cells[4].FormattedValue as string;
+                                if (_nev.Equals(_nev1))
+                                {
+                                    MessageBox.Show("Nem törli a forgalmazó céget.\nTermék(ekhez) használják a cég nevét (nincs mentve).\nElõször törölje a termékeket.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                                    return;
+                                }
+                            }
+                        }*/
+
+                        cTermekServices _termekServices = new cTermekServices();
+                        if (_termekServices.DeleteTermek(_nev))
+                        {
+                            MessageBox.Show("Törölte.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                        }
+                        else
+                        {
+                            MessageBox.Show("Nem törölte.", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                            return;
+                        }
+                    }
+                    LoadTables();
+                    forgalmazodataGridView.Update();
+                    termekdataGridView.Update();
+                }
+                else
+                {
+                    MessageBox.Show("Nincs kiválasztva a termék", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                }
+            }
+            catch
+            {
+                MessageBox.Show($"Row mumber: {_rindex},Column number: {0} cella ERROR.", "Cella HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+            }
+        }
+
+        private void termekSorbarendezesCbx_Click(object sender, EventArgs e)
+        {
+            if (termekSorbarendezesCbx.Checked)
+            {
+                cTermekServices termekServices = new cTermekServices();
+                termekList = termekServices.GetTermekOrderList();
+            }
+            else
+            {
+                cTermekServices termekServices = new cTermekServices();
+                termekList = termekServices.GetTermekAllList();
+            }
+            termekbindingSource.DataSource = termekList;
+            termekdataGridView.DataSource = termekbindingSource;
+        }
+
+        private void kategoriaSorbarendezesCbx_Click(object sender, EventArgs e)
+        {
+            if (kategoriaSorbarendezesCbx.Checked)
+            {
+                cTermekServices termekServices = new cTermekServices();
+                termekList = termekServices.GetTermekOrderKategoriaList();
+            }
+            else
+            {
+                cTermekServices termekServices = new cTermekServices();
+                termekList = termekServices.GetTermekAllList();
+            }
+            termekbindingSource.DataSource = termekList;
+            termekdataGridView.DataSource = termekbindingSource;
+        }
+
+        private void gyartoSorbarendezesCbx_CheckedChanged(object sender, EventArgs e)
+        {
+            cGyartoServices _gyartoServices = new cGyartoServices();
+            if (gyartoSorbarendezesCbx.Checked)
+            {
+                gyartoList = _gyartoServices.GetGyartoOrderList();
+            }
+            else
+            {
+                gyartoList = _gyartoServices.GetGyartoAllList();
+            }
+            gyartobindingSource.DataSource = gyartoList;
+            gyartodataGridView.DataSource = gyartobindingSource;
+        }
+
+        private void forgalmazoSorbarendezesCbx_CheckedChanged(object sender, EventArgs e)
+        {
+            cForgalmazoServices _forgalmazoServices = new cForgalmazoServices();
+            if (forgalmazoSorbarendezesCbx.Checked)
+            {
+                forgalmazoList = _forgalmazoServices.GetForgalmazoOrderList();
+            }
+            else
+            {
+                forgalmazoList = _forgalmazoServices.GetForgalmazoAllList();
+            }
+            forgalmazobindingSource.DataSource = forgalmazoList;
+            forgalmazodataGridView.DataSource = forgalmazobindingSource;
         }
     }
 }

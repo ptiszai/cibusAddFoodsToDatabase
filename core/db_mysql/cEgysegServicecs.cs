@@ -59,7 +59,8 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {                   
                     var egyseg = context.cegysegek.Include(e => e.cuser)
-                            .Single(e => e.neve == Neve_a);                    
+                            .AsNoTracking()
+                            .SingleOrDefault(e => e.neve == Neve_a);                    
                     return egyseg;
                 }
             }

@@ -11,6 +11,26 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
 {
     public class cOsszetevokListaServices
     {
+
+        //-------------------------------------------------------
+        public cOsszetevokLista? GetOsszetevokListaSingle(string? Neve_a)
+        {
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    var osszetevokLista = context.cosszetevokLista
+                            .AsNoTracking()
+                            .SingleOrDefault(e => e.Nev == Neve_a);
+                    return osszetevokLista;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Kategoriat egy name-re (nem talalja) listázni.");
+                return new cOsszetevokLista();
+            }
+        }
         public void PrintOsszetevokListaData(string conn_info_a)
         {
             using (var context = new CibusContext(conn_info_a!))

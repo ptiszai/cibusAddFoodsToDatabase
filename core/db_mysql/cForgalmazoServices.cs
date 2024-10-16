@@ -115,9 +115,17 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                     {
                         var value = context.cforgalmazo
                             .Include(f => f.cuser)
-                            .Single(f => f.nev == Neve_a);
-                        context.Remove(value);
-                        context.SaveChanges();
+                            .AsNoTracking()
+                            .SingleOrDefault(f => f.nev == Neve_a);
+                        if (value != null)
+                        {
+                            context.Remove(value);
+                            context.SaveChanges();
+                        }
+                        else
+                        {
+                            throw new Exception();
+                        }
                         return true;
                     }     
                 }
@@ -138,6 +146,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
                     var forgalmazoList = context.cforgalmazo
+                                    .AsNoTracking()
                                     .Include(f => f.cuser).ToList();
                     return forgalmazoList;
                 }
@@ -148,6 +157,27 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 return new List<cForgalmazo>();
             }
         }
+
+        //-------------------------------------------------------
+        public List<cForgalmazo> GetForgalmazoOrderList()
+        {
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    var _forgalmazoList = context.cforgalmazo
+                                    .OrderBy(f => f.nev)
+                                    .AsNoTracking().ToList();
+                    return _forgalmazoList;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a forgalmazókat sorbarendezve listázni.");
+                return new List<cForgalmazo>();
+            }
+        }
+
         //-------------------------------------------------------
         public List<cForgalmazo> GetForgalmazoList(string? Neve_a)
         {
@@ -157,13 +187,14 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 {
                     var forgalmazo = context.cforgalmazo
                                     .Where(f => f.nev == Neve_a)
-                                    .Include(f => f.cuser).ToList();
+                                    .AsNoTracking().ToList();
+                                    //.Include(f => f.cuser).ToList();
                     return forgalmazo;
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a cForgalmazok listázni 2.");
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a forgalmazókat listázni 2.");
                 return new List<cForgalmazo>();
 
             }
@@ -176,7 +207,8 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
                     var forgalmazoList = context.cforgalmazo.Include(f => f.cuser)
-                            .Single(f => f.nev == Neve_a);
+                            .AsNoTracking()
+                            .SingleOrDefault(f => f.nev == Neve_a);
                     return forgalmazoList;
                 }
             }

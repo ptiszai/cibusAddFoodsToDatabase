@@ -142,7 +142,8 @@ namespace cibusAddFoodsToDatabase.core
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
                     var gyartoList = context.cgyarto
-                                    .Include(e => e.cuser).ToList();
+                                    .AsNoTracking().ToList();
+                                    //.Include(e => e.cuser).ToList();
                     return gyartoList;
                 }
             }
@@ -161,17 +162,38 @@ namespace cibusAddFoodsToDatabase.core
                 {
                     var gyarto = context.cgyarto
                                     .Where(gy => gy.nev == Neve_a)
-                                    .AsNoTracking()
-                                    .Include(gy => gy.cuser).ToList();                    
+                                    .AsNoTracking().ToList();
+                    // .Include(gy => gy.cuser).ToList();                    
                     return gyarto;
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Gyartok listázni.");
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a gyartókat listázni.");
                 return new List<cGyarto>();
             }
         }
+
+        //-------------------------------------------------------
+        public List<cGyarto> GetGyartoOrderList()
+        {
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    var gyartoList = context.cgyarto
+                                    .OrderBy(gy => gy.nev)
+                                    .AsNoTracking().ToList();                    
+                    return gyartoList;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a gyártókat sorbarendezve listázni.");
+                return new List<cGyarto>();
+            }
+        }
+
         //-------------------------------------------------------
         public cGyarto GetGyartoSingle(string? Neve_a)
         {
@@ -200,6 +222,7 @@ namespace cibusAddFoodsToDatabase.core
                 try
                 {
                     var track = context.cgyarto
+                        .AsNoTracking()
                         .Where(f => f.nev == Neve_a).SingleOrDefault();
                     if (track != null)
                     {
@@ -221,8 +244,7 @@ namespace cibusAddFoodsToDatabase.core
 
         //-------------------------------------------------------
         public bool DeleteGyarto(string? Neve_a)
-        {
-            //var nev = new MySqlParameter("nev", nev_a);
+        {           
             try
             {
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
@@ -231,9 +253,17 @@ namespace cibusAddFoodsToDatabase.core
                     {
                         var value = context.cgyarto
                             .Include(f => f.cuser)
-                            .Single(f => f.nev == Neve_a);
-                        context.Remove(value);
-                        context.SaveChanges();
+                            .AsNoTracking()
+                            .SingleOrDefault(f => f.nev == Neve_a);
+                        if (value != null)
+                        {
+                            context.Remove(value);
+                            context.SaveChanges();
+                        }
+                        else
+                        {
+                            throw new Exception();
+                        }                        
                         return true;
                     }
                 }

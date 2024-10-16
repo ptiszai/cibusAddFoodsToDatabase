@@ -44,16 +44,17 @@ namespace cibusAddFoodsToDatabase.core
                 return new List<cKategoria>();
             }
         }
-        //
+        
         //-------------------------------------------------------
-        public cKategoria GetKategoriaSingle(string? Neve_a)
+        public cKategoria? GetKategoriaSingle(string? Neve_a)
         {
             try
             {
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
                     var kategoria = context.ckategoria
-                            .Single(e => e.neve == Neve_a);
+                            .AsNoTracking()
+                            .SingleOrDefault(e => e.neve == Neve_a);
                     return kategoria;
                 }
             }

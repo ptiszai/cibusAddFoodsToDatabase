@@ -20,7 +20,7 @@ namespace cibusAddFoodsToDatabase
 {
     public partial class forgalmazoForm : Form
     {
-        private cMainForm parent = null;
+        private cMainForm parent;
         public forgalmazoForm(cMainForm parent_a)
         {
             parent = parent_a;

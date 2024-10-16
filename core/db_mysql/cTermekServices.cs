@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
 
 namespace cibusAddFoodsToDatabase.core.db_mysql
 {
@@ -49,17 +50,16 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             try
             {
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
-                {
-                    //context.ctermek.Debug
-                    var termekList = context.ctermek                                    
-                                    .Include(t => t.cuser)
-                                    .Include(t => t.cgyarto)
-                                    .Include(t => t.cforgalmazo)
-                                    .Include(t => t.ckategoria)
-                                    .Include(t => t.cegysegek)
-                                    .Include(t => t.cosszetevokLista)
-                                    .AsNoTracking()
-                                    .ToList();
+                {                         
+                     var   termekList = context.ctermek                                        
+                                        .Include(t => t.cuser)
+                                        .Include(t => t.cgyarto)
+                                        .Include(t => t.cforgalmazo)
+                                        .Include(t => t.ckategoria)
+                                        .Include(t => t.cegysegek)
+                                        .Include(t => t.cosszetevokLista)
+                                        .AsNoTracking()
+                                        .ToList();                    
                     return termekList;
                 }
             }
@@ -72,6 +72,67 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             }
         }
         //-------------------------------------------------------
+        public List<cTermek> GetTermekOrderList()
+        {
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {                 
+                      var  termekList = context.ctermek
+                                        .OrderBy(e => e.Neve)
+                                       // .Include(t => t.cuser)
+                                        .Include(t => t.cgyarto)
+                                        .Include(t => t.cforgalmazo)
+                                        .Include(t => t.ckategoria)
+                                        .Include(t => t.cegysegek)
+                                        .Include(t => t.cosszetevokLista)
+                                        .AsNoTracking()
+                                        .ToList();
+                    
+                    return termekList;
+                }
+            }
+            catch (Exception ex)
+            {                
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Termekeket karakter szerint sorba rendezni listázni 1.");
+                return new List<cTermek>();
+            }
+        }
+        //public cTermek GetTermekOrderKategoriaList()
+        public List<cTermek> GetTermekOrderKategoriaList()
+        {// https://stackoverflow.com/questions/54859088/orderby-in-include-child-using-ef-core
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    var termekList = context.ctermek
+                                      .Include(t => t.ckategoria)
+                                      .Where(k =>k.Neve != "nincs" )
+                                      .OrderBy(k => k.Neve)                                      
+                                      //.Include(t => t.cuser)
+                                      .Include(t => t.cgyarto)
+                                      .Include(t => t.cforgalmazo)
+                                      .Include(t => t.cegysegek)
+                                      .Include(t => t.cosszetevokLista)
+                                      .AsNoTracking()                    
+                                      .ToList();
+
+                    return termekList;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Termekeket karakter szerint sorba rendezni listázni 1.");
+                return new List<cTermek>();
+            }
+        }
+      /*  public async Task<Parent> GetParent(int id)
+        {
+            return await context.Parents
+                .Include(p => p.Children.OrderBy(c => c.Sequence))
+                .SingleOrDefaultAsync(p => p.Id == id);
+        }*/
+        //-------------------------------------------------------
         public List<cTermek> GetTermekList(string? Neve_a)
         {
             try
@@ -80,8 +141,12 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 {
                     var termek = context.ctermek
                                     .Where(t => t.Neve == Neve_a)
-                                    .Include(t => t.ckategoria)
                                     .Include(t => t.cuser)
+                                    .Include(t => t.cgyarto)
+                                    .Include(t => t.cforgalmazo)
+                                    .Include(t => t.ckategoria)
+                                    .Include(t => t.cegysegek)
+                                    .Include(t => t.cosszetevokLista)
                                     .AsNoTracking()
                                     .ToList();
                     return termek;
@@ -203,6 +268,42 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 }
             }
         }
+
+        //-------------------------------------------------------
+        public bool DeleteTermek(string? Neve_a)
+        {
+            //var nev = new MySqlParameter("nev", nev_a);
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    if (TermeksingleOrDefaultRecordExists(Neve_a))
+                    {
+                        var value = context.ctermek
+                           // .Include(f => f.cuser)
+                            .AsNoTracking()
+                            .SingleOrDefault(t => t.Neve == Neve_a);
+                        if (value != null)
+                        {
+                            context.Remove(value);
+                            context.SaveChanges();
+                        }
+                        else
+                        {
+                            throw new Exception();
+                        }
+                        return true;
+                    }
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + $"\nAdatbázis HIBA\nNem tudta a terméket törölni nev: {Neve_a}");
+                return false;
+            }
+        }
+
         //-------------------------------------------------------
         public void PrintTermekData(string conn_info_a)
         {

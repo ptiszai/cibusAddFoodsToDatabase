@@ -18,7 +18,7 @@ namespace cibusAddFoodsToDatabase
 {
     public partial class gyartoForm : Form
     {
-        private cMainForm parent = null;
+        private cMainForm parent;
         public gyartoForm(cMainForm parent_a)
         {
             this.parent = parent_a;
