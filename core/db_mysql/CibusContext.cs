@@ -1,6 +1,7 @@
 ﻿using cibusAddFoodsToDatabase.core.db_mysql.models;
 using EntityFramework.Exceptions.MySQL;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.VisualBasic.Logging;
 using System.Reflection.Metadata;
 namespace cibusAddFoodsToDatabase.core.db_mysql;
 
@@ -24,7 +25,7 @@ public class CibusContext : DbContext
     public DbSet<cForgalmazo> cforgalmazo { get; set; }
     public DbSet<cKategoria> ckategoria { get; set; } 
     public DbSet<cTermek> ctermek { get; set; }
-    public DbSet<cOsszetevokLista> cosszetevokLista { get; set; }
+    public DbSet<cOsszetevok> cosszetevok { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -99,14 +100,14 @@ public class CibusContext : DbContext
 
   modelBuilder.Entity<cTermek>(entity =>
   {
-      entity.HasKey(t => t.Idtermek);
+      entity.HasKey(t => t.Id);
       entity.Property(t => t.Neve).IsRequired();
       entity.Property(t => t.NeveShort);
       entity.Property(t => t.Image);
-      entity.Property(t => t.JogszabalyiNeve);                        
+      entity.Property(t => t.JogszabalyiNev);                        
           
-      entity.Property(t => t.cosszetevoklistaid);                                                  
-      entity.HasOne(t => t.cosszetevokLista).WithMany(o => o.cTermek);
+     // entity.Property(t => t.cosszetevoklistaid);                                                  
+     // entity.HasOne(t => t.cosszetevokLista).WithMany(o => o.cTermek);
 
       entity.Property(t => t.cusers_uid);
       entity.HasOne(t => t.cuser).WithMany(u => u.cTermek);
@@ -123,6 +124,7 @@ public class CibusContext : DbContext
       entity.Property(t => t.ckategoriaid);
       entity.HasOne(t => t.ckategoria).WithMany(k => k.cTermek);
 
+      entity.HasOne(t => t.cosszetevok).WithOne(o => o.cTermek).HasForeignKey<cOsszetevok>(o => o.ctermekid).IsRequired();
 
       //entity.HasOne(t => t.cosszetevokLista).WithOne().HasForeignKey<cOsszetevokLista>(o => o.Idtermek).IsRequired(); ;
   });
@@ -131,13 +133,27 @@ public class CibusContext : DbContext
     .WithOne(e => e.Header)
     .HasForeignKey<BlogHeader>(e => e.BlogId)
     .IsRequired();*/
-     modelBuilder.Entity<cOsszetevokLista>(entity =>
+     modelBuilder.Entity<cOsszetevok>(entity =>
     {
         entity.HasKey(o => o.Id);
         entity.Property(o => o.Nev).IsRequired();
-        entity.Property(o => o.Mennyiseg_egyseg).IsRequired();
         entity.Property(o => o.Osszetevokbazis).IsRequired();
-       
+        entity.Property(o => o.Mennyiseg_egyseg1);
+        entity.Property(o => o.Mennyiseg_egyseg2);
+        entity.Property(o => o.Mennyiseg_egyseg3);
+        entity.Property(o => o.Mennyiseg_egyseg4);
+        entity.Property(o => o.Mennyiseg_egyseg5);
+        entity.Property(o => o.Mennyiseg_egyseg6);
+        entity.Property(o => o.Mennyiseg_egyseg7);
+        entity.Property(o => o.Mennyiseg_egyseg8);
+        entity.Property(o => o.Mennyiseg_egyseg9);
+        entity.Property(o => o.Mennyiseg_egyseg10);
+        entity.Property(o => o.Mennyiseg_egyseg11);
+        entity.Property(o => o.Mennyiseg_egyseg12);
+
+        // One-to-one relationships
+        // https://learn.microsoft.com/en-us/ef/core/modeling/relationships/one-to-one 
+        entity.HasOne(o => o.cTermek).WithOne(c => c.cosszetevok).HasForeignKey<cOsszetevok>(o => o.ctermekid).IsRequired();
     });
 }
 }

@@ -110,13 +110,13 @@ namespace cibusAddFoodsToDatabase
                 string _egysegNev = egysegNevcbb.Text;
                 string _jelolesNev = jelolesNevcbb.Text;
                 byte[] _image = new byte[1];
-                string? _osszetevokListaNev = "semmi";
+                string? _osszetevokNev = "semmi";
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
                     var _ctermek = context!.ctermek.FirstOrDefault(x => x.Neve == _nev);
                     if (_ctermek != null)
                     {
-                        _osszetevokListaNev = _ctermek.Neve;
+                        _osszetevokNev = _ctermek.Neve;
                     }
                 }
                // cTermek _termek = new cTermek();
@@ -185,16 +185,16 @@ namespace cibusAddFoodsToDatabase
                         }
                     }
 
-                    cOsszetevokLista? _osszetevokLista;
-                    _osszetevokLista = new cOsszetevokLista();
-                    cOsszetevokListaServices _osszetevokListaServices = new cOsszetevokListaServices();
+                    cOsszetevok? _osszetevok;
+                    _osszetevok = new cOsszetevok();
+                    cOsszetevokServices _osszetevokServices = new cOsszetevokServices();
                     if (!string.IsNullOrWhiteSpace(_egysegNev))
-                    { // OsszetevokLista                          
-                        _osszetevokLista = _osszetevokListaServices.GetOsszetevokListaSingle(_osszetevokListaNev);
-                        if (_osszetevokLista == null)
+                    { // Osszetevok                          
+                        _osszetevok = _osszetevokServices.GetOsszetevokSingle(_osszetevokNev);
+                        if (_osszetevok == null)
                         {
-                            _osszetevokLista = _osszetevokListaServices.GetOsszetevokListaSingle("nincs");
-                            if (_osszetevokLista == null)
+                            _osszetevok = _osszetevokServices.GetOsszetevokSingle("nincs");
+                            if (_osszetevok == null)
                             {
                                 throw new Exception();
                             }
@@ -207,7 +207,7 @@ namespace cibusAddFoodsToDatabase
                         {
                             Neve = _nev,
                             NeveShort = _shortName,
-                            JogszabalyiNeve = _jogszabalyiNev,
+                            JogszabalyiNev = _jogszabalyiNev,
                           //  Image = _image,                           
                            // cuser = context.cusers.FirstOrDefault(x => x.uid == 4),                           
                             //cgyarto = _gyarto,
@@ -215,7 +215,7 @@ namespace cibusAddFoodsToDatabase
                             cforgalmazoid = _forgalmazo.id,
                             ckategoriaid = _kategoria.id,
                             cegysegekid = _egyseg.id,
-                            cosszetevoklistaid = _osszetevokLista.Id,                           
+                            //cosszetevokid = _osszetevokLista.Id,                           
                             cusers_uid = 4,
                         };                        
                         context.ctermek.Add(_termek);

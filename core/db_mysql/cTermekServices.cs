@@ -57,7 +57,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                                         .Include(t => t.cforgalmazo)
                                         .Include(t => t.ckategoria)
                                         .Include(t => t.cegysegek)
-                                        .Include(t => t.cosszetevokLista)
+                                        .Include(t => t.cosszetevok)
                                         .AsNoTracking()
                                         .ToList();                    
                     return termekList;
@@ -85,7 +85,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                                         .Include(t => t.cforgalmazo)
                                         .Include(t => t.ckategoria)
                                         .Include(t => t.cegysegek)
-                                        .Include(t => t.cosszetevokLista)
+                                        .Include(t => t.cosszetevok)
                                         .AsNoTracking()
                                         .ToList();
                     
@@ -113,7 +113,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                                       .Include(t => t.cgyarto)
                                       .Include(t => t.cforgalmazo)
                                       .Include(t => t.cegysegek)
-                                      .Include(t => t.cosszetevokLista)
+                                      .Include(t => t.cosszetevok)
                                       .AsNoTracking()                    
                                       .ToList();
 
@@ -146,7 +146,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                                     .Include(t => t.cforgalmazo)
                                     .Include(t => t.ckategoria)
                                     .Include(t => t.cegysegek)
-                                    .Include(t => t.cosszetevokLista)
+                                    .Include(t => t.cosszetevok)
                                     .AsNoTracking()
                                     .ToList();
                     return termek;
@@ -323,7 +323,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                     var data = new StringBuilder();
                     data.AppendLine($"neve: {termek.Neve}");
                     data.AppendLine($"termek.neveShort: {termek.NeveShort}");
-                    data.AppendLine($"termek.JogszabalyNeve: {termek.JogszabalyiNeve}");
+                    data.AppendLine($"termek.JogszabalyNeve: {termek.JogszabalyiNev}");
                   //  data.AppendLine($"cegyseg.neve {termek.cgyarto!.nev}");
                     data.AppendLine($"cusers.uname {termek.cuser!.uname}");                    
                   //  data.AppendLine($"ckategoria.neve {termek.ckategoria!.neve}");
