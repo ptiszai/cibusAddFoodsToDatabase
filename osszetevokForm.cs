@@ -1,4 +1,7 @@
-﻿using System;
+﻿using cibusAddFoodsToDatabase.core.db_mysql;
+using cibusAddFoodsToDatabase.core;
+using cibusAddFoodsToDatabase.core.db_mysql.models;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -13,13 +16,134 @@ namespace cibusAddFoodsToDatabase
     public partial class osszetevokForm : Form
     {
         private cMainForm parent;
-        private string termekNev;
-        public osszetevokForm(cMainForm parent_a, string termekNev_a)
+        //private string termekNev;
+        cTermek ctermek;
+        public osszetevokForm(cMainForm parent_a, ref cTermek ctermek_a)
         {
             this.parent = parent_a;
-            termekNev = termekNev_a;
+            ctermek = ctermek_a;
+            //termekNev = termekNev_a;
             InitializeComponent();
             CenterToScreen();
+        }
+
+        private void exitbtn_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
+
+        private void osszetevokForm_Load(object sender, EventArgs e)
+        {
+            if (!ctermek.Neve!.Equals(ctermek.cosszetevok!.Nev))
+            {
+                MessageBox.Show($"termek neve {ctermek.Neve!} !=,Összetevő nevével: {ctermek.cosszetevok!.Nev}.", "Cella HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                return;
+            }
+            osszetevoNevtextBx.Text = ctermek.Neve;
+            if (ctermek.cosszetevok!.Nev!.Contains("nincs"))
+            {
+                savebtn.Enabled = true;
+                modificationbtn.Enabled = false;
+                DialogResult _result = MessageBox.Show($"A {osszetevoNevtextBx.Text} termék új összetevőjét létrehozod, és az adatbázisba mented?", "Mentés?", MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                if (_result == DialogResult.Yes)
+                {
+                }
+                else
+                {
+                    Close();
+                }
+            }
+            else
+            {
+                DialogResult _result = MessageBox.Show($"A {osszetevoNevtextBx.Text} termék összetevőjét módosítod, és frissíted az adatbázisba?", "Frissítés?", MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                if (_result == DialogResult.Yes)
+                {
+                    if (ctermek.cosszetevok != null)
+                    {
+                        osszetevoTapertektextBx.Text = ctermek.cosszetevok.Osszetevokbazis;
+                        osszetevoEnergiatextBx.Text = ctermek.cosszetevok.Energia_egyseg;
+                        osszetevokMennyiEgyseg1textBx.Text = ctermek.cosszetevok.Mennyiseg_egyseg1;
+                        osszetevokMennyiEgyseg2textBx.Text = ctermek.cosszetevok.Mennyiseg_egyseg2;
+                        osszetevokMennyiEgyseg3textBx.Text = ctermek.cosszetevok.Mennyiseg_egyseg3;
+                        osszetevokMennyiEgyseg4textBx.Text = ctermek.cosszetevok.Mennyiseg_egyseg4;
+                        osszetevokMennyiEgyseg5textBx.Text = ctermek.cosszetevok.Mennyiseg_egyseg5;
+                        osszetevokMennyiEgyseg6textBx.Text = ctermek.cosszetevok.Mennyiseg_egyseg6;
+                        osszetevokMennyiEgyseg7textBx.Text = ctermek.cosszetevok.Mennyiseg_egyseg7;
+                        osszetevokMennyiEgyseg8textBx.Text = ctermek.cosszetevok.Mennyiseg_egyseg8;
+                        osszetevokMennyiEgyseg9textBx.Text = ctermek.cosszetevok.Mennyiseg_egyseg9;
+                        osszetevokMennyiEgyseg10textBx.Text = ctermek.cosszetevok.Mennyiseg_egyseg10;
+                        osszetevokMennyiEgyseg11textBx.Text = ctermek.cosszetevok.Mennyiseg_egyseg11;
+                        osszetevokMennyiEgyseg12textBx.Text = ctermek.cosszetevok.Mennyiseg_egyseg12;
+                    }
+                }
+                else
+                {
+                    Close();
+                }
+                savebtn.Enabled = false;
+                modificationbtn.Enabled = true;
+            }
+
+        }
+        private void textBx_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (e.KeyChar == '\r')
+            {
+                if (this.ActiveControl != null)
+                {
+                    this.SelectNextControl(this.ActiveControl, true, true, true, true);
+                }
+                e.Handled = true;
+            }
+        }
+
+        private void modificationbtn_Click(object sender, EventArgs e)
+        {
+            DialogResult _result = MessageBox.Show("Akarod módosítani az összetevőket az adatbázisba?", "Módosítás?", MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+            if (_result == DialogResult.No)
+            {
+                return;
+            }
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    var _osszetevok = context.cosszetevok.FirstOrDefault(item => item.Id == ctermek.cosszetevok.Id);
+                    // Validate entity is not null
+                    if (_osszetevok != null)
+                    {
+                        _osszetevok.Nev = osszetevoNevtextBx.Text;
+                        _osszetevok.Osszetevokbazis = osszetevoTapertektextBx.Text;
+                        _osszetevok.Energia_egyseg = osszetevoTapertektextBx.Text;
+                        _osszetevok.Mennyiseg_egyseg1 = osszetevokMennyiEgyseg1textBx.Text;
+                        _osszetevok.Mennyiseg_egyseg2 = osszetevokMennyiEgyseg2textBx.Text;
+                        _osszetevok.Mennyiseg_egyseg3 = osszetevokMennyiEgyseg3textBx.Text;
+                        _osszetevok.Mennyiseg_egyseg4 = osszetevokMennyiEgyseg4textBx.Text;
+                        _osszetevok.Mennyiseg_egyseg5 = osszetevokMennyiEgyseg5textBx.Text;
+                        _osszetevok.Mennyiseg_egyseg6 = osszetevokMennyiEgyseg6textBx.Text;
+                        _osszetevok.Mennyiseg_egyseg7 = osszetevokMennyiEgyseg7textBx.Text;
+                        _osszetevok.Mennyiseg_egyseg8 = osszetevokMennyiEgyseg8textBx.Text;
+                        _osszetevok.Mennyiseg_egyseg9 = osszetevokMennyiEgyseg9textBx.Text;
+                        _osszetevok.Mennyiseg_egyseg10 = osszetevokMennyiEgyseg10textBx.Text;
+                        _osszetevok.Mennyiseg_egyseg11 = osszetevokMennyiEgyseg11textBx.Text;
+                        _osszetevok.Mennyiseg_egyseg12 = osszetevokMennyiEgyseg12textBx.Text;
+                        // https://www.learnentityframeworkcore.com/dbcontext/modifying-data                    
+                        // Save changes in database
+                        context.SaveChanges();
+                        parent.LoadTables();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a összetevőket módosítani.");
+                return;
+            }
+        }
+
+        private void savebtn_Click(object sender, EventArgs e)
+        {
+            //
         }
     }
 }

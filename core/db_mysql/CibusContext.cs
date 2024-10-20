@@ -138,6 +138,7 @@ public class CibusContext : DbContext
         entity.HasKey(o => o.Id);
         entity.Property(o => o.Nev).IsRequired();
         entity.Property(o => o.Osszetevokbazis).IsRequired();
+        entity.Property(o => o.Energia_egyseg);
         entity.Property(o => o.Mennyiseg_egyseg1);
         entity.Property(o => o.Mennyiseg_egyseg2);
         entity.Property(o => o.Mennyiseg_egyseg3);

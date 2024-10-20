@@ -1,7 +1,6 @@
 ﻿using cibusAddFoodsToDatabase.core;
 using cibusAddFoodsToDatabase.core.db_mysql;
 using cibusAddFoodsToDatabase.core.db_mysql.models;
-//using Microsoft.EntityFrameworkCore;
 using EFCore.BulkExtensions;
 using System;
 using System.Collections.Generic;

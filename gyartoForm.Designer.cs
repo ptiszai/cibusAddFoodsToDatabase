@@ -79,6 +79,7 @@
             // 
             // gyartoFelirtextBx
             // 
+            gyartoFelirtextBx.BorderStyle = BorderStyle.FixedSingle;
             gyartoFelirtextBx.Location = new Point(185, 233);
             gyartoFelirtextBx.Name = "gyartoFelirtextBx";
             gyartoFelirtextBx.Size = new Size(380, 27);
@@ -86,6 +87,7 @@
             // 
             // gyartoEngedelyszamtextBx
             // 
+            gyartoEngedelyszamtextBx.BorderStyle = BorderStyle.FixedSingle;
             gyartoEngedelyszamtextBx.Location = new Point(185, 197);
             gyartoEngedelyszamtextBx.Name = "gyartoEngedelyszamtextBx";
             gyartoEngedelyszamtextBx.Size = new Size(380, 27);
@@ -93,6 +95,7 @@
             // 
             // gyartoAdoszamtextBx
             // 
+            gyartoAdoszamtextBx.BorderStyle = BorderStyle.FixedSingle;
             gyartoAdoszamtextBx.Location = new Point(185, 164);
             gyartoAdoszamtextBx.Name = "gyartoAdoszamtextBx";
             gyartoAdoszamtextBx.Size = new Size(380, 27);
@@ -172,6 +175,7 @@
             // 
             // gyartoURLtextBx
             // 
+            gyartoURLtextBx.BorderStyle = BorderStyle.FixedSingle;
             gyartoURLtextBx.Location = new Point(185, 131);
             gyartoURLtextBx.Name = "gyartoURLtextBx";
             gyartoURLtextBx.Size = new Size(380, 27);
@@ -190,6 +194,7 @@
             // 
             // gyartoCimtextBx
             // 
+            gyartoCimtextBx.BorderStyle = BorderStyle.FixedSingle;
             gyartoCimtextBx.Location = new Point(185, 98);
             gyartoCimtextBx.Name = "gyartoCimtextBx";
             gyartoCimtextBx.Size = new Size(380, 27);
@@ -209,6 +214,7 @@
             // gyartoNevtextBx
             // 
             gyartoNevtextBx.BackColor = Color.MistyRose;
+            gyartoNevtextBx.BorderStyle = BorderStyle.FixedSingle;
             gyartoNevtextBx.Location = new Point(185, 65);
             gyartoNevtextBx.Name = "gyartoNevtextBx";
             gyartoNevtextBx.Size = new Size(380, 27);

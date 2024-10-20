@@ -78,7 +78,7 @@ namespace cibusAddFoodsToDatabase
 
         private void savebtn_Click(object sender, EventArgs e)
         {
-            DialogResult _result = MessageBox.Show("Akarod az új fotgalmazót az adatbázsba menteni?", "Mentés?", MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+            DialogResult _result = MessageBox.Show("Akarod az új forgalmazót az adatbázisba menteni?", "Mentés?", MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
             if (_result == DialogResult.Yes)
             {
 

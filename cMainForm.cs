@@ -439,12 +439,24 @@ namespace cibusAddFoodsToDatabase
             //if (ev.ColumnIndex == 8)
             if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("osszetevokBazis"))
             {
-               var _termkneve = termekList[ev.RowIndex].Neve;
-                osszetevokForm _osszetevokform = new osszetevokForm(this, _termkneve);
+             //  var _termkneve = termekList[ev.RowIndex].Neve;
+               cTermek? _termek = termekList[ev.RowIndex];
+
+                if (_termek != null)
                 {
-                    _osszetevokform.Show();
+                    if (_termek.Neve!.Contains("nincs"))
+                    {
+                        return;
+                    }
+                    osszetevokForm _osszetevokform = new osszetevokForm(this, ref _termek);
+                    {
+                        _osszetevokform.Show();
+                    }
                 }
-                return;
+                else
+                {
+                    MessageBox.Show($"Row mumber: {ev.RowIndex} cella ERROR, termek üres vagy hibás", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                }                          
             }
             return;
         }
@@ -819,6 +831,10 @@ namespace cibusAddFoodsToDatabase
 
         private void termekdataGridView_CellClick(object sender, DataGridViewCellEventArgs e)
         {
+            if ((e.ColumnIndex <= 0) || (e.RowIndex <= 0))
+            {
+                return;
+            }
             // dataGridView1.Rows[e.RowIndex].Cells[e.ColumnIndex].Value;
             if (e.ColumnIndex == 8)
             { // osszetevok.

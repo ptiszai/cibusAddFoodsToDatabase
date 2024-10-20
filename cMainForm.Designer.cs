@@ -88,8 +88,11 @@
             egysegLeiras1 = new DataGridViewTextBoxColumn();
             osszetevokPage = new TabPage();
             osszetevokdataGridView = new DataGridView();
+            toolTip = new ToolTip(components);
+            toplbl = new Label();
             osszetevokNev = new DataGridViewTextBoxColumn();
             bazisMennyiseg = new DataGridViewTextBoxColumn();
+            EnergiaEgyseg1 = new DataGridViewTextBoxColumn();
             MennyisegEgyseg1 = new DataGridViewTextBoxColumn();
             MennyisegEgyseg2 = new DataGridViewTextBoxColumn();
             MennyisegEgyseg3 = new DataGridViewTextBoxColumn();
@@ -102,8 +105,6 @@
             MennyisegEgyseg10 = new DataGridViewTextBoxColumn();
             MennyisegEgyseg11 = new DataGridViewTextBoxColumn();
             MennyisegEgyseg12 = new DataGridViewTextBoxColumn();
-            toolTip = new ToolTip(components);
-            toplbl = new Label();
             ((System.ComponentModel.ISupportInitialize)termekdataGridView).BeginInit();
             tabControl.SuspendLayout();
             termekekPage.SuspendLayout();
@@ -393,8 +394,10 @@
             // gyartodataGridView
             // 
             gyartodataGridView.AllowUserToAddRows = false;
+            gyartodataGridView.AllowUserToResizeColumns = false;
+            gyartodataGridView.AllowUserToResizeRows = false;
             gyartodataGridView.BorderStyle = BorderStyle.Fixed3D;
-            gyartodataGridView.ColumnHeadersHeight = 25;
+            gyartodataGridView.ColumnHeadersHeight = 40;
             gyartodataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             gyartodataGridView.Columns.AddRange(new DataGridViewColumn[] { gyartoNev1, gyartoCim1, gyartoUrl1, gyartoAdoszam1, gyartoEngedelyszam1, gyartoFelir1 });
             dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
@@ -510,7 +513,7 @@
             forgalmazodataGridView.AllowUserToAddRows = false;
             forgalmazodataGridView.AllowUserToResizeRows = false;
             forgalmazodataGridView.BorderStyle = BorderStyle.Fixed3D;
-            forgalmazodataGridView.ColumnHeadersHeight = 25;
+            forgalmazodataGridView.ColumnHeadersHeight = 40;
             forgalmazodataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             forgalmazodataGridView.Columns.AddRange(new DataGridViewColumn[] { forgalmazoNev1, forgalmazoCim1, forgalmazoUrl1, forgalmazoAdoszam1 });
             dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleLeft;
@@ -581,7 +584,7 @@
             kategoriadataGridView.AllowUserToDeleteRows = false;
             kategoriadataGridView.AllowUserToResizeColumns = false;
             kategoriadataGridView.AllowUserToResizeRows = false;
-            kategoriadataGridView.ColumnHeadersHeight = 25;
+            kategoriadataGridView.ColumnHeadersHeight = 40;
             kategoriadataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             kategoriadataGridView.Columns.AddRange(new DataGridViewColumn[] { kategoriaNev1 });
             kategoriadataGridView.Dock = DockStyle.Fill;
@@ -622,7 +625,7 @@
             egysegdataGridView.AllowUserToDeleteRows = false;
             egysegdataGridView.AllowUserToResizeColumns = false;
             egysegdataGridView.AllowUserToResizeRows = false;
-            egysegdataGridView.ColumnHeadersHeight = 25;
+            egysegdataGridView.ColumnHeadersHeight = 40;
             egysegdataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             egysegdataGridView.Columns.AddRange(new DataGridViewColumn[] { egysegNev1, egysegLeiras1 });
             egysegdataGridView.Dock = DockStyle.Fill;
@@ -670,8 +673,9 @@
             osszetevokdataGridView.AllowUserToDeleteRows = false;
             dataGridViewCellStyle10.WrapMode = DataGridViewTriState.True;
             osszetevokdataGridView.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle10;
-            osszetevokdataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            osszetevokdataGridView.Columns.AddRange(new DataGridViewColumn[] { osszetevokNev, bazisMennyiseg, MennyisegEgyseg1, MennyisegEgyseg2, MennyisegEgyseg3, MennyisegEgyseg4, MennyisegEgyseg5, MennyisegEgyseg6, MennyisegEgyseg7, MennyisegEgyseg8, MennyisegEgyseg9, MennyisegEgyseg10, MennyisegEgyseg11, MennyisegEgyseg12 });
+            osszetevokdataGridView.ColumnHeadersHeight = 40;
+            osszetevokdataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            osszetevokdataGridView.Columns.AddRange(new DataGridViewColumn[] { osszetevokNev, bazisMennyiseg, EnergiaEgyseg1, MennyisegEgyseg1, MennyisegEgyseg2, MennyisegEgyseg3, MennyisegEgyseg4, MennyisegEgyseg5, MennyisegEgyseg6, MennyisegEgyseg7, MennyisegEgyseg8, MennyisegEgyseg9, MennyisegEgyseg10, MennyisegEgyseg11, MennyisegEgyseg12 });
             osszetevokdataGridView.Location = new Point(0, 0);
             osszetevokdataGridView.Name = "osszetevokdataGridView";
             osszetevokdataGridView.ReadOnly = true;
@@ -679,6 +683,18 @@
             osszetevokdataGridView.Size = new Size(1297, 650);
             osszetevokdataGridView.TabIndex = 0;
             osszetevokdataGridView.CellFormatting += osszetevokdataGridView_CellFormatting;
+            // 
+            // toplbl
+            // 
+            toplbl.AutoSize = true;
+            toplbl.FlatStyle = FlatStyle.Flat;
+            toplbl.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            toplbl.Location = new Point(490, 10);
+            toplbl.Name = "toplbl";
+            toplbl.Size = new Size(56, 21);
+            toplbl.TabIndex = 2;
+            toplbl.Text = "toplbl";
+            toplbl.TextAlign = ContentAlignment.TopCenter;
             // 
             // osszetevokNev
             // 
@@ -693,6 +709,12 @@
             bazisMennyiseg.Name = "bazisMennyiseg";
             bazisMennyiseg.ReadOnly = true;
             bazisMennyiseg.Width = 70;
+            // 
+            // EnergiaEgyseg1
+            // 
+            EnergiaEgyseg1.HeaderText = "Energia";
+            EnergiaEgyseg1.Name = "EnergiaEgyseg1";
+            EnergiaEgyseg1.ReadOnly = true;
             // 
             // MennyisegEgyseg1
             // 
@@ -765,18 +787,6 @@
             MennyisegEgyseg12.HeaderText = "Mennyiség, egység 12.";
             MennyisegEgyseg12.Name = "MennyisegEgyseg12";
             MennyisegEgyseg12.ReadOnly = true;
-            // 
-            // toplbl
-            // 
-            toplbl.AutoSize = true;
-            toplbl.FlatStyle = FlatStyle.Flat;
-            toplbl.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            toplbl.Location = new Point(490, 10);
-            toplbl.Name = "toplbl";
-            toplbl.Size = new Size(56, 21);
-            toplbl.TabIndex = 2;
-            toplbl.Text = "toplbl";
-            toplbl.TextAlign = ContentAlignment.TopCenter;
             // 
             // cMainForm
             // 
@@ -868,6 +878,7 @@
         private DataGridViewTextBoxColumn id;
         private DataGridViewTextBoxColumn osszetevokNev;
         private DataGridViewTextBoxColumn bazisMennyiseg;
+        private DataGridViewTextBoxColumn EnergiaEgyseg1;
         private DataGridViewTextBoxColumn MennyisegEgyseg1;
         private DataGridViewTextBoxColumn MennyisegEgyseg2;
         private DataGridViewTextBoxColumn MennyisegEgyseg3;
