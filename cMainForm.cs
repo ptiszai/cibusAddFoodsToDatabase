@@ -1,7 +1,8 @@
 using cibusAddFoodsToDatabase.core;
 using cibusAddFoodsToDatabase.core.db_mysql;
 using cibusAddFoodsToDatabase.core.db_mysql.models;
-using SQLitePCL;
+
+//using SQLitePCL;
 using System.Data;
 using System.Windows.Forms;
 using System.Xml.Linq;
@@ -10,7 +11,7 @@ namespace cibusAddFoodsToDatabase
 {
     public partial class cMainForm : Form
     {
-        private string version = "1.0.18";
+        private string version = "1.0.20";
         private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
@@ -38,6 +39,7 @@ namespace cibusAddFoodsToDatabase
         {
             InitializeComponent();
             CenterToScreen();
+            
             toplbl.Text = "Cibus adatbázis feltöltõ program. Version: " + version;
             FormBorderStyle = FormBorderStyle.None;
             toolTip.SetToolTip(termekaddBtn, "Új termék hozzáadás");
@@ -48,6 +50,32 @@ namespace cibusAddFoodsToDatabase
             toolTip.SetToolTip(gyartominuszBtn, "Gyártó törlés");
         }
 
+        private void cMainForm_Load(object sender, EventArgs e)
+        {
+            //1.But you can do this in DataGridView, if your object doesn't have a list type property.
+            //2.DataGridView doesn't support databinding to child properties. For more info, check this post
+            //I like the solution that uses the CellFormatting event.
+            this.Visible = false;
+            this.Enabled = false;
+
+            WaitStartForm _waitingStartForm = new WaitStartForm();
+            {
+                if (_waitingStartForm.ShowDialog() == DialogResult.No)
+                {
+                    Application.ExitThread();
+                    return;
+                }
+            }
+            this.Visible = true;
+            this.Enabled = true;
+
+            if (!LoadTables())
+            {
+                return;
+            }
+        }
+        //------------------------------------------------
+        
         public bool LoadTables()
         {
             try
@@ -119,10 +147,11 @@ namespace cibusAddFoodsToDatabase
                            $"cibusAddFoodsToDatabase Application.\n" +
                            $"Copyright@Tiszaii\n" +
                            $"Tiszai István programozó mérnök.\n" +
-                           $"Hiba esetén ide kell írni: tiszaii@hotmail.com\n" +
+                           $"Hiba esetén ide kell írni, ha tud, képet is küldjön: tiszaii@hotmail.com\n" +
                            $"https://ptiszai.com/ \n" +
-                           $"Version: {version}\n" +
-                           $"2024.10.17\n";
+                           $"Program version: {version}\n" +
+                           $"2024.10.21\n" +
+                           $"MySQL version: {cOptions.MySQLVersion}\n";
             DialogResult _result = MessageBox.Show(_text, "Kik vagyunk?", MessageBoxButtons.OKCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
             if (_result == DialogResult.Yes)
             {
@@ -130,17 +159,7 @@ namespace cibusAddFoodsToDatabase
             }
         }
 
-        private void cMainForm_Load(object sender, EventArgs e)
-        {
-            //1.But you can do this in DataGridView, if your object doesn't have a list type property.
-            //2.DataGridView doesn't support databinding to child properties. For more info, check this post
-            //I like the solution that uses the CellFormatting event.
 
-            if (!LoadTables())
-            {
-                return;
-            }
-        }
 
         private void termekdataGridView_CellFormatting(object sender, DataGridViewCellFormattingEventArgs ev)
         {
@@ -174,8 +193,13 @@ namespace cibusAddFoodsToDatabase
                 else
                 if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("image"))
                 {
-                    DebugText = "image";
-                    ev.Value = (termekList[ev.RowIndex].Image != null) ? "van klikk" : "nincs";
+                    DebugText = "image";                    
+                    if (termekList[ev.RowIndex].Neve.Equals("nincs"))
+                    {
+                        ev.Value = "nincs";
+                        return;
+                    }
+                    ev.Value = (termekList[ev.RowIndex].Image != null) ? "van" : "üres";
                 }
                 else
                 if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("forgalmazoNev"))
@@ -210,6 +234,11 @@ namespace cibusAddFoodsToDatabase
                     DebugText = "osszetevokBazis";
                     //cOsszetevokLista _oszetevonev = (cOsszetevokLista)jelolesNev.Items[ev.RowIndex];
                     //ev.Value = "klikk";
+                    if (termekList[ev.RowIndex].cosszetevok == null)
+                    {
+                        ev.Value = "üres";
+                        return;
+                    }
                     var _value = termekList[ev.RowIndex].cosszetevok!.Osszetevokbazis;
                     if (_value != null)
                     {
@@ -436,10 +465,12 @@ namespace cibusAddFoodsToDatabase
 
         private void termekdataGridView_CellDoubleClick(object sender, DataGridViewCellEventArgs ev)
         {
-            //if (ev.ColumnIndex == 8)
-            if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("osszetevokBazis"))
+            if ((ev.ColumnIndex <= 0) || (ev.RowIndex <= 0))
             {
-             //  var _termkneve = termekList[ev.RowIndex].Neve;
+                return;
+            }
+            if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("osszetevokBazis"))
+            {             
                cTermek? _termek = termekList[ev.RowIndex];
 
                 if (_termek != null)
@@ -458,7 +489,27 @@ namespace cibusAddFoodsToDatabase
                     MessageBox.Show($"Row mumber: {ev.RowIndex} cella ERROR, termek üres vagy hibás", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                 }                          
             }
-            return;
+            else
+            if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("image"))
+            {
+                cTermek? _termek = termekList[ev.RowIndex];
+                if (_termek != null)
+                {
+                    if (_termek.Neve!.Contains("nincs"))
+                    {
+                        return;
+                    }
+                    imageForm _imageform = new imageForm(this, ref _termek);
+                    {
+                        _imageform.Show();
+                    }
+                }
+                else
+                {
+                    MessageBox.Show($"Row mumber: {ev.RowIndex} cella ERROR, termek üres vagy hibás", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                }
+            }    
+                
         }
 
         private void termekdataGridView_CellContentDoubleClick(object sender, DataGridViewCellEventArgs e)
@@ -835,7 +886,12 @@ namespace cibusAddFoodsToDatabase
             {
                 return;
             }
-            // dataGridView1.Rows[e.RowIndex].Cells[e.ColumnIndex].Value;
+            if (e.ColumnIndex == 4)
+            { // image/kép
+                string _termekNev = (string)termekdataGridView.Rows[e.RowIndex].Cells[0].Value;
+                return;
+            }
+            else
             if (e.ColumnIndex == 8)
             { // osszetevok.
                 string _termekNev = (string)termekdataGridView.Rows[e.RowIndex].Cells[0].Value;

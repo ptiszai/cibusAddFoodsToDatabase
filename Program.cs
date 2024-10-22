@@ -27,22 +27,54 @@ namespace cibusAddFoodsToDatabase
         [STAThread]
         static void Main()
         {
-            cCreateLogFiles.Init(cOptions.Base_dir + "cibus.log", 1);
-            cOptions.Init();           
+            if (!Directory.Exists(cOptions.Base_dir))
+            {
+                string _message = $"Not founded the {cOptions.Base_dir} directory!" + Environment.NewLine + "Exit the program!";
+                MessageBox.Show(_message, "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                cCreateLogFiles.ErrorLog(_message);
+                Application.Exit();
+                return;
+            }
+            Console.WriteLine($"Options.Base_dir : {cOptions.Base_dir}");
 
-            string? conn_info = cOptions.MySQLConnectionString;
+            cCreateLogFiles.Init(cOptions.Base_dir + "cibus.log", 1);
+           
+
+            if (!File.Exists(cOptions.Base_dir + @"cibusAddFoodsToDatabase.ini"))
+            {
+                string _message = "Not founded the  'cibusAddFoodsToDatabase.ini' file!" + Environment.NewLine + "Exit the program!";
+                MessageBox.Show(_message, "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                cCreateLogFiles.ErrorLog(_message);
+                Application.Exit();
+                return;
+            }
+            cGetSetDataFromIni _ini = new cGetSetDataFromIni();
+            {
+                if (!_ini.LoadFormIni())
+                {
+                    string _message = "Bad is the 'cibusAddFoodsToDatabase.ini' file!" + Environment.NewLine + "Exit the program!";
+                    MessageBox.Show(_message, "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    cCreateLogFiles.ErrorLog(_message);
+                    Application.Exit();
+                    return;
+                }
+            }
+            cOptions.Init();
+            
+            //MessageBox.Show("Please wait...", "Loading", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            /*string? conn_info = cOptions.MySQLConnectionString;
             if (!checkDB_Conn(conn_info!))
             {
                 MessageBox.Show("HIBA1:Nem fut a MySQL adatbázis!");
                 return;
-            }
+            }*/
             //string conn_info = $"server={cOptions.MySQLIPAddress};port=3306;database=cibushungaricus_db2;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
             //string? conn_info = cOptions.MySQLConnectionString;
-            using (var context = new CibusContext(conn_info!))
+            /*using (var context = new CibusContext(conn_info!))
             {
                 // Creates the database if not exists
                 context.Database.EnsureCreated();
-            }
+            }*/
             bool result;
             //------------------------
             // cuser table
@@ -133,65 +165,12 @@ namespace cibusAddFoodsToDatabase
             // see https://aka.ms/applicationconfiguration.
             CultureInfo ci = new CultureInfo("hu-HU", true);
             ci.NumberFormat.NumberDecimalSeparator = ".";
-            Thread.CurrentThread.CurrentCulture = ci;
-            //cOptions.Init();
-           // cCreateLogFiles.Init(cOptions.Base_dir + "cibus.log", 1);
-            if (!File.Exists(cOptions.Base_dir + @"cibus.ini"))
-            {
-                string _message = "Not founded the  'cibus.ini' file!" + Environment.NewLine + "Exit the program!";
-                MessageBox.Show(_message, "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                cCreateLogFiles.ErrorLog(_message);
-                Application.Exit();
-                return;
-            }
-            cGetSetDataFromIni _ini = new cGetSetDataFromIni();
-            {
-                if (!_ini.LoadFormIni())
-                {
-                    string _message = "Bad is the 'cibus.ini' file!" + Environment.NewLine + "Exit the program!";
-                    MessageBox.Show(_message, "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    cCreateLogFiles.ErrorLog(_message);
-                    Application.Exit();
-                    return;
-                }
-            }
-            if (!Directory.Exists(cOptions.Base_dir))
-            {
-                string _message = $"Not founded the {cOptions.Base_dir} directory!" + Environment.NewLine + "Exit the program!";
-                MessageBox.Show(_message, "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                cCreateLogFiles.ErrorLog(_message);
-                Application.Exit();
-                return;
-            }
-            Console.WriteLine($"Options.Base_dir : {cOptions.Base_dir}");
-            /*if (!checkDB_Conn())
-            {
-                MessageBox.Show("HIBA1:Nem fut a MySQL adatbázis!");
-                return;
-            }*/
-
+            Thread.CurrentThread.CurrentCulture = ci; 
             ApplicationConfiguration.Initialize();
             Application.Run(new cMainForm());
+          
         }
 
-     /*   static private void PrintTESTEgysegData(string conn_info_a)
-        {
-            // Gets and prints all books in database
-            using (var context = new CibusContext(conn_info_a!))
-            {
-                var egysegek = context.cegysegek
-                  .Include(e => e.cuser);
-           
-                foreach (var egyseg in egysegek)
-                {
-                    var data = new StringBuilder();
-                    data.AppendLine($"egyseg.neve: {egyseg.Neve}");
-                    data.AppendLine($"egyseg.leiras: {egyseg.Leiras}");                    
-                    data.AppendLine($"cusers:uname {egyseg.cuser!.uname}");
-                    Console.WriteLine(data.ToString());
-                }            
-            }
-        }*/
         //------------------------------------------------
         public static bool checkDB_Conn(string conn_info_a)
         {
@@ -247,7 +226,6 @@ namespace cibusAddFoodsToDatabase
                 }
             }
             return isConn;
-        }
-       
+        }        
     }
 }

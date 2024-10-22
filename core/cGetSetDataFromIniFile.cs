@@ -12,7 +12,7 @@ namespace cibusAddFoodsToDatabase.core
     public class cGetSetDataFromIni : IDisposable
     {
         #region private variables         
-        private string ini_file = cOptions.Base_dir + "cibus.ini";      
+        private string ini_file = cOptions.Base_dir + "cibusAddFoodsToDatabase.ini";      
         private FileIniDataParser fileparserINI;      
         private IniData dataIni;
         #endregion
@@ -109,10 +109,11 @@ namespace cibusAddFoodsToDatabase.core
                 else
                 {
                     cOptions.CulturinfoIndex = 0;
-                }
-                _value1 = dataIni["General"]["log_info_tofile"];
-                cOptions.Log_info_tofile = bool.Parse(_value1);
-
+                }               
+                _value1 = dataIni["General"]["mysql_ip"];
+                cOptions.MySQLIPAddress = _value1;
+                _value1 = dataIni["General"]["mysql_version"];
+                cOptions.MySQLVersion = _value1;
                 Ready = true;
                 return true;
             }

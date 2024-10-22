@@ -6,26 +6,18 @@ namespace cibusAddFoodsToDatabase.core
     static public class cOptions
     {
         #region public properties       
-        public static readonly string Base_dir = @"c:\\Users\\Public\\cibus\\";
-        //public static readonly string Assets_dir = @"c:\\Users\\Public\\socialSwipe2\\Assets\\";    
-        public static bool Log_info_tofile { get; set; }
+        public static readonly string Base_dir = @"c:\\Users\\Public\\cibusAddFoodsToDatabase\\";       
         static public string? MySQLConnectionString { get; set; }
         static public string? MySQLIPAddress { get; set; }
         public static string? CultureInfo { get; set; }
         public static int CulturinfoIndex { get; set; }
-
-        /*   public static int Timer_elapsedTime_ms { get; set; }
-           public static int TimerDecs_max_ini_Count { get; set; }
-           public static int TimerDecs_max_fullDispay_Count { get; set; }
-           public static int TimerDecs_max_selectedGrid { get; set; }       
-           public static int TimerDecs_asking { get; set; }        
-       */
+        static public string? MySQLVersion { get; set; }
 
         static public void Init()
         {
-            Log_info_tofile = false;
+            //Log_info_tofile = false;
             //MySQLIPAddress = "188.157.56.99"; // my PC.
-            MySQLIPAddress = "localhost";
+            //MySQLIPAddress = "localhost";
             //MySQLIPAddress = "80.64.64.30"; // ptiszai
             //MySQLIPAddress = "185.33.55.23"; // cibushungaricus.hu
             // localhost
