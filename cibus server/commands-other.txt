@@ -1,0 +1,87 @@
+SSH elérési adatok
+Main IP Address: 185.33.53.48:22
+Hostname: adatbazis.cibushungaricus.hu
+Root Password: cibus2024XYZ!
+
+- mc: 
+	sudo add-apt-repository universe
+	sudo apt install mc
+- LAMP : https://geekrewind.com/how-to-install-lamp-on-windows-11-with-wsl/
+https://www.digitalocean.com/community/tutorials/how-to-install-lamp-stack-on-ubuntu
+https://ubuntu.com/server/docs/get-started-with-lamp-applications
+
+add user:
+https://ubuntu.com/server/docs/user-management
+sudo adduser cibus
+pwd:Alma2024#alma
+sudo adduser ptiszai
+pwd: vorosko
+To view the current status of a user account:
+sudo chage -l ptiszai
+
+vsftpd:
+https://ubuntu.com/server/docs/set-up-an-ftp-server
+
+MySQL:
+https://ubuntu.com/server/docs/install-and-configure-a-mysql-server
+https://dev.mysql.com/doc/mysql-apt-repo-quick-guide/en/
+tutorial:
+https://dev.mysql.com/doc/refman/8.4/en/tutorial.html
+systemctl start mysqld
+systemctl restart mysql.service
+$> mysql -h localhost -u root -p
+Enter password: Alma2024#alma
+mysql> SELECT VERSION(), CURRENT_DATE;
+8.4.3
+
+
+CREATE DATABASE cibushungaricus_db2;
+mysql> USE cibushungaricus_db2
+Database changed
+mysql -h host -u user -p cibushungaricus_db2
+Enter password: Alma2024#alma
+mysql -u cibushungaricus_dbuser -p
+Enter password: Alma2024#alma
+/etc/mysql/conf.d/mysql.conf, /etc/mysql/conf.d/mysql.conf/mysql.conf 
+mysql_native_password=ON
+bind-address            = 185.33.53.48
+Add user:
+https://www.digitalocean.com/community/tutorials/how-to-create-a-new-user-and-grant-permissions-in-mysql
+https://stackoverflow.com/questions/16287559/mysql-adding-user-for-remote-access
+mysql>CREATE USER 'cibushungaricus_dbuser'@'localhost' IDENTIFIED BY 'Alma2024#alma';
+mysql>CREATE USER 'cibushungaricus_dbuser'@'localhost' IDENTIFIED WITH mysql_native_password BY 'Alma2024#alma';
+mysql>ALTER USER 'cibushungaricus_dbuser'@'localhost' IDENTIFIED WITH 'mysql_native_password' BY 'Alma2024#alma';
+mysql>DROP USER 'cibushungaricus_dbuser'@'localhost';
+mysql>CREATE USER 'cibushungaricus_dbuser'@'%' IDENTIFIED WITH mysql_native_password BY 'Alma2024#alma';
+mysql>GRANT ALL ON *.* TO 'cibushungaricus_dbuser'@'localhost';
+mysql>GRANT ALL ON *.* TO 'cibushungaricus_dbuser'@'%';
+mysql>FLUSH PRIVILEGES;
+mysql>select user from mysql.user;
+mysql>exit
+mysql -u cibushungaricus_dbuse -p // hiba: https://dev.mysql.com/doc/refman/8.4/en/mysql-nutshell.html#mysql-nutshell-additions
+// https://dev.mysql.com/doc/refman/8.4/en/native-pluggable-authentication.html
+Enter password: Alma2024#alma
+mysql>SHOW GRANTS FOR 'cibushungaricus_dbuse'@'%';
+mysql>exit
+
+mysql --default-auth=mysql_native_password -u cibushungaricus_dbuse -p
+Enter password:
+ERROR 1524 (HY000): Plugin 'mysql_native_password' is not loaded
+https://dev.mysql.com/doc/refman/8.4/en/native-pluggable-authentication.html#native-pluggable-authentication-installation
+
+29.7 Performance Schema Status Monitoring
+https://dev.mysql.com/doc/refman/8.4/en/performance-schema-status-monitoring.html
+SHOW STATUS LIKE 'perf%';
+
+5.4 Getting Information About Databases and Tables
+https://dev.mysql.com/doc/refman/8.4/en/getting-information.html
+mysql> SELECT DATABASE();
+mysql> SHOW TABLES;
+mysql> USE cibushungaricus_DB2;
+mysql> DESCRIBE ctermek;
+
+https://dev.mysql.com/doc/refman/8.4/en/creating-database.html
+mysql> SHOW DATABASES;
+
+https://dev.mysql.com/doc/refman/8.4/en/drop-database.html
+mysql> DROP DATABASE cibushungaricus_db2;

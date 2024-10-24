@@ -11,7 +11,7 @@ namespace cibusAddFoodsToDatabase
 {
     public partial class cMainForm : Form
     {
-        private string version = "1.0.20";
+        private string version = "1.0.21";
         private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
@@ -150,8 +150,10 @@ namespace cibusAddFoodsToDatabase
                            $"Hiba esetén ide kell írni, ha tud, képet is küldjön: tiszaii@hotmail.com\n" +
                            $"https://ptiszai.com/ \n" +
                            $"Program version: {version}\n" +
-                           $"2024.10.21\n" +
-                           $"MySQL version: {cOptions.MySQLVersion}\n";
+                           $"2024.10.23\n" +
+                           $"MySQL version: {cOptions.MySQLVersion}\n" +
+                           $"Cibus VPS Linux server IP address: {cOptions.MySQLIPAddress}\n"+
+                           $"Budapest Datacenter.\n";
             DialogResult _result = MessageBox.Show(_text, "Kik vagyunk?", MessageBoxButtons.OKCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
             if (_result == DialogResult.Yes)
             {

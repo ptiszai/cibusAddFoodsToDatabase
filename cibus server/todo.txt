@@ -1,0 +1,82 @@
+VPS server
+Tárgy: FW: VPS created
+
+-----Original Message-----
+From: VPS Control Panel <support@webspacecontrol.com>
+Sent: Friday, October 18, 2024 8:03 AM
+To: alpar.boglarka@cibushungaricus.hu
+Subject: VPS created
+
+Hi,
+
+Your VPS has been created.
+The Login details are as follows :
+Username : alpar.boglarka@cibushungaricus.hu Password : cibus2024XYZ!
+URL : https://panel.webspacecontrol.com:4083
+http://panelwebspacecontrol.com:4082
+
+Your VPS details are :
+Hostname : adatbazis.cibushungaricus.hu
+VPSID : 963
+Username : root
+Root Password : cibus2024XYZ!
+IP(s) : 185.33.53.48
+2a00:c760:82:b007:1e55:0:925e:4d31
+
+
+The VNC details are :
+VNC Details : 185.33.53.242:5962
+VNC Password : xKjmfNUQ
+
+Regards,
+VPS Control Panel
+------------------------
+DotRoll Kft.
+
+Adminisztrációs panel elérhetősége
+URL: https://panel.webspacecontrol.com:4083
+Felhasználói név: alpar.boglarka@cibushungaricus.hu
+Jelszó: cibus2024XYZ!
+
+Szerver adatok
+VPS csomag: KVM 4G
+Hoszt név: 185.33.53.48
+Dedikált IPv4 cím: 185.33.53.48
+Rendszergazdai jelszó: cibus2024XYZ!
+
+Kiosztott IP címek:
+2a00:c760:82:b007:1e55:0:925e:4d31
+
+SSH elérési adatok
+Main IP Address: 185.33.53.48:22
+Hostname: adatbazis.cibushungaricus.hu
+Root Password: cibus2024XYZ!
+
+A szerver már elérhető SSH segítségével.
+
+Abban az esetben ha Ön Windows alapú operációs rendszert használ akkor használhatja a Putty-t ami egy ingyenes SSH klines, ezt az alábbi címről tudja letölteni:
+http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html
+
+PTR rekord beállítása
+Jelentkezzen be a https://admin.dotroll.com/ oldalon, majd kattintson a Szolgáltatások / Szolgáltatásaim menüpontra.
+Kattintson rá a szolgáltatások sorban az Aktív gombra, majd ezt követően az oldal középső részén a VPS kezelése dobozban a Reverse DNS gombra.
+Az előugró ablakban válassza ki a módosítani kívánt IP címet, majd a Domain név mezőben adja meg a kívánt nevet, végül kattintson a Reverse DNS hozzáadása gombra.
+Figyelmeztetés:
+A kezelő felület csak akkor engedi beállítani a kívánt reverse értéket, ha az A (vagy IPv6 cím esetében AAAA) típusú rekorddal a VPS IP címére van irányítva.
+
+Segítség
+Amennyiben szüksége van segítségre akkor kérjük nyisson egy új hibajegyet a következő hivatkozáson https://admin.dotroll.com/
+
+Kérjük, hogy a lehető legtöbb információt adja meg a felmerült probléma gyors megoldásához (bejelentkezéshez létrehozott felhasználó, és az ahhoz tartozó jelszó, érintett domain nevek, a felmerült probléma részletesebb leírása). Ezzel is segítve ügyfélszolgálatunkat a probléma gyors és hatékony megoldásában.
+
+ 
+
+Üdvözlettel / Best Regards,
+
+DotRoll Kft.
+tel: +36-1-432-3232
+fax: +36-1-432-3231
+e-mail: support@dotroll.com
+
+version: Ubuntu Server 24.04
+

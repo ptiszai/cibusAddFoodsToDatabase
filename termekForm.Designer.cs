@@ -91,11 +91,13 @@
             termekgrpBx.Size = new Size(940, 380);
             termekgrpBx.TabIndex = 0;
             termekgrpBx.TabStop = false;
-            termekgrpBx.Text = "Termék hozádása az adatbázishoz";
+            termekgrpBx.Text = "Termék hozzádása az adatbázishoz";
             // 
             // jelolesNevcbb
             // 
+            jelolesNevcbb.DropDownStyle = ComboBoxStyle.DropDownList;
             jelolesNevcbb.Enabled = false;
+            jelolesNevcbb.FlatStyle = FlatStyle.Flat;
             jelolesNevcbb.FormattingEnabled = true;
             jelolesNevcbb.Location = new Point(185, 301);
             jelolesNevcbb.Name = "jelolesNevcbb";
@@ -117,6 +119,8 @@
             // 
             // egysegNevcbb
             // 
+            egysegNevcbb.DropDownStyle = ComboBoxStyle.DropDownList;
+            egysegNevcbb.FlatStyle = FlatStyle.Flat;
             egysegNevcbb.FormattingEnabled = true;
             egysegNevcbb.Location = new Point(185, 264);
             egysegNevcbb.Name = "egysegNevcbb";
@@ -135,6 +139,8 @@
             // 
             // kategoriaNevcbb
             // 
+            kategoriaNevcbb.DropDownStyle = ComboBoxStyle.DropDownList;
+            kategoriaNevcbb.FlatStyle = FlatStyle.Flat;
             kategoriaNevcbb.FormattingEnabled = true;
             kategoriaNevcbb.Location = new Point(185, 230);
             kategoriaNevcbb.Name = "kategoriaNevcbb";
@@ -211,6 +217,8 @@
             // 
             // forgalmazoNevcbb
             // 
+            forgalmazoNevcbb.DropDownStyle = ComboBoxStyle.DropDownList;
+            forgalmazoNevcbb.FlatStyle = FlatStyle.Flat;
             forgalmazoNevcbb.FormattingEnabled = true;
             forgalmazoNevcbb.Location = new Point(185, 196);
             forgalmazoNevcbb.Name = "forgalmazoNevcbb";
@@ -229,6 +237,8 @@
             // 
             // gyartoNevcbb
             // 
+            gyartoNevcbb.DropDownStyle = ComboBoxStyle.DropDownList;
+            gyartoNevcbb.FlatStyle = FlatStyle.Flat;
             gyartoNevcbb.FormattingEnabled = true;
             gyartoNevcbb.Location = new Point(185, 164);
             gyartoNevcbb.Name = "gyartoNevcbb";

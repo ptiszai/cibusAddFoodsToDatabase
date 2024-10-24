@@ -1,0 +1,33 @@
+version: Ubuntu Server 24.04
+How to Install Ubuntu Server on VirtualBox:
+https://hibbard.eu/install-ubuntu-virtual-box/
+
+snaps:
+https://snapcraft.io/docs
+leiras:
+https://ubuntu.com/server/docs/basic-installation
+
+ip:192.168.0.14
+internet< 188.157.56.99
+ubuntu pro: comlprolattach
+code NRK2IM
+
+VirtualBox add VBoxGuestAdditions_7.0.18.iso
+Altalanos->Halado->Osztott Vagolap Ketiranyu
+Eszkozok->Megosztott Vagolap->Ketiranyu
+
+Up and Running with SSH:
+https://hibbard.eu/install-ubuntu-virtual-box/
+Utana:
+PuTTY:
+Sessions Load cibus server 192.168.0.14 SSH 22
+Host win CTRL C -> Guest ubuntu server mouse right click.
+
+mc:
+https://cheatography.com/brechtm/cheat-sheets/midnight-commander/
+alt+i:Change other panel to the same directory
+
+network:
+https://ubuntu.com/server/docs/configuring-networks
+cibus.ddns.net
+

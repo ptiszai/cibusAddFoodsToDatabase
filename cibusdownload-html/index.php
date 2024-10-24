@@ -30,8 +30,8 @@
 </div>
 <h2>Adatbázis feltöltő program</h2>
 <p>cibus Add Foods To Database TELJES install letöltése.<p>
-<p>verzió 1.0.12:<p> 
-<form method="get" action="cibusAddFoodsToDatabase 1.0.1.12.exe">
+<p>verzió 1.0.21:<p> 
+<form method="get" action="cibusAddFoodsToDatabase 1.0.1.21.exe">
     <button type="submit">Letöltés</button>
 </form>
 <p>Első program installálásánál le kell tölteni, és installálni a "windowsdesktop-runtime-8.0.8-win-x64.exe" rendszer programot:<p>
