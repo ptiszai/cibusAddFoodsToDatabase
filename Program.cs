@@ -2,13 +2,8 @@ using System.Globalization;
 using Microsoft.EntityFrameworkCore;
 using MySql.Data.MySqlClient;
 using cibusAddFoodsToDatabase.core;
-using cibusAddFoodsToDatabase;
-using Microsoft.VisualBasic.ApplicationServices;
 using cibusAddFoodsToDatabase.core.db_mysql;
-using cibusAddFoodsToDatabase.core.db_mysql.models;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
-using System.Text;
-using System.Security.Policy;
+
 
 // MariaDB connctore = MySQL connector:
 // https://mariadb.com/kb/en/other-net-connectors/
@@ -16,7 +11,10 @@ using System.Security.Policy;
 //using User = cibusAddFoodsToDatabase.core.db_mysql.models.User;
 //using var userContext = new UserContext(Environment.GetEnvironmentVariable("Connection"));
 
-
+/*
+ * <string>.Name.Contains("Neve")
+ * bool string.Equals(string str1, string str2)
+ */
 namespace cibusAddFoodsToDatabase
 {
     internal static class Program
@@ -27,6 +25,16 @@ namespace cibusAddFoodsToDatabase
         [STAThread]
         static void Main()
         {
+            DirectoryInfo di = new DirectoryInfo("c:/Users/Public/cibusAddFoodsToDatabase/temp_images");
+
+            foreach (FileInfo file in di.GetFiles())
+            {
+                file.Delete();
+            }
+            foreach (DirectoryInfo dir in di.GetDirectories())
+            {
+                dir.Delete(true);
+            }
             if (!Directory.Exists(cOptions.Base_dir))
             {
                 string _message = $"Not founded the {cOptions.Base_dir} directory!" + Environment.NewLine + "Exit the program!";
@@ -147,20 +155,20 @@ namespace cibusAddFoodsToDatabase
             //cOsszetevokListaServices osszetevokListaServices = new cOsszetevokListaServices();
             //osszetevokListaServices.PrintOsszetevokListaData(conn_info);
             //------------------------
-            // termek table
+            // ctermek table
             //------------------------
-           // int sumTotal;
-             //cTermekServices termekServices = new cTermekServices();
+            // int sumTotal;
+            //cTermekServices termekServices = new cTermekServices();
             //termekServices.CountTermek(out sumTotal);
             // Console.WriteLine($"gyarto sumTotal: {sumTotal}");
             //termekServices.GetTermekAllList().ForEach(t => Console.WriteLine($"{t.Neve!},{t.NeveShort},{t.JogszabalyiNeve},{t.cgyarto!.nev},{t.cforgalmazo!.nev},{t.ckategoria!.neve},{t.cegysegek!.Neve},"));
             // termekServices.GetTermekList("nincs").ForEach(t => Console.WriteLine($"{t.Neve!},{t.NeveShort},{t.JogszabalyiNeve},"));            
-            //termekServices.PrintTermekData(conn_info);            
+            //termekServices.PrintTermekData(conn_info);
             //------------------------
-            // logisztika table
+            // cKepek table
             //------------------------
-            //cLogisztikaServices logisztikaServices = new cLogisztikaServices();
-            //logisztikaServices.GetLogisztikaAllList().ForEach(l => Console.WriteLine($"{l.EAN!},{l.VTSZ},{l.AFA},{l.MinRendeles},{l.MinosegMegorziTimeStamp},{l.TeljesIdotartamNap},{l.AtadasGarantaltNapTimeStamp},{l.CsomagolasElsodleges},{l.CsomagolasMasodlagos},{l.CsomagolasHarmadlagos},{l.cusers!.uname}"));
+            cKepekServices ckepekServices = new cKepekServices();
+            ckepekServices.PrintKepekData(cOptions.MySQLConnectionString);                        
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             CultureInfo ci = new CultureInfo("hu-HU", true);

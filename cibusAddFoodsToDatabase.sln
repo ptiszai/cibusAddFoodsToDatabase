@@ -13,6 +13,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MySqlClientTest", "..\MySql
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ImageConverterTest", "..\ImageConverterTest\ImageConverterTest.csproj", "{366D70CD-2780-4DE1-BCE6-8BECC0C060D7}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "imageControlTest", "..\imageControlTest\imageControlTest.csproj", "{91BB52D7-64B4-4115-AA4A-17F9EFC63A96}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -23,8 +25,8 @@ Global
 		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{7228D86C-9A58-4CF9-AEEF-ACD601784594}.Debug|Any CPU.ActiveCfg = Release|Any CPU
-		{7228D86C-9A58-4CF9-AEEF-ACD601784594}.Debug|Any CPU.Build.0 = Release|Any CPU
+		{7228D86C-9A58-4CF9-AEEF-ACD601784594}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7228D86C-9A58-4CF9-AEEF-ACD601784594}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7228D86C-9A58-4CF9-AEEF-ACD601784594}.Debug|x64.ActiveCfg = Debug|Any CPU
 		{7228D86C-9A58-4CF9-AEEF-ACD601784594}.Debug|x64.Build.0 = Debug|Any CPU
 		{7228D86C-9A58-4CF9-AEEF-ACD601784594}.Debug|x86.ActiveCfg = Debug|Any CPU
@@ -75,6 +77,16 @@ Global
 		{366D70CD-2780-4DE1-BCE6-8BECC0C060D7}.Release|x64.Build.0 = Release|Any CPU
 		{366D70CD-2780-4DE1-BCE6-8BECC0C060D7}.Release|x86.ActiveCfg = Release|Any CPU
 		{366D70CD-2780-4DE1-BCE6-8BECC0C060D7}.Release|x86.Build.0 = Release|Any CPU
+		{91BB52D7-64B4-4115-AA4A-17F9EFC63A96}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{91BB52D7-64B4-4115-AA4A-17F9EFC63A96}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{91BB52D7-64B4-4115-AA4A-17F9EFC63A96}.Debug|x64.Build.0 = Debug|Any CPU
+		{91BB52D7-64B4-4115-AA4A-17F9EFC63A96}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{91BB52D7-64B4-4115-AA4A-17F9EFC63A96}.Debug|x86.Build.0 = Debug|Any CPU
+		{91BB52D7-64B4-4115-AA4A-17F9EFC63A96}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{91BB52D7-64B4-4115-AA4A-17F9EFC63A96}.Release|x64.ActiveCfg = Release|Any CPU
+		{91BB52D7-64B4-4115-AA4A-17F9EFC63A96}.Release|x64.Build.0 = Release|Any CPU
+		{91BB52D7-64B4-4115-AA4A-17F9EFC63A96}.Release|x86.ActiveCfg = Release|Any CPU
+		{91BB52D7-64B4-4115-AA4A-17F9EFC63A96}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

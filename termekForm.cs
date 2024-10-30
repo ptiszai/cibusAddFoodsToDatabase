@@ -14,6 +14,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
 
 namespace cibusAddFoodsToDatabase
@@ -25,6 +26,12 @@ namespace cibusAddFoodsToDatabase
         {
             this.parent = parent_a;
             InitializeComponent();
+           /* toolTip.SetToolTip(termekaddBtn, "Új termék hozzáadás");
+            toolTip.SetToolTip(termekdeleteBtn, "Termék törlés");
+            toolTip.SetToolTip(forgalmazoaddBtn, "Új forgalmazó hozzáadás");
+            toolTip.SetToolTip(termekdeleteBtn, "Forgalmazó törlés");
+            toolTip.SetToolTip(gyartoaddBtn, "Új gyártó hozzáadás");
+            toolTip.SetToolTip(gyartominuszBtn, "Gyártó törlés");*/
             CenterToScreen();
         }
 

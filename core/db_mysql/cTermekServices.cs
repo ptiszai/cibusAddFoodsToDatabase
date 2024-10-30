@@ -58,6 +58,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                                         .Include(t => t.ckategoria)
                                         .Include(t => t.cegysegek)
                                         .Include(t => t.cosszetevok)
+                                       // .Include(t => t.ckepek)
                                         .AsNoTracking()
                                         .ToList();                    
                     return termekList;

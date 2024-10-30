@@ -12,45 +12,6 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
     //-------------------------------------------------------
     public class cOsszetevokServices : cOsszetevokInterface
     {
-        public List<cOsszetevok> GetOsszetevokAllList()
-        {
-            try
-            {
-                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
-                {
-                    var _osszetevok = context.cosszetevok
-                                    .Include(o => o.cTermek)
-                                    .AsNoTracking()
-                                    .ToList();
-                    return _osszetevok;
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Összetevők listázni.");
-                return new List<cOsszetevok>();
-            }
-        }
-
-        //-------------------------------------------------------
-        public cOsszetevok? GetOsszetevokSingle(string? Neve_a)
-        {
-            try
-            {
-                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
-                {
-                    var osszetevokLista = context.cosszetevok
-                            .AsNoTracking()
-                            .SingleOrDefault(e => e.Nev == Neve_a);
-                    return osszetevokLista;
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Összetevők egy name-re (nem talalja) listázni.");
-                return new cOsszetevok();
-            }
-        }
         public void PrintOsszetevokData(string conn_info_a)
         {
             using (var context = new CibusContext(conn_info_a!))
@@ -82,6 +43,46 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                         Console.WriteLine($"osszetevok.cTermek üres.");
                     }
                 }
+            }
+        }
+        //-------------------------------------------------------
+        public cOsszetevok? GetOsszetevokSingle(string? Neve_a)
+        {
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    var osszetevokLista = context.cosszetevok
+                            .AsNoTracking()
+                            .SingleOrDefault(e => e.Nev == Neve_a);
+                    return osszetevokLista;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Összetevők egy name-re (nem talalja) listázni.");
+                return new cOsszetevok();
+            }
+        }
+
+        //-------------------------------------------------------
+        public List<cOsszetevok> GetOsszetevokAllList()
+        {
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    var _osszetevok = context.cosszetevok
+                                    .Include(o => o.cTermek)
+                                    .AsNoTracking()
+                                    .ToList();
+                    return _osszetevok;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Összetevők listázni.");
+                return new List<cOsszetevok>();
             }
         }
     }

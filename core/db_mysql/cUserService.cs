@@ -2,11 +2,7 @@
 using cibusAddFoodsToDatabase.core.db_mysql.models;
 using Microsoft.EntityFrameworkCore;
 using MySql.Data.MySqlClient;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+
 
 //https://andrewhalil.com/2021/04/24/using-sql-stored-procedures-with-entity-framework-core/
 namespace cibusAddFoodsToDatabase.core

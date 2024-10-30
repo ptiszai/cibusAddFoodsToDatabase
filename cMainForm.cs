@@ -1,8 +1,7 @@
 using cibusAddFoodsToDatabase.core;
 using cibusAddFoodsToDatabase.core.db_mysql;
 using cibusAddFoodsToDatabase.core.db_mysql.models;
-
-//using SQLitePCL;
+using NetTopologySuite.Algorithm;
 using System.Data;
 using System.Windows.Forms;
 using System.Xml.Linq;
@@ -11,7 +10,7 @@ namespace cibusAddFoodsToDatabase
 {
     public partial class cMainForm : Form
     {
-        private string version = "1.0.21";
+        private string version = "1.1.01";
         private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
@@ -150,7 +149,7 @@ namespace cibusAddFoodsToDatabase
                            $"Hiba esetén ide kell írni, ha tud, képet is küldjön: tiszaii@hotmail.com\n" +
                            $"https://ptiszai.com/ \n" +
                            $"Program version: {version}\n" +
-                           $"2024.10.23\n" +
+                           $"2024.10.29\n" +
                            $"MySQL version: {cOptions.MySQLVersion}\n" +
                            $"Cibus VPS Linux server IP address: {cOptions.MySQLIPAddress}\n"+
                            $"Budapest Datacenter.\n";
@@ -195,13 +194,42 @@ namespace cibusAddFoodsToDatabase
                 else
                 if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("image"))
                 {
-                    DebugText = "image";                    
+                    DebugText = "image";
                     if (termekList[ev.RowIndex].Neve.Equals("nincs"))
                     {
                         ev.Value = "nincs";
                         return;
                     }
-                    ev.Value = (termekList[ev.RowIndex].Image != null) ? "van" : "üres";
+                    /*if (termekList[ev.RowIndex].ckepek == null)
+                    {
+                        ev.Value = "üres";
+                        return;
+                    }
+                    var _value = termekList[ev.RowIndex].ckepek!.Image;
+                    if (_value == null)
+                    {
+                        ev.Value = "üres";                       
+                        return;
+                    }                    
+                    var _value0 = termekList[ev.RowIndex].ckepek!.Nev;
+                    if (_value0 == null)
+                    {
+                        ev.Value = "nincs név";
+                    }
+                    else
+                    {
+                        ev.Value = _value0;
+                    }*/
+                 //   int _value = 0;
+                    var _value = termekList[ev.RowIndex].cIsImage;
+                  /*  if (termekList[ev.RowIndex].ckepek != null)
+                    {
+                        if (termekList[ev.RowIndex].ckepek.Image.Length > 0)
+                        {
+                            _value = 1;
+                        }
+                    }*/
+                    ev.Value = (_value == 1) ? "van" : "üres";
                 }
                 else
                 if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("forgalmazoNev"))

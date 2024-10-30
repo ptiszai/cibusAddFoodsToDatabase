@@ -1,8 +1,6 @@
 ﻿using cibusAddFoodsToDatabase.core.db_mysql.models;
 using EntityFramework.Exceptions.MySQL;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.VisualBasic.Logging;
-using System.Reflection.Metadata;
 namespace cibusAddFoodsToDatabase.core.db_mysql;
 
 public class CibusContext : DbContext
@@ -26,6 +24,7 @@ public class CibusContext : DbContext
     public DbSet<cKategoria> ckategoria { get; set; } 
     public DbSet<cTermek> ctermek { get; set; }
     public DbSet<cOsszetevok> cosszetevok { get; set; }
+    public DbSet<cKepek> ckepek { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -103,7 +102,7 @@ public class CibusContext : DbContext
       entity.HasKey(t => t.Id);
       entity.Property(t => t.Neve).IsRequired();
       entity.Property(t => t.NeveShort);
-      entity.Property(t => t.Image);
+      entity.Property(t => t.cIsImage).IsRequired();
       entity.Property(t => t.JogszabalyiNev);                        
           
      // entity.Property(t => t.cosszetevoklistaid);                                                  
@@ -126,6 +125,8 @@ public class CibusContext : DbContext
 
       entity.HasOne(t => t.cosszetevok).WithOne(o => o.cTermek).HasForeignKey<cOsszetevok>(o => o.ctermekid).IsRequired();
 
+      entity.HasOne(t => t.ckepek).WithOne(o => o.cTermek).HasForeignKey<cKepek>(o => o.ctermekid).IsRequired();
+
       //entity.HasOne(t => t.cosszetevokLista).WithOne().HasForeignKey<cOsszetevokLista>(o => o.Idtermek).IsRequired(); ;
   });
    /*     modelBuilder.Entity<BlogHeader>()
@@ -133,7 +134,7 @@ public class CibusContext : DbContext
     .WithOne(e => e.Header)
     .HasForeignKey<BlogHeader>(e => e.BlogId)
     .IsRequired();*/
-     modelBuilder.Entity<cOsszetevok>(entity =>
+    modelBuilder.Entity<cOsszetevok>(entity =>
     {
         entity.HasKey(o => o.Id);
         entity.Property(o => o.Nev).IsRequired();
@@ -155,6 +156,14 @@ public class CibusContext : DbContext
         // One-to-one relationships
         // https://learn.microsoft.com/en-us/ef/core/modeling/relationships/one-to-one 
         entity.HasOne(o => o.cTermek).WithOne(c => c.cosszetevok).HasForeignKey<cOsszetevok>(o => o.ctermekid).IsRequired();
+    });
+
+    modelBuilder.Entity<cKepek>(entity =>
+    {
+        entity.HasKey(o => o.Id);
+        entity.Property(o => o.Nev);
+        entity.Property(o => o.Format).IsRequired();
+        entity.HasOne(o => o.cTermek).WithOne(c => c.ckepek).HasForeignKey<cKepek>(o => o.ctermekid).IsRequired();
     });
 }
 }

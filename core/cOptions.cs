@@ -1,6 +1,5 @@
 ﻿
 
-
 namespace cibusAddFoodsToDatabase.core
 {
     static public class cOptions
@@ -20,7 +19,7 @@ namespace cibusAddFoodsToDatabase.core
             //MySQLIPAddress = "localhost";
             //MySQLIPAddress = "80.64.64.30"; // ptiszai
             //MySQLIPAddress = "185.33.55.23"; // cibushungaricus.hu
-            // localhost
+            // localhost, csak root
             //MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port=3306;database=cibushungaricus_db2;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
             // ptiszai
             //MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port=3306;database=ptiszai_foods;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";

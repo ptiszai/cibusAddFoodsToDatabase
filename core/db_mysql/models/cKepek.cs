@@ -1,0 +1,22 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace cibusAddFoodsToDatabase.core.db_mysql.models
+{
+    public class cKepek
+    {
+        [Key]
+        public int Id { get; set; } // Id
+        public string? Nev { get; set; }
+        public string? Format { get; set; }
+        public byte[]? Image { get; set; }
+        [ForeignKey("ctermekid")]
+        public int ctermekid { get; set; }
+        public cTermek? cTermek { get; set; } = null!;
+    }
+}

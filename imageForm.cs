@@ -1,45 +1,395 @@
-ï»¿using cibusAddFoodsToDatabase.core.db_mysql.models;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using cibusAddFoodsToDatabase.core;
+using cibusAddFoodsToDatabase.core.db_mysql;
+using cibusAddFoodsToDatabase.core.db_mysql.models;
+using ImageMagick;
+using Org.BouncyCastle.Crypto.IO;
 using System.Windows.Forms;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+
 
 namespace cibusAddFoodsToDatabase
 {
     public partial class imageForm : Form
     {
         private cMainForm parent;
-        cTermek ctermek;
+        private cTermek termek;
+        private MagickImage image = new MagickImage();
+        // [Params("jpeg", "jpg" "png", "webp", "avif")]
+        string InputExtension { get; set; } = string.Empty;
+        // [Params("jpg", "webp", "avif")]
+        string OutputExtension { get; set; } = string.Empty;
+        string filename_out { get; set; } = string.Empty;
+        string filename = string.Empty;
+        string filenamebase = string.Empty;
+        const int MAX_SIZE_PIXELS = 500;
+
+        //https://github.com/dlemstra/Magick.NET/blob/main/samples/Magick.NET.Samples/ReadImages.cs
+
         public imageForm(cMainForm parent_a, ref cTermek ctermek_a)
         {
             this.parent = parent_a;
-            ctermek = ctermek_a;
+            termek = ctermek_a;
             InitializeComponent();
+            toolTip.SetToolTip(pictureBx, "Kép méret maximum nagysága 500x500 pixel, arányosítva.");
+            toolTip.SetToolTip(inimagenameValue, "Betöltendõ képek helye:'c:/<felhasznaloi nev>/Public/cibusAddFoodsToDatabase/input_images/*' ");
+            toolTip.SetToolTip(outimagenameValue, "Kimentendõ képek helye:'c:/<felhasznaloi nev>/Public/cibusAddFoodsToDatabase/output_images/*' ");
+            toolTip.SetToolTip(loadimagefilebtn, "Betöltendõ képek helye:'c:/<felhasznaloi nev>/Public/cibusAddFoodsToDatabase/input_images/*' ");
+            toolTip.SetToolTip(formatgrpBx, "Kép tömörítõ formátum fájl kiterjesztése, legjobb az adatbázinak az *.avif tömörítés, mert legkisebb a kép");
+            toolTip.SetToolTip(conversionBtn, "Végrehajtja a kép konverzóját, pl.*.jpg -> *.avif");
+            toolTip.SetToolTip(saveBtn, "Menti a kép adatait az adatbázisba.");
+            
             CenterToScreen();
         }
 
-        private void imageForm_Load(object sender, EventArgs e)
+        private void loadimagefilebtn_Click(object sender, EventArgs e)
         {
-            if (ctermek != null)
+            DialogResult _result = openFileDialog1.ShowDialog(this);
+            if (_result == DialogResult.OK)
             {
-                termekNevlbl.Text = ctermek.Neve;
+                try
+                {
+                    //pictureBx.Image.
+                    filename = openFileDialog1.FileName;
+                    var _fi1eInfo = new FileInfo(filename);
+                    long _filesize = _fi1eInfo.Length;
+                    infilelengthValue.Text = _filesize.ToString();
+                    filenamebase = Path.GetFileNameWithoutExtension(filename);
+                    var _fileext = Path.GetExtension(filename);
+                    inimagenameValue.Text = filenamebase + _fileext;
+                    inimageextValue.Text = _fileext;
+                    avifoutrbtn.Enabled = false;
+                    webpoutrbtn.Enabled = false;
+                    jpgoutrbtn.Enabled = false;
+                    if (string.Equals(_fileext, ".jpg") || string.Equals(_fileext, ".jpeg"))
+                    {
+                        avifoutrbtn.Enabled = true;
+                        webpoutrbtn.Enabled = true;
+                    }
+                    else
+                    if (string.Equals(_fileext, ".png"))
+                    {
+                        avifoutrbtn.Enabled = true;
+                        webpoutrbtn.Enabled = true;
+                        jpgoutrbtn.Enabled = true;
+                    }
+                    else
+                    if (string.Equals(_fileext, ".webp"))
+                    {
+                        avifoutrbtn.Enabled = true;
+                        jpgoutrbtn.Enabled = true;
+                    }
+                    else
+                    if (string.Equals(_fileext, ".avif"))
+                    {
+                        webpoutrbtn.Enabled = true;
+                        jpgoutrbtn.Enabled = true;
+                    }
+                    conversionBtn.Enabled = true;
+                    formatgrpBx.Enabled = true;
+                    // return;
+
+
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message + "\n1.");
+
+                }
+
             }
-            else 
-            {
-                termekNevlbl.Text = "HIBA, termÃ©k Ã¼res.";
-            }
+            // DialogResult = DialogResult.OK;
+        }
+        private string GetOutputPath(string name)
+        {
+            //return $"/images/output_{name}_{InputExtension}_.{OutputExtension}";
+            return $"c:/Users/Public/cibusAddFoodsToDatabase/output_images/output_{name}.{OutputExtension}";
+        }
+        private string GetTempPath(string name)
+        {
+            //return $"/images/output_{name}_{InputExtension}_.{OutputExtension}";
+            return $"c:/Users/Public/cibusAddFoodsToDatabase/temp_images/output_{name}.jpg";
         }
 
-        private void exitbtn_Click(object sender, EventArgs e)
+        
+        private MemoryStream LoadMemoryStreamImage()
+       => new MemoryStream(LoadImageBytes());
+
+        private byte[] LoadImageBytes()
+            => File.ReadAllBytes(filename);
+        private void exitBtn_Click(object sender, EventArgs e)
         {
             Close();
         }
+        private void conversionBtn_Click(object sender, EventArgs e)
+        { // vips
+            try
+            {               
+                var _info = new MagickImageInfo(filename);
+                uint _w = _info.Width;
+                uint _h = _info.Height;//MAX_SIZE_PIXELS
+                uint _nw = _info.Width;
+                uint _nh = _info.Height;
+                imagesizeinValue.Text = $"{_w} x {_h}";
+                double _keepRatio = 0;
+                if (_w > _h)
+                {
+                    _keepRatio = (double)_h / (double)_w;
+                    if (_w > 500)
+                    {
+                        _nw = 500;
+                        _nh = (uint)(_nw * _keepRatio);
+                    }
+                }
+                else
+                {
+                    _keepRatio = (double)_w / (double)_h;
+                    if (_h > 500)
+                    {
+                        _nh = 500;
+                        _nw = (uint)(_nh * _keepRatio);
+                    }
+                }
+                imagesizeoutValue.Text = $"{_nw} x {_nh}";
+                var size = new MagickGeometry(_nw, _nw);
+                size.IgnoreAspectRatio = false;
+                image = new MagickImage(filename);
+                image.Resize(size);
 
+                if (noneoutrbtn.Checked)
+                {
+                   // return;
+                }
+                else
+                if (avifoutrbtn.Checked)
+                {
+                    image.Format = MagickFormat.Avif;
+                    OutputExtension = "avif";
+                }
+                else
+                if (webpoutrbtn.Checked)
+                {
+                    image.Format = MagickFormat.WebP;
+                    OutputExtension = "webp";
+                }
+                else
+                if (jpgoutrbtn.Checked)
+                {
+                    image.Format = MagickFormat.Jpeg;
+                    OutputExtension = "jpg";
+                }
 
+                filename_out = GetOutputPath(Path.GetFileNameWithoutExtension(filenamebase));
+                /*if (textInImagetextBx.Text.Length > 0)
+                {
+                    var settings = new MagickReadSettings
+                    {
+                        Font = "Calibri",
+                        TextGravity = Gravity.Center,
+                        BackgroundColor = MagickColors.Transparent,
+                        Height = 10, // height of text box
+                        Width = 200 // width of text box
+                    };
+                    using var caption = new MagickImage($"caption:{textInImagetextBx.Text}", settings);
+                    image.Composite(caption, 10, 10, CompositeOperator.Over);
+                }*/
+                if (noneoutrbtn.Checked)
+                {
+                    image.Write(filename_out);
+                }
+                else
+                {
+                    image.Write(filename_out, image.Format);
+                }
+                var _fi1eInfo = new FileInfo(filename_out);
+                long _filesize = _fi1eInfo.Length;
+                outfilelengthValue.Text = _filesize.ToString();
+                string _filename_temp = GetTempPath(filenamebase);
+                if (!jpgoutrbtn.Checked)
+                {
+                    // _filename_temp = GetTempPath(filenamebase);
+                    using var _imageDraw = new MagickImage(filename_out);
+                    _imageDraw.Format = MagickFormat.Jpeg;
+                    _imageDraw.Write(_filename_temp);
+                }
+                else
+                {
+                    if (!File.Exists(_filename_temp))
+                    {
+                        File.Copy(filename_out, _filename_temp);
+                    }
+                }
+                Image _source = Bitmap.FromFile(_filename_temp);
+                pictureBx.Image = _source;
+                conversionBtn.Enabled = false;
+                formatgrpBx.Enabled = false;
+                loadimagefilebtn.Enabled = false;
+                saveBtn.Enabled = true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\n2.");
+
+            }
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            try
+            {
+                if (termek != null)
+                {
+                    termekNevValue.Text = termek.Neve;
+                }
+                else
+                {
+                    termekNevValue.Text = "HIBA, termék üres.";
+                }
+                if (termek!.cIsImage == 1)
+                {
+                    cKepekServices ckepekServices = new cKepekServices();
+                    var _kepek = ckepekServices.GetKepekSingle(termek!.Id);
+                    if (_kepek == null)
+                    {
+                        return;
+                    }
+                    byte[]? _image = _kepek!.Image;
+                    var _memStream = new MemoryStream(_image!);
+                    using var _imageFromStream = new MagickImage(_memStream);
+                    imagesizeinValue.Text = $"{_imageFromStream.Width} x {_imageFromStream.Height}";
+                    infilelengthValue.Text = _image!.Length.ToString();
+                    inimageextValue.Text=_kepek!.Format;
+                    if (string.Equals(_kepek!.Format, "avif"))
+                    {
+                        _imageFromStream.Format = MagickFormat.Jpeg;
+                        inimageextValue.Text = "avif";
+                    }
+                    else
+                    if (string.Equals(_kepek!.Format, "webp"))
+                    {
+                        _imageFromStream.Format = MagickFormat.Jpeg;
+                        inimageextValue.Text = "webp";
+                    }
+                    else
+                    if (string.Equals(_kepek!.Format, "jpg"))
+                    {
+                        inimageextValue.Text = "jpg";
+                        //_imageFromStream = _memStream;
+                    }
+                    else
+                    {
+                        MessageBox.Show("Nem tudja beolvasni a termék képet!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                        return;
+                    }
+
+                    var data = _imageFromStream.ToByteArray();
+                    var _memJpgStream = new MemoryStream(data);
+                    Image _source = Bitmap.FromStream(_memJpgStream);                
+                    pictureBx.Image = _source;                   
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + ex.InnerException!.Message + "\nForm1_Load()");
+            }
+        }
+
+        private void saveBtn_Click(object sender, EventArgs e)
+        {
+            DialogResult _result = MessageBox.Show("Akarod az új temék képet az adatbázsba menteni?", "Mentés?", MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+            if (_result == DialogResult.Yes)
+            {
+                bool _new = false;
+              //  ctermek!.cIsImage = 1;
+                if (image != null)
+                {
+                    try
+                    {
+                        cKepekServices ckepekServices = new cKepekServices();
+                        var _kepek = ckepekServices.GetKepekSingle(termek!.Id);
+                        if (_kepek == null)
+                        {
+                            _kepek = new cKepek();
+                            //_kepek.ctermekid = ctermek!.Id;
+                            _new = true;
+
+                        }
+                        string _format = string.Empty;
+                        if (image.Format == MagickFormat.Avif)
+                        {
+                            _format = "avif";
+                        }
+                        else
+                        if (image.Format == MagickFormat.WebP)
+                        {
+                            _format = "webp";
+                        }
+                        else
+                        if (image.Format == MagickFormat.Jpg)
+                        {
+                            _format = "jpg";
+                        }
+                        _kepek.Format = _format;
+                        _kepek.Nev = termek!.Neve;
+                        //_kepek.ctermekid = ctermek!.Id;
+                        //image.write
+                        var _bytedata = image.ToByteArray();
+                        // var _memStream = new MemoryStream(_bytedata);
+                        _kepek.Image = _bytedata.ToArray();
+                        //_kepek.Image =
+                        using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                        {
+                          //  termek.ckepek = _kepek;
+                            termek!.cIsImage = 1;
+                            if (_new)
+                            {
+                                _kepek.ctermekid = termek!.Id;
+                                //ctermek!.cIsImage = 1;                               
+                                context.ckepek.Add(_kepek);
+                            }
+                            else
+                            {
+                                context.ckepek.Update(_kepek);
+                                context.ctermek.Update(termek);
+                            }
+                            //context.ctermek.Update(termek);
+                            context.SaveChanges();
+                            parent.LoadTables();
+                        }                       
+                    }
+                    catch (Exception ex)
+                    {
+                        if (ex.InnerException != null)
+                        {
+                            MessageBox.Show(ex.Message + "\n" + ex.InnerException!.Message + "\nAdatbázis HIBA\nNem tudja a termék képet elmenteni");
+                        }
+                        else
+                        {
+                            MessageBox.Show(ex.Message + "\n" + "\nAdatbázis HIBA\nNem tudja a termék képet elmenteni");
+                        }
+                        return;
+                    }
+                }
+
+            }
+            Close();
+        }
+     /*   public Image byteArrayToImage(byte[] byteArrayIn)
+        {
+            MemoryStream ms = new MemoryStream(byteArrayIn);
+            Image returnImage = Image.FromStream(ms);
+            return returnImage;
+        }
+
+        private byte[] ImageToByteArray(string ImageFile)
+        {
+            FileStream stream = new FileStream(
+                  ImageFile, FileMode.Open, FileAccess.Read);
+            BinaryReader reader = new BinaryReader(stream);
+
+            // Convert image to byte array.
+            byte[] photo = reader.ReadBytes((int)stream.Length);
+
+            return photo;
+        }*/
     }
 }
