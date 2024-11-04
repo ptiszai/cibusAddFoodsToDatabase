@@ -1,7 +1,7 @@
 using cibusAddFoodsToDatabase.core;
 using cibusAddFoodsToDatabase.core.db_mysql;
 using cibusAddFoodsToDatabase.core.db_mysql.models;
-using NetTopologySuite.Algorithm;
+//using NetTopologySuite.Algorithm;
 using System.Data;
 using System.Windows.Forms;
 using System.Xml.Linq;
@@ -10,7 +10,7 @@ namespace cibusAddFoodsToDatabase
 {
     public partial class cMainForm : Form
     {
-        private string version = "1.1.01";
+        private string version = "1.1.02";
         private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
@@ -37,10 +37,11 @@ namespace cibusAddFoodsToDatabase
         public cMainForm()
         {
             InitializeComponent();
-            CenterToScreen();
-            
+            //ControlBox = true;
+            //CenterToScreen();
+
             toplbl.Text = "Cibus adatbázis feltöltõ program. Version: " + version;
-            FormBorderStyle = FormBorderStyle.None;
+            //FormBorderStyle = FormBorderStyle.None;
             toolTip.SetToolTip(termekaddBtn, "Új termék hozzáadás");
             toolTip.SetToolTip(termekdeleteBtn, "Termék törlés");
             toolTip.SetToolTip(forgalmazoaddBtn, "Új forgalmazó hozzáadás");
@@ -74,7 +75,7 @@ namespace cibusAddFoodsToDatabase
             }
         }
         //------------------------------------------------
-        
+
         public bool LoadTables()
         {
             try
@@ -91,6 +92,7 @@ namespace cibusAddFoodsToDatabase
                 //forgalmazobindingSourceCB.DataSource = forgalmazoList;
                 forgalmazobindingSource.DataSource = forgalmazoList;
                 forgalmazodataGridView.DataSource = forgalmazobindingSource;
+                forgalmazodataGridView.RowHeadersWidth = 60;
                 //forgalmazoNev.DataSource = forgalmazobindingSourceCB;
 
                 gyartodataGridView.AutoGenerateColumns = false;
@@ -100,6 +102,7 @@ namespace cibusAddFoodsToDatabase
                 //gyartoNev.DataSource = gyartobindingSourceCB;
                 gyartobindingSource.DataSource = gyartoList;
                 gyartodataGridView.DataSource = gyartobindingSource;
+                gyartodataGridView.RowHeadersWidth = 60;
 
                 kategoriadataGridView.AutoGenerateColumns = false;
                 cKategoriaServices kategoriaServices = new cKategoriaServices();
@@ -149,9 +152,9 @@ namespace cibusAddFoodsToDatabase
                            $"Hiba esetén ide kell írni, ha tud, képet is küldjön: tiszaii@hotmail.com\n" +
                            $"https://ptiszai.com/ \n" +
                            $"Program version: {version}\n" +
-                           $"2024.10.29\n" +
+                           $"2024.11.03\n" +
                            $"MySQL version: {cOptions.MySQLVersion}\n" +
-                           $"Cibus VPS Linux server IP address: {cOptions.MySQLIPAddress}\n"+
+                           $"Cibus VPS Linux server IP address: {cOptions.MySQLIPAddress}\n" +
                            $"Budapest Datacenter.\n";
             DialogResult _result = MessageBox.Show(_text, "Kik vagyunk?", MessageBoxButtons.OKCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
             if (_result == DialogResult.Yes)
@@ -160,12 +163,10 @@ namespace cibusAddFoodsToDatabase
             }
         }
 
-
-
         private void termekdataGridView_CellFormatting(object sender, DataGridViewCellFormattingEventArgs ev)
         {
             DebugText = "";
-            //osszetevokdataGridView.Columns[ev.ColumnIndex].DefaultCellStyle.BackColor = Color.LightPink;
+            termekdataGridView.Rows[ev.RowIndex].HeaderCell.Value = "klikk";
             try
             {
                 if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("Neve"))
@@ -173,6 +174,14 @@ namespace cibusAddFoodsToDatabase
                     termekdataGridView.Columns[ev.ColumnIndex].DefaultCellStyle.BackColor = Color.LightPink;
                     DebugText = "Neve";
                     ev.Value = termekList[ev.RowIndex].Neve;
+                    //return;
+                }
+                else
+                if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("volumen"))
+                {
+                    //termekdataGridView.Columns[ev.ColumnIndex].DefaultCellStyle.BackColor = Color.LightPink;
+                    DebugText = "volumen";
+                    ev.Value = termekList[ev.RowIndex].Mennyiseg;
                     //return;
                 }
                 else
@@ -220,15 +229,15 @@ namespace cibusAddFoodsToDatabase
                     {
                         ev.Value = _value0;
                     }*/
-                 //   int _value = 0;
+                    //   int _value = 0;
                     var _value = termekList[ev.RowIndex].cIsImage;
-                  /*  if (termekList[ev.RowIndex].ckepek != null)
-                    {
-                        if (termekList[ev.RowIndex].ckepek.Image.Length > 0)
-                        {
-                            _value = 1;
-                        }
-                    }*/
+                    /*  if (termekList[ev.RowIndex].ckepek != null)
+                      {
+                          if (termekList[ev.RowIndex].ckepek.Image.Length > 0)
+                          {
+                              _value = 1;
+                          }
+                      }*/
                     ev.Value = (_value == 1) ? "van" : "üres";
                 }
                 else
@@ -292,6 +301,20 @@ namespace cibusAddFoodsToDatabase
             return;
         }
 
+        private void termekdataGridView_RowHeaderMouseDoubleClick(object sender, DataGridViewCellMouseEventArgs ev)
+        {
+            if  (ev.RowIndex <= 0)
+            {
+                return;
+            }
+            cTermek? _termek = termekList[ev.RowIndex];
+            termekForm _termekForm = new termekForm(this, ref _termek);
+            {
+                _termekForm.Show();
+            }
+        }
+
+
         private void egysegdataGridView_CellFormatting(object sender, DataGridViewCellFormattingEventArgs ev)
         {
             try
@@ -320,9 +343,11 @@ namespace cibusAddFoodsToDatabase
         {
             try
             {
+                gyartodataGridView.Rows[ev.RowIndex].HeaderCell.Value = "klikk";
+                // gyartodataGridView.RowHeadersWidth = 60;
                 if (gyartodataGridView.Columns[ev.ColumnIndex].Name.Contains("gyartoNev1"))
                 {
-                    gyartodataGridView.Columns[ev.ColumnIndex].DefaultCellStyle.BackColor = Color.BlanchedAlmond;
+                    gyartodataGridView.Columns[ev.ColumnIndex].DefaultCellStyle.BackColor = Color.LightPink;
                     ev.Value = gyartoList[ev.RowIndex].nev;
                 }
                 else
@@ -363,9 +388,10 @@ namespace cibusAddFoodsToDatabase
         {
             try
             {
+                forgalmazodataGridView.Rows[ev.RowIndex].HeaderCell.Value = "klikk";
                 if (forgalmazodataGridView.Columns[ev.ColumnIndex].Name.Contains("forgalmazoNev1"))
                 {
-                    forgalmazodataGridView.Columns[ev.ColumnIndex].DefaultCellStyle.BackColor = Color.BlanchedAlmond;
+                    forgalmazodataGridView.Columns[ev.ColumnIndex].DefaultCellStyle.BackColor = Color.LightPink;
                     ev.Value = forgalmazoList[ev.RowIndex].nev;
                 }
                 else
@@ -495,14 +521,13 @@ namespace cibusAddFoodsToDatabase
 
         private void termekdataGridView_CellDoubleClick(object sender, DataGridViewCellEventArgs ev)
         {
-            if ((ev.ColumnIndex <= 0) || (ev.RowIndex <= 0))
+            if ((ev.ColumnIndex <= 0) || (ev.RowIndex < 0))
             {
                 return;
             }
             if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("osszetevokBazis"))
-            {             
-               cTermek? _termek = termekList[ev.RowIndex];
-
+            {
+                cTermek? _termek = termekList[ev.RowIndex];
                 if (_termek != null)
                 {
                     if (_termek.Neve!.Contains("nincs"))
@@ -517,7 +542,7 @@ namespace cibusAddFoodsToDatabase
                 else
                 {
                     MessageBox.Show($"Row mumber: {ev.RowIndex} cella ERROR, termek üres vagy hibás", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                }                          
+                }
             }
             else
             if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("image"))
@@ -538,8 +563,8 @@ namespace cibusAddFoodsToDatabase
                 {
                     MessageBox.Show($"Row mumber: {ev.RowIndex} cella ERROR, termek üres vagy hibás", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                 }
-            }    
-                
+            }
+
         }
 
         private void termekdataGridView_CellContentDoubleClick(object sender, DataGridViewCellEventArgs e)
@@ -559,17 +584,18 @@ namespace cibusAddFoodsToDatabase
                      break;
              };*/
 
-          //  int _index = termekdataGridView.SelectedRows[0].Index;
-           // Console.WriteLine($"Row index:termekdataGridView_SelectionChanged\n: {_index}");
+            //  int _index = termekdataGridView.SelectedRows[0].Index;
+            // Console.WriteLine($"Row index:termekdataGridView_SelectionChanged\n: {_index}");
 
-          //  return;
+            //  return;
         }
 
         private void gyartoaddBtn_Click(object sender, EventArgs e)
         {
-            gyartoForm _gyarto = new gyartoForm(this);
+            cGyarto _gyarto = new cGyarto();
+            gyartoForm _gyartoForm = new gyartoForm(this, ref _gyarto);
             {
-                _gyarto.Show();
+                _gyartoForm.Show();
             }
         }
 
@@ -647,6 +673,25 @@ namespace cibusAddFoodsToDatabase
             }
             return;
         }
+        private void gyartodataGridView_RowHeaderMouseDoubleClick(object sender, DataGridViewCellMouseEventArgs ev)
+        {
+            cGyarto? _gyarto = gyartoList[ev.RowIndex];
+            if (_gyarto != null)
+            {
+                if (_gyarto.nev!.Contains("nincs"))
+                {
+                    return;
+                }
+                gyartoForm _gyartoform = new gyartoForm(this, ref _gyarto);
+                {
+                    _gyartoform.Show();
+                }
+            }
+            else
+            {
+                MessageBox.Show($"Row mumber: {ev.RowIndex} cella ERROR, gyártó üres vagy hibás", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+            }
+        }
 
         private void forgalmazoaddBtn_Click(object sender, EventArgs e)
         {
@@ -655,9 +700,10 @@ namespace cibusAddFoodsToDatabase
                  case 0:
                      break;
              };*/
-            forgalmazoForm _forgalmazo = new forgalmazoForm(this);
+            cForgalmazo _forgalmazo = new cForgalmazo();
+            forgalmazoForm _forgalmazoForm = new forgalmazoForm(this, ref _forgalmazo);
             {
-                _forgalmazo.Show();
+                _forgalmazoForm.Show();
             }
         }
 
@@ -739,6 +785,25 @@ namespace cibusAddFoodsToDatabase
                 MessageBox.Show($"Row mumber: {_rindex},Column number: {0} cella ERROR.", "Cella HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
             }
         }
+        private void forgalmazodataGridView_RowHeaderMouseDoubleClick(object sender, DataGridViewCellMouseEventArgs ev)
+        {
+            cForgalmazo? _forgalmazo = forgalmazoList[ev.RowIndex];
+            if (_forgalmazo != null)
+            {
+                if (_forgalmazo.nev!.Contains("nincs"))
+                {
+                    return;
+                }
+                forgalmazoForm _forgalmazoForm = new forgalmazoForm(this, ref _forgalmazo);
+                {
+                    _forgalmazoForm.Show();
+                }
+            }
+            else
+            {
+                MessageBox.Show($"Row mumber: {ev.RowIndex} cella ERROR, gyártó üres vagy hibás", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+            }
+        }
 
         private void termekdataGridView_DataError(object sender, DataGridViewDataErrorEventArgs ev)
         { //https://stackoverflow.com/questions/16313733/how-to-handle-a-data-error-from-data-grid-view
@@ -767,11 +832,13 @@ namespace cibusAddFoodsToDatabase
                 ev.ThrowException = false;
             }
         }
+
         private void addBtn_Click(object sender, EventArgs e)
         {
-            termekForm _termek = new termekForm(this);
+            cTermek _termek = new cTermek();
+            termekForm _termekForm = new termekForm(this, ref _termek);
             {
-                _termek.Show();
+                _termekForm.Show();
             }
         }
 
@@ -928,7 +995,5 @@ namespace cibusAddFoodsToDatabase
                 return;
             }
         }
-
-
     }
 }

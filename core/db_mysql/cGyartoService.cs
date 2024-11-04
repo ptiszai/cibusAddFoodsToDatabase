@@ -214,6 +214,24 @@ namespace cibusAddFoodsToDatabase.core
                 return new cGyarto();
             }
         }
+        public cGyarto GetGyartoSingle(int id_a)
+        {
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    var _gyarto = context.cgyarto                            
+                            .AsNoTracking()
+                            .SingleOrDefault(gy => gy.id == id_a);
+                    return _gyarto;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Gyarto.");
+                return new cGyarto();
+            }
+        }
         //-------------------------------------------------------
         public bool GyartosingleOrDefaultRecordExists(string? Neve_a)
         {

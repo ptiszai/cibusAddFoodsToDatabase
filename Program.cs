@@ -167,8 +167,8 @@ namespace cibusAddFoodsToDatabase
             //------------------------
             // cKepek table
             //------------------------
-            cKepekServices ckepekServices = new cKepekServices();
-            ckepekServices.PrintKepekData(cOptions.MySQLConnectionString);                        
+            //cKepekServices ckepekServices = new cKepekServices();
+            //ckepekServices.PrintKepekData(cOptions.MySQLConnectionString);                        
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             CultureInfo ci = new CultureInfo("hu-HU", true);

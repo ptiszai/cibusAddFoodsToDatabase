@@ -44,6 +44,7 @@
             forgalmazoNevlbl = new Label();
             exitbtn = new Button();
             savebtn = new Button();
+            modificationbtn = new Button();
             forgalmazogrpBx.SuspendLayout();
             SuspendLayout();
             // 
@@ -207,11 +208,25 @@
             savebtn.UseVisualStyleBackColor = true;
             savebtn.Click += savebtn_Click;
             // 
+            // modificationbtn
+            // 
+            modificationbtn.Enabled = false;
+            modificationbtn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            modificationbtn.ForeColor = Color.DarkRed;
+            modificationbtn.Location = new Point(435, 248);
+            modificationbtn.Name = "modificationbtn";
+            modificationbtn.Size = new Size(90, 25);
+            modificationbtn.TabIndex = 18;
+            modificationbtn.Text = "módosítás";
+            modificationbtn.UseVisualStyleBackColor = true;
+            modificationbtn.Click += modificationbtn_Click;
+            // 
             // forgalmazoForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(693, 298);
+            Controls.Add(modificationbtn);
             Controls.Add(savebtn);
             Controls.Add(exitbtn);
             Controls.Add(forgalmazogrpBx);
@@ -240,5 +255,6 @@
         private Label forgalmazoNev0lbl;
         private TextBox forgalmazoAdoszamtextBx;
         private TextBox forgalmazoURLtextBx;
+        private Button modificationbtn;
     }
 }

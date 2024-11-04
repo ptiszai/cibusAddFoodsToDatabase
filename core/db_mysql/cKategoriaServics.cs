@@ -64,6 +64,25 @@ namespace cibusAddFoodsToDatabase.core
                 return new cKategoria();
             }
         }
+        //-------------------------------------------------------
+        public cKategoria? GetKategoriaSingle(int id_a)
+        {
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    var kategoria = context.ckategoria
+                            .AsNoTracking()
+                            .SingleOrDefault(e => e.id == id_a);
+                    return kategoria;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Kategoriat egy name-re (nem talalja) listázni.");
+                return new cKategoria();
+            }
+        }
         //
         //-------------------------------------------------------
         public void PrintKategoriaData(string conn_info_a)

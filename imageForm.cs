@@ -2,6 +2,7 @@ using cibusAddFoodsToDatabase.core;
 using cibusAddFoodsToDatabase.core.db_mysql;
 using cibusAddFoodsToDatabase.core.db_mysql.models;
 using ImageMagick;
+using Microsoft.EntityFrameworkCore;
 using Org.BouncyCastle.Crypto.IO;
 using System.Windows.Forms;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -345,11 +346,14 @@ namespace cibusAddFoodsToDatabase
                                 _kepek.ctermekid = termek!.Id;
                                 //ctermek!.cIsImage = 1;                               
                                 context.ckepek.Add(_kepek);
+                                context.Entry(termek).State = EntityState.Modified;
                             }
                             else
                             {
-                                context.ckepek.Update(_kepek);
-                                context.ctermek.Update(termek);
+                                context.Entry(termek).State = EntityState.Modified;
+                                context.Entry(_kepek).State = EntityState.Modified;
+                                //context.ckepek.Update(_kepek);
+                                //context.ctermek.Update(termek);
                             }
                             //context.ctermek.Update(termek);
                             context.SaveChanges();

@@ -69,6 +69,7 @@
             Controls.Add(exitBtn);
             Controls.Add(waitnigprogressBar);
             Name = "WaitStartForm";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Várok a Cibus szerverre.";
             FormClosed += WaitStartForm_FormClosed;
             Load += WaitStartForm_Load;

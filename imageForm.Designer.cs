@@ -64,6 +64,7 @@
             termekNevlbl = new Label();
             termekNevValue = new Label();
             groupBox1 = new GroupBox();
+            label10 = new Label();
             formatgrpBx.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBx).BeginInit();
             groupBox2.SuspendLayout();
@@ -72,8 +73,9 @@
             // 
             // loadimagefilebtn
             // 
+            loadimagefilebtn.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
             loadimagefilebtn.ForeColor = Color.FromArgb(192, 0, 0);
-            loadimagefilebtn.Location = new Point(8, 288);
+            loadimagefilebtn.Location = new Point(12, 312);
             loadimagefilebtn.Name = "loadimagefilebtn";
             loadimagefilebtn.Size = new Size(130, 23);
             loadimagefilebtn.TabIndex = 0;
@@ -108,7 +110,7 @@
             formatgrpBx.ForeColor = Color.Blue;
             formatgrpBx.Location = new Point(15, 84);
             formatgrpBx.Name = "formatgrpBx";
-            formatgrpBx.Size = new Size(158, 169);
+            formatgrpBx.Size = new Size(143, 169);
             formatgrpBx.TabIndex = 2;
             formatgrpBx.TabStop = false;
             formatgrpBx.Text = "kép konvertálása formátumra";
@@ -140,10 +142,11 @@
             // avifoutrbtn
             // 
             avifoutrbtn.AutoSize = true;
-            avifoutrbtn.ForeColor = Color.Black;
+            avifoutrbtn.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            avifoutrbtn.ForeColor = Color.Red;
             avifoutrbtn.Location = new Point(17, 71);
             avifoutrbtn.Name = "avifoutrbtn";
-            avifoutrbtn.Size = new Size(46, 21);
+            avifoutrbtn.Size = new Size(49, 21);
             avifoutrbtn.TabIndex = 2;
             avifoutrbtn.Text = "avif";
             avifoutrbtn.UseVisualStyleBackColor = true;
@@ -236,8 +239,9 @@
             // conversionBtn
             // 
             conversionBtn.Enabled = false;
+            conversionBtn.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
             conversionBtn.ForeColor = Color.Green;
-            conversionBtn.Location = new Point(8, 259);
+            conversionBtn.Location = new Point(12, 283);
             conversionBtn.Name = "conversionBtn";
             conversionBtn.Size = new Size(130, 23);
             conversionBtn.TabIndex = 12;
@@ -346,6 +350,7 @@
             // 
             // groupBox2
             // 
+            groupBox2.Controls.Add(label10);
             groupBox2.Controls.Add(label4);
             groupBox2.Controls.Add(outimagenameValue);
             groupBox2.Controls.Add(conversionBtn);
@@ -361,7 +366,7 @@
             groupBox2.ForeColor = Color.Black;
             groupBox2.Location = new Point(15, 152);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(246, 320);
+            groupBox2.Size = new Size(246, 351);
             groupBox2.TabIndex = 24;
             groupBox2.TabStop = false;
             groupBox2.Text = "termék kép konvertálás";
@@ -371,7 +376,7 @@
             saveBtn.Enabled = false;
             saveBtn.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 238);
             saveBtn.ForeColor = Color.Red;
-            saveBtn.Location = new Point(27, 478);
+            saveBtn.Location = new Point(27, 509);
             saveBtn.Name = "saveBtn";
             saveBtn.Size = new Size(126, 30);
             saveBtn.TabIndex = 21;
@@ -416,6 +421,17 @@
             groupBox1.TabIndex = 27;
             groupBox1.TabStop = false;
             groupBox1.Text = "termék beolvasott kép";
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            label10.ForeColor = Color.Red;
+            label10.Location = new Point(6, 263);
+            label10.Name = "label10";
+            label10.Size = new Size(244, 17);
+            label10.TabIndex = 20;
+            label10.Text = "avif formátumot, ha lehet ezt válassza";
             // 
             // imageForm
             // 
@@ -481,5 +497,6 @@
         private Label termekNevlbl;
         private Label termekNevValue;
         private GroupBox groupBox1;
+        private Label label10;
     }
 }

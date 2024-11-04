@@ -15,6 +15,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql.models
         [Key]
         public int Id { get; set; }
         public string? Neve { get; set; }
+        public string? Mennyiseg { get; set; }
         public string? NeveShort { get; set; }
         public string? JogszabalyiNev { get; set; }       
         public int cIsImage { get; set; }        

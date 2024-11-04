@@ -58,7 +58,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             {
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {                   
-                    var egyseg = context.cegysegek.Include(e => e.cuser)
+                    var egyseg = context.cegysegek
                             .AsNoTracking()
                             .SingleOrDefault(e => e.neve == Neve_a);                    
                     return egyseg;
@@ -66,7 +66,26 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Egysegek egy name-re (nem talalja) listázni.");
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Egysegek egy name-re (nem talalja).");
+                return new cEgyseg();
+            }
+        }
+        //-------------------------------------------------------
+        public cEgyseg GetEgysegSingle(int id_a)
+        {
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    var egyseg = context.cegysegek
+                            .AsNoTracking()
+                            .SingleOrDefault(e => e.id == id_a);
+                    return egyseg;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Egysegek egy name-re (nem talalja).");
                 return new cEgyseg();
             }
         }

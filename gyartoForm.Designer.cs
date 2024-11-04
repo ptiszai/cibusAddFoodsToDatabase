@@ -48,6 +48,7 @@
             gyartoNevlbl = new Label();
             exitbtn = new Button();
             savebtn = new Button();
+            modificationbtn = new Button();
             gyartogrpBx.SuspendLayout();
             SuspendLayout();
             // 
@@ -84,6 +85,7 @@
             gyartoFelirtextBx.Name = "gyartoFelirtextBx";
             gyartoFelirtextBx.Size = new Size(380, 27);
             gyartoFelirtextBx.TabIndex = 6;
+            gyartoFelirtextBx.KeyPress += textBx_KeyPress;
             // 
             // gyartoEngedelyszamtextBx
             // 
@@ -92,6 +94,7 @@
             gyartoEngedelyszamtextBx.Name = "gyartoEngedelyszamtextBx";
             gyartoEngedelyszamtextBx.Size = new Size(380, 27);
             gyartoEngedelyszamtextBx.TabIndex = 5;
+            gyartoEngedelyszamtextBx.KeyPress += textBx_KeyPress;
             // 
             // gyartoAdoszamtextBx
             // 
@@ -100,6 +103,7 @@
             gyartoAdoszamtextBx.Name = "gyartoAdoszamtextBx";
             gyartoAdoszamtextBx.Size = new Size(380, 27);
             gyartoAdoszamtextBx.TabIndex = 4;
+            gyartoAdoszamtextBx.KeyPress += textBx_KeyPress;
             // 
             // gyartoNev0lbl
             // 
@@ -254,11 +258,25 @@
             savebtn.UseVisualStyleBackColor = true;
             savebtn.Click += savebtn_Click;
             // 
+            // modificationbtn
+            // 
+            modificationbtn.Enabled = false;
+            modificationbtn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            modificationbtn.ForeColor = Color.DarkRed;
+            modificationbtn.Location = new Point(435, 329);
+            modificationbtn.Name = "modificationbtn";
+            modificationbtn.Size = new Size(90, 25);
+            modificationbtn.TabIndex = 17;
+            modificationbtn.Text = "módosítás";
+            modificationbtn.UseVisualStyleBackColor = true;
+            modificationbtn.Click += modificationbtn_Click;
+            // 
             // gyartoForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(693, 376);
+            Controls.Add(modificationbtn);
             Controls.Add(savebtn);
             Controls.Add(exitbtn);
             Controls.Add(gyartogrpBx);
@@ -291,5 +309,6 @@
         private TextBox gyartoAdoszamtextBx;
         private TextBox gyartoEngedelyszamtextBx;
         private TextBox gyartoFelirtextBx;
+        private Button modificationbtn;
     }
 }

@@ -101,6 +101,7 @@ public class CibusContext : DbContext
   {
       entity.HasKey(t => t.Id);
       entity.Property(t => t.Neve).IsRequired();
+      entity.Property(t => t.Mennyiseg);
       entity.Property(t => t.NeveShort);
       entity.Property(t => t.cIsImage).IsRequired();
       entity.Property(t => t.JogszabalyiNev);                        

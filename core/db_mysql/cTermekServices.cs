@@ -324,6 +324,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                     var data = new StringBuilder();
                     data.AppendLine($"neve: {termek.Neve}");
                     data.AppendLine($"termek.neveShort: {termek.NeveShort}");
+                    data.AppendLine($"termek.mennyiseg: {termek.Mennyiseg}");
                     data.AppendLine($"termek.JogszabalyNeve: {termek.JogszabalyiNev}");
                   //  data.AppendLine($"cegyseg.neve {termek.cgyarto!.nev}");
                     data.AppendLine($"cusers.uname {termek.cuser!.uname}");                    

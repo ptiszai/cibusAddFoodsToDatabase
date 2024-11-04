@@ -196,9 +196,27 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             {
                 MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a forgalmazókat listázni 2.");
                 return new List<cForgalmazo>();
-
             }
         }
+        //-------------------------------------------------------
+     /*   public List<cForgalmazo> GetForgalmazoList(int id_a)
+        {
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    var forgalmazo = context.cforgalmazo
+                                    .Where(f => f.id == id_a)
+                                    .AsNoTracking().ToList();                   
+                    return forgalmazo;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a forgalmazókat listázni 2.");
+                return new List<cForgalmazo>();
+            }
+        }*/
         //-------------------------------------------------------
         public cForgalmazo GetForgalmazoSingle(string? Neve_a)
         {
@@ -206,10 +224,29 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             {
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
-                    var forgalmazoList = context.cforgalmazo.Include(f => f.cuser)
+                    var forgalmazoList = context.cforgalmazo
                             .AsNoTracking()
                             .SingleOrDefault(f => f.nev == Neve_a);
                     return forgalmazoList;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Forgalmazot.");
+                return new cForgalmazo();
+            }
+        }
+        //-------------------------------------------------------
+        public cForgalmazo GetForgalmazoSingle(int id_a)
+        {
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    var forgalmazo = context.cforgalmazo
+                            .AsNoTracking()
+                            .SingleOrDefault(f => f.id == id_a);
+                    return forgalmazo;
                 }
             }
             catch (Exception ex)

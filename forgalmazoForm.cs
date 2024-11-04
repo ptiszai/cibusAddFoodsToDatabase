@@ -1,9 +1,7 @@
 ﻿using cibusAddFoodsToDatabase.core;
 using cibusAddFoodsToDatabase.core.db_mysql;
 using cibusAddFoodsToDatabase.core.db_mysql.models;
-//using Microsoft.EntityFrameworkCore;
-using EFCore.BulkExtensions;
-using System;
+/*using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -14,19 +12,49 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml.Linq;
 using static Mysqlx.Notice.Warning.Types;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;*/
 
 namespace cibusAddFoodsToDatabase
 {
     public partial class forgalmazoForm : Form
     {
         private cMainForm parent;
-        public forgalmazoForm(cMainForm parent_a)
+        private bool addormofified = true;
+        private cForgalmazo forgalmazo;
+        public forgalmazoForm(cMainForm parent_a, ref cForgalmazo forgalmazo_a)
         {
             parent = parent_a;
+            forgalmazo = forgalmazo_a;
+            if (forgalmazo != null)
+            {
+                addormofified = (forgalmazo.nev == null) ? true : false;
+            }
+            else
+            {
+                addormofified = true;
+            }
             InitializeComponent();
             CenterToScreen();
-           
+        }
+        private void forgalmazoForm_Load(object sender, EventArgs e)
+        {
+            if (addormofified)
+            {
+                modificationbtn.Enabled = false;
+                savebtn.Enabled = true;
+            }
+            else
+            { // modosit
+                modificationbtn.Enabled = true;
+                savebtn.Enabled = false;
+                forgalmazoNevtextBx.ReadOnly = true;
+                forgalmazoNevtextBx.Text = forgalmazo.nev;
+                forgalmazoCimtextBx.Text = forgalmazo.cim;
+                forgalmazoURLtextBx.Text = forgalmazo.URL;
+                forgalmazoAdoszamtextBx.Text = forgalmazo.adoszam;
+                forgalmazoNevcheckbtn.Visible = false;
+                forgalmazoNevchecklbl.Visible = false;
+            }
         }
 
         private void forgalmazoNevcheckbtn_Click(object sender, EventArgs e)
@@ -82,7 +110,7 @@ namespace cibusAddFoodsToDatabase
             if (_result == DialogResult.Yes)
             {
 
-                
+
                 if (!string.IsNullOrWhiteSpace(forgalmazoNevtextBx.Text))
                 {
                     cForgalmazoServices forgalmazoServices = new cForgalmazoServices();
@@ -90,20 +118,20 @@ namespace cibusAddFoodsToDatabase
                     if (forgalmazoServices.ForgalmazosingleOrDefaultRecordExists(forgalmazoNevtextBx.Text))
                     {
                         MessageBox.Show("Van már hasonló nevű forgalmazó, írj másikat!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                      //  forgalmazoNevchecklbl.ForeColor = Color.Red;
-                      //  forgalmazoNevchecklbl.Text = "Van már hasonló";
+                        //  forgalmazoNevchecklbl.ForeColor = Color.Red;
+                        //  forgalmazoNevchecklbl.Text = "Van már hasonló";
                         return;
                     }
                     else
                     { // nincs, jo
-                      
+
                     }
                 }
                 else
                 {
                     _result = MessageBox.Show("Üres a Megnevezés!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                 //   forgalmazoNevchecklbl.ForeColor = Color.Red;
-                 //   forgalmazoNevchecklbl.Text = "Üres";
+                    //   forgalmazoNevchecklbl.ForeColor = Color.Red;
+                    //   forgalmazoNevchecklbl.Text = "Üres";
                     return;
                 }
                 // mentes idejon
@@ -133,9 +161,15 @@ namespace cibusAddFoodsToDatabase
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a cforgalmazot hozzádni.");
-                    return;
-                    //return new List<cforgalmazo>();
+                    // MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a cforgalmazot hozzádni.");
+                    if (ex.InnerException != null)
+                    {
+                        MessageBox.Show(ex.Message + "\n" + ex.InnerException!.Message + "\nAdatbázis HIBA\nNem tudja a forgalmazót menteni");
+                    }
+                    else
+                    {
+                        MessageBox.Show(ex.Message + "\n" + "\nAdatbázis HIBA\nNem tudja a forgalmazót menteni");
+                    }
                 }
                 MessageBox.Show("Mentve.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                 Close();
@@ -145,9 +179,43 @@ namespace cibusAddFoodsToDatabase
             }
         }
 
-        private void forgalmazoForm_Load(object sender, EventArgs e)
+        private void modificationbtn_Click(object sender, EventArgs e)
         {
-            
+            DialogResult _result = MessageBox.Show("Akarod a forgalmazót módosítani, és az adatbázisba menteni?", "Módosítás?", MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+            if (_result == DialogResult.Yes)
+            {
+                try
+                {
+                    // string _nev = gyartoNevtextBx.Text;
+                    string _cim = forgalmazoCimtextBx.Text;
+                    string _URL = forgalmazoURLtextBx.Text;
+                    string _adoszam = forgalmazoAdoszamtextBx.Text;
+                   
+                    using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                    {
+                        forgalmazo.cim = _cim;
+                        forgalmazo.URL = _URL;
+                        forgalmazo.adoszam = _adoszam;                        
+                        context.Update(forgalmazo);
+                        context.SaveChanges();
+                    }
+                    parent.LoadTables();
+                    _result = MessageBox.Show("Frissítve (update).", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                    Close();
+                }
+                catch (Exception ex)
+                {
+                    if (ex.InnerException != null)
+                    {
+                        MessageBox.Show(ex.Message + "\n" + ex.InnerException!.Message + "\nAdatbázis HIBA\nNem tudja a forgalmazót módosítani");
+                    }
+                    else
+                    {
+                        MessageBox.Show(ex.Message + "\n" + "\nAdatbázis HIBA\nNem tudja a forgalmazót módosítani");
+                    }
+                    return;
+                }
+            }
         }
     }
 }
