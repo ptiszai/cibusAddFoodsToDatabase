@@ -9,10 +9,10 @@ namespace cibusAddFoodsToDatabase.core.db_mysql.models
     {
         [Key]
         public int id { get; set; }
-        public string? nev { get; set; }
-        public string? cim { get; set; }
-        public string? URL { get; set; }
-        public string? adoszam { get; set; }
+        public string? fornev { get; set; }
+        public string? forcim { get; set; }
+        public string? forURL { get; set; }
+        public string? foradoszam { get; set; }
         [ForeignKey("cusers_uid")]
         public int cusers_uid { get; set; }             
         public cUser? cuser { get; set; }

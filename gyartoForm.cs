@@ -26,7 +26,7 @@ namespace cibusAddFoodsToDatabase
             this.gyarto = gyarto_a;
             if (gyarto != null)
             {
-                addormofified = (gyarto.nev == null) ? true : false;
+                addormofified = (gyarto.gyarnev == null) ? true : false;
             }
             else
             {
@@ -48,12 +48,12 @@ namespace cibusAddFoodsToDatabase
                 modificationbtn.Enabled = true;
                 savebtn.Enabled = false;
                 gyartoNevtextBx.ReadOnly = true;
-                gyartoNevtextBx.Text = gyarto.nev;
-                gyartoCimtextBx.Text = gyarto.cim;
-                gyartoURLtextBx.Text = gyarto.URL;
-                gyartoAdoszamtextBx.Text = gyarto.adoszam;
-                gyartoEngedelyszamtextBx.Text = gyarto.Engedelyszam;
-                gyartoFelirtextBx.Text = gyarto.FELIR;
+                gyartoNevtextBx.Text = gyarto.gyarnev;
+                gyartoCimtextBx.Text = gyarto.gyarcim;
+                gyartoURLtextBx.Text = gyarto.gyarURL;
+                gyartoAdoszamtextBx.Text = gyarto.gyaradoszam;
+                gyartoEngedelyszamtextBx.Text = gyarto.gyarEngedelyszam;
+                gyartoFelirtextBx.Text = gyarto.gyarFELIR;
                 gyartoNevcheckbtn.Visible = false;
                 gyartoNevchecklbl.Visible = false;
             }
@@ -143,11 +143,11 @@ namespace cibusAddFoodsToDatabase
                     {
                         var _gyarto = new cGyarto
                         {
-                            nev = _nev,
-                            cim = _cim,
-                            URL = _URL,
-                            adoszam = _adoszam,
-                            FELIR = _FELIR,
+                            gyarnev = _nev,
+                            gyarcim = _cim,
+                            gyarURL = _URL,
+                            gyaradoszam = _adoszam,
+                            gyarFELIR = _FELIR,
                             cusers_uid = 4,
                         };
                         context.cgyarto.Add(_gyarto);
@@ -192,11 +192,11 @@ namespace cibusAddFoodsToDatabase
                     using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                     {
                        
-                        gyarto.cim = _cim;
-                        gyarto.URL = _URL;
-                        gyarto.adoszam = _adoszam;
-                        gyarto.Engedelyszam = _engedely;
-                        gyarto.FELIR = _FELIR;
+                        gyarto.gyarcim = _cim;
+                        gyarto.gyarURL = _URL;
+                        gyarto.gyaradoszam = _adoszam;
+                        gyarto.gyarEngedelyszam = _engedely;
+                        gyarto.gyarFELIR = _FELIR;
                         context.Update(gyarto);
                         context.SaveChanges();
                     }

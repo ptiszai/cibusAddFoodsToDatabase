@@ -330,7 +330,7 @@ namespace cibusAddFoodsToDatabase
                             _format = "jpg";
                         }
                         _kepek.Format = _format;
-                        _kepek.Nev = termek!.Neve;
+                        _kepek.kepNev = termek!.Neve;
                         //_kepek.ctermekid = ctermek!.Id;
                         //image.write
                         var _bytedata = image.ToByteArray();

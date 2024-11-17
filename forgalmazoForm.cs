@@ -27,7 +27,7 @@ namespace cibusAddFoodsToDatabase
             forgalmazo = forgalmazo_a;
             if (forgalmazo != null)
             {
-                addormofified = (forgalmazo.nev == null) ? true : false;
+                addormofified = (forgalmazo.fornev == null) ? true : false;
             }
             else
             {
@@ -48,10 +48,10 @@ namespace cibusAddFoodsToDatabase
                 modificationbtn.Enabled = true;
                 savebtn.Enabled = false;
                 forgalmazoNevtextBx.ReadOnly = true;
-                forgalmazoNevtextBx.Text = forgalmazo.nev;
-                forgalmazoCimtextBx.Text = forgalmazo.cim;
-                forgalmazoURLtextBx.Text = forgalmazo.URL;
-                forgalmazoAdoszamtextBx.Text = forgalmazo.adoszam;
+                forgalmazoNevtextBx.Text = forgalmazo.fornev;
+                forgalmazoCimtextBx.Text = forgalmazo.forcim;
+                forgalmazoURLtextBx.Text = forgalmazo.forURL;
+                forgalmazoAdoszamtextBx.Text = forgalmazo.foradoszam;
                 forgalmazoNevcheckbtn.Visible = false;
                 forgalmazoNevchecklbl.Visible = false;
             }
@@ -147,10 +147,10 @@ namespace cibusAddFoodsToDatabase
                         var _forgalmazo = new cForgalmazo
                         {
                             // idforgalmazo = 6,
-                            nev = _nev,
-                            cim = _cim,
-                            URL = _URL,
-                            adoszam = _adoszam,
+                            fornev = _nev,
+                            forcim = _cim,
+                            forURL = _URL,
+                            foradoszam = _adoszam,
                             cusers_uid = 4,
                             cuser = context.cusers.FirstOrDefault(x => x.uid == 4),
                         };
@@ -193,9 +193,9 @@ namespace cibusAddFoodsToDatabase
                    
                     using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                     {
-                        forgalmazo.cim = _cim;
-                        forgalmazo.URL = _URL;
-                        forgalmazo.adoszam = _adoszam;                        
+                        forgalmazo.forcim = _cim;
+                        forgalmazo.forURL = _URL;
+                        forgalmazo.foradoszam = _adoszam;                        
                         context.Update(forgalmazo);
                         context.SaveChanges();
                     }

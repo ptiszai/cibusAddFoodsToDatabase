@@ -27,7 +27,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 foreach (var kep in kepekLista)
                 {
                     var data = new StringBuilder();
-                    data.AppendLine($"neve: {kep.Nev}");
+                    data.AppendLine($"neve: {kep.kepNev}");
                    // data.AppendLine($"termek.Neve: {kep.cTermek!.Neve}");
                     data.AppendLine($"kep.Format: {kep.Format}");
                     // data.AppendLine($"osszetevok.Idtermek: {osszetevok.}");                                       

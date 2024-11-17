@@ -60,25 +60,25 @@ public class CibusContext : DbContext
         modelBuilder.Entity<cEgyseg>(entity =>
         {
             entity.HasKey(e => e.id);
-            entity.Property(e => e.neve).IsRequired();
+            entity.Property(e => e.egyneve).IsRequired();
             entity.Property(f => f.cusers_uid).IsRequired();
             //  entity.HasOne(e => e.cuser).WithMany(u => u.cEgyseg);
         });
         modelBuilder.Entity<cKategoria>(entity =>
         {
             entity.HasKey(k => k.id);
-            entity.Property(k => k.neve).IsRequired();
+            entity.Property(k => k.katneve).IsRequired();
 
         });
         modelBuilder.Entity<cGyarto>(entity =>
         {
             entity.HasKey(gy => gy.id);
-            entity.Property(gy => gy.nev);
-            entity.Property(gy => gy.cim);
-            entity.Property(gy => gy.URL);
-            entity.Property(gy => gy.adoszam);
-            entity.Property(gy => gy.Engedelyszam);
-            entity.Property(gy => gy.FELIR);
+            entity.Property(gy => gy.gyarnev);
+            entity.Property(gy => gy.gyarcim);
+            entity.Property(gy => gy.gyarURL);
+            entity.Property(gy => gy.gyaradoszam);
+            entity.Property(gy => gy.gyarEngedelyszam);
+            entity.Property(gy => gy.gyarFELIR);
 
             entity.Property(gy => gy.cusers_uid).IsRequired();
            // entity.HasOne(gy => gy.cuser).WithMany(u => u.cGyarto);
@@ -88,10 +88,10 @@ public class CibusContext : DbContext
         modelBuilder.Entity<cForgalmazo>(entity =>
         {
             entity.HasKey(f => f.id);
-            entity.Property(f => f.nev);
-            entity.Property(f => f.cim);
-            entity.Property(f => f.URL);
-            entity.Property(f => f.adoszam);
+            entity.Property(f => f.fornev);
+            entity.Property(f => f.forcim);
+            entity.Property(f => f.forURL);
+            entity.Property(f => f.foradoszam);
             entity.Property(f => f.cusers_uid).IsRequired();           
           //  entity.HasOne(f => f.cuser).WithMany(u => u.cForgalmazo);
             
@@ -138,7 +138,7 @@ public class CibusContext : DbContext
     modelBuilder.Entity<cOsszetevok>(entity =>
     {
         entity.HasKey(o => o.Id);
-        entity.Property(o => o.Nev).IsRequired();
+        entity.Property(o => o.osszNev).IsRequired();
         entity.Property(o => o.Osszetevokbazis).IsRequired();
         entity.Property(o => o.Energia_egyseg);
         entity.Property(o => o.Mennyiseg_egyseg1);
@@ -162,7 +162,7 @@ public class CibusContext : DbContext
     modelBuilder.Entity<cKepek>(entity =>
     {
         entity.HasKey(o => o.Id);
-        entity.Property(o => o.Nev);
+        entity.Property(o => o.kepNev);
         entity.Property(o => o.Format).IsRequired();
         entity.HasOne(o => o.cTermek).WithOne(c => c.ckepek).HasForeignKey<cKepek>(o => o.ctermekid).IsRequired();
     });

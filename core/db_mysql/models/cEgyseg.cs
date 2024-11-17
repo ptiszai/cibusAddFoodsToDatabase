@@ -7,7 +7,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql.models
     {
         [Key]
         public int id { get; set; }
-        public string? neve { get; set; }
+        public string? egyneve { get; set; }
         public string? leiras { get; set; }
         [ForeignKey("cusers_uid")]
         public int cusers_uid { get; set; }  // FK, Required Relationship

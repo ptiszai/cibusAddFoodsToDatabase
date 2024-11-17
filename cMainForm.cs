@@ -10,7 +10,7 @@ namespace cibusAddFoodsToDatabase
 {
     public partial class cMainForm : Form
     {
-        private string version = "1.1.02";
+        private string version = "1.1.03";
         private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
@@ -152,7 +152,7 @@ namespace cibusAddFoodsToDatabase
                            $"Hiba esetén ide kell írni, ha tud, képet is küldjön: tiszaii@hotmail.com\n" +
                            $"https://ptiszai.com/ \n" +
                            $"Program version: {version}\n" +
-                           $"2024.11.03\n" +
+                           $"2024.11.16\n" +
                            $"MySQL version: {cOptions.MySQLVersion}\n" +
                            $"Cibus VPS Linux server IP address: {cOptions.MySQLIPAddress}\n" +
                            $"Budapest Datacenter.\n";
@@ -196,7 +196,7 @@ namespace cibusAddFoodsToDatabase
                     DebugText = "gyartoNev";
                     //cGyarto _gynev = (cGyarto)gyartoNev.Items[ev.RowIndex];
                     //ev.Value = _gynev.nev;
-                    ev.Value = termekList[ev.RowIndex].cgyarto!.nev;
+                    ev.Value = termekList[ev.RowIndex].cgyarto!.gyarnev;
                     //ev.Value = termekList[ev.RowIndex].cgyarto!.nev + "\n" + termekList[ev.RowIndex].cgyarto!.URL;
                     //return;
                 }
@@ -246,7 +246,7 @@ namespace cibusAddFoodsToDatabase
                     DebugText = "forgalmazoNev";
                     //cForgalmazo _fnev = (cForgalmazo)forgalmazoNev.Items[ev.RowIndex];
                     //ev.Value = _fnev.nev;
-                    ev.Value = termekList[ev.RowIndex].cforgalmazo!.nev;
+                    ev.Value = termekList[ev.RowIndex].cforgalmazo!.fornev;
                     //return;
                 }
                 else
@@ -255,7 +255,7 @@ namespace cibusAddFoodsToDatabase
                     DebugText = "kategoriaNev";
                     //cKategoria _knev = (cKategoria)kategoriaNev.Items[ev.RowIndex];
                     //ev.Value = _knev.neve;
-                    ev.Value = termekList[ev.RowIndex].ckategoria!.neve;
+                    ev.Value = termekList[ev.RowIndex].ckategoria!.katneve;
                     // return;
                 }
                 else
@@ -264,7 +264,7 @@ namespace cibusAddFoodsToDatabase
                     DebugText = "egysegNev";
                     //cEgyseg _enev = (cEgyseg)egysegNeve.Items[ev.RowIndex];
                     //ev.Value = _enev.neve;
-                    ev.Value = termekList[ev.RowIndex].cegysegek!.neve;
+                    ev.Value = termekList[ev.RowIndex].cegysegek!.egyneve;
                     //  return;
                 }
                 else
@@ -322,7 +322,7 @@ namespace cibusAddFoodsToDatabase
                 ev.CellStyle.BackColor = SystemColors.Info;
                 if (egysegdataGridView.Columns[ev.ColumnIndex].Name.Contains("egysegNev1"))
                 {
-                    ev.Value = egysegList[ev.RowIndex].neve;
+                    ev.Value = egysegList[ev.RowIndex].egyneve;
 
                 }
                 else
@@ -348,32 +348,32 @@ namespace cibusAddFoodsToDatabase
                 if (gyartodataGridView.Columns[ev.ColumnIndex].Name.Contains("gyartoNev1"))
                 {
                     gyartodataGridView.Columns[ev.ColumnIndex].DefaultCellStyle.BackColor = Color.LightPink;
-                    ev.Value = gyartoList[ev.RowIndex].nev;
+                    ev.Value = gyartoList[ev.RowIndex].gyarnev;
                 }
                 else
                 if (gyartodataGridView.Columns[ev.ColumnIndex].Name.Contains("gyartoCim1"))
                 {
-                    ev.Value = gyartoList[ev.RowIndex].cim;
+                    ev.Value = gyartoList[ev.RowIndex].gyarcim;
                 }
                 else
                 if (gyartodataGridView.Columns[ev.ColumnIndex].Name.Contains("gyartoUrl1"))
                 {
-                    ev.Value = gyartoList[ev.RowIndex].URL;
+                    ev.Value = gyartoList[ev.RowIndex].gyarURL;
                 }
                 else
                 if (gyartodataGridView.Columns[ev.ColumnIndex].Name.Contains("gyartoAdoszam1"))
                 {
-                    ev.Value = gyartoList[ev.RowIndex].adoszam;
+                    ev.Value = gyartoList[ev.RowIndex].gyaradoszam;
                 }
                 else
                 if (gyartodataGridView.Columns[ev.ColumnIndex].Name.Contains("gyartoEngedelyszam1"))
                 {
-                    ev.Value = gyartoList[ev.RowIndex].Engedelyszam;
+                    ev.Value = gyartoList[ev.RowIndex].gyarEngedelyszam;
                 }
                 else
                 if (gyartodataGridView.Columns[ev.ColumnIndex].Name.Contains("gyartoFelir1"))
                 {
-                    ev.Value = gyartoList[ev.RowIndex].FELIR;
+                    ev.Value = gyartoList[ev.RowIndex].gyarFELIR;
                 }
             }
             catch (Exception ex)
@@ -392,22 +392,22 @@ namespace cibusAddFoodsToDatabase
                 if (forgalmazodataGridView.Columns[ev.ColumnIndex].Name.Contains("forgalmazoNev1"))
                 {
                     forgalmazodataGridView.Columns[ev.ColumnIndex].DefaultCellStyle.BackColor = Color.LightPink;
-                    ev.Value = forgalmazoList[ev.RowIndex].nev;
+                    ev.Value = forgalmazoList[ev.RowIndex].fornev;
                 }
                 else
                 if (forgalmazodataGridView.Columns[ev.ColumnIndex].Name.Contains("forgalmazoCim1"))
                 {
-                    ev.Value = forgalmazoList[ev.RowIndex].cim;
+                    ev.Value = forgalmazoList[ev.RowIndex].forcim;
                 }
                 else
                 if (forgalmazodataGridView.Columns[ev.ColumnIndex].Name.Contains("forgalmazoUrl1"))
                 {
-                    ev.Value = forgalmazoList[ev.RowIndex].URL;
+                    ev.Value = forgalmazoList[ev.RowIndex].forURL;
                 }
                 else
                 if (forgalmazodataGridView.Columns[ev.ColumnIndex].Name.Contains("forgalmazoAdoszam1"))
                 {
-                    ev.Value = forgalmazoList[ev.RowIndex].adoszam;
+                    ev.Value = forgalmazoList[ev.RowIndex].foradoszam;
                 }
             }
             catch (Exception ex)
@@ -427,7 +427,7 @@ namespace cibusAddFoodsToDatabase
                 ev.CellStyle.BackColor = SystemColors.Info;
                 if (kategoriadataGridView.Columns[ev.ColumnIndex].Name.Contains("kategoriaNev1"))
                 {
-                    ev.Value = kategoriaList[ev.RowIndex].neve;
+                    ev.Value = kategoriaList[ev.RowIndex].katneve;
                 }
             }
             catch (Exception ex)
@@ -445,7 +445,7 @@ namespace cibusAddFoodsToDatabase
                 if (osszetevokdataGridView.Columns[ev.ColumnIndex].Name.Contains("osszetevokNev"))
                 {
                     osszetevokdataGridView.Columns[ev.ColumnIndex].DefaultCellStyle.BackColor = Color.LightPink;
-                    ev.Value = osszetevok[ev.RowIndex].Nev;
+                    ev.Value = osszetevok[ev.RowIndex].osszNev;
                 }
                 if (osszetevokdataGridView.Columns[ev.ColumnIndex].Name.Contains("bazisMennyiseg"))
                 {
@@ -678,7 +678,7 @@ namespace cibusAddFoodsToDatabase
             cGyarto? _gyarto = gyartoList[ev.RowIndex];
             if (_gyarto != null)
             {
-                if (_gyarto.nev!.Contains("nincs"))
+                if (_gyarto.gyarnev!.Contains("nincs"))
                 {
                     return;
                 }
@@ -790,7 +790,7 @@ namespace cibusAddFoodsToDatabase
             cForgalmazo? _forgalmazo = forgalmazoList[ev.RowIndex];
             if (_forgalmazo != null)
             {
-                if (_forgalmazo.nev!.Contains("nincs"))
+                if (_forgalmazo.fornev!.Contains("nincs"))
                 {
                     return;
                 }

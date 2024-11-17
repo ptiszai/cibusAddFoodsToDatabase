@@ -57,7 +57,7 @@ namespace cibusAddFoodsToDatabase
             gyartobindingSourceCB.DataSource = gyartoList;
             gyartoNevcbb.DataSource = gyartobindingSourceCB.DataSource;
             gyartoNevcbb.DisplayMember = "nev";
-            gyartoNevcbb.ValueMember = "nev";
+            gyartoNevcbb.ValueMember = "gyarnev";
 
             BindingSource forgalmazobindingSourceCB = new BindingSource();
             cForgalmazoServices forgalmazoServices = new cForgalmazoServices();
@@ -65,7 +65,7 @@ namespace cibusAddFoodsToDatabase
             forgalmazobindingSourceCB.DataSource = forgalmazoList;
             forgalmazoNevcbb.DataSource = forgalmazobindingSourceCB.DataSource;
             forgalmazoNevcbb.DisplayMember = "nev";
-            forgalmazoNevcbb.ValueMember = "nev";
+            forgalmazoNevcbb.ValueMember = "fornev";
 
             BindingSource kategoriabindingSourceCB = new BindingSource();
             cKategoriaServices kategoriaServices = new cKategoriaServices();
@@ -73,14 +73,14 @@ namespace cibusAddFoodsToDatabase
             kategoriabindingSourceCB.DataSource = kategoriaList;
             kategoriaNevcbb.DataSource = kategoriabindingSourceCB.DataSource;
             kategoriaNevcbb.DisplayMember = "neve";
-            kategoriaNevcbb.ValueMember = "neve";
+            kategoriaNevcbb.ValueMember = "katneve";
             BindingSource egysegbindingSourceCB = new BindingSource();
             cEgysegServices egysegServices = new cEgysegServices();
             List<cEgyseg> egysegList = egysegServices.GetEgysegAllList();
             egysegbindingSourceCB.DataSource = egysegList;
             egysegNevcbb.DataSource = egysegbindingSourceCB.DataSource;
             egysegNevcbb.DisplayMember = "neve";
-            egysegNevcbb.ValueMember = "neve";
+            egysegNevcbb.ValueMember = "egyneve";
         //    string _forgalmazoNev = forgalmazoNevcbb.Text;
           //  string _kategoriaNev = kategoriaNevcbb.Text;
           //  string _egysegNev = egysegNevcbb.Text;
@@ -104,7 +104,7 @@ namespace cibusAddFoodsToDatabase
                     cGyarto _gyarto = _gyartoServices.GetGyartoSingle(termek.cgyartoid);
                     if (_gyarto != null)
                     {
-                        gyartoNevcbb.Text = _gyarto.nev;
+                        gyartoNevcbb.Text = _gyarto.gyarnev;
                     }
                     else
                     {
@@ -114,7 +114,7 @@ namespace cibusAddFoodsToDatabase
                     cForgalmazo _forgalmazo = _forgalmazoServices.GetForgalmazoSingle(termek.cforgalmazoid);
                     if (_forgalmazo != null)
                     {
-                        forgalmazoNevcbb.Text = _forgalmazo.nev;
+                        forgalmazoNevcbb.Text = _forgalmazo.fornev;
                     }
                     else
                     {
@@ -129,7 +129,7 @@ namespace cibusAddFoodsToDatabase
                     {
                         throw new Exception();
                     }
-                    kategoriaNevcbb.Text = _kategoria.neve;
+                    kategoriaNevcbb.Text = _kategoria.katneve;
                     cEgyseg? _egyseg;
                     _egyseg = new cEgyseg();
                     cEgysegServices _egysegServices = new cEgysegServices();
@@ -138,7 +138,7 @@ namespace cibusAddFoodsToDatabase
                     {
                         throw new Exception();
                     }
-                    egysegNevcbb.Text = _egyseg.neve;
+                    egysegNevcbb.Text = _egyseg.egyneve;
                     return;
                 }
                 catch (Exception ex)

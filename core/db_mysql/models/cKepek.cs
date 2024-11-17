@@ -12,7 +12,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql.models
     {
         [Key]
         public int Id { get; set; } // Id
-        public string? Nev { get; set; }
+        public string? kepNev { get; set; }
         public string? Format { get; set; }
         public byte[]? Image { get; set; }
         [ForeignKey("ctermekid")]

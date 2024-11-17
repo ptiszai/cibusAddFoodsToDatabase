@@ -161,7 +161,7 @@ namespace cibusAddFoodsToDatabase.core
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
                     var gyarto = context.cgyarto
-                                    .Where(gy => gy.nev == Neve_a)
+                                    .Where(gy => gy.gyarnev == Neve_a)
                                     .AsNoTracking().ToList();
                     // .Include(gy => gy.cuser).ToList();                    
                     return gyarto;
@@ -182,7 +182,7 @@ namespace cibusAddFoodsToDatabase.core
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
                     var gyartoList = context.cgyarto
-                                    .OrderBy(gy => gy.nev)
+                                    .OrderBy(gy => gy.gyarnev)
                                     .AsNoTracking().ToList();                    
                     return gyartoList;
                 }
@@ -204,7 +204,7 @@ namespace cibusAddFoodsToDatabase.core
                     var _gyarto = context.cgyarto
                             .Include(gy => gy.cuser)
                             .AsNoTracking()
-                            .SingleOrDefault(gy => gy.nev == Neve_a);
+                            .SingleOrDefault(gy => gy.gyarnev == Neve_a);
                     return _gyarto;
                 }
             }
@@ -241,7 +241,7 @@ namespace cibusAddFoodsToDatabase.core
                 {
                     var track = context.cgyarto
                         .AsNoTracking()
-                        .Where(f => f.nev == Neve_a).SingleOrDefault();
+                        .Where(f => f.gyarnev == Neve_a).SingleOrDefault();
                     if (track != null)
                     {
                         return true;
@@ -272,7 +272,7 @@ namespace cibusAddFoodsToDatabase.core
                         var value = context.cgyarto
                             .Include(f => f.cuser)
                             .AsNoTracking()
-                            .SingleOrDefault(f => f.nev == Neve_a);
+                            .SingleOrDefault(f => f.gyarnev == Neve_a);
                         if (value != null)
                         {
                             context.Remove(value);
@@ -305,12 +305,12 @@ namespace cibusAddFoodsToDatabase.core
                 foreach (var gyarto in gyartok)
                 {
                     var data = new StringBuilder();
-                    data.AppendLine($"neve: {gyarto.nev}");
-                    data.AppendLine($"gyarto.cime: {gyarto.cim}");
-                    data.AppendLine($"gyarto.URL: {gyarto.URL}");
-                    data.AppendLine($"gyarto.adoszam: {gyarto.adoszam}");                    
-                    data.AppendLine($"gyarto.engedelyszam: {gyarto.Engedelyszam}");
-                    data.AppendLine($"gyarto.FELIR: {gyarto.FELIR}");
+                    data.AppendLine($"neve: {gyarto.gyarnev}");
+                    data.AppendLine($"gyarto.cime: {gyarto.gyarcim}");
+                    data.AppendLine($"gyarto.URL: {gyarto.gyarURL}");
+                    data.AppendLine($"gyarto.adoszam: {gyarto.gyaradoszam}");                    
+                    data.AppendLine($"gyarto.engedelyszam: {gyarto.gyarEngedelyszam}");
+                    data.AppendLine($"gyarto.FELIR: {gyarto.gyarFELIR}");
                     data.AppendLine($"cusers.uname {gyarto.cuser!.uname}");
                     Console.WriteLine(data.ToString());
                 }

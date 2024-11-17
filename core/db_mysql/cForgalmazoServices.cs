@@ -116,7 +116,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                         var value = context.cforgalmazo
                             .Include(f => f.cuser)
                             .AsNoTracking()
-                            .SingleOrDefault(f => f.nev == Neve_a);
+                            .SingleOrDefault(f => f.fornev == Neve_a);
                         if (value != null)
                         {
                             context.Remove(value);
@@ -166,7 +166,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
                     var _forgalmazoList = context.cforgalmazo
-                                    .OrderBy(f => f.nev)
+                                    .OrderBy(f => f.fornev)
                                     .AsNoTracking().ToList();
                     return _forgalmazoList;
                 }
@@ -186,7 +186,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
                     var forgalmazo = context.cforgalmazo
-                                    .Where(f => f.nev == Neve_a)
+                                    .Where(f => f.fornev == Neve_a)
                                     .AsNoTracking().ToList();
                                     //.Include(f => f.cuser).ToList();
                     return forgalmazo;
@@ -226,7 +226,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 {
                     var forgalmazoList = context.cforgalmazo
                             .AsNoTracking()
-                            .SingleOrDefault(f => f.nev == Neve_a);
+                            .SingleOrDefault(f => f.fornev == Neve_a);
                     return forgalmazoList;
                 }
             }
@@ -263,7 +263,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 try
                 {
                     var track = context.cforgalmazo
-                        .Where(f => f.nev == Neve_a).SingleOrDefault();
+                        .Where(f => f.fornev == Neve_a).SingleOrDefault();
                     if (track != null)
                     {
                         return true;
@@ -293,10 +293,10 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 foreach (var forgalmazo in forgalmazok)
                 {
                     var data = new StringBuilder();
-                    data.AppendLine($"neve: {forgalmazo.nev}");
-                    data.AppendLine($"forgalmazo.cime: {forgalmazo.cim}");
-                    data.AppendLine($"forgalmazo.URL: {forgalmazo.URL}");
-                    data.AppendLine($"forgalmazo.adoszam: {forgalmazo.adoszam}");
+                    data.AppendLine($"neve: {forgalmazo.fornev}");
+                    data.AppendLine($"forgalmazo.cime: {forgalmazo.forcim}");
+                    data.AppendLine($"forgalmazo.URL: {forgalmazo.forURL}");
+                    data.AppendLine($"forgalmazo.adoszam: {forgalmazo.foradoszam}");
                     data.AppendLine($"cusers.uname {forgalmazo.cuser!.uname}");
                     Console.WriteLine(data.ToString());
                 }

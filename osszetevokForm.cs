@@ -34,14 +34,14 @@ namespace cibusAddFoodsToDatabase
         {
             if (ctermek.cosszetevok != null)
             {
-                if (!ctermek.Neve!.Equals(ctermek.cosszetevok!.Nev))
+                if (!ctermek.Neve!.Equals(ctermek.cosszetevok!.osszNev))
                 {
-                    MessageBox.Show($"termek neve {ctermek.Neve!} !=,Összetevő nevével: {ctermek.cosszetevok!.Nev}.", "Cella HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                    MessageBox.Show($"termek neve {ctermek.Neve!} !=,Összetevő nevével: {ctermek.cosszetevok!.osszNev}.", "Cella HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                     return;
                 }
                 osszetevoNevtextBx.Text = ctermek.Neve;
             }
-            if ((ctermek.cosszetevok == null)  || ctermek.cosszetevok!.Nev!.Contains("nincs"))
+            if ((ctermek.cosszetevok == null)  || ctermek.cosszetevok!.osszNev!.Contains("nincs"))
             {
                 savebtn.Enabled = true;
                 modificationbtn.Enabled = false;
@@ -128,7 +128,7 @@ namespace cibusAddFoodsToDatabase
                     // Validate entity is not null
                     if (_osszetevok != null)
                     {
-                        _osszetevok.Nev = osszetevoNevtextBx.Text;
+                        _osszetevok.osszNev = osszetevoNevtextBx.Text;
                         _osszetevok.Osszetevokbazis = osszetevoTapertektextBx.Text;
                         _osszetevok.Energia_egyseg = osszetevoEnergiatextBx.Text;
                         _osszetevok.Mennyiseg_egyseg1 = osszetevokMennyiEgyseg1textBx.Text;
@@ -182,7 +182,7 @@ namespace cibusAddFoodsToDatabase
                     {
                         _osszetevok = new cOsszetevok();
                     }
-                    _osszetevok.Nev = osszetevoNevtextBx.Text;
+                    _osszetevok.osszNev = osszetevoNevtextBx.Text;
                     _osszetevok.Osszetevokbazis = osszetevoTapertektextBx.Text;
                     _osszetevok.Energia_egyseg = osszetevoTapertektextBx.Text;
                     _osszetevok.Mennyiseg_egyseg1 = osszetevokMennyiEgyseg1textBx.Text;

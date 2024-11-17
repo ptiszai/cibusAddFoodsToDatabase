@@ -33,7 +33,7 @@ namespace cibusAddFoodsToDatabase.core
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
                     var kategoriakList = context.ckategoria
-                            .Where(e => e.neve == Neve_a)
+                            .Where(e => e.katneve == Neve_a)
                             .ToList();             
                     return kategoriakList;
                 }
@@ -54,7 +54,7 @@ namespace cibusAddFoodsToDatabase.core
                 {
                     var kategoria = context.ckategoria
                             .AsNoTracking()
-                            .SingleOrDefault(e => e.neve == Neve_a);
+                            .SingleOrDefault(e => e.katneve == Neve_a);
                     return kategoria;
                 }
             }
@@ -94,7 +94,7 @@ namespace cibusAddFoodsToDatabase.core
                 foreach (var kategoria in kategoriak)
                 {
                     var data = new StringBuilder();
-                    data.AppendLine($"kategoria.neve: {kategoria.neve}");                   
+                    data.AppendLine($"kategoria.neve: {kategoria.egyneve}");                   
                     Console.WriteLine(data.ToString());
                 }
             }

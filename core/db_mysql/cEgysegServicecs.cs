@@ -37,7 +37,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
                     var egysegList = context.cegysegek.Include(e => e.cuser)
-                            .Where(e => e.neve == Neve_a)
+                            .Where(e => e.egyneve == Neve_a)
                             .ToList();
                 /*    var egyseg = context.cegysegek.Include(e => e.cuser)
                             .Single(e => e.Neve == Neve_a);
@@ -60,7 +60,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 {                   
                     var egyseg = context.cegysegek
                             .AsNoTracking()
-                            .SingleOrDefault(e => e.neve == Neve_a);                    
+                            .SingleOrDefault(e => e.egyneve == Neve_a);                    
                     return egyseg;
                 }
             }
@@ -101,7 +101,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 foreach (var egyseg in egysegek)
                 {
                     var data = new StringBuilder();
-                    data.AppendLine($"egyseg.neve: {egyseg.neve}");
+                    data.AppendLine($"egyseg.neve: {egyseg.egyneve}");
                     data.AppendLine($"egyseg.leiras: {egyseg.leiras}");
                     data.AppendLine($"cusers:uname {egyseg.cuser!.uname}");
                     Console.WriteLine(data.ToString());

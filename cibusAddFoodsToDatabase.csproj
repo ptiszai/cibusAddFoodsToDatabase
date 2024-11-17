@@ -6,8 +6,8 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyVersion>1.1.02</AssemblyVersion>
-    <FileVersion>1.1.02</FileVersion>
+    <AssemblyVersion>1.1.03</AssemblyVersion>
+    <FileVersion>1.1.03</FileVersion>
     <ApplicationIcon>images\cibus-server32x32.ico</ApplicationIcon>
   </PropertyGroup>
 

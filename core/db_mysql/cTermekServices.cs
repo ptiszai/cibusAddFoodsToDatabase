@@ -220,7 +220,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                     var track = context.ctermek
                         .Include(f => f.cforgalmazo)
                         .AsNoTracking()
-                        .Where(f => f.cforgalmazo!.nev == fNeve_a).SingleOrDefault();
+                        .Where(f => f.cforgalmazo!.fornev == fNeve_a).SingleOrDefault();
                     if (track != null)
                     {
                         return true;
@@ -250,7 +250,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                     var track = context.ctermek
                         .Include(f => f.cgyarto)
                         .AsNoTracking()
-                        .Where(f => f.cgyarto!.nev == gyNeve_a).SingleOrDefault();
+                        .Where(f => f.cgyarto!.gyarnev == gyNeve_a).SingleOrDefault();
                     
                     if (track != null)
                     {
