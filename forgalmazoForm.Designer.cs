@@ -30,6 +30,8 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(forgalmazoForm));
             forgalmazogrpBx = new GroupBox();
+            forgalmazoShortnamelbl = new Label();
+            forgalmazoshortNametextBx = new TextBox();
             forgalmazoURLtextBx = new TextBox();
             forgalmazoAdoszamtextBx = new TextBox();
             forgalmazoNev0lbl = new Label();
@@ -50,6 +52,8 @@
             // 
             // forgalmazogrpBx
             // 
+            forgalmazogrpBx.Controls.Add(forgalmazoShortnamelbl);
+            forgalmazogrpBx.Controls.Add(forgalmazoshortNametextBx);
             forgalmazogrpBx.Controls.Add(forgalmazoURLtextBx);
             forgalmazogrpBx.Controls.Add(forgalmazoAdoszamtextBx);
             forgalmazogrpBx.Controls.Add(forgalmazoNev0lbl);
@@ -65,24 +69,41 @@
             forgalmazogrpBx.ForeColor = SystemColors.HotTrack;
             forgalmazogrpBx.Location = new Point(5, 20);
             forgalmazogrpBx.Name = "forgalmazogrpBx";
-            forgalmazogrpBx.Size = new Size(682, 222);
+            forgalmazogrpBx.Size = new Size(682, 233);
             forgalmazogrpBx.TabIndex = 0;
             forgalmazogrpBx.TabStop = false;
             forgalmazogrpBx.Text = "Forgalmazó cég hozzáadása az adatbázishoz";
             // 
+            // forgalmazoShortnamelbl
+            // 
+            forgalmazoShortnamelbl.AutoSize = true;
+            forgalmazoShortnamelbl.ForeColor = SystemColors.ControlText;
+            forgalmazoShortnamelbl.Location = new Point(20, 98);
+            forgalmazoShortnamelbl.Name = "forgalmazoShortnamelbl";
+            forgalmazoShortnamelbl.Size = new Size(90, 20);
+            forgalmazoShortnamelbl.TabIndex = 27;
+            forgalmazoShortnamelbl.Text = "Rövid neve:";
+            // 
+            // forgalmazoshortNametextBx
+            // 
+            forgalmazoshortNametextBx.Location = new Point(185, 98);
+            forgalmazoshortNametextBx.Name = "forgalmazoshortNametextBx";
+            forgalmazoshortNametextBx.Size = new Size(416, 27);
+            forgalmazoshortNametextBx.TabIndex = 26;
+            // 
             // forgalmazoURLtextBx
             // 
-            forgalmazoURLtextBx.Location = new Point(185, 130);
+            forgalmazoURLtextBx.Location = new Point(185, 164);
             forgalmazoURLtextBx.Name = "forgalmazoURLtextBx";
-            forgalmazoURLtextBx.Size = new Size(380, 27);
+            forgalmazoURLtextBx.Size = new Size(416, 27);
             forgalmazoURLtextBx.TabIndex = 2;
             forgalmazoURLtextBx.KeyPress += textBx_KeyPress;
             // 
             // forgalmazoAdoszamtextBx
             // 
-            forgalmazoAdoszamtextBx.Location = new Point(185, 164);
+            forgalmazoAdoszamtextBx.Location = new Point(185, 197);
             forgalmazoAdoszamtextBx.Name = "forgalmazoAdoszamtextBx";
-            forgalmazoAdoszamtextBx.Size = new Size(380, 27);
+            forgalmazoAdoszamtextBx.Size = new Size(416, 27);
             forgalmazoAdoszamtextBx.TabIndex = 3;
             forgalmazoAdoszamtextBx.KeyPress += textBx_KeyPress;
             // 
@@ -112,7 +133,7 @@
             forgalmazoNevchecklbl.AutoSize = true;
             forgalmazoNevchecklbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
             forgalmazoNevchecklbl.ForeColor = SystemColors.ControlText;
-            forgalmazoNevchecklbl.Location = new Point(620, 75);
+            forgalmazoNevchecklbl.Location = new Point(647, 75);
             forgalmazoNevchecklbl.Name = "forgalmazoNevchecklbl";
             forgalmazoNevchecklbl.Size = new Size(23, 17);
             forgalmazoNevchecklbl.TabIndex = 7;
@@ -121,7 +142,7 @@
             // forgalmazoNevcheckbtn
             // 
             forgalmazoNevcheckbtn.Image = (Image)resources.GetObject("forgalmazoNevcheckbtn.Image");
-            forgalmazoNevcheckbtn.Location = new Point(580, 64);
+            forgalmazoNevcheckbtn.Location = new Point(607, 64);
             forgalmazoNevcheckbtn.Name = "forgalmazoNevcheckbtn";
             forgalmazoNevcheckbtn.Size = new Size(32, 32);
             forgalmazoNevcheckbtn.TabIndex = 6;
@@ -132,7 +153,7 @@
             // 
             forgalmazoURLlbl.AutoSize = true;
             forgalmazoURLlbl.ForeColor = SystemColors.ControlText;
-            forgalmazoURLlbl.Location = new Point(20, 134);
+            forgalmazoURLlbl.Location = new Point(20, 168);
             forgalmazoURLlbl.Name = "forgalmazoURLlbl";
             forgalmazoURLlbl.Size = new Size(42, 20);
             forgalmazoURLlbl.TabIndex = 5;
@@ -142,7 +163,7 @@
             // 
             forgalmazoCimlbl.AutoSize = true;
             forgalmazoCimlbl.ForeColor = SystemColors.ControlText;
-            forgalmazoCimlbl.Location = new Point(20, 98);
+            forgalmazoCimlbl.Location = new Point(20, 131);
             forgalmazoCimlbl.Name = "forgalmazoCimlbl";
             forgalmazoCimlbl.Size = new Size(40, 20);
             forgalmazoCimlbl.TabIndex = 3;
@@ -150,9 +171,9 @@
             // 
             // forgalmazoCimtextBx
             // 
-            forgalmazoCimtextBx.Location = new Point(185, 98);
+            forgalmazoCimtextBx.Location = new Point(185, 131);
             forgalmazoCimtextBx.Name = "forgalmazoCimtextBx";
-            forgalmazoCimtextBx.Size = new Size(380, 27);
+            forgalmazoCimtextBx.Size = new Size(416, 27);
             forgalmazoCimtextBx.TabIndex = 1;
             forgalmazoCimtextBx.KeyPress += textBx_KeyPress;
             // 
@@ -160,7 +181,7 @@
             // 
             forgalmazoAdoszamlbl.AutoSize = true;
             forgalmazoAdoszamlbl.ForeColor = SystemColors.ControlText;
-            forgalmazoAdoszamlbl.Location = new Point(20, 170);
+            forgalmazoAdoszamlbl.Location = new Point(20, 203);
             forgalmazoAdoszamlbl.Name = "forgalmazoAdoszamlbl";
             forgalmazoAdoszamlbl.Size = new Size(75, 20);
             forgalmazoAdoszamlbl.TabIndex = 8;
@@ -171,7 +192,7 @@
             forgalmazoNevtextBx.BackColor = Color.MistyRose;
             forgalmazoNevtextBx.Location = new Point(185, 65);
             forgalmazoNevtextBx.Name = "forgalmazoNevtextBx";
-            forgalmazoNevtextBx.Size = new Size(380, 27);
+            forgalmazoNevtextBx.Size = new Size(416, 27);
             forgalmazoNevtextBx.TabIndex = 0;
             forgalmazoNevtextBx.KeyPress += textBx_KeyPress;
             // 
@@ -188,7 +209,7 @@
             // exitbtn
             // 
             exitbtn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            exitbtn.Location = new Point(612, 248);
+            exitbtn.Location = new Point(612, 259);
             exitbtn.Name = "exitbtn";
             exitbtn.Size = new Size(75, 25);
             exitbtn.TabIndex = 1;
@@ -200,7 +221,7 @@
             // 
             savebtn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             savebtn.ForeColor = Color.Red;
-            savebtn.Location = new Point(531, 248);
+            savebtn.Location = new Point(531, 259);
             savebtn.Name = "savebtn";
             savebtn.Size = new Size(75, 25);
             savebtn.TabIndex = 2;
@@ -213,7 +234,7 @@
             modificationbtn.Enabled = false;
             modificationbtn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             modificationbtn.ForeColor = Color.DarkRed;
-            modificationbtn.Location = new Point(435, 248);
+            modificationbtn.Location = new Point(435, 259);
             modificationbtn.Name = "modificationbtn";
             modificationbtn.Size = new Size(90, 25);
             modificationbtn.TabIndex = 18;
@@ -256,5 +277,7 @@
         private TextBox forgalmazoAdoszamtextBx;
         private TextBox forgalmazoURLtextBx;
         private Button modificationbtn;
+        private Label forgalmazoShortnamelbl;
+        private TextBox forgalmazoshortNametextBx;
     }
 }

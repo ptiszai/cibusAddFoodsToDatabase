@@ -42,18 +42,19 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             }
         }
         //-------------------------------------------------------
-        public bool CreateForgalmazo(string nev_a, string cim_a, string url_a, string adoszam_a, int uid_a)
+        public bool CreateForgalmazo(string nev_a, string shortname_a, string cim_a, string url_a, string adoszam_a, int uid_a)
         {
-            var nev = new MySqlParameter("nev", nev_a);
-            var cim = new MySqlParameter("cim", cim_a);
-            var URL = new MySqlParameter("URL", url_a);
-            var adoszam = new MySqlParameter("adoszam", adoszam_a);            
+            var nev = new MySqlParameter("fornev", nev_a);
+            var shortname = new MySqlParameter("forshortnama", nev_a);
+            var cim = new MySqlParameter("forcim", cim_a);
+            var URL = new MySqlParameter("forURL", url_a);
+            var adoszam = new MySqlParameter("foradoszam", adoszam_a);            
             var cusers_uid = new MySqlParameter()
             {
                 ParameterName = "@users_uid",
                 MySqlDbType = MySqlDbType.Int32,
                 Direction = System.Data.ParameterDirection.Input,
-                Value = 4,
+                Value = 5,
             };
             try
             {
@@ -73,18 +74,19 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             }
         }
         //-------------------------------------------------------
-        public bool UpdateForgalmazo(string nev_a, string cim_a, string url_a, string adoszam_a)
+        public bool UpdateForgalmazo(string nev_a, string shortname_a, string cim_a, string url_a, string adoszam_a)
         {
-            var nev = new MySqlParameter("nev", nev_a);
-            var cim = new MySqlParameter("cim", cim_a);
-            var URL = new MySqlParameter("URL", url_a);
-            var adoszam = new MySqlParameter("adoszam", adoszam_a);;
+            var nev = new MySqlParameter("fornev", nev_a);
+            var shortname = new MySqlParameter("forshortnama", nev_a);
+            var cim = new MySqlParameter("forcim", cim_a);
+            var URL = new MySqlParameter("forURL", url_a);
+            var adoszam = new MySqlParameter("foradoszam", adoszam_a);;
             var cusers_uid = new MySqlParameter()
             {
                 ParameterName = "@users_uid",
                 MySqlDbType = MySqlDbType.Int32,
                 Direction = System.Data.ParameterDirection.Input,
-                Value = 4,
+                Value = 5,
             };
             try
             {
@@ -294,6 +296,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 {
                     var data = new StringBuilder();
                     data.AppendLine($"neve: {forgalmazo.fornev}");
+                    data.AppendLine($"tovid neve: {forgalmazo.forshortname}");
                     data.AppendLine($"forgalmazo.cime: {forgalmazo.forcim}");
                     data.AppendLine($"forgalmazo.URL: {forgalmazo.forURL}");
                     data.AppendLine($"forgalmazo.adoszam: {forgalmazo.foradoszam}");

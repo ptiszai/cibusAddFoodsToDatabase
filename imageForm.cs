@@ -37,8 +37,7 @@ namespace cibusAddFoodsToDatabase
             toolTip.SetToolTip(loadimagefilebtn, "Betöltendõ képek helye:'c:/<felhasznaloi nev>/Public/cibusAddFoodsToDatabase/input_images/*' ");
             toolTip.SetToolTip(formatgrpBx, "Kép tömörítõ formátum fájl kiterjesztése, legjobb az adatbázinak az *.avif tömörítés, mert legkisebb a kép");
             toolTip.SetToolTip(conversionBtn, "Végrehajtja a kép konverzóját, pl.*.jpg -> *.avif");
-            toolTip.SetToolTip(saveBtn, "Menti a kép adatait az adatbázisba.");
-            
+            toolTip.SetToolTip(saveBtn, "Menti a kép adatait az adatbázisba.");            
             CenterToScreen();
         }
 

@@ -10,7 +10,7 @@ namespace cibusAddFoodsToDatabase
 {
     public partial class cMainForm : Form
     {
-        private string version = "1.1.03";
+        private string version = "1.1.04";
         private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
@@ -152,7 +152,7 @@ namespace cibusAddFoodsToDatabase
                            $"Hiba esetén ide kell írni, ha tud, képet is küldjön: tiszaii@hotmail.com\n" +
                            $"https://ptiszai.com/ \n" +
                            $"Program version: {version}\n" +
-                           $"2024.11.16\n" +
+                           $"2024.11.17\n" +
                            $"MySQL version: {cOptions.MySQLVersion}\n" +
                            $"Cibus VPS Linux server IP address: {cOptions.MySQLIPAddress}\n" +
                            $"Budapest Datacenter.\n";
@@ -246,7 +246,7 @@ namespace cibusAddFoodsToDatabase
                     DebugText = "forgalmazoNev";
                     //cForgalmazo _fnev = (cForgalmazo)forgalmazoNev.Items[ev.RowIndex];
                     //ev.Value = _fnev.nev;
-                    ev.Value = termekList[ev.RowIndex].cforgalmazo!.fornev;
+                    ev.Value = termekList[ev.RowIndex].cforgalmazo!.forshortname;
                     //return;
                 }
                 else
@@ -303,7 +303,7 @@ namespace cibusAddFoodsToDatabase
 
         private void termekdataGridView_RowHeaderMouseDoubleClick(object sender, DataGridViewCellMouseEventArgs ev)
         {
-            if  (ev.RowIndex <= 0)
+            if (ev.RowIndex <= 0)
             {
                 return;
             }
@@ -393,6 +393,11 @@ namespace cibusAddFoodsToDatabase
                 {
                     forgalmazodataGridView.Columns[ev.ColumnIndex].DefaultCellStyle.BackColor = Color.LightPink;
                     ev.Value = forgalmazoList[ev.RowIndex].fornev;
+                }
+                else
+                if (forgalmazodataGridView.Columns[ev.ColumnIndex].Name.Contains("forgalmazoshortName1"))
+                {
+                    ev.Value = forgalmazoList[ev.RowIndex].forshortname;
                 }
                 else
                 if (forgalmazodataGridView.Columns[ev.ColumnIndex].Name.Contains("forgalmazoCim1"))
@@ -947,6 +952,38 @@ namespace cibusAddFoodsToDatabase
             termekdataGridView.DataSource = termekbindingSource;
         }
 
+        private void forgalmazoSorbarendezesIntermekCbx_Click(object sender, EventArgs e)
+        {
+            if (forgalmazoSorbarendezesIntermekCbx.Checked)
+            {
+                cTermekServices termekServices = new cTermekServices();
+                termekList = termekServices.GetTermekOrderForgalmazoList();
+            }
+            else
+            {
+                cTermekServices termekServices = new cTermekServices();
+                termekList = termekServices.GetTermekAllList();
+            }
+            termekbindingSource.DataSource = termekList;
+            termekdataGridView.DataSource = termekbindingSource;
+        }
+
+        private void gyartoSorbarendezesIntermekCbx_Click(object sender, EventArgs e)
+        {
+            if (gyartoSorbarendezesIntermekCbx.Checked)
+            {
+                cTermekServices termekServices = new cTermekServices();
+                termekList = termekServices.GetTermekOrderGyartoList();
+            }
+            else
+            {
+                cTermekServices termekServices = new cTermekServices();
+                termekList = termekServices.GetTermekAllList();
+            }
+            termekbindingSource.DataSource = termekList;
+            termekdataGridView.DataSource = termekbindingSource;
+        }
+
         private void gyartoSorbarendezesCbx_CheckedChanged(object sender, EventArgs e)
         {
             cGyartoServices _gyartoServices = new cGyartoServices();
@@ -995,5 +1032,7 @@ namespace cibusAddFoodsToDatabase
                 return;
             }
         }
+
+
     }
 }

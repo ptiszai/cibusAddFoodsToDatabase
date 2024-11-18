@@ -174,17 +174,17 @@ namespace cibusAddFoodsToDatabase
             try
             {
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
-                {                    
+                {
                     //var _osszetevok = context.cosszetevok.FirstOrDefault(item => item.Id == ctermek.cosszetevok.Id);
-                    var _osszetevok = context.cosszetevok.FirstOrDefault(item => item.Id == ctermek.Id);
+                    //var _osszetevok = context.cosszetevok.FirstOrDefault(item => item.Id == ctermek.Id);
                     // Validate entity is not null
-                    if (_osszetevok == null)
-                    {
-                        _osszetevok = new cOsszetevok();
-                    }
+                    //if (_osszetevok == null)
+                    //{
+                    var _osszetevok = new cOsszetevok();
+                    //}
                     _osszetevok.osszNev = osszetevoNevtextBx.Text;
                     _osszetevok.Osszetevokbazis = osszetevoTapertektextBx.Text;
-                    _osszetevok.Energia_egyseg = osszetevoTapertektextBx.Text;
+                    _osszetevok.Energia_egyseg = osszetevoEnergiatextBx.Text;
                     _osszetevok.Mennyiseg_egyseg1 = osszetevokMennyiEgyseg1textBx.Text;
                     _osszetevok.Mennyiseg_egyseg2 = osszetevokMennyiEgyseg2textBx.Text;
                     _osszetevok.Mennyiseg_egyseg3 = osszetevokMennyiEgyseg3textBx.Text;
@@ -211,7 +211,15 @@ namespace cibusAddFoodsToDatabase
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a összetevőket menteni.");
+                //MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a összetevőket menteni.");               
+                if (ex.InnerException != null)
+                {
+                    MessageBox.Show(ex.Message + "\n" + ex.InnerException!.Message + "\nAdatbázis HIBA\nNem tudja a összetevőket menteni.");
+                }
+                else
+                {
+                    MessageBox.Show(ex.Message + "\n" + "\nAdatbázis HIBA\nNem tudja a összetevőket menteni.");
+                }
                 Close();
                 return;
             }

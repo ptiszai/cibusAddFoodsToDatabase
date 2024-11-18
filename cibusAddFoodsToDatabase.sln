@@ -5,8 +5,6 @@ VisualStudioVersion = 17.11.35222.181
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "cibusAddFoodsToDatabase", "cibusAddFoodsToDatabase.csproj", "{7228D86C-9A58-4CF9-AEEF-ACD601784594}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TitanApp", "..\..\..\Titan\sw\2024.09.11\TitanApp\TitanApp.csproj", "{A7ED5454-07CA-4384-9AF1-DEF3C550430B}"
-EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DataGridViewComboBoxCore", "..\..\..\datagridview-combobox-master\DataGridViewComboBoxCore\DataGridViewComboBoxCore.csproj", "{0C8A7738-7A4B-401B-86BA-195B0E61F7BB}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MySqlClientTest", "..\MySqlClientTest\MySqlClientTest.csproj", "{D63AB064-3AC5-4787-821E-4C8B1211C1C8}"
@@ -25,8 +23,8 @@ Global
 		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{7228D86C-9A58-4CF9-AEEF-ACD601784594}.Debug|Any CPU.ActiveCfg = Release|Any CPU
-		{7228D86C-9A58-4CF9-AEEF-ACD601784594}.Debug|Any CPU.Build.0 = Release|Any CPU
+		{7228D86C-9A58-4CF9-AEEF-ACD601784594}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7228D86C-9A58-4CF9-AEEF-ACD601784594}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7228D86C-9A58-4CF9-AEEF-ACD601784594}.Debug|x64.ActiveCfg = Debug|Any CPU
 		{7228D86C-9A58-4CF9-AEEF-ACD601784594}.Debug|x64.Build.0 = Debug|Any CPU
 		{7228D86C-9A58-4CF9-AEEF-ACD601784594}.Debug|x86.ActiveCfg = Debug|Any CPU
@@ -37,16 +35,6 @@ Global
 		{7228D86C-9A58-4CF9-AEEF-ACD601784594}.Release|x64.Build.0 = Release|Any CPU
 		{7228D86C-9A58-4CF9-AEEF-ACD601784594}.Release|x86.ActiveCfg = Release|Any CPU
 		{7228D86C-9A58-4CF9-AEEF-ACD601784594}.Release|x86.Build.0 = Release|Any CPU
-		{A7ED5454-07CA-4384-9AF1-DEF3C550430B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{A7ED5454-07CA-4384-9AF1-DEF3C550430B}.Debug|x64.ActiveCfg = Debug|x64
-		{A7ED5454-07CA-4384-9AF1-DEF3C550430B}.Debug|x64.Build.0 = Debug|x64
-		{A7ED5454-07CA-4384-9AF1-DEF3C550430B}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{A7ED5454-07CA-4384-9AF1-DEF3C550430B}.Debug|x86.Build.0 = Debug|Any CPU
-		{A7ED5454-07CA-4384-9AF1-DEF3C550430B}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{A7ED5454-07CA-4384-9AF1-DEF3C550430B}.Release|x64.ActiveCfg = Release|x64
-		{A7ED5454-07CA-4384-9AF1-DEF3C550430B}.Release|x64.Build.0 = Release|x64
-		{A7ED5454-07CA-4384-9AF1-DEF3C550430B}.Release|x86.ActiveCfg = Release|Any CPU
-		{A7ED5454-07CA-4384-9AF1-DEF3C550430B}.Release|x86.Build.0 = Release|Any CPU
 		{0C8A7738-7A4B-401B-86BA-195B0E61F7BB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{0C8A7738-7A4B-401B-86BA-195B0E61F7BB}.Debug|x64.ActiveCfg = Debug|Any CPU
 		{0C8A7738-7A4B-401B-86BA-195B0E61F7BB}.Debug|x64.Build.0 = Debug|Any CPU

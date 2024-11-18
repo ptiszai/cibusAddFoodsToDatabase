@@ -1,18 +1,6 @@
 ﻿using cibusAddFoodsToDatabase.core;
 using cibusAddFoodsToDatabase.core.db_mysql;
 using cibusAddFoodsToDatabase.core.db_mysql.models;
-/*using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using System.Xml.Linq;
-using static Mysqlx.Notice.Warning.Types;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;*/
 
 namespace cibusAddFoodsToDatabase
 {
@@ -49,6 +37,7 @@ namespace cibusAddFoodsToDatabase
                 savebtn.Enabled = false;
                 forgalmazoNevtextBx.ReadOnly = true;
                 forgalmazoNevtextBx.Text = forgalmazo.fornev;
+                forgalmazoshortNametextBx.Text = forgalmazo.forshortname;
                 forgalmazoCimtextBx.Text = forgalmazo.forcim;
                 forgalmazoURLtextBx.Text = forgalmazo.forURL;
                 forgalmazoAdoszamtextBx.Text = forgalmazo.foradoszam;
@@ -136,6 +125,7 @@ namespace cibusAddFoodsToDatabase
                 }
                 // mentes idejon
                 string _nev = forgalmazoNevtextBx.Text;
+                string _shortname = forgalmazoshortNametextBx.Text;
                 string _cim = forgalmazoCimtextBx.Text;
                 string _URL = forgalmazoURLtextBx.Text;
                 string _adoszam = forgalmazoAdoszamtextBx.Text;
@@ -148,6 +138,7 @@ namespace cibusAddFoodsToDatabase
                         {
                             // idforgalmazo = 6,
                             fornev = _nev,
+                            forshortname = _shortname,
                             forcim = _cim,
                             forURL = _URL,
                             foradoszam = _adoszam,
@@ -187,12 +178,14 @@ namespace cibusAddFoodsToDatabase
                 try
                 {
                     // string _nev = gyartoNevtextBx.Text;
+                    string _shortname = forgalmazoshortNametextBx.Text;
                     string _cim = forgalmazoCimtextBx.Text;
                     string _URL = forgalmazoURLtextBx.Text;
                     string _adoszam = forgalmazoAdoszamtextBx.Text;
                    
                     using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                     {
+                        forgalmazo.forshortname = _shortname;
                         forgalmazo.forcim = _cim;
                         forgalmazo.forURL = _URL;
                         forgalmazo.foradoszam = _adoszam;                        

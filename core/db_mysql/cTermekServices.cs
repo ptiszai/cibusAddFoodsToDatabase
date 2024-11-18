@@ -108,8 +108,9 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 {
                     var termekList = context.ctermek
                                       .Include(t => t.ckategoria)
+                                      .OrderBy(e => e.ckategoria.katneve)
                                       .Where(k =>k.Neve != "nincs" )
-                                      .OrderBy(k => k.Neve)                                      
+                                      //.OrderBy(k => k.Neve)                                      
                                       //.Include(t => t.cuser)
                                       .Include(t => t.cgyarto)
                                       .Include(t => t.cforgalmazo)
@@ -127,12 +128,64 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 return new List<cTermek>();
             }
         }
-      /*  public async Task<Parent> GetParent(int id)
-        {
-            return await context.Parents
-                .Include(p => p.Children.OrderBy(c => c.Sequence))
-                .SingleOrDefaultAsync(p => p.Id == id);
-        }*/
+        public List<cTermek> GetTermekOrderForgalmazoList()
+        {// https://stackoverflow.com/questions/54859088/orderby-in-include-child-using-ef-core
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    var termekList = context.ctermek
+                                      .Include(t => t.ckategoria)                                     
+                                      .Where(k => k.Neve != "nincs")                                      
+                                      .Include(t => t.cgyarto)
+                                      .Include(t => t.cforgalmazo)
+                                      .OrderBy(f => f.cforgalmazo.forshortname)
+                                      .Include(t => t.cegysegek)
+                                      .Include(t => t.cosszetevok)
+                                      .AsNoTracking()
+                                      .ToList();
+
+                    return termekList;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Termekeket karakter szerint sorba rendezni listázni 3.");
+                return new List<cTermek>();
+            }
+        }
+        public List<cTermek> GetTermekOrderGyartoList()
+        {// https://stackoverflow.com/questions/54859088/orderby-in-include-child-using-ef-core
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    var termekList = context.ctermek
+                                      .Include(t => t.ckategoria)
+                                      .Where(k => k.Neve != "nincs")
+                                      .Include(t => t.cgyarto)
+                                      .OrderBy(gy => gy.cgyarto.gyarnev)
+                                      .Include(t => t.cforgalmazo)                                     
+                                      .Include(t => t.cegysegek)
+                                      .Include(t => t.cosszetevok)
+                                      .AsNoTracking()
+                                      .ToList();
+
+                    return termekList;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Termekeket karakter szerint sorba rendezni listázni 3.");
+                return new List<cTermek>();
+            }
+        }
+        /*  public async Task<Parent> GetParent(int id)
+          {
+              return await context.Parents
+                  .Include(p => p.Children.OrderBy(c => c.Sequence))
+                  .SingleOrDefaultAsync(p => p.Id == id);
+          }*/
         //-------------------------------------------------------
         public List<cTermek> GetTermekList(string? Neve_a)
         {

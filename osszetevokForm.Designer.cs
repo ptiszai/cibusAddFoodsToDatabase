@@ -115,7 +115,7 @@
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 238);
             label2.ForeColor = Color.Red;
-            label2.Location = new Point(396, 104);
+            label2.Location = new Point(509, 104);
             label2.Name = "label2";
             label2.Size = new Size(101, 15);
             label2.TabIndex = 21;
@@ -395,7 +395,7 @@
             osszetevoTapertektextBx.BorderStyle = BorderStyle.FixedSingle;
             osszetevoTapertektextBx.Location = new Point(230, 98);
             osszetevoTapertektextBx.Name = "osszetevoTapertektextBx";
-            osszetevoTapertektextBx.Size = new Size(162, 27);
+            osszetevoTapertektextBx.Size = new Size(273, 27);
             osszetevoTapertektextBx.TabIndex = 2;
             osszetevoTapertektextBx.KeyPress += textBx_KeyPress;
             // 

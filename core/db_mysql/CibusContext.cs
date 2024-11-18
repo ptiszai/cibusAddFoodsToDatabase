@@ -89,6 +89,7 @@ public class CibusContext : DbContext
         {
             entity.HasKey(f => f.id);
             entity.Property(f => f.fornev);
+            entity.Property(f => f.forshortname);
             entity.Property(f => f.forcim);
             entity.Property(f => f.forURL);
             entity.Property(f => f.foradoszam);

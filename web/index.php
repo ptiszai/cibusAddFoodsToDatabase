@@ -30,8 +30,8 @@
 </div>
 <h2>Adatbázis feltöltő program</h2>
 <p>cibus Add Foods To Database TELJES install letöltése.<p>
-<p>verzió 1.1.02;2024.11.04:<p> 
-<form method="get" action="cibusAddFoodsToDatabase 1.1.02.exe">
+<p>verzió 1.1.04;2024.11.17:<p> 
+<form method="get" action="cibusAddFoodsToDatabase 1.1.04.exe">
     <button type="submit">Letöltés</button>
 </form>
 <p>Leírás:<p> 
