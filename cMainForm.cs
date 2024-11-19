@@ -10,7 +10,7 @@ namespace cibusAddFoodsToDatabase
 {
     public partial class cMainForm : Form
     {
-        private string version = "1.1.04";
+        private string version = "1.1.05";
         private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
@@ -82,6 +82,15 @@ namespace cibusAddFoodsToDatabase
             {
                 termekdataGridView.AutoGenerateColumns = false;
                 cTermekServices termekServices = new cTermekServices();
+                int sumTotal = 0;
+                if (!termekServices.GetTermekCount(out sumTotal))
+                {
+                    MessageBox.Show("\nAdatbázis HIBA\nNem tudja a termékek számát beolvasni.");
+                }
+                else
+                {
+                    termekCountValue.Text = sumTotal.ToString();
+                }
                 termekList = termekServices.GetTermekAllList();
                 termekbindingSource.DataSource = termekList;
                 termekdataGridView.DataSource = termekbindingSource;
@@ -123,12 +132,19 @@ namespace cibusAddFoodsToDatabase
                 osszetevok = _osszetevokServices.GetOsszetevokAllList();
                 osszetevokbindingSource.DataSource = osszetevok;
                 osszetevokdataGridView.DataSource = osszetevokbindingSource;
-
                 return true;
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Forgalmazokat listázni 1.");
+               // MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a táblákat listázni");
+                if (ex.InnerException != null)
+                {
+                    MessageBox.Show(ex.Message + "\n" + ex.InnerException!.Message + "Adatbázis HIBA\nNem tudja a táblákat listázni");
+                }
+                else
+                {
+                    MessageBox.Show(ex.Message + "\n" + "\nAdatbázis HIBA\nNem tudja a táblákat listázni");
+                }
                 return false;
             }
         }
@@ -152,7 +168,7 @@ namespace cibusAddFoodsToDatabase
                            $"Hiba esetén ide kell írni, ha tud, képet is küldjön: tiszaii@hotmail.com\n" +
                            $"https://ptiszai.com/ \n" +
                            $"Program version: {version}\n" +
-                           $"2024.11.17\n" +
+                           $"2024.11.18\n" +
                            $"MySQL version: {cOptions.MySQLVersion}\n" +
                            $"Cibus VPS Linux server IP address: {cOptions.MySQLIPAddress}\n" +
                            $"Budapest Datacenter.\n";

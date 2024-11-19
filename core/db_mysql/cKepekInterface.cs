@@ -11,6 +11,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
     {
         public cKepek? GetKepekSingle(int? id_a);
         public List<cKepek> GetKepekAllList();
+        public bool DeleteKepek(ref cTermek termek_a, cKepek kepek_a);
         public void PrintKepekData(string conn_info_a);
     }
 }

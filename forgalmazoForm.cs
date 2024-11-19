@@ -99,7 +99,6 @@ namespace cibusAddFoodsToDatabase
             if (_result == DialogResult.Yes)
             {
 
-
                 if (!string.IsNullOrWhiteSpace(forgalmazoNevtextBx.Text))
                 {
                     cForgalmazoServices forgalmazoServices = new cForgalmazoServices();

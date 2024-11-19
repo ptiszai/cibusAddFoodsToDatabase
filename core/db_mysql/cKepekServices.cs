@@ -90,5 +90,39 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 return new List<cKepek>();
             }
         }
+
+       //-------------------------------------------------------
+        public bool DeleteKepek(ref cTermek termek_a, cKepek kepek_a)
+        {
+            if ((kepek_a != null) && (termek_a != null))
+            {
+                try
+                {
+                    using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                    {              
+                        context.Remove(kepek_a);
+                        termek_a.cIsImage = 0;
+                        context.Update(termek_a);
+                        context.SaveChanges();              
+                        return true;
+                    }                
+                }
+                catch (Exception ex)
+                {
+                   // MessageBox.Show(ex.Message + $"\nAdatbázis HIBA\nNem tudta a képet törölni.");
+                    if (ex.InnerException != null)
+                    {
+                        MessageBox.Show(ex.Message + "\n" + ex.InnerException!.Message + "\nAdatbázis HIBA\nNem tudta a képet törölni.");
+                    }
+                    else
+                    {
+                        MessageBox.Show(ex.Message + "\n" + "\nAdatbázis HIBA\nNem tudta a képet törölni.");
+                    }
+                   
+                    return false;
+                }
+            }
+            return false;
+        }
     }
 }

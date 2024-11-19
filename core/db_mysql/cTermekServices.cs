@@ -13,9 +13,9 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
     public class cTermekServices : cTermekInterface
     {
         //-------------------------------------------------------
-        public bool CountTermek(out int sumTotal_a)
+        public bool GetTermekCount(out int sumTotal_a)
         {
-            var param = new MySqlParameter[]
+         /*   var param = new MySqlParameter[]
             {
                 new MySqlParameter()
                 {
@@ -24,22 +24,25 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                     Direction = System.Data.ParameterDirection.Output,
                     Value = 0,
                 }
-            };
+            };*/
             sumTotal_a = 0;
             try
             {
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
-                  /*  int tt = context.Database.ExecuteSqlRaw("CALL CountTermek(@SumTotal)",
-                           parameters: param);
-                  */
-                    sumTotal_a = Convert.ToInt32(param[0].Value);
+                    int _termekcount = context.ctermek
+                                        .Count();
+                    sumTotal_a = _termekcount;
+                    // select count(*) from table1
+                    /* int tt = context.Database.ExecuteSqlRaw("CALL CountTermek(@SumTotal)",
+                            parameters: param);                 
+                     sumTotal_a = Convert.ToInt32(param[0].Value);*/
                 }
                 return true;
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Termek számát.");
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a termek számát beolvasni.");
                 return false;
             }
         }
@@ -51,7 +54,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             {
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {                         
-                     var   termekList = context.ctermek                                        
+                     var   _termekList = context.ctermek                                        
                                         .Include(t => t.cuser)
                                         .Include(t => t.cgyarto)
                                         .Include(t => t.cforgalmazo)
@@ -61,7 +64,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                                        // .Include(t => t.ckepek)
                                         .AsNoTracking()
                                         .ToList();                    
-                    return termekList;
+                    return _termekList;
                 }
             }
             catch (Exception ex)

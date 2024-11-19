@@ -9,7 +9,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
 {
     public interface cTermekInterface
     {
-        bool CountTermek(out int sumTotal_a);
+        bool GetTermekCount(out int sumTotal_a);
         //bool CreateTermek(string nev_a, string cim_a, string url_a, string adoszam_a, int uid_a);
         //bool DeleteTermek(string nev_a);
         //bool UpdateTermek(string nev_a, string cim_a, string url_a, string adoszam_a);

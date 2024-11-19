@@ -60,11 +60,12 @@
             label6 = new Label();
             toolTip = new ToolTip(components);
             groupBox2 = new GroupBox();
+            label10 = new Label();
             saveBtn = new Button();
             termekNevlbl = new Label();
             termekNevValue = new Label();
             groupBox1 = new GroupBox();
-            label10 = new Label();
+            clearBtn = new Button();
             formatgrpBx.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBx).BeginInit();
             groupBox2.SuspendLayout();
@@ -73,6 +74,7 @@
             // 
             // loadimagefilebtn
             // 
+            loadimagefilebtn.Enabled = false;
             loadimagefilebtn.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
             loadimagefilebtn.ForeColor = Color.FromArgb(192, 0, 0);
             loadimagefilebtn.Location = new Point(12, 312);
@@ -118,13 +120,11 @@
             // noneoutrbtn
             // 
             noneoutrbtn.AutoSize = true;
-            noneoutrbtn.Checked = true;
             noneoutrbtn.ForeColor = Color.Black;
             noneoutrbtn.Location = new Point(17, 44);
             noneoutrbtn.Name = "noneoutrbtn";
             noneoutrbtn.Size = new Size(113, 21);
             noneoutrbtn.TabIndex = 4;
-            noneoutrbtn.TabStop = true;
             noneoutrbtn.Text = "nincs formázva";
             noneoutrbtn.UseVisualStyleBackColor = true;
             // 
@@ -142,12 +142,14 @@
             // avifoutrbtn
             // 
             avifoutrbtn.AutoSize = true;
+            avifoutrbtn.Checked = true;
             avifoutrbtn.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
             avifoutrbtn.ForeColor = Color.Red;
             avifoutrbtn.Location = new Point(17, 71);
             avifoutrbtn.Name = "avifoutrbtn";
             avifoutrbtn.Size = new Size(49, 21);
             avifoutrbtn.TabIndex = 2;
+            avifoutrbtn.TabStop = true;
             avifoutrbtn.Text = "avif";
             avifoutrbtn.UseVisualStyleBackColor = true;
             // 
@@ -371,6 +373,17 @@
             groupBox2.TabStop = false;
             groupBox2.Text = "termék kép konvertálás";
             // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            label10.ForeColor = Color.Red;
+            label10.Location = new Point(6, 263);
+            label10.Name = "label10";
+            label10.Size = new Size(244, 17);
+            label10.TabIndex = 20;
+            label10.Text = "avif formátumot, ha lehet ezt válassza";
+            // 
             // saveBtn
             // 
             saveBtn.Enabled = false;
@@ -422,22 +435,24 @@
             groupBox1.TabStop = false;
             groupBox1.Text = "termék beolvasott kép";
             // 
-            // label10
+            // clearBtn
             // 
-            label10.AutoSize = true;
-            label10.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
-            label10.ForeColor = Color.Red;
-            label10.Location = new Point(6, 263);
-            label10.Name = "label10";
-            label10.Size = new Size(244, 17);
-            label10.TabIndex = 20;
-            label10.Text = "avif formátumot, ha lehet ezt válassza";
+            clearBtn.Enabled = false;
+            clearBtn.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            clearBtn.Location = new Point(159, 509);
+            clearBtn.Name = "clearBtn";
+            clearBtn.Size = new Size(106, 30);
+            clearBtn.TabIndex = 28;
+            clearBtn.Text = "kép törlése";
+            clearBtn.UseVisualStyleBackColor = true;
+            clearBtn.Click += clearBtn_Click;
             // 
             // imageForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(810, 578);
+            Controls.Add(clearBtn);
             Controls.Add(saveBtn);
             Controls.Add(groupBox1);
             Controls.Add(termekNevValue);
@@ -449,6 +464,8 @@
             Controls.Add(exitBtn);
             Name = "imageForm";
             Text = "Termék nézete és betöltése, módosítása az adatbázisba.";
+            FormClosing += imageForm_FormClosing;
+            FormClosed += imageForm_FormClosed;
             Load += Form1_Load;
             formatgrpBx.ResumeLayout(false);
             formatgrpBx.PerformLayout();
@@ -498,5 +515,6 @@
         private Label termekNevValue;
         private GroupBox groupBox1;
         private Label label10;
+        private Button clearBtn;
     }
 }
