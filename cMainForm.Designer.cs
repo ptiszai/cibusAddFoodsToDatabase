@@ -306,8 +306,6 @@
             // 
             // termekekPage
             // 
-            termekekPage.Controls.Add(termekCountValue);
-            termekekPage.Controls.Add(label1);
             termekekPage.Controls.Add(gyartoSorbarendezesIntermekCbx);
             termekekPage.Controls.Add(forgalmazoSorbarendezesIntermekCbx);
             termekekPage.Controls.Add(kategoriaSorbarendezesCbx);
@@ -330,7 +328,7 @@
             termekCountValue.AutoSize = true;
             termekCountValue.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 238);
             termekCountValue.ForeColor = Color.Red;
-            termekCountValue.Location = new Point(1209, 41);
+            termekCountValue.Location = new Point(1239, 10);
             termekCountValue.Name = "termekCountValue";
             termekCountValue.Size = new Size(22, 17);
             termekCountValue.TabIndex = 9;
@@ -339,7 +337,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(1208, 16);
+            label1.Location = new Point(1138, 9);
             label1.Name = "label1";
             label1.Size = new Size(95, 15);
             label1.TabIndex = 8;
@@ -867,7 +865,9 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1338, 746);
+            Controls.Add(termekCountValue);
             Controls.Add(toplbl);
+            Controls.Add(label1);
             Controls.Add(tabControl);
             Controls.Add(aboutBtn);
             Controls.Add(exitBtn);

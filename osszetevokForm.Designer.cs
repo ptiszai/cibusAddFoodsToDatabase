@@ -29,6 +29,12 @@
         private void InitializeComponent()
         {
             gyartogrpBx = new GroupBox();
+            osszetevokMennyiEgyseg15textBx = new TextBox();
+            label5 = new Label();
+            osszetevokMennyiEgyseg14textBx = new TextBox();
+            label4 = new Label();
+            osszetevokMennyiEgyseg13textBx = new TextBox();
+            label3 = new Label();
             label2 = new Label();
             osszetevokMennyiEgyseg12textBx = new TextBox();
             osszetevokNeveMennyiEgyseg12lbl = new Label();
@@ -69,6 +75,12 @@
             // 
             // gyartogrpBx
             // 
+            gyartogrpBx.Controls.Add(osszetevokMennyiEgyseg15textBx);
+            gyartogrpBx.Controls.Add(label5);
+            gyartogrpBx.Controls.Add(osszetevokMennyiEgyseg14textBx);
+            gyartogrpBx.Controls.Add(label4);
+            gyartogrpBx.Controls.Add(osszetevokMennyiEgyseg13textBx);
+            gyartogrpBx.Controls.Add(label3);
             gyartogrpBx.Controls.Add(label2);
             gyartogrpBx.Controls.Add(osszetevokMennyiEgyseg12textBx);
             gyartogrpBx.Controls.Add(osszetevokNeveMennyiEgyseg12lbl);
@@ -105,10 +117,67 @@
             gyartogrpBx.ForeColor = SystemColors.HotTrack;
             gyartogrpBx.Location = new Point(25, 12);
             gyartogrpBx.Name = "gyartogrpBx";
-            gyartogrpBx.Size = new Size(641, 542);
+            gyartogrpBx.Size = new Size(641, 624);
             gyartogrpBx.TabIndex = 1;
             gyartogrpBx.TabStop = false;
-            gyartogrpBx.Text = "Összetevők hozzáadása, módosítása az adatbázishoz";
+            gyartogrpBx.Text = "Tápérték, összetevők hozzáadása, módosítása az adatbázishoz";
+            // 
+            // osszetevokMennyiEgyseg15textBx
+            // 
+            osszetevokMennyiEgyseg15textBx.BorderStyle = BorderStyle.FixedSingle;
+            osszetevokMennyiEgyseg15textBx.Location = new Point(230, 583);
+            osszetevokMennyiEgyseg15textBx.Name = "osszetevokMennyiEgyseg15textBx";
+            osszetevokMennyiEgyseg15textBx.Size = new Size(380, 27);
+            osszetevokMennyiEgyseg15textBx.TabIndex = 18;
+            osszetevokMennyiEgyseg15textBx.KeyPress += textBx_KeyPress;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.ForeColor = SystemColors.ControlText;
+            label5.Location = new Point(20, 585);
+            label5.Name = "label5";
+            label5.Size = new Size(204, 20);
+            label5.TabIndex = 47;
+            label5.Text = "Neve,mennyiség,egység 15:";
+            // 
+            // osszetevokMennyiEgyseg14textBx
+            // 
+            osszetevokMennyiEgyseg14textBx.BorderStyle = BorderStyle.FixedSingle;
+            osszetevokMennyiEgyseg14textBx.Location = new Point(230, 552);
+            osszetevokMennyiEgyseg14textBx.Name = "osszetevokMennyiEgyseg14textBx";
+            osszetevokMennyiEgyseg14textBx.Size = new Size(380, 27);
+            osszetevokMennyiEgyseg14textBx.TabIndex = 17;
+            osszetevokMennyiEgyseg14textBx.KeyPress += textBx_KeyPress;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.ForeColor = SystemColors.ControlText;
+            label4.Location = new Point(20, 554);
+            label4.Name = "label4";
+            label4.Size = new Size(204, 20);
+            label4.TabIndex = 45;
+            label4.Text = "Neve,mennyiség,egység 14:";
+            // 
+            // osszetevokMennyiEgyseg13textBx
+            // 
+            osszetevokMennyiEgyseg13textBx.BorderStyle = BorderStyle.FixedSingle;
+            osszetevokMennyiEgyseg13textBx.Location = new Point(230, 521);
+            osszetevokMennyiEgyseg13textBx.Name = "osszetevokMennyiEgyseg13textBx";
+            osszetevokMennyiEgyseg13textBx.Size = new Size(380, 27);
+            osszetevokMennyiEgyseg13textBx.TabIndex = 16;
+            osszetevokMennyiEgyseg13textBx.KeyPress += textBx_KeyPress;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.ForeColor = SystemColors.ControlText;
+            label3.Location = new Point(20, 520);
+            label3.Name = "label3";
+            label3.Size = new Size(204, 20);
+            label3.TabIndex = 43;
+            label3.Text = "Neve,mennyiség,egység 13:";
             // 
             // label2
             // 
@@ -424,7 +493,7 @@
             savebtn.Enabled = false;
             savebtn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             savebtn.ForeColor = Color.Red;
-            savebtn.Location = new Point(510, 560);
+            savebtn.Location = new Point(510, 642);
             savebtn.Name = "savebtn";
             savebtn.Size = new Size(75, 25);
             savebtn.TabIndex = 17;
@@ -435,7 +504,7 @@
             // exitbtn
             // 
             exitbtn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            exitbtn.Location = new Point(591, 560);
+            exitbtn.Location = new Point(591, 642);
             exitbtn.Name = "exitbtn";
             exitbtn.Size = new Size(75, 25);
             exitbtn.TabIndex = 18;
@@ -448,7 +517,7 @@
             modificationbtn.Enabled = false;
             modificationbtn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             modificationbtn.ForeColor = Color.DarkRed;
-            modificationbtn.Location = new Point(415, 560);
+            modificationbtn.Location = new Point(415, 642);
             modificationbtn.Name = "modificationbtn";
             modificationbtn.Size = new Size(90, 25);
             modificationbtn.TabIndex = 16;
@@ -460,7 +529,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(693, 615);
+            ClientSize = new Size(693, 679);
             Controls.Add(modificationbtn);
             Controls.Add(savebtn);
             Controls.Add(exitbtn);
@@ -511,5 +580,11 @@
         private Button savebtn;
         private Button exitbtn;
         private Button modificationbtn;
+        private TextBox osszetevokMennyiEgyseg13textBx;
+        private Label label3;
+        private TextBox osszetevokMennyiEgyseg15textBx;
+        private Label label5;
+        private TextBox osszetevokMennyiEgyseg14textBx;
+        private Label label4;
     }
 }

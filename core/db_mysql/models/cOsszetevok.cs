@@ -29,6 +29,9 @@ namespace cibusAddFoodsToDatabase.core.db_mysql.models
         public string? Mennyiseg_egyseg10 { get; set; }
         public string? Mennyiseg_egyseg11 { get; set; }
         public string? Mennyiseg_egyseg12 { get; set; }
+        public string? Mennyiseg_egyseg13 { get; set; }
+        public string? Mennyiseg_egyseg14 { get; set; }
+        public string? Mennyiseg_egyseg15 { get; set; }
         public string? Osszetevokbazis { get; set; } // 100 mg v. 100 ml. stb.
         public string? Energia_egyseg { get; set; }                                             // 
         [ForeignKey("ctermekid")]

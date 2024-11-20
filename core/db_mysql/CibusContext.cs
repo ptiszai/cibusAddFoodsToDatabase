@@ -154,6 +154,10 @@ public class CibusContext : DbContext
         entity.Property(o => o.Mennyiseg_egyseg10);
         entity.Property(o => o.Mennyiseg_egyseg11);
         entity.Property(o => o.Mennyiseg_egyseg12);
+        entity.Property(o => o.Mennyiseg_egyseg13);
+        entity.Property(o => o.Mennyiseg_egyseg14);
+        entity.Property(o => o.Mennyiseg_egyseg15);
+
 
         // One-to-one relationships
         // https://learn.microsoft.com/en-us/ef/core/modeling/relationships/one-to-one 

@@ -10,7 +10,7 @@ namespace cibusAddFoodsToDatabase
 {
     public partial class cMainForm : Form
     {
-        private string version = "1.1.05";
+        private string version = "1.1.06";
         private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
@@ -74,8 +74,8 @@ namespace cibusAddFoodsToDatabase
                 return;
             }
         }
-        //------------------------------------------------
 
+        //------------------------------------------------
         public bool LoadTables()
         {
             try
@@ -94,6 +94,7 @@ namespace cibusAddFoodsToDatabase
                 termekList = termekServices.GetTermekAllList();
                 termekbindingSource.DataSource = termekList;
                 termekdataGridView.DataSource = termekbindingSource;
+                termekdataGridView.FirstDisplayedScrollingRowIndex = termekdataGridView.RowCount - 1;
 
                 forgalmazodataGridView.AutoGenerateColumns = false;
                 cForgalmazoServices forgalmazoServices = new cForgalmazoServices();
@@ -102,7 +103,7 @@ namespace cibusAddFoodsToDatabase
                 forgalmazobindingSource.DataSource = forgalmazoList;
                 forgalmazodataGridView.DataSource = forgalmazobindingSource;
                 forgalmazodataGridView.RowHeadersWidth = 60;
-                //forgalmazoNev.DataSource = forgalmazobindingSourceCB;
+                forgalmazodataGridView.FirstDisplayedScrollingRowIndex = forgalmazodataGridView.RowCount - 1;
 
                 gyartodataGridView.AutoGenerateColumns = false;
                 cGyartoServices gyartoServices = new cGyartoServices();
@@ -112,12 +113,14 @@ namespace cibusAddFoodsToDatabase
                 gyartobindingSource.DataSource = gyartoList;
                 gyartodataGridView.DataSource = gyartobindingSource;
                 gyartodataGridView.RowHeadersWidth = 60;
+                gyartodataGridView.FirstDisplayedScrollingRowIndex = gyartodataGridView.RowCount - 1;
 
                 kategoriadataGridView.AutoGenerateColumns = false;
                 cKategoriaServices kategoriaServices = new cKategoriaServices();
                 kategoriaList = kategoriaServices.GetKategoriaAllList();
                 kategoriabindingSource.DataSource = kategoriaList;
                 kategoriadataGridView.DataSource = kategoriabindingSource;
+                kategoriadataGridView.FirstDisplayedScrollingRowIndex = kategoriadataGridView.RowCount - 1;
                 //kategoriabindingSourceCB.DataSource = kategoriaList;
                 //kategoriaNev.DataSource = kategoriabindingSourceCB;
 
@@ -126,12 +129,15 @@ namespace cibusAddFoodsToDatabase
                 egysegList = egysegServices.GetEgysegAllList();
                 egysegbindingSource.DataSource = egysegList;
                 egysegdataGridView.DataSource = egysegbindingSource;
+                egysegdataGridView.FirstDisplayedScrollingRowIndex = egysegdataGridView.RowCount - 1;
 
                 osszetevokdataGridView.AutoGenerateColumns = false;
                 cOsszetevokServices _osszetevokServices = new cOsszetevokServices();
                 osszetevok = _osszetevokServices.GetOsszetevokAllList();
                 osszetevokbindingSource.DataSource = osszetevok;
                 osszetevokdataGridView.DataSource = osszetevokbindingSource;
+                osszetevokdataGridView.FirstDisplayedScrollingRowIndex = osszetevokdataGridView.RowCount - 1;
+
                 return true;
             }
             catch (Exception ex)
@@ -168,7 +174,7 @@ namespace cibusAddFoodsToDatabase
                            $"Hiba esetén ide kell írni, ha tud, képet is küldjön: tiszaii@hotmail.com\n" +
                            $"https://ptiszai.com/ \n" +
                            $"Program version: {version}\n" +
-                           $"2024.11.18\n" +
+                           $"2024.11.19\n" +
                            $"MySQL version: {cOptions.MySQLVersion}\n" +
                            $"Cibus VPS Linux server IP address: {cOptions.MySQLIPAddress}\n" +
                            $"Budapest Datacenter.\n";

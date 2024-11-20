@@ -202,14 +202,14 @@ namespace cibusAddFoodsToDatabase
                     using var caption = new MagickImage($"caption:{textInImagetextBx.Text}", settings);
                     image.Composite(caption, 10, 10, CompositeOperator.Over);
                 }*/
-                if (noneoutrbtn.Checked)
+          /*      if (noneoutrbtn.Checked)
                 {
                     magicimage.Write(filename_out);
                 }
                 else
-                {
+                {*/
                     magicimage.Write(filename_out, magicimage.Format);
-                }
+                //}
                 var _fi1eInfo = new FileInfo(filename_out);
                 long _filesize = _fi1eInfo.Length;
                 outfilelengthValue.Text = _filesize.ToString();

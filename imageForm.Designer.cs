@@ -34,7 +34,6 @@
             openFileDialog1 = new OpenFileDialog();
             webpoutrbtn = new RadioButton();
             formatgrpBx = new GroupBox();
-            noneoutrbtn = new RadioButton();
             jpgoutrbtn = new RadioButton();
             avifoutrbtn = new RadioButton();
             label1 = new Label();
@@ -95,7 +94,7 @@
             // 
             webpoutrbtn.AutoSize = true;
             webpoutrbtn.ForeColor = Color.Black;
-            webpoutrbtn.Location = new Point(17, 98);
+            webpoutrbtn.Location = new Point(13, 80);
             webpoutrbtn.Name = "webpoutrbtn";
             webpoutrbtn.Size = new Size(58, 21);
             webpoutrbtn.TabIndex = 1;
@@ -104,7 +103,6 @@
             // 
             // formatgrpBx
             // 
-            formatgrpBx.Controls.Add(noneoutrbtn);
             formatgrpBx.Controls.Add(jpgoutrbtn);
             formatgrpBx.Controls.Add(avifoutrbtn);
             formatgrpBx.Controls.Add(webpoutrbtn);
@@ -112,27 +110,16 @@
             formatgrpBx.ForeColor = Color.Blue;
             formatgrpBx.Location = new Point(15, 84);
             formatgrpBx.Name = "formatgrpBx";
-            formatgrpBx.Size = new Size(143, 169);
+            formatgrpBx.Size = new Size(143, 144);
             formatgrpBx.TabIndex = 2;
             formatgrpBx.TabStop = false;
             formatgrpBx.Text = "kép konvertálása formátumra";
-            // 
-            // noneoutrbtn
-            // 
-            noneoutrbtn.AutoSize = true;
-            noneoutrbtn.ForeColor = Color.Black;
-            noneoutrbtn.Location = new Point(17, 44);
-            noneoutrbtn.Name = "noneoutrbtn";
-            noneoutrbtn.Size = new Size(113, 21);
-            noneoutrbtn.TabIndex = 4;
-            noneoutrbtn.Text = "nincs formázva";
-            noneoutrbtn.UseVisualStyleBackColor = true;
             // 
             // jpgoutrbtn
             // 
             jpgoutrbtn.AutoSize = true;
             jpgoutrbtn.ForeColor = Color.Black;
-            jpgoutrbtn.Location = new Point(17, 125);
+            jpgoutrbtn.Location = new Point(13, 107);
             jpgoutrbtn.Name = "jpgoutrbtn";
             jpgoutrbtn.Size = new Size(45, 21);
             jpgoutrbtn.TabIndex = 3;
@@ -145,7 +132,7 @@
             avifoutrbtn.Checked = true;
             avifoutrbtn.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
             avifoutrbtn.ForeColor = Color.Red;
-            avifoutrbtn.Location = new Point(17, 71);
+            avifoutrbtn.Location = new Point(13, 53);
             avifoutrbtn.Name = "avifoutrbtn";
             avifoutrbtn.Size = new Size(49, 21);
             avifoutrbtn.TabIndex = 2;
@@ -504,7 +491,6 @@
         private Label label8;
         private Label imagesizeinValue;
         private Label label9;
-        private RadioButton noneoutrbtn;
         private PictureBox pictureBx;
         private TextBox textInImagetextBx;
         private Label label6;

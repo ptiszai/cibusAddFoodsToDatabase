@@ -63,6 +63,9 @@ namespace cibusAddFoodsToDatabase
                     osszetevokMennyiEgyseg10textBx.Text = "";
                     osszetevokMennyiEgyseg11textBx.Text = "";
                     osszetevokMennyiEgyseg12textBx.Text = "";
+                    osszetevokMennyiEgyseg13textBx.Text = "";
+                    osszetevokMennyiEgyseg14textBx.Text = "";
+                    osszetevokMennyiEgyseg15textBx.Text = "";
                 }
                 else
                 {
@@ -90,6 +93,9 @@ namespace cibusAddFoodsToDatabase
                         osszetevokMennyiEgyseg10textBx.Text = ctermek.cosszetevok.Mennyiseg_egyseg10;
                         osszetevokMennyiEgyseg11textBx.Text = ctermek.cosszetevok.Mennyiseg_egyseg11;
                         osszetevokMennyiEgyseg12textBx.Text = ctermek.cosszetevok.Mennyiseg_egyseg12;
+                        osszetevokMennyiEgyseg13textBx.Text = ctermek.cosszetevok.Mennyiseg_egyseg13;
+                        osszetevokMennyiEgyseg14textBx.Text = ctermek.cosszetevok.Mennyiseg_egyseg14;
+                        osszetevokMennyiEgyseg15textBx.Text = ctermek.cosszetevok.Mennyiseg_egyseg15;
                     }
                 }
                 else
@@ -143,6 +149,9 @@ namespace cibusAddFoodsToDatabase
                         _osszetevok.Mennyiseg_egyseg10 = osszetevokMennyiEgyseg10textBx.Text;
                         _osszetevok.Mennyiseg_egyseg11 = osszetevokMennyiEgyseg11textBx.Text;
                         _osszetevok.Mennyiseg_egyseg12 = osszetevokMennyiEgyseg12textBx.Text;
+                        _osszetevok.Mennyiseg_egyseg13 = osszetevokMennyiEgyseg13textBx.Text;
+                        _osszetevok.Mennyiseg_egyseg14 = osszetevokMennyiEgyseg14textBx.Text;
+                        _osszetevok.Mennyiseg_egyseg15 = osszetevokMennyiEgyseg15textBx.Text;
                         // https://www.learnentityframeworkcore.com/dbcontext/modifying-data                    
                         // Save changes in database
                         context.SaveChanges();
@@ -197,6 +206,9 @@ namespace cibusAddFoodsToDatabase
                     _osszetevok.Mennyiseg_egyseg10 = osszetevokMennyiEgyseg10textBx.Text;
                     _osszetevok.Mennyiseg_egyseg11 = osszetevokMennyiEgyseg11textBx.Text;
                     _osszetevok.Mennyiseg_egyseg12 = osszetevokMennyiEgyseg12textBx.Text;
+                    _osszetevok.Mennyiseg_egyseg13 = osszetevokMennyiEgyseg13textBx.Text;
+                    _osszetevok.Mennyiseg_egyseg14 = osszetevokMennyiEgyseg14textBx.Text;
+                    _osszetevok.Mennyiseg_egyseg15 = osszetevokMennyiEgyseg15textBx.Text;
                     _osszetevok.ctermekid = ctermek.Id;
                     // https://www.learnentityframeworkcore.com/dbcontext/modifying-data                    
                     // Save changes in database
