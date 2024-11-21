@@ -10,7 +10,7 @@ namespace cibusAddFoodsToDatabase
 {
     public partial class cMainForm : Form
     {
-        private string version = "1.1.06";
+        private string version = "1.1.07";
         private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
@@ -91,10 +91,16 @@ namespace cibusAddFoodsToDatabase
                 {
                     termekCountValue.Text = sumTotal.ToString();
                 }
-                termekList = termekServices.GetTermekAllList();
+                /*termekList = termekServices.GetTermekAllList();
                 termekbindingSource.DataSource = termekList;
-                termekdataGridView.DataSource = termekbindingSource;
-                termekdataGridView.FirstDisplayedScrollingRowIndex = termekdataGridView.RowCount - 1;
+                termekdataGridView.DataSource = termekbindingSource;                
+                forgalmazoSorbarendezesIntermekCbx_Click(null, null);
+                gyartoSorbarendezesIntermekCbx_Click(null, null);
+                kategoriaSorbarendezesIntermekCbx_Click(null, null);*/
+                nincsradioBtn_CheckedChanged(null, null);
+                termekSorbarendezesradioBtn_CheckedChanged(null, null);
+                gyartokSorbarendezesradioBtn_CheckedChanged(null, null);
+                kategoriaSorbarendezesradioBtn_CheckedChanged(null, null);
 
                 forgalmazodataGridView.AutoGenerateColumns = false;
                 cForgalmazoServices forgalmazoServices = new cForgalmazoServices();
@@ -103,7 +109,8 @@ namespace cibusAddFoodsToDatabase
                 forgalmazobindingSource.DataSource = forgalmazoList;
                 forgalmazodataGridView.DataSource = forgalmazobindingSource;
                 forgalmazodataGridView.RowHeadersWidth = 60;
-                forgalmazodataGridView.FirstDisplayedScrollingRowIndex = forgalmazodataGridView.RowCount - 1;
+                //forgalmazodataGridView.FirstDisplayedScrollingRowIndex = forgalmazodataGridView.RowCount - 1;
+
 
                 gyartodataGridView.AutoGenerateColumns = false;
                 cGyartoServices gyartoServices = new cGyartoServices();
@@ -115,12 +122,14 @@ namespace cibusAddFoodsToDatabase
                 gyartodataGridView.RowHeadersWidth = 60;
                 gyartodataGridView.FirstDisplayedScrollingRowIndex = gyartodataGridView.RowCount - 1;
 
+
                 kategoriadataGridView.AutoGenerateColumns = false;
                 cKategoriaServices kategoriaServices = new cKategoriaServices();
                 kategoriaList = kategoriaServices.GetKategoriaAllList();
                 kategoriabindingSource.DataSource = kategoriaList;
                 kategoriadataGridView.DataSource = kategoriabindingSource;
                 kategoriadataGridView.FirstDisplayedScrollingRowIndex = kategoriadataGridView.RowCount - 1;
+
                 //kategoriabindingSourceCB.DataSource = kategoriaList;
                 //kategoriaNev.DataSource = kategoriabindingSourceCB;
 
@@ -142,7 +151,7 @@ namespace cibusAddFoodsToDatabase
             }
             catch (Exception ex)
             {
-               // MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a táblákat listázni");
+                // MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a táblákat listázni");
                 if (ex.InnerException != null)
                 {
                     MessageBox.Show(ex.Message + "\n" + ex.InnerException!.Message + "Adatbázis HIBA\nNem tudja a táblákat listázni");
@@ -174,7 +183,7 @@ namespace cibusAddFoodsToDatabase
                            $"Hiba esetén ide kell írni, ha tud, képet is küldjön: tiszaii@hotmail.com\n" +
                            $"https://ptiszai.com/ \n" +
                            $"Program version: {version}\n" +
-                           $"2024.11.19\n" +
+                           $"2024.11.20\n" +
                            $"MySQL version: {cOptions.MySQLVersion}\n" +
                            $"Cibus VPS Linux server IP address: {cOptions.MySQLIPAddress}\n" +
                            $"Budapest Datacenter.\n";
@@ -942,71 +951,87 @@ namespace cibusAddFoodsToDatabase
                 MessageBox.Show($"Row mumber: {_rindex},Column number: {0} cella ERROR.", "Cella HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
             }
         }
-        private void termekSorbarendezesCbx_Click(object sender, EventArgs e)
+        /*      private void termekSorbarendezesCbx_Click(object? sender, EventArgs? e)
+              {
+                  if (termekSorbarendezesCbx.Checked)
+                  {
+                      cTermekServices termekServices = new cTermekServices();
+                      termekList = termekServices.GetTermekOrderList();
+                  }
+                  else
+                  {
+                      cTermekServices termekServices = new cTermekServices();
+                      termekList = termekServices.GetTermekAllList();
+                  }
+                  termekbindingSource.DataSource = termekList;
+                  termekdataGridView.DataSource = termekbindingSource;
+                  termekdataGridView.FirstDisplayedScrollingRowIndex = termekdataGridView.RowCount - 1;
+              }*/
+        private void nincsradioBtn_CheckedChanged(object? sender, EventArgs? e)
         {
-            if (termekSorbarendezesCbx.Checked)
+            if (nincsradioBtn.Checked)
+            {
+                cTermekServices termekServices = new cTermekServices();
+                termekList = termekServices.GetTermekAllList();
+                termekbindingSource.DataSource = termekList;
+                termekdataGridView.DataSource = termekbindingSource;
+                termekdataGridView.FirstDisplayedScrollingRowIndex = termekdataGridView.RowCount - 1;
+                return;
+            }
+        }
+        private void termekSorbarendezesradioBtn_CheckedChanged(object? sender, EventArgs? e)
+        {
+            if (termekSorbarendezesradioBtn.Checked)
             {
                 cTermekServices termekServices = new cTermekServices();
                 termekList = termekServices.GetTermekOrderList();
+                termekbindingSource.DataSource = termekList;
+                termekdataGridView.DataSource = termekbindingSource;
+                termekdataGridView.FirstDisplayedScrollingRowIndex = termekdataGridView.RowCount - 1;
+                return;
             }
-            else
-            {
-                cTermekServices termekServices = new cTermekServices();
-                termekList = termekServices.GetTermekAllList();
-            }
-            termekbindingSource.DataSource = termekList;
-            termekdataGridView.DataSource = termekbindingSource;
         }
 
-        private void kategoriaSorbarendezesCbx_Click(object sender, EventArgs e)
+        private void kategoriaSorbarendezesradioBtn_CheckedChanged(object? sender, EventArgs? e)
         {
-            if (kategoriaSorbarendezesCbx.Checked)
+            if (kategoriaSorbarendezesradioBtn.Checked)
             {
                 cTermekServices termekServices = new cTermekServices();
                 termekList = termekServices.GetTermekOrderKategoriaList();
+                termekbindingSource.DataSource = termekList;
+                termekdataGridView.DataSource = termekbindingSource;
+                termekdataGridView.FirstDisplayedScrollingRowIndex = termekdataGridView.RowCount - 1;
+                return;
             }
-            else
-            {
-                cTermekServices termekServices = new cTermekServices();
-                termekList = termekServices.GetTermekAllList();
-            }
-            termekbindingSource.DataSource = termekList;
-            termekdataGridView.DataSource = termekbindingSource;
         }
 
-        private void forgalmazoSorbarendezesIntermekCbx_Click(object sender, EventArgs e)
+        private void forgalmazokSorbarendezesradioBtn_CheckedChanged(object sender, EventArgs e)
         {
-            if (forgalmazoSorbarendezesIntermekCbx.Checked)
+            if (forgalmazokSorbarendezesradioBtn.Checked)
             {
                 cTermekServices termekServices = new cTermekServices();
                 termekList = termekServices.GetTermekOrderForgalmazoList();
+                termekbindingSource.DataSource = termekList;
+                termekdataGridView.DataSource = termekbindingSource;
+                termekdataGridView.FirstDisplayedScrollingRowIndex = termekdataGridView.RowCount - 1;
+                return;
             }
-            else
-            {
-                cTermekServices termekServices = new cTermekServices();
-                termekList = termekServices.GetTermekAllList();
-            }
-            termekbindingSource.DataSource = termekList;
-            termekdataGridView.DataSource = termekbindingSource;
         }
 
-        private void gyartoSorbarendezesIntermekCbx_Click(object sender, EventArgs e)
+        private void gyartokSorbarendezesradioBtn_CheckedChanged(object? sender, EventArgs? e)
         {
-            if (gyartoSorbarendezesIntermekCbx.Checked)
+            if (forgalmazokSorbarendezesradioBtn.Checked)
             {
                 cTermekServices termekServices = new cTermekServices();
                 termekList = termekServices.GetTermekOrderGyartoList();
+                termekbindingSource.DataSource = termekList;
+                termekdataGridView.DataSource = termekbindingSource;
+                termekdataGridView.FirstDisplayedScrollingRowIndex = termekdataGridView.RowCount - 1;
+                return;
             }
-            else
-            {
-                cTermekServices termekServices = new cTermekServices();
-                termekList = termekServices.GetTermekAllList();
-            }
-            termekbindingSource.DataSource = termekList;
-            termekdataGridView.DataSource = termekbindingSource;
         }
 
-        private void gyartoSorbarendezesCbx_CheckedChanged(object sender, EventArgs e)
+        private void gyartoSorbarendezesCbx_CheckedChanged(object? sender, EventArgs? e)
         {
             cGyartoServices _gyartoServices = new cGyartoServices();
             if (gyartoSorbarendezesCbx.Checked)
@@ -1019,9 +1044,10 @@ namespace cibusAddFoodsToDatabase
             }
             gyartobindingSource.DataSource = gyartoList;
             gyartodataGridView.DataSource = gyartobindingSource;
+            gyartodataGridView.FirstDisplayedScrollingRowIndex = gyartodataGridView.RowCount - 1;
         }
 
-        private void forgalmazoSorbarendezesCbx_CheckedChanged(object sender, EventArgs e)
+        private void forgalmazoSorbarendezesCbx_CheckedChanged(object? sender, EventArgs? e)
         {
             cForgalmazoServices _forgalmazoServices = new cForgalmazoServices();
             if (forgalmazoSorbarendezesCbx.Checked)
@@ -1034,9 +1060,10 @@ namespace cibusAddFoodsToDatabase
             }
             forgalmazobindingSource.DataSource = forgalmazoList;
             forgalmazodataGridView.DataSource = forgalmazobindingSource;
+            forgalmazodataGridView.FirstDisplayedScrollingRowIndex = forgalmazodataGridView.RowCount - 1;
         }
 
-        private void termekdataGridView_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void termekdataGridView_CellClick(object? sender, DataGridViewCellEventArgs? e)
         {
             if ((e.ColumnIndex <= 0) || (e.RowIndex <= 0))
             {
@@ -1053,6 +1080,48 @@ namespace cibusAddFoodsToDatabase
                 string _termekNev = (string)termekdataGridView.Rows[e.RowIndex].Cells[0].Value;
                 return;
             }
+        }
+
+        private void tabControl_Selected(object sender, TabControlEventArgs ev)
+        {
+            if (ev.TabPageIndex == 1)
+            { //  gyarto            
+                gyartodataGridView.FirstDisplayedScrollingRowIndex = gyartodataGridView.RowCount - 1;
+            }
+            else
+            if (ev.TabPageIndex == 2)
+            { //  forgalmazo               
+                forgalmazodataGridView.FirstDisplayedScrollingRowIndex = forgalmazodataGridView.RowCount - 1;
+            }
+            else
+            if (ev.TabPageIndex == 3)
+            { //  kategoria                
+                kategoriadataGridView.FirstDisplayedScrollingRowIndex = kategoriadataGridView.RowCount - 1;
+            }
+            else
+            if (ev.TabPageIndex == 4)
+            { //  egysegek                
+                egysegdataGridView.FirstDisplayedScrollingRowIndex = egysegdataGridView.RowCount - 1;
+            }
+            else
+            if (ev.TabPageIndex == 5)
+            { //  osszetevok                
+                osszetevokdataGridView.FirstDisplayedScrollingRowIndex = osszetevokdataGridView.RowCount - 1;
+            }
+            return;
+        }
+        public bool controlStringLength(string text_a, string label_a, int maxlength_a)
+        {
+            if (string.IsNullOrEmpty(text_a))
+            {
+                return true;
+            }
+            if ((maxlength_a > 0) && (maxlength_a > text_a.Length))
+            {
+                return true;
+            }
+            MessageBox.Show($"Nem lehet nagyobb az {label_a} > {maxlength_a}", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+            return false;
         }
 
 

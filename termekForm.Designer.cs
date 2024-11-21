@@ -93,7 +93,7 @@
             // 
             volumanLbl.AutoSize = true;
             volumanLbl.ForeColor = SystemColors.ControlText;
-            volumanLbl.Location = new Point(20, 95);
+            volumanLbl.Location = new Point(20, 163);
             volumanLbl.Name = "volumanLbl";
             volumanLbl.Size = new Size(89, 20);
             volumanLbl.TabIndex = 23;
@@ -101,7 +101,7 @@
             // 
             // volumentxtBx
             // 
-            volumentxtBx.Location = new Point(185, 95);
+            volumentxtBx.Location = new Point(185, 163);
             volumentxtBx.Name = "volumentxtBx";
             volumentxtBx.Size = new Size(380, 27);
             volumentxtBx.TabIndex = 22;
@@ -111,16 +111,16 @@
             egysegNevcbb.DropDownStyle = ComboBoxStyle.DropDownList;
             egysegNevcbb.FlatStyle = FlatStyle.Flat;
             egysegNevcbb.FormattingEnabled = true;
-            egysegNevcbb.Location = new Point(185, 298);
+            egysegNevcbb.Location = new Point(185, 196);
             egysegNevcbb.Name = "egysegNevcbb";
-            egysegNevcbb.Size = new Size(380, 28);
+            egysegNevcbb.Size = new Size(395, 28);
             egysegNevcbb.TabIndex = 6;
             // 
             // egyseglbl
             // 
             egyseglbl.AutoSize = true;
             egyseglbl.ForeColor = SystemColors.ControlText;
-            egyseglbl.Location = new Point(20, 298);
+            egyseglbl.Location = new Point(20, 196);
             egyseglbl.Name = "egyseglbl";
             egyseglbl.Size = new Size(62, 20);
             egyseglbl.TabIndex = 19;
@@ -131,20 +131,22 @@
             kategoriaNevcbb.DropDownStyle = ComboBoxStyle.DropDownList;
             kategoriaNevcbb.FlatStyle = FlatStyle.Flat;
             kategoriaNevcbb.FormattingEnabled = true;
-            kategoriaNevcbb.Location = new Point(185, 264);
+            kategoriaNevcbb.Location = new Point(185, 298);
             kategoriaNevcbb.Name = "kategoriaNevcbb";
-            kategoriaNevcbb.Size = new Size(380, 28);
+            kategoriaNevcbb.Size = new Size(395, 28);
             kategoriaNevcbb.TabIndex = 5;
+            kategoriaNevcbb.SelectedIndexChanged += kategoriaNevcbb_SelectedIndexChanged;
             // 
             // kategorialbl
             // 
             kategorialbl.AutoSize = true;
             kategorialbl.ForeColor = SystemColors.ControlText;
-            kategorialbl.Location = new Point(20, 264);
+            kategorialbl.Location = new Point(20, 298);
             kategorialbl.Name = "kategorialbl";
             kategorialbl.Size = new Size(81, 20);
             kategorialbl.TabIndex = 17;
             kategorialbl.Text = "Kategória:";
+            //kategorialbl.Click += this.kategorialbl_Click;
             // 
             // label1
             // 
@@ -175,7 +177,7 @@
             forgalmazoNevcbb.FormattingEnabled = true;
             forgalmazoNevcbb.Location = new Point(185, 230);
             forgalmazoNevcbb.Name = "forgalmazoNevcbb";
-            forgalmazoNevcbb.Size = new Size(380, 28);
+            forgalmazoNevcbb.Size = new Size(395, 28);
             forgalmazoNevcbb.TabIndex = 4;
             // 
             // forgalmazoNevlbl
@@ -193,16 +195,16 @@
             gyartoNevcbb.DropDownStyle = ComboBoxStyle.DropDownList;
             gyartoNevcbb.FlatStyle = FlatStyle.Flat;
             gyartoNevcbb.FormattingEnabled = true;
-            gyartoNevcbb.Location = new Point(185, 196);
+            gyartoNevcbb.Location = new Point(185, 264);
             gyartoNevcbb.Name = "gyartoNevcbb";
-            gyartoNevcbb.Size = new Size(380, 28);
+            gyartoNevcbb.Size = new Size(395, 28);
             gyartoNevcbb.TabIndex = 3;
             // 
             // gyartoNevlbl
             // 
             gyartoNevlbl.AutoSize = true;
             gyartoNevlbl.ForeColor = SystemColors.ControlText;
-            gyartoNevlbl.Location = new Point(20, 196);
+            gyartoNevlbl.Location = new Point(20, 264);
             gyartoNevlbl.Name = "gyartoNevlbl";
             gyartoNevlbl.Size = new Size(126, 20);
             gyartoNevlbl.TabIndex = 8;
@@ -233,7 +235,7 @@
             // 
             termekJogszabalyilbl.AutoSize = true;
             termekJogszabalyilbl.ForeColor = SystemColors.ControlText;
-            termekJogszabalyilbl.Location = new Point(20, 161);
+            termekJogszabalyilbl.Location = new Point(20, 131);
             termekJogszabalyilbl.Name = "termekJogszabalyilbl";
             termekJogszabalyilbl.Size = new Size(122, 20);
             termekJogszabalyilbl.TabIndex = 5;
@@ -242,7 +244,7 @@
             // 
             // termekJogszabalyiLtextBx
             // 
-            termekJogszabalyiLtextBx.Location = new Point(185, 161);
+            termekJogszabalyiLtextBx.Location = new Point(185, 131);
             termekJogszabalyiLtextBx.Name = "termekJogszabalyiLtextBx";
             termekJogszabalyiLtextBx.Size = new Size(380, 27);
             termekJogszabalyiLtextBx.TabIndex = 2;
@@ -253,16 +255,15 @@
             // 
             termekShortnamelbl.AutoSize = true;
             termekShortnamelbl.ForeColor = SystemColors.ControlText;
-            termekShortnamelbl.Location = new Point(20, 128);
+            termekShortnamelbl.Location = new Point(20, 98);
             termekShortnamelbl.Name = "termekShortnamelbl";
             termekShortnamelbl.Size = new Size(90, 20);
             termekShortnamelbl.TabIndex = 3;
             termekShortnamelbl.Text = "Rövid neve:";
-           // termekShortnamelbl.Click += termekShortnamelbl_Click;
             // 
             // termekShortnametextBx
             // 
-            termekShortnametextBx.Location = new Point(185, 128);
+            termekShortnametextBx.Location = new Point(185, 98);
             termekShortnametextBx.Name = "termekShortnametextBx";
             termekShortnametextBx.Size = new Size(380, 27);
             termekShortnametextBx.TabIndex = 1;

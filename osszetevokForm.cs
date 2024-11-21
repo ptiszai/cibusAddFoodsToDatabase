@@ -46,9 +46,9 @@ namespace cibusAddFoodsToDatabase
                 savebtn.Enabled = true;
                 modificationbtn.Enabled = false;
                 osszetevoNevtextBx.Text = ctermek.Neve;
-                DialogResult _result = MessageBox.Show($"A {osszetevoNevtextBx.Text} termék új összetevőjét létrehozod, és az adatbázisba mented?", "Mentés?", MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
-                if (_result == DialogResult.Yes)
-                {
+               // DialogResult _result = MessageBox.Show($"A {osszetevoNevtextBx.Text} termék új összetevőjét létrehozod, és az adatbázisba mented?", "Mentés?", MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+               // if (_result == DialogResult.Yes)
+               // {
                     osszetevoTapertektextBx.Text = "";
                     osszetevoEnergiatextBx.Text = "";
                     osszetevokMennyiEgyseg1textBx.Text = "";
@@ -66,17 +66,17 @@ namespace cibusAddFoodsToDatabase
                     osszetevokMennyiEgyseg13textBx.Text = "";
                     osszetevokMennyiEgyseg14textBx.Text = "";
                     osszetevokMennyiEgyseg15textBx.Text = "";
-                }
+               /* }
                 else
                 {
                     Close();
-                }
+                }*/
             }
             else
             {
-                DialogResult _result = MessageBox.Show($"A {osszetevoNevtextBx.Text} termék összetevőjét módosítod, és frissíted az adatbázisba?", "Frissítés?", MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
-                if (_result == DialogResult.Yes)
-                {
+              //  DialogResult _result = MessageBox.Show($"A {osszetevoNevtextBx.Text} termék összetevőjét módosítod, és frissíted az adatbázisba?", "Frissítés?", MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+               // if (_result == DialogResult.Yes)
+               // {
                     if (ctermek.cosszetevok != null)
                     {
                         osszetevoTapertektextBx.Text = ctermek.cosszetevok.Osszetevokbazis;
@@ -97,11 +97,11 @@ namespace cibusAddFoodsToDatabase
                         osszetevokMennyiEgyseg14textBx.Text = ctermek.cosszetevok.Mennyiseg_egyseg14;
                         osszetevokMennyiEgyseg15textBx.Text = ctermek.cosszetevok.Mennyiseg_egyseg15;
                     }
-                }
+                /*}
                 else
                 {
                     Close();
-                }
+                }*/
                 savebtn.Enabled = false;
                 modificationbtn.Enabled = true;
             }

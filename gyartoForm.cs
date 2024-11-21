@@ -1,6 +1,7 @@
 ﻿using cibusAddFoodsToDatabase.core;
 using cibusAddFoodsToDatabase.core.db_mysql;
 using cibusAddFoodsToDatabase.core.db_mysql.models;
+using static System.Net.Mime.MediaTypeNames;
 /*using EFCore.BulkExtensions;
 using System;
 using System.Collections.Generic;
@@ -131,11 +132,35 @@ namespace cibusAddFoodsToDatabase
                     return;
                 }
                 // mentes idejon
+                if (!parent.controlStringLength(gyartoNevtextBx.Text, gyartoNev0lbl.Text, 128))
+                {
+                    return;
+                }
                 string _nev = gyartoNevtextBx.Text;
+                if (!parent.controlStringLength(gyartoCimtextBx.Text, gyartoCimlbl.Text, 128))
+                {
+                    return;
+                }
                 string _cim = gyartoCimtextBx.Text;
+                if (!parent.controlStringLength(gyartoURLtextBx.Text, gyartoURLlbl.Text, 64))
+                {
+                    return;
+                }
                 string _URL = gyartoURLtextBx.Text;
+                if (!parent.controlStringLength(gyartoAdoszamtextBx.Text, gyartoAdoszamlbl.Text, 32))
+                {
+                    return;
+                }
                 string _adoszam = gyartoAdoszamtextBx.Text;
+                if (!parent.controlStringLength(gyartoEngedelyszamtextBx.Text, gyartoEngedelyszamlbl.Text, 32))
+                {
+                    return;
+                }
                 string _engedely = gyartoEngedelyszamtextBx.Text;
+                if (!parent.controlStringLength(gyartoFelirtextBx.Text, gyartoFelirlbl.Text, 32))
+                {
+                    return;
+                }
                 string _FELIR = gyartoFelirtextBx.Text;
                 try
                 {
@@ -183,11 +208,31 @@ namespace cibusAddFoodsToDatabase
             {
                 try
                 {
-                   // string _nev = gyartoNevtextBx.Text;
+                    // string _nev = gyartoNevtextBx.Text;
+                    if (!parent.controlStringLength(gyartoCimtextBx.Text, gyartoCimlbl.Text, 128))
+                    {
+                        return;
+                    }
                     string _cim = gyartoCimtextBx.Text;
+                    if (!parent.controlStringLength(gyartoURLtextBx.Text, gyartoURLlbl.Text, 64))
+                    {
+                        return;
+                    }
                     string _URL = gyartoURLtextBx.Text;
+                    if (!parent.controlStringLength(gyartoAdoszamtextBx.Text, gyartoAdoszamlbl.Text, 32))
+                    {
+                        return;
+                    }
                     string _adoszam = gyartoAdoszamtextBx.Text;
+                    if (!parent.controlStringLength(gyartoEngedelyszamtextBx.Text, gyartoEngedelyszamlbl.Text, 32))
+                    {
+                        return;
+                    }
                     string _engedely = gyartoEngedelyszamtextBx.Text;
+                    if (!parent.controlStringLength(gyartoFelirtextBx.Text, gyartoFelirlbl.Text, 32))
+                    {
+                        return;
+                    }
                     string _FELIR = gyartoFelirtextBx.Text;
                     using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                     {

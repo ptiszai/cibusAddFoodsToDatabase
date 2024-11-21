@@ -81,9 +81,9 @@ namespace cibusAddFoodsToDatabase
             egysegNevcbb.DataSource = egysegbindingSourceCB.DataSource;
             egysegNevcbb.DisplayMember = "neve";
             egysegNevcbb.ValueMember = "egyneve";
-        //    string _forgalmazoNev = forgalmazoNevcbb.Text;
-          //  string _kategoriaNev = kategoriaNevcbb.Text;
-          //  string _egysegNev = egysegNevcbb.Text;
+            //    string _forgalmazoNev = forgalmazoNevcbb.Text;
+            //  string _kategoriaNev = kategoriaNevcbb.Text;
+            //  string _egysegNev = egysegNevcbb.Text;
             if (addormofified)
             {
                 modificationbtn.Enabled = false;
@@ -96,7 +96,7 @@ namespace cibusAddFoodsToDatabase
                 savebtn.Enabled = false;
                 termekNevtextBx.Text = termek.Neve;
                 termekShortnametextBx.Text = termek.NeveShort;
-              //  termekJogszabalyiLtextBx.Text = termek.JogszabalyiNev;
+                //  termekJogszabalyiLtextBx.Text = termek.JogszabalyiNev;
                 volumentxtBx.Text = termek.Mennyiseg;
                 try
                 {
@@ -123,7 +123,7 @@ namespace cibusAddFoodsToDatabase
 
                     cKategoria? _kategoria;
                     _kategoria = new cKategoria();
-                    cKategoriaServices _kategoriaServices = new cKategoriaServices();                          
+                    cKategoriaServices _kategoriaServices = new cKategoriaServices();
                     _kategoria = _kategoriaServices.GetKategoriaSingle(termek.ckategoriaid);
                     if (_kategoria == null)
                     {
@@ -153,7 +153,7 @@ namespace cibusAddFoodsToDatabase
                         MessageBox.Show(ex.Message + "\n" + "\nAdatbázis HIBA\nTermék beolvasás hiba");
                     }
                 }
-            }                        
+            }
         }
 
         private void termekNevcheckbtn_Click(object sender, EventArgs e)
@@ -306,22 +306,22 @@ namespace cibusAddFoodsToDatabase
                             }
                         }
                     }
-                    
-                   /* cOsszetevok? _osszetevok;
-                    _osszetevok = new cOsszetevok();
-                    cOsszetevokServices _osszetevokServices = new cOsszetevokServices();
-                    if (!string.IsNullOrWhiteSpace(_egysegNev))
-                    { // Osszetevok                          
-                        _osszetevok = _osszetevokServices.GetOsszetevokSingle(_osszetevokNev);
-                        if (_osszetevok == null)
-                        {
-                            _osszetevok = _osszetevokServices.GetOsszetevokSingle("nincs");
-                            if (_osszetevok == null)
-                            {
-                                throw new Exception();
-                            }
-                        }
-                    }*/
+
+                    /* cOsszetevok? _osszetevok;
+                     _osszetevok = new cOsszetevok();
+                     cOsszetevokServices _osszetevokServices = new cOsszetevokServices();
+                     if (!string.IsNullOrWhiteSpace(_egysegNev))
+                     { // Osszetevok                          
+                         _osszetevok = _osszetevokServices.GetOsszetevokSingle(_osszetevokNev);
+                         if (_osszetevok == null)
+                         {
+                             _osszetevok = _osszetevokServices.GetOsszetevokSingle("nincs");
+                             if (_osszetevok == null)
+                             {
+                                 throw new Exception();
+                             }
+                         }
+                     }*/
                     using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                     {
                         cTermek _termek = new cTermek
@@ -417,7 +417,7 @@ namespace cibusAddFoodsToDatabase
                             {
                                 throw new Exception();
                             }
-                        }                        
+                        }
                     }
                     cEgyseg _egyseg;
                     _egyseg = new cEgyseg();
@@ -434,43 +434,43 @@ namespace cibusAddFoodsToDatabase
                             }
                         }
                     }
-                /*    string? _osszetevokNev = "semmi";
-                    cOsszetevok? _osszetevok;
-                    _osszetevok = new cOsszetevok();
-                    cOsszetevokServices _osszetevokServices = new cOsszetevokServices();
-                    if (!string.IsNullOrWhiteSpace(_egysegNev))
-                    { // Osszetevok                          
-                        _osszetevok = _osszetevokServices.GetOsszetevokSingle(_osszetevokNev);
-                        if (_osszetevok == null)
-                        {
-                            _osszetevok = _osszetevokServices.GetOsszetevokSingle("nincs");
+                    /*    string? _osszetevokNev = "semmi";
+                        cOsszetevok? _osszetevok;
+                        _osszetevok = new cOsszetevok();
+                        cOsszetevokServices _osszetevokServices = new cOsszetevokServices();
+                        if (!string.IsNullOrWhiteSpace(_egysegNev))
+                        { // Osszetevok                          
+                            _osszetevok = _osszetevokServices.GetOsszetevokSingle(_osszetevokNev);
                             if (_osszetevok == null)
                             {
-                                throw new Exception();
+                                _osszetevok = _osszetevokServices.GetOsszetevokSingle("nincs");
+                                if (_osszetevok == null)
+                                {
+                                    throw new Exception();
+                                }
                             }
-                        }
-                    }*/
+                        }*/
                     using (var context = new CibusContext(cOptions.MySQLConnectionString!))
-                    {                          
+                    {
                         termek.Mennyiseg = _volumen;
                         termek.NeveShort = _shortName;
                         termek.JogszabalyiNev = _jogszabalyiNev;
                         termek.cgyartoid = _gyarto.id;
                         termek.cforgalmazoid = _forgalmazo.id;
                         termek.ckategoriaid = _kategoria.id;
-                       // termek.ckategoria.id = _kategoria.id;
+                        // termek.ckategoria.id = _kategoria.id;
                         //_kategoria.cTermek[0].Id = _kategoria.id;
-                       /* foreach (cTermek item  in _kategoria.cTermek)
-                        {
-                            if (item != null)
-                            {
-                                if (item.Id == _kategoria.id)
-                                {
-                                    _kategoria.cTermek.Remove(item);
-                                    _kategoria.cTermek.Add(termek);
-                                }
-                            }
-                        }*/
+                        /* foreach (cTermek item  in _kategoria.cTermek)
+                         {
+                             if (item != null)
+                             {
+                                 if (item.Id == _kategoria.id)
+                                 {
+                                     _kategoria.cTermek.Remove(item);
+                                     _kategoria.cTermek.Add(termek);
+                                 }
+                             }
+                         }*/
                         termek.cegysegekid = _egyseg.id;
                         //UPDATE `cibushungaricus_db2`.`ctermek` SET `cegysegekid` = '5', `ckategoriaid` = '7' WHERE (`id` = '2');
                         /*using (var context = new BloggingContext())
@@ -479,8 +479,8 @@ namespace cibusAddFoodsToDatabase
                         }*/
                         context.Entry(termek).State = EntityState.Modified;
                         //context.Update(termek);
-                      //  context.ctermek.ExecuteUpdate(s => s.SetProperty(e => e.ckategoriaid, 6));
-                        context.SaveChanges();                      
+                        //  context.ctermek.ExecuteUpdate(s => s.SetProperty(e => e.ckategoriaid, 6));
+                        context.SaveChanges();
                     }
                     parent.LoadTables();
                     _result = MessageBox.Show("Frissítve (update).", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
@@ -499,6 +499,11 @@ namespace cibusAddFoodsToDatabase
                     return;
                 }
             }
+        }
+
+        private void kategoriaNevcbb_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

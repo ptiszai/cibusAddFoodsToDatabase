@@ -123,10 +123,30 @@ namespace cibusAddFoodsToDatabase
                     return;
                 }
                 // mentes idejon
+                if (!parent.controlStringLength(forgalmazoNevtextBx.Text, forgalmazoNevlbl.Text, 128))
+                {
+                    return;
+                }
                 string _nev = forgalmazoNevtextBx.Text;
+                if (!parent.controlStringLength(forgalmazoshortNametextBx.Text, forgalmazoShortnamelbl.Text, 128))
+                {
+                    return;
+                }
                 string _shortname = forgalmazoshortNametextBx.Text;
+                if (!parent.controlStringLength(forgalmazoCimtextBx.Text, forgalmazoCimlbl.Text, 128))
+                {
+                    return;
+                }
                 string _cim = forgalmazoCimtextBx.Text;
+                if (!parent.controlStringLength(forgalmazoURLtextBx.Text, forgalmazoURLlbl.Text, 128))
+                {
+                    return;
+                }
                 string _URL = forgalmazoURLtextBx.Text;
+                if (!parent.controlStringLength(forgalmazoAdoszamtextBx.Text, forgalmazoAdoszamlbl.Text, 32))
+                {
+                    return;
+                }
                 string _adoszam = forgalmazoAdoszamtextBx.Text;
 
                 try
@@ -177,9 +197,25 @@ namespace cibusAddFoodsToDatabase
                 try
                 {
                     // string _nev = gyartoNevtextBx.Text;
+                    if (!parent.controlStringLength(forgalmazoshortNametextBx.Text, forgalmazoShortnamelbl.Text, 128))
+                    {
+                        return;
+                    }
                     string _shortname = forgalmazoshortNametextBx.Text;
+                    if (!parent.controlStringLength(forgalmazoCimtextBx.Text, forgalmazoCimlbl.Text, 128))
+                    {
+                        return;
+                    }
                     string _cim = forgalmazoCimtextBx.Text;
+                    if (!parent.controlStringLength(forgalmazoURLtextBx.Text, forgalmazoURLlbl.Text, 128))
+                    {
+                        return;
+                    }
                     string _URL = forgalmazoURLtextBx.Text;
+                    if (!parent.controlStringLength(forgalmazoAdoszamtextBx.Text, forgalmazoAdoszamlbl.Text, 32))
+                    {
+                        return;
+                    }
                     string _adoszam = forgalmazoAdoszamtextBx.Text;
                    
                     using (var context = new CibusContext(cOptions.MySQLConnectionString!))
