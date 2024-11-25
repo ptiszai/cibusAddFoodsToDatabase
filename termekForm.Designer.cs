@@ -31,7 +31,7 @@
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(termekForm));
             termekgrpBx = new GroupBox();
-            volumanLbl = new Label();
+            volumenlbl = new Label();
             volumentxtBx = new TextBox();
             egysegNevcbb = new ComboBox();
             egyseglbl = new Label();
@@ -46,7 +46,7 @@
             termekNevchecklbl = new Label();
             termekNevcheckbtn = new Button();
             termekJogszabalyilbl = new Label();
-            termekJogszabalyiLtextBx = new TextBox();
+            termekJogszabalyitextBx = new TextBox();
             termekShortnamelbl = new Label();
             termekShortnametextBx = new TextBox();
             termekNevlbl = new Label();
@@ -60,7 +60,7 @@
             // 
             // termekgrpBx
             // 
-            termekgrpBx.Controls.Add(volumanLbl);
+            termekgrpBx.Controls.Add(volumenlbl);
             termekgrpBx.Controls.Add(volumentxtBx);
             termekgrpBx.Controls.Add(egysegNevcbb);
             termekgrpBx.Controls.Add(egyseglbl);
@@ -75,7 +75,7 @@
             termekgrpBx.Controls.Add(termekNevchecklbl);
             termekgrpBx.Controls.Add(termekNevcheckbtn);
             termekgrpBx.Controls.Add(termekJogszabalyilbl);
-            termekgrpBx.Controls.Add(termekJogszabalyiLtextBx);
+            termekgrpBx.Controls.Add(termekJogszabalyitextBx);
             termekgrpBx.Controls.Add(termekShortnamelbl);
             termekgrpBx.Controls.Add(termekShortnametextBx);
             termekgrpBx.Controls.Add(termekNevlbl);
@@ -89,15 +89,15 @@
             termekgrpBx.TabStop = false;
             termekgrpBx.Text = "Termék hozzádása az adatbázishoz";
             // 
-            // volumanLbl
+            // volumenlbl
             // 
-            volumanLbl.AutoSize = true;
-            volumanLbl.ForeColor = SystemColors.ControlText;
-            volumanLbl.Location = new Point(20, 163);
-            volumanLbl.Name = "volumanLbl";
-            volumanLbl.Size = new Size(89, 20);
-            volumanLbl.TabIndex = 23;
-            volumanLbl.Text = "Mennyiség:";
+            volumenlbl.AutoSize = true;
+            volumenlbl.ForeColor = SystemColors.ControlText;
+            volumenlbl.Location = new Point(20, 163);
+            volumenlbl.Name = "volumenlbl";
+            volumenlbl.Size = new Size(89, 20);
+            volumenlbl.TabIndex = 23;
+            volumenlbl.Text = "Mennyiség:";
             // 
             // volumentxtBx
             // 
@@ -146,7 +146,6 @@
             kategorialbl.Size = new Size(81, 20);
             kategorialbl.TabIndex = 17;
             kategorialbl.Text = "Kategória:";
-            //kategorialbl.Click += this.kategorialbl_Click;
             // 
             // label1
             // 
@@ -242,14 +241,14 @@
             termekJogszabalyilbl.Text = "Jogszabályi név:";
             termekJogszabalyilbl.Visible = false;
             // 
-            // termekJogszabalyiLtextBx
+            // termekJogszabalyitextBx
             // 
-            termekJogszabalyiLtextBx.Location = new Point(185, 131);
-            termekJogszabalyiLtextBx.Name = "termekJogszabalyiLtextBx";
-            termekJogszabalyiLtextBx.Size = new Size(380, 27);
-            termekJogszabalyiLtextBx.TabIndex = 2;
-            termekJogszabalyiLtextBx.Visible = false;
-            termekJogszabalyiLtextBx.KeyPress += textBx_KeyPress;
+            termekJogszabalyitextBx.Location = new Point(185, 131);
+            termekJogszabalyitextBx.Name = "termekJogszabalyitextBx";
+            termekJogszabalyitextBx.Size = new Size(380, 27);
+            termekJogszabalyitextBx.TabIndex = 2;
+            termekJogszabalyitextBx.Visible = false;
+            termekJogszabalyitextBx.KeyPress += textBx_KeyPress;
             // 
             // termekShortnamelbl
             // 
@@ -349,7 +348,7 @@
         private Label termekShortnamelbl;
         private TextBox termekShortnametextBx;
         private Label termekJogszabalyilbl;
-        private TextBox termekJogszabalyiLtextBx;
+        private TextBox termekJogszabalyitextBx;
         private Button termekNevcheckbtn;
         private Label termekNevchecklbl;
         private Label gyartoNevlbl;
@@ -367,6 +366,6 @@
         private Button modificationbtn;
         private ToolTip toolTip;
         private TextBox volumentxtBx;
-        private Label volumanLbl;
+        private Label volumenlbl;
     }
 }

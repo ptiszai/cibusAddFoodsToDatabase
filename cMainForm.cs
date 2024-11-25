@@ -10,7 +10,7 @@ namespace cibusAddFoodsToDatabase
 {
     public partial class cMainForm : Form
     {
-        private string version = "1.1.07";
+        private string version = "1.1.08";
         private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
@@ -183,7 +183,7 @@ namespace cibusAddFoodsToDatabase
                            $"Hiba esetén ide kell írni, ha tud, képet is küldjön: tiszaii@hotmail.com\n" +
                            $"https://ptiszai.com/ \n" +
                            $"Program version: {version}\n" +
-                           $"2024.11.20\n" +
+                           $"2024.11.25\n" +
                            $"MySQL version: {cOptions.MySQLVersion}\n" +
                            $"Cibus VPS Linux server IP address: {cOptions.MySQLIPAddress}\n" +
                            $"Budapest Datacenter.\n";
@@ -334,7 +334,7 @@ namespace cibusAddFoodsToDatabase
 
         private void termekdataGridView_RowHeaderMouseDoubleClick(object sender, DataGridViewCellMouseEventArgs ev)
         {
-            if (ev.RowIndex <= 0)
+            if (ev.RowIndex < 0)
             {
                 return;
             }
@@ -614,16 +614,6 @@ namespace cibusAddFoodsToDatabase
         }
         private void termekdataGridView_SelectionChanged(object sender, EventArgs ev)
         {
-            /* switch (tabControl.SelectedIndex)
-             {
-                 case 0:
-                     break;
-             };*/
-
-            //  int _index = termekdataGridView.SelectedRows[0].Index;
-            // Console.WriteLine($"Row index:termekdataGridView_SelectionChanged\n: {_index}");
-
-            //  return;
         }
 
         private void gyartoaddBtn_Click(object sender, EventArgs e)
@@ -951,22 +941,7 @@ namespace cibusAddFoodsToDatabase
                 MessageBox.Show($"Row mumber: {_rindex},Column number: {0} cella ERROR.", "Cella HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
             }
         }
-        /*      private void termekSorbarendezesCbx_Click(object? sender, EventArgs? e)
-              {
-                  if (termekSorbarendezesCbx.Checked)
-                  {
-                      cTermekServices termekServices = new cTermekServices();
-                      termekList = termekServices.GetTermekOrderList();
-                  }
-                  else
-                  {
-                      cTermekServices termekServices = new cTermekServices();
-                      termekList = termekServices.GetTermekAllList();
-                  }
-                  termekbindingSource.DataSource = termekList;
-                  termekdataGridView.DataSource = termekbindingSource;
-                  termekdataGridView.FirstDisplayedScrollingRowIndex = termekdataGridView.RowCount - 1;
-              }*/
+ 
         private void nincsradioBtn_CheckedChanged(object? sender, EventArgs? e)
         {
             if (nincsradioBtn.Checked)
@@ -1020,7 +995,7 @@ namespace cibusAddFoodsToDatabase
 
         private void gyartokSorbarendezesradioBtn_CheckedChanged(object? sender, EventArgs? e)
         {
-            if (forgalmazokSorbarendezesradioBtn.Checked)
+            if (gyartokSorbarendezesradioBtn.Checked)
             {
                 cTermekServices termekServices = new cTermekServices();
                 termekList = termekServices.GetTermekOrderGyartoList();

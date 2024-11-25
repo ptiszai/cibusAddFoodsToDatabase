@@ -6,6 +6,7 @@ namespace cibusAddFoodsToDatabase.core
     {
         List<cEgyseg> GetEgysegList(string Neve_a);
         List<cEgyseg> GetEgysegAllList();
+        List<cEgyseg> GetEgysegOrderList();
         cEgyseg GetEgysegSingle(string? Neve_a);
         void PrintEgysegData(string conn_info_a);
     }

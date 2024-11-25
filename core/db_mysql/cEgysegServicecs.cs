@@ -52,6 +52,26 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             }
         }
         //-------------------------------------------------------
+        public List<cEgyseg> GetEgysegOrderList()
+        {
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    var gyartoList = context.cegysegek
+                                    .OrderBy(e => e.egyneve)
+                                    .AsNoTracking().ToList();
+                    return gyartoList;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja az egységeket sorbarendezve listázni.");
+                return new List<cEgyseg>();
+            }
+        }
+
+        //-------------------------------------------------------
         public cEgyseg GetEgysegSingle(string? Neve_a)
         {
             try

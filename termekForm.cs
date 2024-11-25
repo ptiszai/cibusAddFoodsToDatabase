@@ -7,18 +7,7 @@ using EntityFramework.Exceptions.Common;
 using ImageMagick;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.Immutable;
-/*using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;*/
+
 
 namespace cibusAddFoodsToDatabase
 {
@@ -53,7 +42,8 @@ namespace cibusAddFoodsToDatabase
         {
             BindingSource gyartobindingSourceCB = new BindingSource();
             cGyartoServices gyartoServices = new cGyartoServices();
-            List<cGyarto> gyartoList = gyartoServices.GetGyartoAllList();
+            //List<cGyarto> gyartoList = gyartoServices.GetGyartoAllList();
+            List<cGyarto> gyartoList = gyartoServices.GetGyartoOrderList();
             gyartobindingSourceCB.DataSource = gyartoList;
             gyartoNevcbb.DataSource = gyartobindingSourceCB.DataSource;
             gyartoNevcbb.DisplayMember = "nev";
@@ -61,7 +51,8 @@ namespace cibusAddFoodsToDatabase
 
             BindingSource forgalmazobindingSourceCB = new BindingSource();
             cForgalmazoServices forgalmazoServices = new cForgalmazoServices();
-            List<cForgalmazo> forgalmazoList = forgalmazoServices.GetForgalmazoAllList();
+            //List<cForgalmazo> forgalmazoList = forgalmazoServices.GetForgalmazoAllList();
+            List<cForgalmazo> forgalmazoList = forgalmazoServices.GetForgalmazoOrderList();
             forgalmazobindingSourceCB.DataSource = forgalmazoList;
             forgalmazoNevcbb.DataSource = forgalmazobindingSourceCB.DataSource;
             forgalmazoNevcbb.DisplayMember = "nev";
@@ -69,14 +60,16 @@ namespace cibusAddFoodsToDatabase
 
             BindingSource kategoriabindingSourceCB = new BindingSource();
             cKategoriaServices kategoriaServices = new cKategoriaServices();
-            List<cKategoria> kategoriaList = kategoriaServices.GetKategoriaAllList();
+           // List<cKategoria> kategoriaList = kategoriaServices.GetKategoriaAllList();
+            List<cKategoria> kategoriaList = kategoriaServices.GetKategoriaOrderList();
             kategoriabindingSourceCB.DataSource = kategoriaList;
             kategoriaNevcbb.DataSource = kategoriabindingSourceCB.DataSource;
             kategoriaNevcbb.DisplayMember = "neve";
             kategoriaNevcbb.ValueMember = "katneve";
             BindingSource egysegbindingSourceCB = new BindingSource();
             cEgysegServices egysegServices = new cEgysegServices();
-            List<cEgyseg> egysegList = egysegServices.GetEgysegAllList();
+            //List<cEgyseg> egysegList = egysegServices.GetEgysegAllList();
+            List<cEgyseg> egysegList = egysegServices.GetEgysegOrderList();
             egysegbindingSourceCB.DataSource = egysegList;
             egysegNevcbb.DataSource = egysegbindingSourceCB.DataSource;
             egysegNevcbb.DisplayMember = "neve";
@@ -224,10 +217,26 @@ namespace cibusAddFoodsToDatabase
                     return;
                 }
                 // mentes idejon
+                if (!parent.controlStringLength(termekNevtextBx.Text, termekNevlbl.Text, 128))
+                {
+                    return;
+                }
                 string _nev = termekNevtextBx.Text;
-                string _volumen = volumentxtBx.Text;
+                if (!parent.controlStringLength(volumentxtBx.Text, volumenlbl.Text, 45))
+                {
+                    return;
+                }
+                string _volumen = volumentxtBx.Text;               
+                if (!parent.controlStringLength(termekShortnametextBx.Text, termekShortnamelbl.Text, 64))
+                {
+                    return;
+                }
                 string _shortName = termekShortnametextBx.Text;
-                string _jogszabalyiNev = termekJogszabalyiLtextBx.Text;
+                if (!parent.controlStringLength(termekJogszabalyitextBx.Text, termekJogszabalyilbl.Text, 128))
+                {
+                    return;
+                }
+                string _jogszabalyiNev = termekJogszabalyitextBx.Text; 
                 string _gyartoNev = gyartoNevcbb.Text;
                 string _forgalmazoNev = forgalmazoNevcbb.Text;
                 string _kategoriaNev = kategoriaNevcbb.Text;
@@ -369,7 +378,7 @@ namespace cibusAddFoodsToDatabase
                 {
                     string _volumen = volumentxtBx.Text;
                     string _shortName = termekShortnametextBx.Text;
-                    string _jogszabalyiNev = termekJogszabalyiLtextBx.Text;
+                    string _jogszabalyiNev = termekJogszabalyitextBx.Text;
                     string _gyartoNev = gyartoNevcbb.Text;
                     string _forgalmazoNev = forgalmazoNevcbb.Text;
                     string _kategoriaNev = kategoriaNevcbb.Text;

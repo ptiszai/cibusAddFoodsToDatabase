@@ -33,7 +33,7 @@ namespace cibusAddFoodsToDatabase.core
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {
                     var kategoriakList = context.ckategoria
-                            .Where(e => e.katneve == Neve_a)
+                            .Where(k => k.katneve == Neve_a)
                             .ToList();             
                     return kategoriakList;
                 }
@@ -44,7 +44,27 @@ namespace cibusAddFoodsToDatabase.core
                 return new List<cKategoria>();
             }
         }
-        
+
+        //-------------------------------------------------------
+        public List<cKategoria> GetKategoriaOrderList()
+        {
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    var gyartoList = context.ckategoria
+                                    .OrderBy(k => k.katneve)
+                                    .AsNoTracking().ToList();
+                    return gyartoList;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a kategoriakat sorbarendezve listázni.");
+                return new List<cKategoria>();
+            }
+        }
+
         //-------------------------------------------------------
         public cKategoria? GetKategoriaSingle(string? Neve_a)
         {

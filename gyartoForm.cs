@@ -2,18 +2,7 @@
 using cibusAddFoodsToDatabase.core.db_mysql;
 using cibusAddFoodsToDatabase.core.db_mysql.models;
 using static System.Net.Mime.MediaTypeNames;
-/*using EFCore.BulkExtensions;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
-*/
+
 namespace cibusAddFoodsToDatabase
 {
     public partial class gyartoForm : Form
