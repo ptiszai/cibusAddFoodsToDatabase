@@ -9,8 +9,8 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
 {
     public interface cOsszetevokInterface
     {
-        public void PrintOsszetevokData(string conn_info_a);
-        public cOsszetevok? GetOsszetevokSingle(string? Neve_a);
-        public List<cOsszetevok> GetOsszetevokAllList();
+        void PrintOsszetevokData(string conn_info_a);
+        cOsszetevok? GetOsszetevokSingle(string? Neve_a);
+        List<cOsszetevok> GetOsszetevokAllList();
     }
 }

@@ -121,36 +121,37 @@ namespace cibusAddFoodsToDatabase
                     return;
                 }
                 // mentes idejon
-                if (!parent.controlStringLength(gyartoNevtextBx.Text, gyartoNev0lbl.Text, 128))
-                {
-                    return;
-                }
                 string _nev = gyartoNevtextBx.Text;
-                if (!parent.controlStringLength(gyartoCimtextBx.Text, gyartoCimlbl.Text, 128))
+                if (!parent.controlStringLength(ref _nev, gyartoNev0lbl.Text, 128))
                 {
                     return;
                 }
                 string _cim = gyartoCimtextBx.Text;
-                if (!parent.controlStringLength(gyartoURLtextBx.Text, gyartoURLlbl.Text, 64))
+                if (!parent.controlStringLength(ref _cim, gyartoCimlbl.Text, 128))
                 {
                     return;
                 }
                 string _URL = gyartoURLtextBx.Text;
-                if (!parent.controlStringLength(gyartoAdoszamtextBx.Text, gyartoAdoszamlbl.Text, 32))
+                if (!parent.controlStringLength(ref _URL, gyartoURLlbl.Text, 64))
                 {
                     return;
                 }
                 string _adoszam = gyartoAdoszamtextBx.Text;
-                if (!parent.controlStringLength(gyartoEngedelyszamtextBx.Text, gyartoEngedelyszamlbl.Text, 32))
+                if (!parent.controlStringLength(ref _adoszam, gyartoAdoszamlbl.Text, 32))
                 {
                     return;
                 }
                 string _engedely = gyartoEngedelyszamtextBx.Text;
-                if (!parent.controlStringLength(gyartoFelirtextBx.Text, gyartoFelirlbl.Text, 32))
+                if (!parent.controlStringLength(ref _engedely, gyartoEngedelyszamlbl.Text, 32))
                 {
                     return;
                 }
                 string _FELIR = gyartoFelirtextBx.Text;
+                if (!parent.controlStringLength(ref _FELIR, gyartoFelirlbl.Text, 32))
+                {
+                    return;
+                }
+                
                 try
                 {
                     using (var context = new CibusContext(cOptions.MySQLConnectionString!))
@@ -198,31 +199,35 @@ namespace cibusAddFoodsToDatabase
                 try
                 {
                     // string _nev = gyartoNevtextBx.Text;
-                    if (!parent.controlStringLength(gyartoCimtextBx.Text, gyartoCimlbl.Text, 128))
+                   /* if (!parent.controlStringLength(gyartoCimtextBx.Text, gyartoCimlbl.Text, 128))
                     {
                         return;
-                    }
+                    }*/
                     string _cim = gyartoCimtextBx.Text;
-                    if (!parent.controlStringLength(gyartoURLtextBx.Text, gyartoURLlbl.Text, 64))
+                    if (!parent.controlStringLength(ref _cim, gyartoCimlbl.Text, 128))
                     {
                         return;
                     }
                     string _URL = gyartoURLtextBx.Text;
-                    if (!parent.controlStringLength(gyartoAdoszamtextBx.Text, gyartoAdoszamlbl.Text, 32))
+                    if (!parent.controlStringLength(ref _URL, gyartoURLlbl.Text, 64))
                     {
                         return;
                     }
                     string _adoszam = gyartoAdoszamtextBx.Text;
-                    if (!parent.controlStringLength(gyartoEngedelyszamtextBx.Text, gyartoEngedelyszamlbl.Text, 32))
+                    if (!parent.controlStringLength(ref _adoszam, gyartoAdoszamlbl.Text, 32))
                     {
                         return;
                     }
                     string _engedely = gyartoEngedelyszamtextBx.Text;
-                    if (!parent.controlStringLength(gyartoFelirtextBx.Text, gyartoFelirlbl.Text, 32))
+                    if (!parent.controlStringLength(ref _engedely, gyartoEngedelyszamlbl.Text, 32))
                     {
                         return;
                     }
                     string _FELIR = gyartoFelirtextBx.Text;
+                    if (!parent.controlStringLength(ref _FELIR, gyartoFelirlbl.Text, 32))
+                    {
+                        return;
+                    }
                     using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                     {
                        

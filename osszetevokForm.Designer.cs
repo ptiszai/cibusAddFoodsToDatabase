@@ -28,7 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            gyartogrpBx = new GroupBox();
+            osszetevokgrpBx = new GroupBox();
+            rendeletlnl = new Label();
             osszetevokMennyiEgyseg15textBx = new TextBox();
             label5 = new Label();
             osszetevokMennyiEgyseg14textBx = new TextBox();
@@ -36,99 +37,117 @@
             osszetevokMennyiEgyseg13textBx = new TextBox();
             label3 = new Label();
             label2 = new Label();
-            osszetevokMennyiEgyseg12textBx = new TextBox();
-            osszetevokNeveMennyiEgyseg12lbl = new Label();
-            osszetevokMennyiEgyseg11textBx = new TextBox();
-            osszetevokNeveMennyiEgyseg11lbl = new Label();
-            osszetevokMennyiEgyseg10textBx = new TextBox();
-            osszetevokNeveMennyiEgyseg10lbl = new Label();
-            osszetevokMennyiEgyseg9textBx = new TextBox();
-            osszetevokNeveMennyiEgyseg9lbl = new Label();
-            osszetevokMennyiEgyseg8textBx = new TextBox();
-            osszetevokNeveMennyiEgyseg8lbl = new Label();
-            osszetevokMennyiEgyseg7textBx = new TextBox();
-            osszetevokNeveMennyiEgyseg7lbl = new Label();
-            osszetevokMennyiEgyseg6textBx = new TextBox();
-            osszetevokNeveMennyiEgyseg6lbl = new Label();
-            osszetevokMennyiEgyseg5textBx = new TextBox();
-            osszetevokNeveMennyiEgyseg5lbl = new Label();
-            osszetevokMennyiEgyseg4textBx = new TextBox();
-            osszetevokNeveMennyiEgyseg4lbl = new Label();
-            osszetevokMennyiEgyseg3textBx = new TextBox();
-            osszetevokMennyiEgyseg2textBx = new TextBox();
-            osszetevokMennyiEgyseg1textBx = new TextBox();
+            So_g_textBx = new TextBox();
+            Sobl = new Label();
+            Feherje_g_textBx = new TextBox();
+            Feherjelbl = new Label();
+            Rost_g_textBx = new TextBox();
+            Rostlbl = new Label();
+            Kemenyíto_g_textBx = new TextBox();
+            Kemenyítolbl = new Label();
+            Poliolok_g_textBx = new TextBox();
+            Polioloklbl = new Label();
+            Cukrok_g_textBx = new TextBox();
+            Cukroklbl = new Label();
+            Szenhidrat_g_textBx = new TextBox();
+            Szenhidratlbl = new Label();
+            Tobbszorosen_telitetlen_zsirsav_g_textBx = new TextBox();
+            Tobbszorosen_telitetlen_zsirsavlbl = new Label();
+            Egyszeresen_telitetlen_zsirsav_g_textBx = new TextBox();
+            Egyszeresen_telitetlen_zsirsavlbl = new Label();
+            Telitett_zsirsav_g_textBx = new TextBox();
+            Zsir_g_textBx = new TextBox();
+            Energia_kcal_textBx = new TextBox();
+            Telitett_zsirsavlbl = new Label();
+            Zsir_glbl = new Label();
+            Energia_kJlbl = new Label();
+            Energia_kJ_textBx = new TextBox();
+            Tapertek1lbl = new Label();
+            Tapertek_textBx = new TextBox();
+            Energia_kcallbl = new Label();
             termekNev0lbl = new Label();
-            osszetevokNeveMennyiEgyseg3lbl = new Label();
             label1 = new Label();
-            osszetevokNeveMennyiEgyseg2lbl = new Label();
-            osszetevokEnergialbl = new Label();
-            osszetevoEnergiatextBx = new TextBox();
-            osszetevokBazislbl = new Label();
-            osszetevoTapertektextBx = new TextBox();
-            osszetevokNeveMennyiEgyseg1lbl = new Label();
             osszetevoNevtextBx = new TextBox();
             savebtn = new Button();
             exitbtn = new Button();
             modificationbtn = new Button();
-            gyartogrpBx.SuspendLayout();
+            vitaminoikgrpBx = new GroupBox();
+            label7 = new Label();
+            label6 = new Label();
+            D_vitamintextBx = new TextBox();
+            D_vitaminlbl = new Label();
+            A_vitamintextBx = new TextBox();
+            A_vitaminlbl = new Label();
+            osszetevokgrpBx.SuspendLayout();
+            vitaminoikgrpBx.SuspendLayout();
             SuspendLayout();
             // 
-            // gyartogrpBx
+            // osszetevokgrpBx
             // 
-            gyartogrpBx.Controls.Add(osszetevokMennyiEgyseg15textBx);
-            gyartogrpBx.Controls.Add(label5);
-            gyartogrpBx.Controls.Add(osszetevokMennyiEgyseg14textBx);
-            gyartogrpBx.Controls.Add(label4);
-            gyartogrpBx.Controls.Add(osszetevokMennyiEgyseg13textBx);
-            gyartogrpBx.Controls.Add(label3);
-            gyartogrpBx.Controls.Add(label2);
-            gyartogrpBx.Controls.Add(osszetevokMennyiEgyseg12textBx);
-            gyartogrpBx.Controls.Add(osszetevokNeveMennyiEgyseg12lbl);
-            gyartogrpBx.Controls.Add(osszetevokMennyiEgyseg11textBx);
-            gyartogrpBx.Controls.Add(osszetevokNeveMennyiEgyseg11lbl);
-            gyartogrpBx.Controls.Add(osszetevokMennyiEgyseg10textBx);
-            gyartogrpBx.Controls.Add(osszetevokNeveMennyiEgyseg10lbl);
-            gyartogrpBx.Controls.Add(osszetevokMennyiEgyseg9textBx);
-            gyartogrpBx.Controls.Add(osszetevokNeveMennyiEgyseg9lbl);
-            gyartogrpBx.Controls.Add(osszetevokMennyiEgyseg8textBx);
-            gyartogrpBx.Controls.Add(osszetevokNeveMennyiEgyseg8lbl);
-            gyartogrpBx.Controls.Add(osszetevokMennyiEgyseg7textBx);
-            gyartogrpBx.Controls.Add(osszetevokNeveMennyiEgyseg7lbl);
-            gyartogrpBx.Controls.Add(osszetevokMennyiEgyseg6textBx);
-            gyartogrpBx.Controls.Add(osszetevokNeveMennyiEgyseg6lbl);
-            gyartogrpBx.Controls.Add(osszetevokMennyiEgyseg5textBx);
-            gyartogrpBx.Controls.Add(osszetevokNeveMennyiEgyseg5lbl);
-            gyartogrpBx.Controls.Add(osszetevokMennyiEgyseg4textBx);
-            gyartogrpBx.Controls.Add(osszetevokNeveMennyiEgyseg4lbl);
-            gyartogrpBx.Controls.Add(osszetevokMennyiEgyseg3textBx);
-            gyartogrpBx.Controls.Add(osszetevokMennyiEgyseg2textBx);
-            gyartogrpBx.Controls.Add(osszetevokMennyiEgyseg1textBx);
-            gyartogrpBx.Controls.Add(termekNev0lbl);
-            gyartogrpBx.Controls.Add(osszetevokNeveMennyiEgyseg3lbl);
-            gyartogrpBx.Controls.Add(label1);
-            gyartogrpBx.Controls.Add(osszetevokNeveMennyiEgyseg2lbl);
-            gyartogrpBx.Controls.Add(osszetevokEnergialbl);
-            gyartogrpBx.Controls.Add(osszetevoEnergiatextBx);
-            gyartogrpBx.Controls.Add(osszetevokBazislbl);
-            gyartogrpBx.Controls.Add(osszetevoTapertektextBx);
-            gyartogrpBx.Controls.Add(osszetevokNeveMennyiEgyseg1lbl);
-            gyartogrpBx.Controls.Add(osszetevoNevtextBx);
-            gyartogrpBx.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 238);
-            gyartogrpBx.ForeColor = SystemColors.HotTrack;
-            gyartogrpBx.Location = new Point(25, 12);
-            gyartogrpBx.Name = "gyartogrpBx";
-            gyartogrpBx.Size = new Size(641, 624);
-            gyartogrpBx.TabIndex = 1;
-            gyartogrpBx.TabStop = false;
-            gyartogrpBx.Text = "Tápérték, összetevők hozzáadása, módosítása az adatbázishoz";
+            osszetevokgrpBx.Controls.Add(rendeletlnl);
+            osszetevokgrpBx.Controls.Add(osszetevokMennyiEgyseg15textBx);
+            osszetevokgrpBx.Controls.Add(label5);
+            osszetevokgrpBx.Controls.Add(osszetevokMennyiEgyseg14textBx);
+            osszetevokgrpBx.Controls.Add(label4);
+            osszetevokgrpBx.Controls.Add(osszetevokMennyiEgyseg13textBx);
+            osszetevokgrpBx.Controls.Add(label3);
+            osszetevokgrpBx.Controls.Add(label2);
+            osszetevokgrpBx.Controls.Add(So_g_textBx);
+            osszetevokgrpBx.Controls.Add(Sobl);
+            osszetevokgrpBx.Controls.Add(Feherje_g_textBx);
+            osszetevokgrpBx.Controls.Add(Feherjelbl);
+            osszetevokgrpBx.Controls.Add(Rost_g_textBx);
+            osszetevokgrpBx.Controls.Add(Rostlbl);
+            osszetevokgrpBx.Controls.Add(Kemenyíto_g_textBx);
+            osszetevokgrpBx.Controls.Add(Kemenyítolbl);
+            osszetevokgrpBx.Controls.Add(Poliolok_g_textBx);
+            osszetevokgrpBx.Controls.Add(Polioloklbl);
+            osszetevokgrpBx.Controls.Add(Cukrok_g_textBx);
+            osszetevokgrpBx.Controls.Add(Cukroklbl);
+            osszetevokgrpBx.Controls.Add(Szenhidrat_g_textBx);
+            osszetevokgrpBx.Controls.Add(Szenhidratlbl);
+            osszetevokgrpBx.Controls.Add(Tobbszorosen_telitetlen_zsirsav_g_textBx);
+            osszetevokgrpBx.Controls.Add(Tobbszorosen_telitetlen_zsirsavlbl);
+            osszetevokgrpBx.Controls.Add(Egyszeresen_telitetlen_zsirsav_g_textBx);
+            osszetevokgrpBx.Controls.Add(Egyszeresen_telitetlen_zsirsavlbl);
+            osszetevokgrpBx.Controls.Add(Telitett_zsirsav_g_textBx);
+            osszetevokgrpBx.Controls.Add(Zsir_g_textBx);
+            osszetevokgrpBx.Controls.Add(Energia_kcal_textBx);
+            osszetevokgrpBx.Controls.Add(Telitett_zsirsavlbl);
+            osszetevokgrpBx.Controls.Add(Zsir_glbl);
+            osszetevokgrpBx.Controls.Add(Energia_kJlbl);
+            osszetevokgrpBx.Controls.Add(Energia_kJ_textBx);
+            osszetevokgrpBx.Controls.Add(Tapertek1lbl);
+            osszetevokgrpBx.Controls.Add(Tapertek_textBx);
+            osszetevokgrpBx.Controls.Add(Energia_kcallbl);
+            osszetevokgrpBx.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            osszetevokgrpBx.ForeColor = SystemColors.HotTrack;
+            osszetevokgrpBx.Location = new Point(12, 55);
+            osszetevokgrpBx.Name = "osszetevokgrpBx";
+            osszetevokgrpBx.Size = new Size(416, 624);
+            osszetevokgrpBx.TabIndex = 1;
+            osszetevokgrpBx.TabStop = false;
+            osszetevokgrpBx.Text = "Tápérték, összetevők";
+            // 
+            // rendeletlnl
+            // 
+            rendeletlnl.AutoSize = true;
+            rendeletlnl.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 238);
+            rendeletlnl.ForeColor = Color.Black;
+            rendeletlnl.Location = new Point(6, 23);
+            rendeletlnl.Name = "rendeletlnl";
+            rendeletlnl.Size = new Size(286, 17);
+            rendeletlnl.TabIndex = 48;
+            rendeletlnl.Text = "Tápértékjelölés a 1169/2011/EU rendelet szerint";
             // 
             // osszetevokMennyiEgyseg15textBx
             // 
             osszetevokMennyiEgyseg15textBx.BorderStyle = BorderStyle.FixedSingle;
             osszetevokMennyiEgyseg15textBx.Location = new Point(230, 583);
             osszetevokMennyiEgyseg15textBx.Name = "osszetevokMennyiEgyseg15textBx";
-            osszetevokMennyiEgyseg15textBx.Size = new Size(380, 27);
+            osszetevokMennyiEgyseg15textBx.Size = new Size(163, 27);
             osszetevokMennyiEgyseg15textBx.TabIndex = 18;
+            osszetevokMennyiEgyseg15textBx.Visible = false;
             osszetevokMennyiEgyseg15textBx.KeyPress += textBx_KeyPress;
             // 
             // label5
@@ -140,14 +159,16 @@
             label5.Size = new Size(204, 20);
             label5.TabIndex = 47;
             label5.Text = "Neve,mennyiség,egység 15:";
+            label5.Visible = false;
             // 
             // osszetevokMennyiEgyseg14textBx
             // 
             osszetevokMennyiEgyseg14textBx.BorderStyle = BorderStyle.FixedSingle;
             osszetevokMennyiEgyseg14textBx.Location = new Point(230, 552);
             osszetevokMennyiEgyseg14textBx.Name = "osszetevokMennyiEgyseg14textBx";
-            osszetevokMennyiEgyseg14textBx.Size = new Size(380, 27);
+            osszetevokMennyiEgyseg14textBx.Size = new Size(163, 27);
             osszetevokMennyiEgyseg14textBx.TabIndex = 17;
+            osszetevokMennyiEgyseg14textBx.Visible = false;
             osszetevokMennyiEgyseg14textBx.KeyPress += textBx_KeyPress;
             // 
             // label4
@@ -159,14 +180,16 @@
             label4.Size = new Size(204, 20);
             label4.TabIndex = 45;
             label4.Text = "Neve,mennyiség,egység 14:";
+            label4.Visible = false;
             // 
             // osszetevokMennyiEgyseg13textBx
             // 
             osszetevokMennyiEgyseg13textBx.BorderStyle = BorderStyle.FixedSingle;
             osszetevokMennyiEgyseg13textBx.Location = new Point(230, 521);
             osszetevokMennyiEgyseg13textBx.Name = "osszetevokMennyiEgyseg13textBx";
-            osszetevokMennyiEgyseg13textBx.Size = new Size(380, 27);
+            osszetevokMennyiEgyseg13textBx.Size = new Size(163, 27);
             osszetevokMennyiEgyseg13textBx.TabIndex = 16;
+            osszetevokMennyiEgyseg13textBx.Visible = false;
             osszetevokMennyiEgyseg13textBx.KeyPress += textBx_KeyPress;
             // 
             // label3
@@ -178,314 +201,317 @@
             label3.Size = new Size(204, 20);
             label3.TabIndex = 43;
             label3.Text = "Neve,mennyiség,egység 13:";
+            label3.Visible = false;
             // 
             // label2
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 238);
             label2.ForeColor = Color.Red;
-            label2.Location = new Point(509, 104);
+            label2.Location = new Point(20, 62);
             label2.Name = "label2";
-            label2.Size = new Size(101, 15);
+            label2.Size = new Size(183, 15);
             label2.TabIndex = 21;
-            label2.Text = "Kötelező kitőlteni.\r\n";
+            label2.Text = "PIROS karakter, kötelező kitőlteni.\r\n";
             // 
-            // osszetevokMennyiEgyseg12textBx
+            // So_g_textBx
             // 
-            osszetevokMennyiEgyseg12textBx.BorderStyle = BorderStyle.FixedSingle;
-            osszetevokMennyiEgyseg12textBx.Location = new Point(230, 490);
-            osszetevokMennyiEgyseg12textBx.Name = "osszetevokMennyiEgyseg12textBx";
-            osszetevokMennyiEgyseg12textBx.Size = new Size(380, 27);
-            osszetevokMennyiEgyseg12textBx.TabIndex = 15;
-            osszetevokMennyiEgyseg12textBx.KeyPress += textBx_KeyPress;
+            So_g_textBx.BorderStyle = BorderStyle.FixedSingle;
+            So_g_textBx.Location = new Point(230, 490);
+            So_g_textBx.Name = "So_g_textBx";
+            So_g_textBx.Size = new Size(163, 27);
+            So_g_textBx.TabIndex = 15;
+            So_g_textBx.KeyPress += textBx_KeyPress;
             // 
-            // osszetevokNeveMennyiEgyseg12lbl
+            // Sobl
             // 
-            osszetevokNeveMennyiEgyseg12lbl.AutoSize = true;
-            osszetevokNeveMennyiEgyseg12lbl.ForeColor = SystemColors.ControlText;
-            osszetevokNeveMennyiEgyseg12lbl.Location = new Point(20, 490);
-            osszetevokNeveMennyiEgyseg12lbl.Name = "osszetevokNeveMennyiEgyseg12lbl";
-            osszetevokNeveMennyiEgyseg12lbl.Size = new Size(204, 20);
-            osszetevokNeveMennyiEgyseg12lbl.TabIndex = 41;
-            osszetevokNeveMennyiEgyseg12lbl.Text = "Neve,mennyiség,egység 12:";
+            Sobl.AutoSize = true;
+            Sobl.ForeColor = Color.Red;
+            Sobl.Location = new Point(20, 490);
+            Sobl.Name = "Sobl";
+            Sobl.Size = new Size(43, 20);
+            Sobl.TabIndex = 41;
+            Sobl.Text = "Só g:";
             // 
-            // osszetevokMennyiEgyseg11textBx
+            // Feherje_g_textBx
             // 
-            osszetevokMennyiEgyseg11textBx.BorderStyle = BorderStyle.FixedSingle;
-            osszetevokMennyiEgyseg11textBx.Location = new Point(230, 460);
-            osszetevokMennyiEgyseg11textBx.Name = "osszetevokMennyiEgyseg11textBx";
-            osszetevokMennyiEgyseg11textBx.Size = new Size(380, 27);
-            osszetevokMennyiEgyseg11textBx.TabIndex = 14;
-            osszetevokMennyiEgyseg11textBx.KeyPress += textBx_KeyPress;
+            Feherje_g_textBx.BorderStyle = BorderStyle.FixedSingle;
+            Feherje_g_textBx.Location = new Point(230, 460);
+            Feherje_g_textBx.Name = "Feherje_g_textBx";
+            Feherje_g_textBx.Size = new Size(163, 27);
+            Feherje_g_textBx.TabIndex = 14;
+            Feherje_g_textBx.KeyPress += textBx_KeyPress;
             // 
-            // osszetevokNeveMennyiEgyseg11lbl
+            // Feherjelbl
             // 
-            osszetevokNeveMennyiEgyseg11lbl.AutoSize = true;
-            osszetevokNeveMennyiEgyseg11lbl.ForeColor = SystemColors.ControlText;
-            osszetevokNeveMennyiEgyseg11lbl.Location = new Point(20, 460);
-            osszetevokNeveMennyiEgyseg11lbl.Name = "osszetevokNeveMennyiEgyseg11lbl";
-            osszetevokNeveMennyiEgyseg11lbl.Size = new Size(204, 20);
-            osszetevokNeveMennyiEgyseg11lbl.TabIndex = 39;
-            osszetevokNeveMennyiEgyseg11lbl.Text = "Neve,mennyiség,egység 11:";
+            Feherjelbl.AutoSize = true;
+            Feherjelbl.ForeColor = Color.Red;
+            Feherjelbl.Location = new Point(20, 460);
+            Feherjelbl.Name = "Feherjelbl";
+            Feherjelbl.Size = new Size(77, 20);
+            Feherjelbl.TabIndex = 39;
+            Feherjelbl.Text = "Feherje g:";
             // 
-            // osszetevokMennyiEgyseg10textBx
+            // Rost_g_textBx
             // 
-            osszetevokMennyiEgyseg10textBx.BorderStyle = BorderStyle.FixedSingle;
-            osszetevokMennyiEgyseg10textBx.Location = new Point(230, 430);
-            osszetevokMennyiEgyseg10textBx.Name = "osszetevokMennyiEgyseg10textBx";
-            osszetevokMennyiEgyseg10textBx.Size = new Size(380, 27);
-            osszetevokMennyiEgyseg10textBx.TabIndex = 13;
-            osszetevokMennyiEgyseg10textBx.KeyPress += textBx_KeyPress;
+            Rost_g_textBx.BorderStyle = BorderStyle.FixedSingle;
+            Rost_g_textBx.Location = new Point(230, 430);
+            Rost_g_textBx.Name = "Rost_g_textBx";
+            Rost_g_textBx.Size = new Size(163, 27);
+            Rost_g_textBx.TabIndex = 13;
+            Rost_g_textBx.KeyPress += textBx_KeyPress;
             // 
-            // osszetevokNeveMennyiEgyseg10lbl
+            // Rostlbl
             // 
-            osszetevokNeveMennyiEgyseg10lbl.AutoSize = true;
-            osszetevokNeveMennyiEgyseg10lbl.ForeColor = SystemColors.ControlText;
-            osszetevokNeveMennyiEgyseg10lbl.Location = new Point(20, 430);
-            osszetevokNeveMennyiEgyseg10lbl.Name = "osszetevokNeveMennyiEgyseg10lbl";
-            osszetevokNeveMennyiEgyseg10lbl.Size = new Size(204, 20);
-            osszetevokNeveMennyiEgyseg10lbl.TabIndex = 37;
-            osszetevokNeveMennyiEgyseg10lbl.Text = "Neve,mennyiség,egység 10:";
+            Rostlbl.AutoSize = true;
+            Rostlbl.ForeColor = SystemColors.ControlText;
+            Rostlbl.Location = new Point(20, 430);
+            Rostlbl.Name = "Rostlbl";
+            Rostlbl.Size = new Size(54, 20);
+            Rostlbl.TabIndex = 37;
+            Rostlbl.Text = "rost g:";
             // 
-            // osszetevokMennyiEgyseg9textBx
+            // Kemenyíto_g_textBx
             // 
-            osszetevokMennyiEgyseg9textBx.BorderStyle = BorderStyle.FixedSingle;
-            osszetevokMennyiEgyseg9textBx.Location = new Point(230, 400);
-            osszetevokMennyiEgyseg9textBx.Name = "osszetevokMennyiEgyseg9textBx";
-            osszetevokMennyiEgyseg9textBx.Size = new Size(380, 27);
-            osszetevokMennyiEgyseg9textBx.TabIndex = 12;
-            osszetevokMennyiEgyseg9textBx.KeyPress += textBx_KeyPress;
+            Kemenyíto_g_textBx.BorderStyle = BorderStyle.FixedSingle;
+            Kemenyíto_g_textBx.Location = new Point(230, 400);
+            Kemenyíto_g_textBx.Name = "Kemenyíto_g_textBx";
+            Kemenyíto_g_textBx.Size = new Size(163, 27);
+            Kemenyíto_g_textBx.TabIndex = 12;
+            Kemenyíto_g_textBx.KeyPress += textBx_KeyPress;
             // 
-            // osszetevokNeveMennyiEgyseg9lbl
+            // Kemenyítolbl
             // 
-            osszetevokNeveMennyiEgyseg9lbl.AutoSize = true;
-            osszetevokNeveMennyiEgyseg9lbl.ForeColor = SystemColors.ControlText;
-            osszetevokNeveMennyiEgyseg9lbl.Location = new Point(20, 400);
-            osszetevokNeveMennyiEgyseg9lbl.Name = "osszetevokNeveMennyiEgyseg9lbl";
-            osszetevokNeveMennyiEgyseg9lbl.Size = new Size(195, 20);
-            osszetevokNeveMennyiEgyseg9lbl.TabIndex = 35;
-            osszetevokNeveMennyiEgyseg9lbl.Text = "Neve,mennyiség,egység 9:";
+            Kemenyítolbl.AutoSize = true;
+            Kemenyítolbl.ForeColor = SystemColors.ControlText;
+            Kemenyítolbl.Location = new Point(20, 400);
+            Kemenyítolbl.Name = "Kemenyítolbl";
+            Kemenyítolbl.Size = new Size(110, 20);
+            Kemenyítolbl.TabIndex = 35;
+            Kemenyítolbl.Text = "- keményítő g:";
             // 
-            // osszetevokMennyiEgyseg8textBx
+            // Poliolok_g_textBx
             // 
-            osszetevokMennyiEgyseg8textBx.BorderStyle = BorderStyle.FixedSingle;
-            osszetevokMennyiEgyseg8textBx.Location = new Point(230, 370);
-            osszetevokMennyiEgyseg8textBx.Name = "osszetevokMennyiEgyseg8textBx";
-            osszetevokMennyiEgyseg8textBx.Size = new Size(380, 27);
-            osszetevokMennyiEgyseg8textBx.TabIndex = 11;
-            osszetevokMennyiEgyseg8textBx.KeyPress += textBx_KeyPress;
+            Poliolok_g_textBx.BorderStyle = BorderStyle.FixedSingle;
+            Poliolok_g_textBx.Location = new Point(230, 370);
+            Poliolok_g_textBx.Name = "Poliolok_g_textBx";
+            Poliolok_g_textBx.Size = new Size(163, 27);
+            Poliolok_g_textBx.TabIndex = 11;
+            Poliolok_g_textBx.KeyPress += textBx_KeyPress;
             // 
-            // osszetevokNeveMennyiEgyseg8lbl
+            // Polioloklbl
             // 
-            osszetevokNeveMennyiEgyseg8lbl.AutoSize = true;
-            osszetevokNeveMennyiEgyseg8lbl.ForeColor = SystemColors.ControlText;
-            osszetevokNeveMennyiEgyseg8lbl.Location = new Point(20, 370);
-            osszetevokNeveMennyiEgyseg8lbl.Name = "osszetevokNeveMennyiEgyseg8lbl";
-            osszetevokNeveMennyiEgyseg8lbl.Size = new Size(195, 20);
-            osszetevokNeveMennyiEgyseg8lbl.TabIndex = 33;
-            osszetevokNeveMennyiEgyseg8lbl.Text = "Neve,mennyiség,egység 8:";
+            Polioloklbl.AutoSize = true;
+            Polioloklbl.ForeColor = SystemColors.ControlText;
+            Polioloklbl.Location = new Point(20, 370);
+            Polioloklbl.Name = "Polioloklbl";
+            Polioloklbl.Size = new Size(92, 20);
+            Polioloklbl.TabIndex = 33;
+            Polioloklbl.Text = "- poliolok g:";
             // 
-            // osszetevokMennyiEgyseg7textBx
+            // Cukrok_g_textBx
             // 
-            osszetevokMennyiEgyseg7textBx.BorderStyle = BorderStyle.FixedSingle;
-            osszetevokMennyiEgyseg7textBx.Location = new Point(230, 340);
-            osszetevokMennyiEgyseg7textBx.Name = "osszetevokMennyiEgyseg7textBx";
-            osszetevokMennyiEgyseg7textBx.Size = new Size(380, 27);
-            osszetevokMennyiEgyseg7textBx.TabIndex = 10;
-            osszetevokMennyiEgyseg7textBx.KeyPress += textBx_KeyPress;
+            Cukrok_g_textBx.BorderStyle = BorderStyle.FixedSingle;
+            Cukrok_g_textBx.Location = new Point(230, 340);
+            Cukrok_g_textBx.Name = "Cukrok_g_textBx";
+            Cukrok_g_textBx.Size = new Size(163, 27);
+            Cukrok_g_textBx.TabIndex = 10;
+            Cukrok_g_textBx.KeyPress += textBx_KeyPress;
             // 
-            // osszetevokNeveMennyiEgyseg7lbl
+            // Cukroklbl
             // 
-            osszetevokNeveMennyiEgyseg7lbl.AutoSize = true;
-            osszetevokNeveMennyiEgyseg7lbl.ForeColor = SystemColors.ControlText;
-            osszetevokNeveMennyiEgyseg7lbl.Location = new Point(20, 340);
-            osszetevokNeveMennyiEgyseg7lbl.Name = "osszetevokNeveMennyiEgyseg7lbl";
-            osszetevokNeveMennyiEgyseg7lbl.Size = new Size(195, 20);
-            osszetevokNeveMennyiEgyseg7lbl.TabIndex = 31;
-            osszetevokNeveMennyiEgyseg7lbl.Text = "Neve,mennyiség,egység 7:";
+            Cukroklbl.AutoSize = true;
+            Cukroklbl.ForeColor = Color.Red;
+            Cukroklbl.Location = new Point(20, 340);
+            Cukroklbl.Name = "Cukroklbl";
+            Cukroklbl.Size = new Size(83, 20);
+            Cukroklbl.TabIndex = 31;
+            Cukroklbl.Text = "- cukrok g:";
             // 
-            // osszetevokMennyiEgyseg6textBx
+            // Szenhidrat_g_textBx
             // 
-            osszetevokMennyiEgyseg6textBx.BorderStyle = BorderStyle.FixedSingle;
-            osszetevokMennyiEgyseg6textBx.Location = new Point(230, 310);
-            osszetevokMennyiEgyseg6textBx.Name = "osszetevokMennyiEgyseg6textBx";
-            osszetevokMennyiEgyseg6textBx.Size = new Size(380, 27);
-            osszetevokMennyiEgyseg6textBx.TabIndex = 9;
-            osszetevokMennyiEgyseg6textBx.KeyPress += textBx_KeyPress;
+            Szenhidrat_g_textBx.BorderStyle = BorderStyle.FixedSingle;
+            Szenhidrat_g_textBx.Location = new Point(230, 310);
+            Szenhidrat_g_textBx.Name = "Szenhidrat_g_textBx";
+            Szenhidrat_g_textBx.Size = new Size(163, 27);
+            Szenhidrat_g_textBx.TabIndex = 9;
+            Szenhidrat_g_textBx.KeyPress += textBx_KeyPress;
             // 
-            // osszetevokNeveMennyiEgyseg6lbl
+            // Szenhidratlbl
             // 
-            osszetevokNeveMennyiEgyseg6lbl.AutoSize = true;
-            osszetevokNeveMennyiEgyseg6lbl.ForeColor = SystemColors.ControlText;
-            osszetevokNeveMennyiEgyseg6lbl.Location = new Point(20, 310);
-            osszetevokNeveMennyiEgyseg6lbl.Name = "osszetevokNeveMennyiEgyseg6lbl";
-            osszetevokNeveMennyiEgyseg6lbl.Size = new Size(195, 20);
-            osszetevokNeveMennyiEgyseg6lbl.TabIndex = 29;
-            osszetevokNeveMennyiEgyseg6lbl.Text = "Neve,mennyiség,egység 6:";
+            Szenhidratlbl.AutoSize = true;
+            Szenhidratlbl.ForeColor = Color.Red;
+            Szenhidratlbl.Location = new Point(20, 310);
+            Szenhidratlbl.Name = "Szenhidratlbl";
+            Szenhidratlbl.Size = new Size(100, 20);
+            Szenhidratlbl.TabIndex = 29;
+            Szenhidratlbl.Text = "Szénhidrát g:";
             // 
-            // osszetevokMennyiEgyseg5textBx
+            // Tobbszorosen_telitetlen_zsirsav_g_textBx
             // 
-            osszetevokMennyiEgyseg5textBx.BorderStyle = BorderStyle.FixedSingle;
-            osszetevokMennyiEgyseg5textBx.Location = new Point(230, 280);
-            osszetevokMennyiEgyseg5textBx.Name = "osszetevokMennyiEgyseg5textBx";
-            osszetevokMennyiEgyseg5textBx.Size = new Size(380, 27);
-            osszetevokMennyiEgyseg5textBx.TabIndex = 8;
-            osszetevokMennyiEgyseg5textBx.KeyPress += textBx_KeyPress;
+            Tobbszorosen_telitetlen_zsirsav_g_textBx.BorderStyle = BorderStyle.FixedSingle;
+            Tobbszorosen_telitetlen_zsirsav_g_textBx.Location = new Point(270, 281);
+            Tobbszorosen_telitetlen_zsirsav_g_textBx.Name = "Tobbszorosen_telitetlen_zsirsav_g_textBx";
+            Tobbszorosen_telitetlen_zsirsav_g_textBx.Size = new Size(123, 27);
+            Tobbszorosen_telitetlen_zsirsav_g_textBx.TabIndex = 8;
+            Tobbszorosen_telitetlen_zsirsav_g_textBx.KeyPress += textBx_KeyPress;
             // 
-            // osszetevokNeveMennyiEgyseg5lbl
+            // Tobbszorosen_telitetlen_zsirsavlbl
             // 
-            osszetevokNeveMennyiEgyseg5lbl.AutoSize = true;
-            osszetevokNeveMennyiEgyseg5lbl.ForeColor = SystemColors.ControlText;
-            osszetevokNeveMennyiEgyseg5lbl.Location = new Point(20, 280);
-            osszetevokNeveMennyiEgyseg5lbl.Name = "osszetevokNeveMennyiEgyseg5lbl";
-            osszetevokNeveMennyiEgyseg5lbl.Size = new Size(195, 20);
-            osszetevokNeveMennyiEgyseg5lbl.TabIndex = 27;
-            osszetevokNeveMennyiEgyseg5lbl.Text = "Neve,mennyiség,egység 5:";
+            Tobbszorosen_telitetlen_zsirsavlbl.AutoSize = true;
+            Tobbszorosen_telitetlen_zsirsavlbl.ForeColor = SystemColors.ControlText;
+            Tobbszorosen_telitetlen_zsirsavlbl.Location = new Point(20, 280);
+            Tobbszorosen_telitetlen_zsirsavlbl.Name = "Tobbszorosen_telitetlen_zsirsavlbl";
+            Tobbszorosen_telitetlen_zsirsavlbl.Size = new Size(249, 20);
+            Tobbszorosen_telitetlen_zsirsavlbl.TabIndex = 27;
+            Tobbszorosen_telitetlen_zsirsavlbl.Text = "- többszörósen telitetlen zsírsav g:";
             // 
-            // osszetevokMennyiEgyseg4textBx
+            // Egyszeresen_telitetlen_zsirsav_g_textBx
             // 
-            osszetevokMennyiEgyseg4textBx.BorderStyle = BorderStyle.FixedSingle;
-            osszetevokMennyiEgyseg4textBx.Location = new Point(230, 250);
-            osszetevokMennyiEgyseg4textBx.Name = "osszetevokMennyiEgyseg4textBx";
-            osszetevokMennyiEgyseg4textBx.Size = new Size(380, 27);
-            osszetevokMennyiEgyseg4textBx.TabIndex = 7;
-            osszetevokMennyiEgyseg4textBx.KeyPress += textBx_KeyPress;
+            Egyszeresen_telitetlen_zsirsav_g_textBx.BorderStyle = BorderStyle.FixedSingle;
+            Egyszeresen_telitetlen_zsirsav_g_textBx.Location = new Point(270, 251);
+            Egyszeresen_telitetlen_zsirsav_g_textBx.Name = "Egyszeresen_telitetlen_zsirsav_g_textBx";
+            Egyszeresen_telitetlen_zsirsav_g_textBx.Size = new Size(123, 27);
+            Egyszeresen_telitetlen_zsirsav_g_textBx.TabIndex = 7;
+            Egyszeresen_telitetlen_zsirsav_g_textBx.KeyPress += textBx_KeyPress;
             // 
-            // osszetevokNeveMennyiEgyseg4lbl
+            // Egyszeresen_telitetlen_zsirsavlbl
             // 
-            osszetevokNeveMennyiEgyseg4lbl.AutoSize = true;
-            osszetevokNeveMennyiEgyseg4lbl.ForeColor = SystemColors.ControlText;
-            osszetevokNeveMennyiEgyseg4lbl.Location = new Point(20, 250);
-            osszetevokNeveMennyiEgyseg4lbl.Name = "osszetevokNeveMennyiEgyseg4lbl";
-            osszetevokNeveMennyiEgyseg4lbl.Size = new Size(195, 20);
-            osszetevokNeveMennyiEgyseg4lbl.TabIndex = 25;
-            osszetevokNeveMennyiEgyseg4lbl.Text = "Neve,mennyiség,egység 4:";
+            Egyszeresen_telitetlen_zsirsavlbl.AutoSize = true;
+            Egyszeresen_telitetlen_zsirsavlbl.ForeColor = SystemColors.ControlText;
+            Egyszeresen_telitetlen_zsirsavlbl.Location = new Point(20, 250);
+            Egyszeresen_telitetlen_zsirsavlbl.Name = "Egyszeresen_telitetlen_zsirsavlbl";
+            Egyszeresen_telitetlen_zsirsavlbl.Size = new Size(239, 20);
+            Egyszeresen_telitetlen_zsirsavlbl.TabIndex = 25;
+            Egyszeresen_telitetlen_zsirsavlbl.Text = "- egyszeresen telitetlen zsirsav g:";
             // 
-            // osszetevokMennyiEgyseg3textBx
+            // Telitett_zsirsav_g_textBx
             // 
-            osszetevokMennyiEgyseg3textBx.BorderStyle = BorderStyle.FixedSingle;
-            osszetevokMennyiEgyseg3textBx.Location = new Point(230, 220);
-            osszetevokMennyiEgyseg3textBx.Name = "osszetevokMennyiEgyseg3textBx";
-            osszetevokMennyiEgyseg3textBx.Size = new Size(380, 27);
-            osszetevokMennyiEgyseg3textBx.TabIndex = 6;
-            osszetevokMennyiEgyseg3textBx.KeyPress += textBx_KeyPress;
+            Telitett_zsirsav_g_textBx.BorderStyle = BorderStyle.FixedSingle;
+            Telitett_zsirsav_g_textBx.Location = new Point(270, 220);
+            Telitett_zsirsav_g_textBx.Name = "Telitett_zsirsav_g_textBx";
+            Telitett_zsirsav_g_textBx.Size = new Size(123, 27);
+            Telitett_zsirsav_g_textBx.TabIndex = 6;
+            Telitett_zsirsav_g_textBx.KeyPress += textBx_KeyPress;
             // 
-            // osszetevokMennyiEgyseg2textBx
+            // Zsir_g_textBx
             // 
-            osszetevokMennyiEgyseg2textBx.BorderStyle = BorderStyle.FixedSingle;
-            osszetevokMennyiEgyseg2textBx.Location = new Point(230, 190);
-            osszetevokMennyiEgyseg2textBx.Name = "osszetevokMennyiEgyseg2textBx";
-            osszetevokMennyiEgyseg2textBx.Size = new Size(380, 27);
-            osszetevokMennyiEgyseg2textBx.TabIndex = 5;
-            osszetevokMennyiEgyseg2textBx.KeyPress += textBx_KeyPress;
+            Zsir_g_textBx.BorderStyle = BorderStyle.FixedSingle;
+            Zsir_g_textBx.Location = new Point(270, 188);
+            Zsir_g_textBx.Name = "Zsir_g_textBx";
+            Zsir_g_textBx.Size = new Size(123, 27);
+            Zsir_g_textBx.TabIndex = 5;
+            Zsir_g_textBx.KeyPress += textBx_KeyPress;
             // 
-            // osszetevokMennyiEgyseg1textBx
+            // Energia_kcal_textBx
             // 
-            osszetevokMennyiEgyseg1textBx.BorderStyle = BorderStyle.FixedSingle;
-            osszetevokMennyiEgyseg1textBx.Location = new Point(230, 160);
-            osszetevokMennyiEgyseg1textBx.Name = "osszetevokMennyiEgyseg1textBx";
-            osszetevokMennyiEgyseg1textBx.Size = new Size(380, 27);
-            osszetevokMennyiEgyseg1textBx.TabIndex = 4;
-            osszetevokMennyiEgyseg1textBx.KeyPress += textBx_KeyPress;
+            Energia_kcal_textBx.BorderStyle = BorderStyle.FixedSingle;
+            Energia_kcal_textBx.Location = new Point(230, 158);
+            Energia_kcal_textBx.Name = "Energia_kcal_textBx";
+            Energia_kcal_textBx.Size = new Size(163, 27);
+            Energia_kcal_textBx.TabIndex = 4;
+            Energia_kcal_textBx.KeyPress += textBx_KeyPress;
+            // 
+            // Telitett_zsirsavlbl
+            // 
+            Telitett_zsirsavlbl.AutoSize = true;
+            Telitett_zsirsavlbl.ForeColor = Color.Red;
+            Telitett_zsirsavlbl.Location = new Point(20, 220);
+            Telitett_zsirsavlbl.Name = "Telitett_zsirsavlbl";
+            Telitett_zsirsavlbl.Size = new Size(135, 20);
+            Telitett_zsirsavlbl.TabIndex = 17;
+            Telitett_zsirsavlbl.Text = "- telitett zsírsav g:";
+            // 
+            // Zsir_glbl
+            // 
+            Zsir_glbl.AutoSize = true;
+            Zsir_glbl.ForeColor = Color.Red;
+            Zsir_glbl.Location = new Point(20, 190);
+            Zsir_glbl.Name = "Zsir_glbl";
+            Zsir_glbl.Size = new Size(52, 20);
+            Zsir_glbl.TabIndex = 10;
+            Zsir_glbl.Text = "Zsír g:";
+            // 
+            // Energia_kJlbl
+            // 
+            Energia_kJlbl.AutoSize = true;
+            Energia_kJlbl.ForeColor = Color.Red;
+            Energia_kJlbl.Location = new Point(20, 134);
+            Energia_kJlbl.Name = "Energia_kJlbl";
+            Energia_kJlbl.Size = new Size(81, 20);
+            Energia_kJlbl.TabIndex = 5;
+            Energia_kJlbl.Text = "Energia kj:";
+            // 
+            // Energia_kJ_textBx
+            // 
+            Energia_kJ_textBx.BorderStyle = BorderStyle.FixedSingle;
+            Energia_kJ_textBx.Location = new Point(230, 127);
+            Energia_kJ_textBx.Name = "Energia_kJ_textBx";
+            Energia_kJ_textBx.Size = new Size(163, 27);
+            Energia_kJ_textBx.TabIndex = 3;
+            Energia_kJ_textBx.KeyPress += textBx_KeyPress;
+            // 
+            // Tapertek1lbl
+            // 
+            Tapertek1lbl.AutoSize = true;
+            Tapertek1lbl.ForeColor = Color.Red;
+            Tapertek1lbl.Location = new Point(20, 98);
+            Tapertek1lbl.Name = "Tapertek1lbl";
+            Tapertek1lbl.Size = new Size(112, 20);
+            Tapertek1lbl.TabIndex = 3;
+            Tapertek1lbl.Text = "Tápérték g/ml:";
+            // 
+            // Tapertek_textBx
+            // 
+            Tapertek_textBx.BackColor = Color.White;
+            Tapertek_textBx.BorderStyle = BorderStyle.FixedSingle;
+            Tapertek_textBx.Location = new Point(230, 96);
+            Tapertek_textBx.Name = "Tapertek_textBx";
+            Tapertek_textBx.Size = new Size(163, 27);
+            Tapertek_textBx.TabIndex = 2;
+            Tapertek_textBx.Text = "1234567890123456";
+            Tapertek_textBx.KeyPress += textBx_KeyPress;
+            // 
+            // Energia_kcallbl
+            // 
+            Energia_kcallbl.AutoSize = true;
+            Energia_kcallbl.ForeColor = Color.Red;
+            Energia_kcallbl.Location = new Point(20, 160);
+            Energia_kcallbl.Name = "Energia_kcallbl";
+            Energia_kcallbl.Size = new Size(96, 20);
+            Energia_kcallbl.TabIndex = 8;
+            Energia_kcallbl.Text = "Energia kcal:";
             // 
             // termekNev0lbl
             // 
             termekNev0lbl.AutoSize = true;
+            termekNev0lbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
             termekNev0lbl.ForeColor = SystemColors.ControlText;
-            termekNev0lbl.Location = new Point(20, 70);
+            termekNev0lbl.Location = new Point(12, 31);
             termekNev0lbl.Name = "termekNev0lbl";
-            termekNev0lbl.Size = new Size(105, 20);
+            termekNev0lbl.Size = new Size(92, 17);
             termekNev0lbl.TabIndex = 23;
             termekNev0lbl.Text = "Termék Neve:";
-            // 
-            // osszetevokNeveMennyiEgyseg3lbl
-            // 
-            osszetevokNeveMennyiEgyseg3lbl.AutoSize = true;
-            osszetevokNeveMennyiEgyseg3lbl.ForeColor = SystemColors.ControlText;
-            osszetevokNeveMennyiEgyseg3lbl.Location = new Point(20, 220);
-            osszetevokNeveMennyiEgyseg3lbl.Name = "osszetevokNeveMennyiEgyseg3lbl";
-            osszetevokNeveMennyiEgyseg3lbl.Size = new Size(195, 20);
-            osszetevokNeveMennyiEgyseg3lbl.TabIndex = 17;
-            osszetevokNeveMennyiEgyseg3lbl.Text = "Neve,mennyiség,egység 3:";
             // 
             // label1
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 238);
             label1.ForeColor = Color.Red;
-            label1.Location = new Point(230, 47);
+            label1.Location = new Point(110, 8);
             label1.Name = "label1";
-            label1.Size = new Size(280, 15);
+            label1.Size = new Size(282, 15);
             label1.TabIndex = 20;
             label1.Text = "Termék neve áthozva a Termék táblából, nem írható.";
-            // 
-            // osszetevokNeveMennyiEgyseg2lbl
-            // 
-            osszetevokNeveMennyiEgyseg2lbl.AutoSize = true;
-            osszetevokNeveMennyiEgyseg2lbl.ForeColor = SystemColors.ControlText;
-            osszetevokNeveMennyiEgyseg2lbl.Location = new Point(20, 190);
-            osszetevokNeveMennyiEgyseg2lbl.Name = "osszetevokNeveMennyiEgyseg2lbl";
-            osszetevokNeveMennyiEgyseg2lbl.Size = new Size(195, 20);
-            osszetevokNeveMennyiEgyseg2lbl.TabIndex = 10;
-            osszetevokNeveMennyiEgyseg2lbl.Text = "Neve,mennyiség,egység 2:";
-            // 
-            // osszetevokEnergialbl
-            // 
-            osszetevokEnergialbl.AutoSize = true;
-            osszetevokEnergialbl.ForeColor = SystemColors.ControlText;
-            osszetevokEnergialbl.Location = new Point(20, 134);
-            osszetevokEnergialbl.Name = "osszetevokEnergialbl";
-            osszetevokEnergialbl.Size = new Size(127, 20);
-            osszetevokEnergialbl.TabIndex = 5;
-            osszetevokEnergialbl.Text = "Energia x kj/kcal:";
-            // 
-            // osszetevoEnergiatextBx
-            // 
-            osszetevoEnergiatextBx.BorderStyle = BorderStyle.FixedSingle;
-            osszetevoEnergiatextBx.Location = new Point(230, 130);
-            osszetevoEnergiatextBx.Name = "osszetevoEnergiatextBx";
-            osszetevoEnergiatextBx.Size = new Size(380, 27);
-            osszetevoEnergiatextBx.TabIndex = 3;
-            osszetevoEnergiatextBx.KeyPress += textBx_KeyPress;
-            // 
-            // osszetevokBazislbl
-            // 
-            osszetevokBazislbl.AutoSize = true;
-            osszetevokBazislbl.ForeColor = SystemColors.ControlText;
-            osszetevokBazislbl.Location = new Point(20, 98);
-            osszetevokBazislbl.Name = "osszetevokBazislbl";
-            osszetevokBazislbl.Size = new Size(150, 20);
-            osszetevokBazislbl.TabIndex = 3;
-            osszetevokBazislbl.Text = "Tápérték: x gr/ml/y:";
-            // 
-            // osszetevoTapertektextBx
-            // 
-            osszetevoTapertektextBx.BackColor = SystemColors.Info;
-            osszetevoTapertektextBx.BorderStyle = BorderStyle.FixedSingle;
-            osszetevoTapertektextBx.Location = new Point(230, 98);
-            osszetevoTapertektextBx.Name = "osszetevoTapertektextBx";
-            osszetevoTapertektextBx.Size = new Size(273, 27);
-            osszetevoTapertektextBx.TabIndex = 2;
-            osszetevoTapertektextBx.KeyPress += textBx_KeyPress;
-            // 
-            // osszetevokNeveMennyiEgyseg1lbl
-            // 
-            osszetevokNeveMennyiEgyseg1lbl.AutoSize = true;
-            osszetevokNeveMennyiEgyseg1lbl.ForeColor = SystemColors.ControlText;
-            osszetevokNeveMennyiEgyseg1lbl.Location = new Point(20, 160);
-            osszetevokNeveMennyiEgyseg1lbl.Name = "osszetevokNeveMennyiEgyseg1lbl";
-            osszetevokNeveMennyiEgyseg1lbl.Size = new Size(195, 20);
-            osszetevokNeveMennyiEgyseg1lbl.TabIndex = 8;
-            osszetevokNeveMennyiEgyseg1lbl.Text = "Neve,mennyiség,egység 1:";
             // 
             // osszetevoNevtextBx
             // 
             osszetevoNevtextBx.BackColor = Color.MistyRose;
             osszetevoNevtextBx.BorderStyle = BorderStyle.FixedSingle;
-            osszetevoNevtextBx.Location = new Point(230, 65);
+            osszetevoNevtextBx.Location = new Point(110, 26);
             osszetevoNevtextBx.Name = "osszetevoNevtextBx";
             osszetevoNevtextBx.ReadOnly = true;
-            osszetevoNevtextBx.Size = new Size(380, 27);
+            osszetevoNevtextBx.Size = new Size(380, 23);
             osszetevoNevtextBx.TabIndex = 1;
             // 
             // savebtn
@@ -493,7 +519,7 @@
             savebtn.Enabled = false;
             savebtn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             savebtn.ForeColor = Color.Red;
-            savebtn.Location = new Point(510, 642);
+            savebtn.Location = new Point(677, 698);
             savebtn.Name = "savebtn";
             savebtn.Size = new Size(75, 25);
             savebtn.TabIndex = 17;
@@ -504,7 +530,7 @@
             // exitbtn
             // 
             exitbtn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            exitbtn.Location = new Point(591, 642);
+            exitbtn.Location = new Point(758, 698);
             exitbtn.Name = "exitbtn";
             exitbtn.Size = new Size(75, 25);
             exitbtn.TabIndex = 18;
@@ -517,7 +543,7 @@
             modificationbtn.Enabled = false;
             modificationbtn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             modificationbtn.ForeColor = Color.DarkRed;
-            modificationbtn.Location = new Point(415, 642);
+            modificationbtn.Location = new Point(582, 698);
             modificationbtn.Name = "modificationbtn";
             modificationbtn.Size = new Size(90, 25);
             modificationbtn.TabIndex = 16;
@@ -525,57 +551,148 @@
             modificationbtn.UseVisualStyleBackColor = true;
             modificationbtn.Click += modificationbtn_Click;
             // 
+            // vitaminoikgrpBx
+            // 
+            vitaminoikgrpBx.Controls.Add(label7);
+            vitaminoikgrpBx.Controls.Add(label6);
+            vitaminoikgrpBx.Controls.Add(D_vitamintextBx);
+            vitaminoikgrpBx.Controls.Add(D_vitaminlbl);
+            vitaminoikgrpBx.Controls.Add(A_vitamintextBx);
+            vitaminoikgrpBx.Controls.Add(A_vitaminlbl);
+            vitaminoikgrpBx.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            vitaminoikgrpBx.ForeColor = Color.Green;
+            vitaminoikgrpBx.Location = new Point(450, 59);
+            vitaminoikgrpBx.Name = "vitaminoikgrpBx";
+            vitaminoikgrpBx.Size = new Size(383, 620);
+            vitaminoikgrpBx.TabIndex = 24;
+            vitaminoikgrpBx.TabStop = false;
+            vitaminoikgrpBx.Text = "vitaminok és ásványi anyagok";
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 238);
+            label7.ForeColor = Color.Black;
+            label7.Location = new Point(6, 40);
+            label7.Name = "label7";
+            label7.Size = new Size(248, 17);
+            label7.TabIndex = 54;
+            label7.Text = "ezek táplálkozási referenciaértékei (NRV).";
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 238);
+            label6.ForeColor = Color.Black;
+            label6.Location = new Point(6, 23);
+            label6.Name = "label6";
+            label6.Size = new Size(188, 17);
+            label6.TabIndex = 53;
+            label6.Text = "Vitaminok és ásványi anyagok, ";
+            // 
+            // D_vitamintextBx
+            // 
+            D_vitamintextBx.BorderStyle = BorderStyle.FixedSingle;
+            D_vitamintextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            D_vitamintextBx.Location = new Point(105, 92);
+            D_vitamintextBx.MaxLength = 16;
+            D_vitamintextBx.Name = "D_vitamintextBx";
+            D_vitamintextBx.Size = new Size(125, 25);
+            D_vitamintextBx.TabIndex = 51;
+            D_vitamintextBx.KeyPress += textBx_KeyPress;
+            // 
+            // D_vitaminlbl
+            // 
+            D_vitaminlbl.AutoSize = true;
+            D_vitaminlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            D_vitaminlbl.ForeColor = SystemColors.ControlText;
+            D_vitaminlbl.Location = new Point(5, 96);
+            D_vitaminlbl.Name = "D_vitaminlbl";
+            D_vitaminlbl.Size = new Size(94, 17);
+            D_vitaminlbl.TabIndex = 52;
+            D_vitaminlbl.Text = "D-vitamin μg:";
+            // 
+            // A_vitamintextBx
+            // 
+            A_vitamintextBx.BorderStyle = BorderStyle.FixedSingle;
+            A_vitamintextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            A_vitamintextBx.Location = new Point(105, 68);
+            A_vitamintextBx.MaxLength = 16;
+            A_vitamintextBx.Name = "A_vitamintextBx";
+            A_vitamintextBx.Size = new Size(125, 25);
+            A_vitamintextBx.TabIndex = 49;
+            A_vitamintextBx.Text = "1234567890123456";
+            A_vitamintextBx.KeyPress += textBx_KeyPress;
+            // 
+            // A_vitaminlbl
+            // 
+            A_vitaminlbl.AutoSize = true;
+            A_vitaminlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            A_vitaminlbl.ForeColor = SystemColors.ControlText;
+            A_vitaminlbl.Location = new Point(6, 68);
+            A_vitaminlbl.Name = "A_vitaminlbl";
+            A_vitaminlbl.Size = new Size(93, 17);
+            A_vitaminlbl.TabIndex = 50;
+            A_vitaminlbl.Text = "A-vitamin μg:";
+            // 
             // osszetevokForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(693, 679);
+            ClientSize = new Size(845, 748);
+            Controls.Add(vitaminoikgrpBx);
             Controls.Add(modificationbtn);
             Controls.Add(savebtn);
             Controls.Add(exitbtn);
-            Controls.Add(gyartogrpBx);
+            Controls.Add(osszetevokgrpBx);
+            Controls.Add(osszetevoNevtextBx);
+            Controls.Add(label1);
+            Controls.Add(termekNev0lbl);
             Name = "osszetevokForm";
             Text = "összetevők";
             Load += osszetevokForm_Load;
-            gyartogrpBx.ResumeLayout(false);
-            gyartogrpBx.PerformLayout();
+            osszetevokgrpBx.ResumeLayout(false);
+            osszetevokgrpBx.PerformLayout();
+            vitaminoikgrpBx.ResumeLayout(false);
+            vitaminoikgrpBx.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
 
-        private GroupBox gyartogrpBx;
-        private TextBox osszetevokMennyiEgyseg3textBx;
-        private TextBox osszetevokMennyiEgyseg2textBx;
-        private TextBox osszetevokMennyiEgyseg1textBx;
+        private GroupBox osszetevokgrpBx;
+        private TextBox Telitett_zsirsav_g_textBx;
+        private TextBox Zsir_g_textBx;
+        private TextBox Energia_kcal_textBx;
         private Label termekNev0lbl;
-        private Label osszetevokNeveMennyiEgyseg3lbl;
+        private Label Telitett_zsirsavlbl;
         private Label label1;
-        private Label osszetevokNeveMennyiEgyseg2lbl;
-        private Label osszetevokEnergialbl;
-        private TextBox osszetevoEnergiatextBx;
-        private Label osszetevokBazislbl;
-        private TextBox osszetevoTapertektextBx;
-        private Label osszetevokNeveMennyiEgyseg1lbl;
+        private Label Zsir_glbl;
+        private Label Energia_kJlbl;
+        private TextBox Energia_kJ_textBx;
+        private Label Tapertek1lbl;
+        private TextBox Tapertek_textBx;
+        private Label Energia_kcallbl;
         private TextBox osszetevoNevtextBx;
-        private TextBox osszetevokMennyiEgyseg4textBx;
-        private Label osszetevokNeveMennyiEgyseg4lbl;
-        private TextBox osszetevokMennyiEgyseg5textBx;
-        private Label osszetevokNeveMennyiEgyseg5lbl;
-        private TextBox osszetevokMennyiEgyseg6textBx;
-        private Label osszetevokNeveMennyiEgyseg6lbl;
-        private TextBox osszetevokMennyiEgyseg7textBx;
-        private Label osszetevokNeveMennyiEgyseg7lbl;
-        private TextBox osszetevokMennyiEgyseg8textBx;
-        private Label osszetevokNeveMennyiEgyseg8lbl;
-        private TextBox osszetevokMennyiEgyseg9textBx;
-        private Label osszetevokNeveMennyiEgyseg9lbl;
-        private TextBox osszetevokMennyiEgyseg10textBx;
-        private Label osszetevokNeveMennyiEgyseg10lbl;
-        private TextBox osszetevokMennyiEgyseg11textBx;
-        private Label osszetevokNeveMennyiEgyseg11lbl;
-        private TextBox osszetevokMennyiEgyseg12textBx;
-        private Label osszetevokNeveMennyiEgyseg12lbl;
+        private TextBox Egyszeresen_telitetlen_zsirsav_g_textBx;
+        private Label Egyszeresen_telitetlen_zsirsavlbl;
+        private TextBox Tobbszorosen_telitetlen_zsirsav_g_textBx;
+        private Label Tobbszorosen_telitetlen_zsirsavlbl;
+        private TextBox Szenhidrat_g_textBx;
+        private Label Szenhidratlbl;
+        private TextBox Cukrok_g_textBx;
+        private Label Cukroklbl;
+        private TextBox Poliolok_g_textBx;
+        private Label Polioloklbl;
+        private TextBox Kemenyíto_g_textBx;
+        private Label Kemenyítolbl;
+        private TextBox Rost_g_textBx;
+        private Label Rostlbl;
+        private TextBox Feherje_g_textBx;
+        private Label Feherjelbl;
+        private TextBox So_g_textBx;
+        private Label Sobl;
         private Label label2;
         private Button savebtn;
         private Button exitbtn;
@@ -586,5 +703,13 @@
         private Label label5;
         private TextBox osszetevokMennyiEgyseg14textBx;
         private Label label4;
+        private Label rendeletlnl;
+        private GroupBox vitaminoikgrpBx;
+        private TextBox A_vitamintextBx;
+        private Label A_vitaminlbl;
+        private TextBox D_vitamintextBx;
+        private Label D_vitaminlbl;
+        private Label label6;
+        private Label label7;
     }
 }

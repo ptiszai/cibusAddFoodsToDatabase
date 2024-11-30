@@ -20,11 +20,26 @@ namespace cibusAddFoodsToDatabase.core
         public cGetSetDataFromIni()
 #pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
         {
-          //  parent = parent_a;            
-            fileparserINI = new FileIniDataParser();
-            fileparserINI.Parser.Configuration.CommentString = "#"; 
-            dataIni = fileparserINI.ReadFile(ini_file);          
-            return;
+            try
+            {
+                //  parent = parent_a;            
+                fileparserINI = new FileIniDataParser();
+                fileparserINI.Parser.Configuration.CommentString = "#";
+                dataIni = fileparserINI.ReadFile(ini_file);
+                return;
+            }           
+            catch (Exception ex)
+            {
+                // MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a táblákat listázni");
+                if (ex.InnerException != null)
+                {
+                    MessageBox.Show(ex.Message + "\n" + ex.InnerException!.Message + "Adatbázis HIBA\nNem tudja a táblákat listázni");
+                }
+                else
+                {
+                    MessageBox.Show(ex.Message + "\n" + "\nini HIBA\ncibusAddFoodsToDatabase.ini perser error.");
+                }               
+            }
         } 
 
         //----------------------------------------

@@ -217,22 +217,23 @@ namespace cibusAddFoodsToDatabase
                     return;
                 }
                 // mentes idejon
-                if (!parent.controlStringLength(termekNevtextBx.Text, termekNevlbl.Text, 128))
+                string _termeknev = termekNevtextBx.Text;
+                if (!parent.controlStringLength(ref _termeknev, termekNevlbl.Text, 128))
                 {
                     return;
                 }
                 string _nev = termekNevtextBx.Text;
-                if (!parent.controlStringLength(volumentxtBx.Text, volumenlbl.Text, 45))
+                if (!parent.controlStringLength(ref _nev, volumenlbl.Text, 45))
                 {
                     return;
                 }
                 string _volumen = volumentxtBx.Text;               
-                if (!parent.controlStringLength(termekShortnametextBx.Text, termekShortnamelbl.Text, 64))
+                if (!parent.controlStringLength(ref _volumen, termekShortnamelbl.Text, 64))
                 {
                     return;
                 }
                 string _shortName = termekShortnametextBx.Text;
-                if (!parent.controlStringLength(termekJogszabalyitextBx.Text, termekJogszabalyilbl.Text, 128))
+                if (!parent.controlStringLength(ref _shortName, termekJogszabalyilbl.Text, 128))
                 {
                     return;
                 }

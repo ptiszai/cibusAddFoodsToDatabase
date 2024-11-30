@@ -55,7 +55,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {                         
                      var   _termekList = context.ctermek                                        
-                                        .Include(t => t.cuser)
+                                   //     .Include(t => t.cuser)
                                         .Include(t => t.cgyarto)
                                         .Include(t => t.cforgalmazo)
                                         .Include(t => t.ckategoria)
@@ -69,9 +69,16 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             }
             catch (Exception ex)
             {
-                //Console.WriteLine($"ERROR: GetTermekAllList \n: {ex.StackTrace}");
-               // Console.WriteLine($"ERROR: GetTermekAllList \n: {ex.InnerException.Message}");
-                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Termekeket listázni 1.");
+              
+               // MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Termekeket listázni 1.");
+                if (ex.InnerException != null)
+                {
+                    MessageBox.Show(ex.Message + "\n" + ex.InnerException!.Message + "Adatbázis HIBA\nNem tudja a táblákat listázni");
+                }
+                else
+                {
+                    MessageBox.Show(ex.Message + "\n" + "\nAdatbázis HIBA\nNem tudja a Termekeket listázni 1.");
+                }
                 return new List<cTermek>();
             }
         }

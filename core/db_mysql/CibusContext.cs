@@ -25,6 +25,7 @@ public class CibusContext : DbContext
     public DbSet<cTermek> ctermek { get; set; }
     public DbSet<cOsszetevok> cosszetevok { get; set; }
     public DbSet<cKepek> ckepek { get; set; }
+    public DbSet<cVitaminasvany> cvitaminasvany { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -141,20 +142,19 @@ public class CibusContext : DbContext
         entity.HasKey(o => o.Id);
         entity.Property(o => o.osszNev).IsRequired();
         entity.Property(o => o.Osszetevokbazis).IsRequired();
-        entity.Property(o => o.Energia_egyseg);
-        entity.Property(o => o.Mennyiseg_egyseg1);
-        entity.Property(o => o.Mennyiseg_egyseg2);
-        entity.Property(o => o.Mennyiseg_egyseg3);
-        entity.Property(o => o.Mennyiseg_egyseg4);
-        entity.Property(o => o.Mennyiseg_egyseg5);
-        entity.Property(o => o.Mennyiseg_egyseg6);
-        entity.Property(o => o.Mennyiseg_egyseg7);
-        entity.Property(o => o.Mennyiseg_egyseg8);
-        entity.Property(o => o.Mennyiseg_egyseg9);
-        entity.Property(o => o.Mennyiseg_egyseg10);
-        entity.Property(o => o.Mennyiseg_egyseg11);
-        entity.Property(o => o.Mennyiseg_egyseg12);
-        entity.Property(o => o.Mennyiseg_egyseg13);
+        entity.Property(o => o.Energia_kJ).IsRequired();
+        entity.Property(o => o.Energia_kcal).IsRequired();
+        entity.Property(o => o.Zsir_g).IsRequired();
+        entity.Property(o => o.Telitett_zsirsav_g).IsRequired();
+        entity.Property(o => o.Egyszeresen_telitetlen_zsirsav_g);
+        entity.Property(o => o.Tobbszorosen_telitetlen_zsirsav_g);
+        entity.Property(o => o.Szenhidrat_g).IsRequired();
+        entity.Property(o => o.Cukrok_g).IsRequired();
+        entity.Property(o => o.Poliolok_g);
+        entity.Property(o => o.Kemenyíto_g);
+        entity.Property(o => o.Rost_g);
+        entity.Property(o => o.Feherje_g).IsRequired();
+        entity.Property(o => o.So_g).IsRequired();      
         entity.Property(o => o.Mennyiseg_egyseg14);
         entity.Property(o => o.Mennyiseg_egyseg15);
 
@@ -171,7 +171,15 @@ public class CibusContext : DbContext
         entity.Property(o => o.Format).IsRequired();
         entity.HasOne(o => o.cTermek).WithOne(c => c.ckepek).HasForeignKey<cKepek>(o => o.ctermekid).IsRequired();
     });
-}
+
+    modelBuilder.Entity<cVitaminasvany>(entity =>
+    {
+        entity.HasKey(v => v.Id);
+        entity.Property(v => v.A_vitamin_μg);
+        entity.Property(v => v.D_vitamin_μg);
+        entity.HasOne(v => v.cTermek).WithOne(t => t.cvitaminasvany).HasForeignKey<cVitaminasvany>(v => v.ctermekid).IsRequired();
+    });
+    }
 }
 
 

@@ -38,6 +38,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql.models
       //  public int cosszetevoklistaid { get; set; }
         public cOsszetevok? cosszetevok { get; set; }  // Navigation property
         public cKepek? ckepek { get; set; }  // Navigation property
+        public cVitaminasvany? cvitaminasvany { get; set; }  // Navigation property
         [ForeignKey("cusers_uid")]
         public int cusers_uid { get; set; }       
         public cUser? cuser { get; set; }

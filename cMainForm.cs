@@ -3,6 +3,7 @@ using cibusAddFoodsToDatabase.core.db_mysql;
 using cibusAddFoodsToDatabase.core.db_mysql.models;
 //using NetTopologySuite.Algorithm;
 using System.Data;
+using System.Globalization;
 using System.Windows.Forms;
 using System.Xml.Linq;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
@@ -10,7 +11,7 @@ namespace cibusAddFoodsToDatabase
 {
     public partial class cMainForm : Form
     {
-        private string version = "1.1.08";
+        private string version = "1.1.09";
         private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
@@ -36,7 +37,12 @@ namespace cibusAddFoodsToDatabase
         private readonly BindingSource osszetevokbindingSource = new();
         public cMainForm()
         {
+            CultureInfo huHu = new CultureInfo("hu-HU");
+            Console.WriteLine(huHu.DisplayName + ":");
+            Console.WriteLine("NumberGroupSeparator: " + huHu.NumberFormat.NumberGroupSeparator);
+            Console.WriteLine("NumberDecimalSeparator: " + huHu.NumberFormat.NumberDecimalSeparator);
             InitializeComponent();
+
             //ControlBox = true;
             //CenterToScreen();
 
@@ -111,7 +117,6 @@ namespace cibusAddFoodsToDatabase
                 forgalmazodataGridView.RowHeadersWidth = 60;
                 //forgalmazodataGridView.FirstDisplayedScrollingRowIndex = forgalmazodataGridView.RowCount - 1;
 
-
                 gyartodataGridView.AutoGenerateColumns = false;
                 cGyartoServices gyartoServices = new cGyartoServices();
                 gyartoList = gyartoServices.GetGyartoAllList();
@@ -183,7 +188,7 @@ namespace cibusAddFoodsToDatabase
                            $"Hiba esetén ide kell írni, ha tud, képet is küldjön: tiszaii@hotmail.com\n" +
                            $"https://ptiszai.com/ \n" +
                            $"Program version: {version}\n" +
-                           $"2024.11.25\n" +
+                           $"2024.11.30\n" +
                            $"MySQL version: {cOptions.MySQLVersion}\n" +
                            $"Cibus VPS Linux server IP address: {cOptions.MySQLIPAddress}\n" +
                            $"Budapest Datacenter.\n";
@@ -491,51 +496,55 @@ namespace cibusAddFoodsToDatabase
                 if (osszetevokdataGridView.Columns[ev.ColumnIndex].Name.Contains("MennyisegEgyseg1"))
                 {
                     //osszetevokdataGridView.Columns[ev.ColumnIndex].DefaultCellStyle.BackColor = SystemColors.ControlLight;
-                    ev.Value = osszetevok[ev.RowIndex].Mennyiseg_egyseg1;
+                    ev.Value = osszetevok[ev.RowIndex].Energia_kJ;
                 }
                 if (osszetevokdataGridView.Columns[ev.ColumnIndex].Name.Contains("MennyisegEgyseg2"))
                 {
-                    ev.Value = osszetevok[ev.RowIndex].Mennyiseg_egyseg2;
+                    ev.Value = osszetevok[ev.RowIndex].Energia_kcal;
                 }
                 if (osszetevokdataGridView.Columns[ev.ColumnIndex].Name.Contains("MennyisegEgyseg3"))
                 {
-                    ev.Value = osszetevok[ev.RowIndex].Mennyiseg_egyseg3;
+                    ev.Value = osszetevok[ev.RowIndex].Zsir_g;
                 }
                 if (osszetevokdataGridView.Columns[ev.ColumnIndex].Name.Contains("MennyisegEgyseg4"))
                 {
-                    ev.Value = osszetevok[ev.RowIndex].Mennyiseg_egyseg4;
+                    ev.Value = osszetevok[ev.RowIndex].Telitett_zsirsav_g;
                 }
                 if (osszetevokdataGridView.Columns[ev.ColumnIndex].Name.Contains("MennyisegEgyseg5"))
                 {
-                    ev.Value = osszetevok[ev.RowIndex].Mennyiseg_egyseg5;
+                    ev.Value = osszetevok[ev.RowIndex].Egyszeresen_telitetlen_zsirsav_g;
                 }
                 if (osszetevokdataGridView.Columns[ev.ColumnIndex].Name.Contains("MennyisegEgyseg6"))
                 {
-                    ev.Value = osszetevok[ev.RowIndex].Mennyiseg_egyseg6;
+                    ev.Value = osszetevok[ev.RowIndex].Tobbszorosen_telitetlen_zsirsav_g;
                 }
                 if (osszetevokdataGridView.Columns[ev.ColumnIndex].Name.Contains("MennyisegEgyseg7"))
                 {
-                    ev.Value = osszetevok[ev.RowIndex].Mennyiseg_egyseg7;
+                    ev.Value = osszetevok[ev.RowIndex].Szenhidrat_g;
                 }
                 if (osszetevokdataGridView.Columns[ev.ColumnIndex].Name.Contains("MennyisegEgyseg8"))
                 {
-                    ev.Value = osszetevok[ev.RowIndex].Mennyiseg_egyseg8;
+                    ev.Value = osszetevok[ev.RowIndex].Cukrok_g;
                 }
                 if (osszetevokdataGridView.Columns[ev.ColumnIndex].Name.Contains("MennyisegEgyseg9"))
                 {
-                    ev.Value = osszetevok[ev.RowIndex].Mennyiseg_egyseg9;
+                    ev.Value = osszetevok[ev.RowIndex].Poliolok_g;
                 }
                 if (osszetevokdataGridView.Columns[ev.ColumnIndex].Name.Contains("MennyisegEgyseg10"))
                 {
-                    ev.Value = osszetevok[ev.RowIndex].Mennyiseg_egyseg10;
+                    ev.Value = osszetevok[ev.RowIndex].Kemenyíto_g;
                 }
                 if (osszetevokdataGridView.Columns[ev.ColumnIndex].Name.Contains("MennyisegEgyseg11"))
                 {
-                    ev.Value = osszetevok[ev.RowIndex].Mennyiseg_egyseg11;
+                    ev.Value = osszetevok[ev.RowIndex].Rost_g;
                 }
                 if (osszetevokdataGridView.Columns[ev.ColumnIndex].Name.Contains("MennyisegEgyseg12"))
                 {
-                    ev.Value = osszetevok[ev.RowIndex].Mennyiseg_egyseg12;
+                    ev.Value = osszetevok[ev.RowIndex].Feherje_g;
+                }
+                if (osszetevokdataGridView.Columns[ev.ColumnIndex].Name.Contains("MennyisegEgyseg13"))
+                {
+                    ev.Value = osszetevok[ev.RowIndex].So_g;
                 }
             }
             catch (Exception ex)
@@ -1085,7 +1094,7 @@ namespace cibusAddFoodsToDatabase
             }
             return;
         }
-        public bool controlStringLength(string text_a, string label_a, int maxlength_a)
+        public bool controlStringLength(ref string text_a, string label_a, int maxlength_a, bool isFloat_a = false)
         {
             if (string.IsNullOrEmpty(text_a))
             {
@@ -1093,10 +1102,35 @@ namespace cibusAddFoodsToDatabase
             }
             if ((maxlength_a > 0) && (maxlength_a > text_a.Length))
             {
+                if (isFloat_a)
+                {
+                    string _value = text_a.Replace(".", ",");
+                    double _number;
+                    NumberStyles style = NumberStyles.Number | NumberStyles.AllowCurrencySymbol;
+                    CultureInfo culture = CultureInfo.CreateSpecificCulture("hu-HU");
+                    if (Double.TryParse(_value, style, culture, out _number))
+                    {
+                        if (_number < 0)
+                        {
+                            MessageBox.Show($"A szám nem lehet negativ: {label_a}", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                            return false;
+                        }
+                        text_a = _value;                      
+                    }
+                    else
+                    {
+                        MessageBox.Show($"Nem szám: {label_a}", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                        return false;
+                    }                  
+                }
                 return true;
             }
-            MessageBox.Show($"Nem lehet nagyobb az {label_a} > {maxlength_a}", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-            return false;
+            else
+            {
+                MessageBox.Show($"Nem lehet nagyobb az {label_a} > {maxlength_a}", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                return false;
+            }
+          //  return false;
         }
 
 

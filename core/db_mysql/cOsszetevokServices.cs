@@ -30,7 +30,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 {
                     var data = new StringBuilder();
                     data.AppendLine($"neve: {osszetevok.osszNev}");
-                    data.AppendLine($"osszetevok.Mennyiseg_egyseg: {osszetevok.Mennyiseg_egyseg1}");
+                    data.AppendLine($"osszetevok.Energia_kJ: {osszetevok.Energia_kJ}");
                     data.AppendLine($"osszetevok.Osszetevokbazis: {osszetevok.Osszetevokbazis}");
                    // data.AppendLine($"osszetevok.Idtermek: {osszetevok.}");                                       
                     Console.WriteLine(data.ToString());
@@ -54,7 +54,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 {
                     var osszetevokLista = context.cosszetevok
                             .AsNoTracking()
-                            .SingleOrDefault(e => e.osszNev == Neve_a);
+                            .SingleOrDefault(o => o.osszNev == Neve_a);
                     return osszetevokLista;
                 }
             }
