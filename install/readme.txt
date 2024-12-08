@@ -8,7 +8,8 @@ verzio:1.0.1.20 test : 2024.10.21 -- local kulso IP-vel próbálva
 verzio:1.0.1.21 test : 2024.10.23 -- cibus VPS Linux szerverrel múködik.
 verzio:1.1.01  test : 2024.10.29 -- cibus VPS Linux szerverrel múködik.
 verzio:1.1.07  test : 2024.11.20 -- cibus VPS Linux szerverrel múködik.
-verzio:1.1.08  test : 2024.11.25 -- cibus VPS Linux szerverrel múködik.
+verzio:1.1.09  test : 2024.11.26 -- cibus VPS Linux szerverrel múködik.
+verzio:1.1.10 : 2024.12.08
 
 
 

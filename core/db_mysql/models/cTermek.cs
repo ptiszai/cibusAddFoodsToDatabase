@@ -18,7 +18,8 @@ namespace cibusAddFoodsToDatabase.core.db_mysql.models
         public string? Mennyiseg { get; set; }
         public string? NeveShort { get; set; }
         public string? JogszabalyiNev { get; set; }       
-        public int cIsImage { get; set; }        
+        public int cIsImage { get; set; }
+        public string? Forraslink { get; set; }
         [ForeignKey("cgyartoid")]
         public int cgyartoid { get; set; }
         public cGyarto? cgyarto { get; set; }       
@@ -39,6 +40,11 @@ namespace cibusAddFoodsToDatabase.core.db_mysql.models
         public cOsszetevok? cosszetevok { get; set; }  // Navigation property
         public cKepek? ckepek { get; set; }  // Navigation property
         public cVitaminasvany? cvitaminasvany { get; set; }  // Navigation property
+
+        [ForeignKey("callergiaid")]
+        public int callergiaid { get; set; }
+        public cAllergia? callergiak { get; set; } // Navigation property
+
         [ForeignKey("cusers_uid")]
         public int cusers_uid { get; set; }       
         public cUser? cuser { get; set; }

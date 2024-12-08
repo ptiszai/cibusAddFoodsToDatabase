@@ -31,7 +31,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql.models
         [ForeignKey("ctermekid")]
         public int ctermekid { get; set; }
         public cTermek? cTermek { get; set; } = null!;
-        public int callergiaid { get; set; }
+       // public int callergiaid { get; set; }
 }
 }
 /*

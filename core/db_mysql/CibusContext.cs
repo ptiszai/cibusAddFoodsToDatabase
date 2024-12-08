@@ -26,6 +26,7 @@ public class CibusContext : DbContext
     public DbSet<cOsszetevok> cosszetevok { get; set; }
     public DbSet<cKepek> ckepek { get; set; }
     public DbSet<cVitaminasvany> cvitaminasvany { get; set; }
+    public DbSet<cAllergia> callergiak { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -106,6 +107,7 @@ public class CibusContext : DbContext
       entity.Property(t => t.Mennyiseg);
       entity.Property(t => t.NeveShort);
       entity.Property(t => t.cIsImage).IsRequired();
+      entity.Property(t => t.Forraslink);
       entity.Property(t => t.JogszabalyiNev);                        
           
      // entity.Property(t => t.cosszetevoklistaid);                                                  
@@ -129,6 +131,9 @@ public class CibusContext : DbContext
       entity.HasOne(t => t.cosszetevok).WithOne(o => o.cTermek).HasForeignKey<cOsszetevok>(o => o.ctermekid).IsRequired();
 
       entity.HasOne(t => t.ckepek).WithOne(o => o.cTermek).HasForeignKey<cKepek>(o => o.ctermekid).IsRequired();
+
+      entity.Property(t => t.callergiaid);
+      entity.HasOne(t => t.callergiak).WithMany(a => a.cTermek);
 
       //entity.HasOne(t => t.cosszetevokLista).WithOne().HasForeignKey<cOsszetevokLista>(o => o.Idtermek).IsRequired(); ;
   });
@@ -175,10 +180,43 @@ public class CibusContext : DbContext
     modelBuilder.Entity<cVitaminasvany>(entity =>
     {
         entity.HasKey(v => v.Id);
+        entity.Property(v => v.ctermekid).IsRequired();
         entity.Property(v => v.A_vitamin_μg);
         entity.Property(v => v.D_vitamin_μg);
-        entity.HasOne(v => v.cTermek).WithOne(t => t.cvitaminasvany).HasForeignKey<cVitaminasvany>(v => v.ctermekid).IsRequired();
+        entity.Property(v => v.E_vitamin_mg);
+        entity.Property(v => v.K_vitamin_μg);
+        entity.Property(v => v.C_vitamin_mg);
+        entity.Property(v => v.Tiamin_mg);
+        entity.Property(v => v.Riboflavin_mg);
+        entity.Property(v => v.Niacin_mg);
+        entity.Property(v => v.B6_vitamin_mg);
+        entity.Property(v => v.Folsav_μg);
+        entity.Property(v => v.B12_vitamin_μg);
+        entity.Property(v => v.Biotin_μg);
+        entity.Property(v => v.Pantotensav_mg);
+        entity.Property(v => v.Kalium_mg);
+        entity.Property(v => v.Klorid_mg);
+        entity.Property(v => v.Kalcium_mg);
+        entity.Property(v => v.Foszfor_mg);
+        entity.Property(v => v.Magnezium_mg);
+        entity.Property(v => v.Vas_mg);
+        entity.Property(v => v.Cink_mg);
+        entity.Property(v => v.Rez_mg);
+        entity.Property(v => v.Mangan_mg);
+        entity.Property(v => v.Fluor_mg);
+        entity.Property(v => v.Szelen_μg);
+        entity.Property(v => v.Krom_μg);
+        entity.Property(v => v.Molibden_μg);
+        entity.Property(v => v.Jod_μg);
+        //  entity.HasOne(v => v.cTermek).WithOne(t => t.cvitaminasvany).HasForeignKey<cVitaminasvany>(v => v.ctermekid).IsRequired();
     });
+        modelBuilder.Entity<cAllergia>(entity =>
+        {
+            entity.HasKey(a => a.id);
+            entity.Property(a => a.allergianev).IsRequired();
+            entity.Property(a => a.allergialeiras);           
+        });
+
     }
 }
 

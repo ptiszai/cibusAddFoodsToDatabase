@@ -31,6 +31,8 @@
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(termekForm));
             termekgrpBx = new GroupBox();
+            termekforraslinklbl = new Label();
+            termekforraslinktextBx = new TextBox();
             volumenlbl = new Label();
             volumentxtBx = new TextBox();
             egysegNevcbb = new ComboBox();
@@ -60,6 +62,8 @@
             // 
             // termekgrpBx
             // 
+            termekgrpBx.Controls.Add(termekforraslinklbl);
+            termekgrpBx.Controls.Add(termekforraslinktextBx);
             termekgrpBx.Controls.Add(volumenlbl);
             termekgrpBx.Controls.Add(volumentxtBx);
             termekgrpBx.Controls.Add(egysegNevcbb);
@@ -89,6 +93,24 @@
             termekgrpBx.TabStop = false;
             termekgrpBx.Text = "Termék hozzádása az adatbázishoz";
             // 
+            // termekforraslinklbl
+            // 
+            termekforraslinklbl.AutoSize = true;
+            termekforraslinklbl.ForeColor = SystemColors.ControlText;
+            termekforraslinklbl.Location = new Point(20, 332);
+            termekforraslinklbl.Name = "termekforraslinklbl";
+            termekforraslinklbl.Size = new Size(90, 20);
+            termekforraslinklbl.TabIndex = 25;
+            termekforraslinklbl.Text = "Forrás URL:";
+            // 
+            // termekforraslinktextBx
+            // 
+            termekforraslinktextBx.Location = new Point(185, 332);
+            termekforraslinktextBx.Name = "termekforraslinktextBx";
+            termekforraslinktextBx.Size = new Size(380, 27);
+            termekforraslinktextBx.TabIndex = 4;
+            termekforraslinktextBx.KeyPress += textBx_KeyPress;
+            // 
             // volumenlbl
             // 
             volumenlbl.AutoSize = true;
@@ -104,7 +126,8 @@
             volumentxtBx.Location = new Point(185, 163);
             volumentxtBx.Name = "volumentxtBx";
             volumentxtBx.Size = new Size(380, 27);
-            volumentxtBx.TabIndex = 22;
+            volumentxtBx.TabIndex = 3;
+            volumentxtBx.KeyPress += textBx_KeyPress;
             // 
             // egysegNevcbb
             // 
@@ -367,5 +390,7 @@
         private ToolTip toolTip;
         private TextBox volumentxtBx;
         private Label volumenlbl;
+        private Label termekforraslinklbl;
+        private TextBox termekforraslinktextBx;
     }
 }

@@ -1,9 +1,13 @@
 using cibusAddFoodsToDatabase.core;
 using cibusAddFoodsToDatabase.core.db_mysql;
 using cibusAddFoodsToDatabase.core.db_mysql.models;
+using Google.Protobuf.WellKnownTypes;
+
 //using NetTopologySuite.Algorithm;
 using System.Data;
+using System.Diagnostics;
 using System.Globalization;
+using System.Security.Policy;
 using System.Windows.Forms;
 using System.Xml.Linq;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
@@ -11,7 +15,8 @@ namespace cibusAddFoodsToDatabase
 {
     public partial class cMainForm : Form
     {
-        private string version = "1.1.09";
+        public CultureInfo Culture;
+        private string version = "1.1.10";
         private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
@@ -42,6 +47,7 @@ namespace cibusAddFoodsToDatabase
             Console.WriteLine("NumberGroupSeparator: " + huHu.NumberFormat.NumberGroupSeparator);
             Console.WriteLine("NumberDecimalSeparator: " + huHu.NumberFormat.NumberDecimalSeparator);
             InitializeComponent();
+            Culture = CultureInfo.CreateSpecificCulture("hu-HU");
 
             //ControlBox = true;
             //CenterToScreen();
@@ -97,16 +103,7 @@ namespace cibusAddFoodsToDatabase
                 {
                     termekCountValue.Text = sumTotal.ToString();
                 }
-                /*termekList = termekServices.GetTermekAllList();
-                termekbindingSource.DataSource = termekList;
-                termekdataGridView.DataSource = termekbindingSource;                
-                forgalmazoSorbarendezesIntermekCbx_Click(null, null);
-                gyartoSorbarendezesIntermekCbx_Click(null, null);
-                kategoriaSorbarendezesIntermekCbx_Click(null, null);*/
-                nincsradioBtn_CheckedChanged(null, null);
-                termekSorbarendezesradioBtn_CheckedChanged(null, null);
-                gyartokSorbarendezesradioBtn_CheckedChanged(null, null);
-                kategoriaSorbarendezesradioBtn_CheckedChanged(null, null);
+                LoadTermekList();
 
                 forgalmazodataGridView.AutoGenerateColumns = false;
                 cForgalmazoServices forgalmazoServices = new cForgalmazoServices();
@@ -188,7 +185,7 @@ namespace cibusAddFoodsToDatabase
                            $"Hiba esetén ide kell írni, ha tud, képet is küldjön: tiszaii@hotmail.com\n" +
                            $"https://ptiszai.com/ \n" +
                            $"Program version: {version}\n" +
-                           $"2024.11.30\n" +
+                           $"2024.12.08\n" +
                            $"MySQL version: {cOptions.MySQLVersion}\n" +
                            $"Cibus VPS Linux server IP address: {cOptions.MySQLIPAddress}\n" +
                            $"Budapest Datacenter.\n";
@@ -280,10 +277,14 @@ namespace cibusAddFoodsToDatabase
                 if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("forgalmazoNev"))
                 {
                     DebugText = "forgalmazoNev";
-                    //cForgalmazo _fnev = (cForgalmazo)forgalmazoNev.Items[ev.RowIndex];
-                    //ev.Value = _fnev.nev;
                     ev.Value = termekList[ev.RowIndex].cforgalmazo!.forshortname;
-                    //return;
+                }
+                else
+                if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("forrasLink"))
+                {
+                    DebugText = "forrasLink";
+                    ev.Value = "link";
+                    //ev.Value = termekList[ev.RowIndex].Forraslink;
                 }
                 else
                 if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("kategoriaNev"))
@@ -950,19 +951,65 @@ namespace cibusAddFoodsToDatabase
                 MessageBox.Show($"Row mumber: {_rindex},Column number: {0} cella ERROR.", "Cella HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
             }
         }
- 
+        public void LoadTermekList()
+        {
+            try
+            {
+                cTermekServices termekServices = new cTermekServices();
+                if (termekSorbarendezesradioBtn.Checked)
+                {
+                    termekList = termekServices.GetTermekAllList();
+                }
+                else
+                if (forgalmazokSorbarendezesradioBtn.Checked)
+                {
+                    termekList = termekServices.GetTermekOrderForgalmazoList();
+                }
+                else
+                if (gyartokSorbarendezesradioBtn.Checked)
+                {
+                    termekList = termekServices.GetTermekOrderGyartoList();
+                }
+                else
+                if (kategoriaSorbarendezesradioBtn.Checked)
+                {
+                    termekList = termekServices.GetTermekOrderKategoriaList();
+                }
+                else
+                {
+                    termekList = termekServices.GetTermekAllList();
+                }
+                termekbindingSource.DataSource = termekList;
+                termekdataGridView.DataSource = termekbindingSource;
+                termekdataGridView.FirstDisplayedScrollingRowIndex = termekdataGridView.RowCount - 1;
+            }
+            catch (Exception ex)
+            {               
+                if (ex.InnerException != null)
+                {
+                    MessageBox.Show(ex.Message + "\n" + ex.InnerException!.Message + "\nHIBA\nLoadTermekList()");
+                }
+                else
+                {
+                    MessageBox.Show(ex.Message + "\n" + "\nHIBA\nLoadTermekList()");
+                }
+            }
+        }
         private void nincsradioBtn_CheckedChanged(object? sender, EventArgs? e)
         {
             if (nincsradioBtn.Checked)
             {
+              //  LoadTermekList();
                 cTermekServices termekServices = new cTermekServices();
                 termekList = termekServices.GetTermekAllList();
                 termekbindingSource.DataSource = termekList;
                 termekdataGridView.DataSource = termekbindingSource;
-                termekdataGridView.FirstDisplayedScrollingRowIndex = termekdataGridView.RowCount - 1;
-                return;
+                termekdataGridView.FirstDisplayedScrollingRowIndex = termekdataGridView.RowCount - 1;               
+                
             }
         }
+
+ 
         private void termekSorbarendezesradioBtn_CheckedChanged(object? sender, EventArgs? e)
         {
             if (termekSorbarendezesradioBtn.Checked)
@@ -1049,20 +1096,71 @@ namespace cibusAddFoodsToDatabase
 
         private void termekdataGridView_CellClick(object? sender, DataGridViewCellEventArgs? e)
         {
-            if ((e.ColumnIndex <= 0) || (e.RowIndex <= 0))
+            if ((e.ColumnIndex <= 0) || (e.RowIndex < 0))
             {
                 return;
             }
-            if (e.ColumnIndex == 4)
-            { // image/kép
-                string _termekNev = (string)termekdataGridView.Rows[e.RowIndex].Cells[0].Value;
-                return;
+            try
+            {
+                if (e.ColumnIndex == 4)
+                { // image/kép
+                    string _termekNev = (string)termekdataGridView.Rows[e.RowIndex].Cells[0].Value;
+                    return;
+                }
+                else
+                if (e.ColumnIndex == 6)
+                { // forgalmazo link.
+                  //string _forgalmazoNev = (string)termekdataGridView.Rows[e.RowIndex].Cells[0].Value;
+                    if (!string.IsNullOrWhiteSpace(termekList[e.RowIndex].cforgalmazo!.forURL))
+                    {
+                        Process.Start(new ProcessStartInfo() { FileName = termekList[e.RowIndex].cforgalmazo!.forURL, UseShellExecute = true });
+                    }
+                    else
+                    {
+                        MessageBox.Show("\nInformáció\nNincs a cégnek URL-je.");
+                    }
+                }
+                else
+                if (e.ColumnIndex == 7)
+                { // gyarto link.             
+                    if (!string.IsNullOrWhiteSpace(termekList[e.RowIndex].cgyarto!.gyarURL))
+                    {
+                        Process.Start(new ProcessStartInfo() { FileName = termekList[e.RowIndex].cgyarto!.gyarURL, UseShellExecute = true });
+                    }
+                    else
+                    {
+                        MessageBox.Show("\nInformáció\nNincs a cégnek URL-je.");
+                    }
+                }
+                else
+                if (e.ColumnIndex == 8)
+                { // osszetevok.
+                    string _termekNev = (string)termekdataGridView.Rows[e.RowIndex].Cells[0].Value;
+                }
+                else
+                if (e.ColumnIndex == 10)
+                { // termek link.             
+                    if (!string.IsNullOrWhiteSpace(termekList[e.RowIndex].Forraslink))
+                    {
+                        Process.Start(new ProcessStartInfo() { FileName = termekList[e.RowIndex].Forraslink, UseShellExecute = true });
+                    }
+                    else
+                    {
+                        MessageBox.Show("\nInformáció\nNincs a terméknek URL-je.");
+                    }
+                }
+
             }
-            else
-            if (e.ColumnIndex == 8)
-            { // osszetevok.
-                string _termekNev = (string)termekdataGridView.Rows[e.RowIndex].Cells[0].Value;
-                return;
+            catch (Exception ex)
+            {
+                if (ex.InnerException != null)
+                {
+                    MessageBox.Show(ex.Message + "\n" + ex.InnerException!.Message + "\nHIBA\nRossz az URL neve, vagy nincs.");
+                }
+                else
+                {
+                    MessageBox.Show(ex.Message + "\n" + "\nHIBA\nRossz az URL neve, vagy nincs.");
+                }
             }
         }
 
@@ -1094,34 +1192,50 @@ namespace cibusAddFoodsToDatabase
             }
             return;
         }
-        public bool controlStringLength(ref string text_a, string label_a, int maxlength_a, bool isFloat_a = false)
+        public bool controlStringLength(ref string text_a, string label_a, int maxlength_a, bool isNotNullOrEmpty_a = false, bool isFloat_a = false)
         {
+
             if (string.IsNullOrEmpty(text_a))
             {
-                return true;
+                if (isNotNullOrEmpty_a)
+                {
+                    MessageBox.Show($"Nem lehet üres a mezõ: {label_a}", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                    return false;
+                }
+                else
+                {
+                    return true;
+                }
             }
             if ((maxlength_a > 0) && (maxlength_a > text_a.Length))
             {
                 if (isFloat_a)
                 {
-                    string _value = text_a.Replace(".", ",");
-                    double _number;
-                    NumberStyles style = NumberStyles.Number | NumberStyles.AllowCurrencySymbol;
-                    CultureInfo culture = CultureInfo.CreateSpecificCulture("hu-HU");
-                    if (Double.TryParse(_value, style, culture, out _number))
+                    if (!string.IsNullOrEmpty(text_a))
                     {
-                        if (_number < 0)
+                        string _value = text_a.Replace(".", ",");
+                        double _number;
+                        NumberStyles style = NumberStyles.Number | NumberStyles.AllowCurrencySymbol;
+                        //CultureInfo culture = CultureInfo.CreateSpecificCulture("hu-HU");
+                        if (Double.TryParse(_value, style, Culture, out _number))
                         {
-                            MessageBox.Show($"A szám nem lehet negativ: {label_a}", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                            if (_number < 0)
+                            {
+                                MessageBox.Show($"A szám nem lehet negativ: {label_a}", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                                return false;
+                            }
+                            text_a = _value;
+                        }
+                        else
+                        {
+                            MessageBox.Show($"Nem szám: {label_a}", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                             return false;
                         }
-                        text_a = _value;                      
                     }
                     else
                     {
-                        MessageBox.Show($"Nem szám: {label_a}", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                        return false;
-                    }                  
+                        text_a = "0";
+                    }
                 }
                 return true;
             }
@@ -1130,9 +1244,7 @@ namespace cibusAddFoodsToDatabase
                 MessageBox.Show($"Nem lehet nagyobb az {label_a} > {maxlength_a}", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                 return false;
             }
-          //  return false;
-        }
-
-
+            //  return false;
+        }       
     }
 }

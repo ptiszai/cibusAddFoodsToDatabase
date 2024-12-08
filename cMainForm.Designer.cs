@@ -47,10 +47,11 @@
             neveShort = new DataGridViewTextBoxColumn();
             JogszabalyiNev = new DataGridViewTextBoxColumn();
             image = new DataGridViewTextBoxColumn();
-            forgalmazoNev = new DataGridViewTextBoxColumn();
-            gyartoNev = new DataGridViewTextBoxColumn();
+            forgalmazoNev = new DataGridViewLinkColumn();
+            gyartoNev = new DataGridViewLinkColumn();
             kategoriaNev = new DataGridViewTextBoxColumn();
             osszetevokBazis = new DataGridViewTextBoxColumn();
+            forrasLink = new DataGridViewLinkColumn();
             id = new DataGridViewTextBoxColumn();
             exitBtn = new Button();
             aboutBtn = new Button();
@@ -137,7 +138,7 @@
             termekdataGridView.AllowUserToResizeRows = false;
             termekdataGridView.ColumnHeadersHeight = 40;
             termekdataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            termekdataGridView.Columns.AddRange(new DataGridViewColumn[] { Neve, volumen, egysegNev, neveShort, JogszabalyiNev, image, forgalmazoNev, gyartoNev, kategoriaNev, osszetevokBazis, id });
+            termekdataGridView.Columns.AddRange(new DataGridViewColumn[] { Neve, volumen, egysegNev, neveShort, JogszabalyiNev, image, forgalmazoNev, gyartoNev, kategoriaNev, osszetevokBazis, forrasLink, id });
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = SystemColors.Window;
             dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
@@ -235,6 +236,7 @@
             forgalmazoNev.Name = "forgalmazoNev";
             forgalmazoNev.ReadOnly = true;
             forgalmazoNev.Resizable = DataGridViewTriState.True;
+            forgalmazoNev.SortMode = DataGridViewColumnSortMode.Automatic;
             forgalmazoNev.Width = 200;
             // 
             // gyartoNev
@@ -243,6 +245,7 @@
             gyartoNev.Name = "gyartoNev";
             gyartoNev.ReadOnly = true;
             gyartoNev.Resizable = DataGridViewTriState.True;
+            gyartoNev.SortMode = DataGridViewColumnSortMode.Automatic;
             gyartoNev.Width = 200;
             // 
             // kategoriaNev
@@ -261,6 +264,14 @@
             osszetevokBazis.ReadOnly = true;
             osszetevokBazis.SortMode = DataGridViewColumnSortMode.Programmatic;
             osszetevokBazis.Width = 150;
+            // 
+            // forrasLink
+            // 
+            forrasLink.HeaderText = "forrás link (klikk)";
+            forrasLink.Name = "forrasLink";
+            forrasLink.ReadOnly = true;
+            forrasLink.Resizable = DataGridViewTriState.False;
+            forrasLink.SortMode = DataGridViewColumnSortMode.Automatic;
             // 
             // id
             // 
@@ -358,7 +369,7 @@
             forgalmazokSorbarendezesradioBtn.Size = new Size(91, 19);
             forgalmazokSorbarendezesradioBtn.TabIndex = 3;
             forgalmazokSorbarendezesradioBtn.TabStop = true;
-            forgalmazokSorbarendezesradioBtn.Text = "fotgalmazók";
+            forgalmazokSorbarendezesradioBtn.Text = "forgalmazók";
             forgalmazokSorbarendezesradioBtn.UseVisualStyleBackColor = true;
             forgalmazokSorbarendezesradioBtn.CheckedChanged += forgalmazokSorbarendezesradioBtn_CheckedChanged;
             // 
@@ -909,7 +920,7 @@
             MaximizeBox = false;
             Name = "cMainForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "CibusForm";
+            Text = "Cibus MySQL Szerver Adatfeltötlő App.";
             Load += cMainForm_Load;
             ((System.ComponentModel.ISupportInitialize)termekdataGridView).EndInit();
             tabControl.ResumeLayout(false);
@@ -983,17 +994,6 @@
         private DataGridViewTextBoxColumn MennyisegEgyseg10;
         private DataGridViewTextBoxColumn MennyisegEgyseg11;
         private DataGridViewTextBoxColumn MennyisegEgyseg12;
-        private DataGridViewTextBoxColumn Neve;
-        private DataGridViewTextBoxColumn volumen;
-        private DataGridViewTextBoxColumn egysegNev;
-        private DataGridViewTextBoxColumn neveShort;
-        private DataGridViewTextBoxColumn JogszabalyiNev;
-        private DataGridViewTextBoxColumn image;
-        private DataGridViewTextBoxColumn forgalmazoNev;
-        private DataGridViewTextBoxColumn gyartoNev;
-        private DataGridViewTextBoxColumn kategoriaNev;
-        private DataGridViewTextBoxColumn osszetevokBazis;
-        private DataGridViewTextBoxColumn id;
         private DataGridViewTextBoxColumn forgalmazoNev1;
         private DataGridViewTextBoxColumn forgalmazoshortName1;
         private DataGridViewTextBoxColumn forgalmazoCim1;
@@ -1007,5 +1007,17 @@
         private RadioButton kategoriaSorbarendezesradioBtn;
         private RadioButton forgalmazokSorbarendezesradioBtn;
         private RadioButton gyartokSorbarendezesradioBtn;
+        private DataGridViewTextBoxColumn Neve;
+        private DataGridViewTextBoxColumn volumen;
+        private DataGridViewTextBoxColumn egysegNev;
+        private DataGridViewTextBoxColumn neveShort;
+        private DataGridViewTextBoxColumn JogszabalyiNev;
+        private DataGridViewTextBoxColumn image;
+        private DataGridViewLinkColumn forgalmazoNev;
+        private DataGridViewLinkColumn gyartoNev;
+        private DataGridViewTextBoxColumn kategoriaNev;
+        private DataGridViewTextBoxColumn osszetevokBazis;
+        private DataGridViewLinkColumn forrasLink;
+        private DataGridViewTextBoxColumn id;
     }
 }

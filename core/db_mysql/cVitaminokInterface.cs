@@ -10,6 +10,7 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
     public interface cVitaminokInterface
     {
         cVitaminasvany? GetVitaminokSingle(string? Neve_a);
+        cVitaminasvany? GetVitaminokSingleFromTermekId(int? termekid_a);
         List<cVitaminasvany> GetVitaminokAllList();
     }
 }

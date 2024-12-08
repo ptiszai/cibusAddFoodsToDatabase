@@ -168,7 +168,10 @@ namespace cibusAddFoodsToDatabase
                         context.cgyarto.Add(_gyarto);
                         context.SaveChanges();
                     }
+                  //  parent.LoadTermekList();
                     parent.LoadTables();
+                    _result = MessageBox.Show("Mentve", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                    Close();
                 }
                 catch (Exception ex)
                 {                    
@@ -239,6 +242,7 @@ namespace cibusAddFoodsToDatabase
                         context.Update(gyarto);
                         context.SaveChanges();
                     }
+                 //   parent.LoadTermekList();
                     parent.LoadTables();
                     _result = MessageBox.Show("Frissítve (update).", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                     Close();

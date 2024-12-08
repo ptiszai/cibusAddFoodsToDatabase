@@ -407,8 +407,10 @@ namespace cibusAddFoodsToDatabase
                             }
                             //context.ctermek.Update(termek);
                             context.SaveChanges();
+                           // parent.LoadTermekList();
                             parent.LoadTables();
-                            MessageBox.Show("Mentve a kép.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                            MessageBox.Show("Mentve", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                            Close();
                         }
                     }
                     catch (Exception ex)

@@ -72,14 +72,68 @@
             exitbtn = new Button();
             modificationbtn = new Button();
             vitaminoikgrpBx = new GroupBox();
+            JodtextBx = new TextBox();
+            Jodlbl = new Label();
+            MolibdentextBx = new TextBox();
+            Molibdenlbl = new Label();
+            KromtextBx = new TextBox();
+            Kromlbl = new Label();
+            SzelentextBx = new TextBox();
+            Szelenlbl = new Label();
+            FluortextBx = new TextBox();
+            Fluorlbl = new Label();
+            MangantextBx = new TextBox();
+            Manganlbl = new Label();
+            ReztextBx = new TextBox();
+            Rezlbl = new Label();
+            CinktextBx = new TextBox();
+            Cinklbl = new Label();
+            VastextBx = new TextBox();
+            Vaslbl = new Label();
+            MagneziumtextBx = new TextBox();
+            Magneziumlbl = new Label();
+            FoszfortextBx = new TextBox();
+            Foszforlbl = new Label();
+            KalciumtextBx = new TextBox();
+            Kalciumlbl = new Label();
+            KloridtextBx = new TextBox();
+            Kloridlbl = new Label();
+            KaliumtextBx = new TextBox();
+            Kaliumlbl = new Label();
+            PantotensavtextBx = new TextBox();
+            Pantotensavlbl = new Label();
+            BiotintextBx = new TextBox();
+            Biotinlbl = new Label();
+            B12_vitamintextBx = new TextBox();
+            B12_vitaminlbl = new Label();
+            FolsavtextBx = new TextBox();
+            Folsavlbl = new Label();
+            B6_vitamintextBx = new TextBox();
+            B6_vitaminlbl = new Label();
+            NiacintextBx = new TextBox();
+            Niacinlbl = new Label();
+            RiboflavintextBx = new TextBox();
+            Riboflavinlbl = new Label();
+            TitamintextBx = new TextBox();
+            Titaminlbl = new Label();
+            C_vitamintextBx = new TextBox();
+            C_vitaminlbl = new Label();
+            K_vitamintextBx = new TextBox();
+            K_vitaminlbl = new Label();
+            E_vitamintextBx = new TextBox();
+            E_vitaminlbl = new Label();
             label7 = new Label();
             label6 = new Label();
             D_vitamintextBx = new TextBox();
             D_vitaminlbl = new Label();
             A_vitamintextBx = new TextBox();
             A_vitaminlbl = new Label();
+            groupBox1 = new GroupBox();
+            infoBtn = new Button();
+            allergianevCbb = new ComboBox();
             osszetevokgrpBx.SuspendLayout();
             vitaminoikgrpBx.SuspendLayout();
+            groupBox1.SuspendLayout();
             SuspendLayout();
             // 
             // osszetevokgrpBx
@@ -221,6 +275,7 @@
             So_g_textBx.Name = "So_g_textBx";
             So_g_textBx.Size = new Size(163, 27);
             So_g_textBx.TabIndex = 15;
+            So_g_textBx.Text = "0";
             So_g_textBx.KeyPress += textBx_KeyPress;
             // 
             // Sobl
@@ -240,6 +295,7 @@
             Feherje_g_textBx.Name = "Feherje_g_textBx";
             Feherje_g_textBx.Size = new Size(163, 27);
             Feherje_g_textBx.TabIndex = 14;
+            Feherje_g_textBx.Text = "0";
             Feherje_g_textBx.KeyPress += textBx_KeyPress;
             // 
             // Feherjelbl
@@ -316,6 +372,7 @@
             Cukrok_g_textBx.Name = "Cukrok_g_textBx";
             Cukrok_g_textBx.Size = new Size(163, 27);
             Cukrok_g_textBx.TabIndex = 10;
+            Cukrok_g_textBx.Text = "0";
             Cukrok_g_textBx.KeyPress += textBx_KeyPress;
             // 
             // Cukroklbl
@@ -335,6 +392,7 @@
             Szenhidrat_g_textBx.Name = "Szenhidrat_g_textBx";
             Szenhidrat_g_textBx.Size = new Size(163, 27);
             Szenhidrat_g_textBx.TabIndex = 9;
+            Szenhidrat_g_textBx.Text = "0";
             Szenhidrat_g_textBx.KeyPress += textBx_KeyPress;
             // 
             // Szenhidratlbl
@@ -392,6 +450,7 @@
             Telitett_zsirsav_g_textBx.Name = "Telitett_zsirsav_g_textBx";
             Telitett_zsirsav_g_textBx.Size = new Size(123, 27);
             Telitett_zsirsav_g_textBx.TabIndex = 6;
+            Telitett_zsirsav_g_textBx.Text = "0";
             Telitett_zsirsav_g_textBx.KeyPress += textBx_KeyPress;
             // 
             // Zsir_g_textBx
@@ -401,6 +460,7 @@
             Zsir_g_textBx.Name = "Zsir_g_textBx";
             Zsir_g_textBx.Size = new Size(123, 27);
             Zsir_g_textBx.TabIndex = 5;
+            Zsir_g_textBx.Text = "0";
             Zsir_g_textBx.KeyPress += textBx_KeyPress;
             // 
             // Energia_kcal_textBx
@@ -410,6 +470,7 @@
             Energia_kcal_textBx.Name = "Energia_kcal_textBx";
             Energia_kcal_textBx.Size = new Size(163, 27);
             Energia_kcal_textBx.TabIndex = 4;
+            Energia_kcal_textBx.Text = "0";
             Energia_kcal_textBx.KeyPress += textBx_KeyPress;
             // 
             // Telitett_zsirsavlbl
@@ -449,6 +510,7 @@
             Energia_kJ_textBx.Name = "Energia_kJ_textBx";
             Energia_kJ_textBx.Size = new Size(163, 27);
             Energia_kJ_textBx.TabIndex = 3;
+            Energia_kJ_textBx.Text = "0";
             Energia_kJ_textBx.KeyPress += textBx_KeyPress;
             // 
             // Tapertek1lbl
@@ -469,7 +531,6 @@
             Tapertek_textBx.Name = "Tapertek_textBx";
             Tapertek_textBx.Size = new Size(163, 27);
             Tapertek_textBx.TabIndex = 2;
-            Tapertek_textBx.Text = "1234567890123456";
             Tapertek_textBx.KeyPress += textBx_KeyPress;
             // 
             // Energia_kcallbl
@@ -519,10 +580,11 @@
             savebtn.Enabled = false;
             savebtn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             savebtn.ForeColor = Color.Red;
-            savebtn.Location = new Point(677, 698);
+            savebtn.Location = new Point(766, 710);
             savebtn.Name = "savebtn";
-            savebtn.Size = new Size(75, 25);
+            savebtn.Size = new Size(90, 25);
             savebtn.TabIndex = 17;
+            savebtn.TabStop = false;
             savebtn.Text = "mentés";
             savebtn.UseVisualStyleBackColor = true;
             savebtn.Click += savebtn_Click;
@@ -530,10 +592,11 @@
             // exitbtn
             // 
             exitbtn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            exitbtn.Location = new Point(758, 698);
+            exitbtn.Location = new Point(766, 738);
             exitbtn.Name = "exitbtn";
-            exitbtn.Size = new Size(75, 25);
+            exitbtn.Size = new Size(90, 25);
             exitbtn.TabIndex = 18;
+            exitbtn.TabStop = false;
             exitbtn.Text = "kilép";
             exitbtn.UseVisualStyleBackColor = true;
             exitbtn.Click += exitbtn_Click;
@@ -543,16 +606,67 @@
             modificationbtn.Enabled = false;
             modificationbtn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             modificationbtn.ForeColor = Color.DarkRed;
-            modificationbtn.Location = new Point(582, 698);
+            modificationbtn.Location = new Point(765, 684);
             modificationbtn.Name = "modificationbtn";
             modificationbtn.Size = new Size(90, 25);
             modificationbtn.TabIndex = 16;
+            modificationbtn.TabStop = false;
             modificationbtn.Text = "módosítás";
             modificationbtn.UseVisualStyleBackColor = true;
             modificationbtn.Click += modificationbtn_Click;
             // 
             // vitaminoikgrpBx
             // 
+            vitaminoikgrpBx.Controls.Add(JodtextBx);
+            vitaminoikgrpBx.Controls.Add(Jodlbl);
+            vitaminoikgrpBx.Controls.Add(MolibdentextBx);
+            vitaminoikgrpBx.Controls.Add(Molibdenlbl);
+            vitaminoikgrpBx.Controls.Add(KromtextBx);
+            vitaminoikgrpBx.Controls.Add(Kromlbl);
+            vitaminoikgrpBx.Controls.Add(SzelentextBx);
+            vitaminoikgrpBx.Controls.Add(Szelenlbl);
+            vitaminoikgrpBx.Controls.Add(FluortextBx);
+            vitaminoikgrpBx.Controls.Add(Fluorlbl);
+            vitaminoikgrpBx.Controls.Add(MangantextBx);
+            vitaminoikgrpBx.Controls.Add(Manganlbl);
+            vitaminoikgrpBx.Controls.Add(ReztextBx);
+            vitaminoikgrpBx.Controls.Add(Rezlbl);
+            vitaminoikgrpBx.Controls.Add(CinktextBx);
+            vitaminoikgrpBx.Controls.Add(Cinklbl);
+            vitaminoikgrpBx.Controls.Add(VastextBx);
+            vitaminoikgrpBx.Controls.Add(Vaslbl);
+            vitaminoikgrpBx.Controls.Add(MagneziumtextBx);
+            vitaminoikgrpBx.Controls.Add(Magneziumlbl);
+            vitaminoikgrpBx.Controls.Add(FoszfortextBx);
+            vitaminoikgrpBx.Controls.Add(Foszforlbl);
+            vitaminoikgrpBx.Controls.Add(KalciumtextBx);
+            vitaminoikgrpBx.Controls.Add(Kalciumlbl);
+            vitaminoikgrpBx.Controls.Add(KloridtextBx);
+            vitaminoikgrpBx.Controls.Add(Kloridlbl);
+            vitaminoikgrpBx.Controls.Add(KaliumtextBx);
+            vitaminoikgrpBx.Controls.Add(Kaliumlbl);
+            vitaminoikgrpBx.Controls.Add(PantotensavtextBx);
+            vitaminoikgrpBx.Controls.Add(Pantotensavlbl);
+            vitaminoikgrpBx.Controls.Add(BiotintextBx);
+            vitaminoikgrpBx.Controls.Add(Biotinlbl);
+            vitaminoikgrpBx.Controls.Add(B12_vitamintextBx);
+            vitaminoikgrpBx.Controls.Add(B12_vitaminlbl);
+            vitaminoikgrpBx.Controls.Add(FolsavtextBx);
+            vitaminoikgrpBx.Controls.Add(Folsavlbl);
+            vitaminoikgrpBx.Controls.Add(B6_vitamintextBx);
+            vitaminoikgrpBx.Controls.Add(B6_vitaminlbl);
+            vitaminoikgrpBx.Controls.Add(NiacintextBx);
+            vitaminoikgrpBx.Controls.Add(Niacinlbl);
+            vitaminoikgrpBx.Controls.Add(RiboflavintextBx);
+            vitaminoikgrpBx.Controls.Add(Riboflavinlbl);
+            vitaminoikgrpBx.Controls.Add(TitamintextBx);
+            vitaminoikgrpBx.Controls.Add(Titaminlbl);
+            vitaminoikgrpBx.Controls.Add(C_vitamintextBx);
+            vitaminoikgrpBx.Controls.Add(C_vitaminlbl);
+            vitaminoikgrpBx.Controls.Add(K_vitamintextBx);
+            vitaminoikgrpBx.Controls.Add(K_vitaminlbl);
+            vitaminoikgrpBx.Controls.Add(E_vitamintextBx);
+            vitaminoikgrpBx.Controls.Add(E_vitaminlbl);
             vitaminoikgrpBx.Controls.Add(label7);
             vitaminoikgrpBx.Controls.Add(label6);
             vitaminoikgrpBx.Controls.Add(D_vitamintextBx);
@@ -563,10 +677,560 @@
             vitaminoikgrpBx.ForeColor = Color.Green;
             vitaminoikgrpBx.Location = new Point(450, 59);
             vitaminoikgrpBx.Name = "vitaminoikgrpBx";
-            vitaminoikgrpBx.Size = new Size(383, 620);
+            vitaminoikgrpBx.Size = new Size(402, 620);
             vitaminoikgrpBx.TabIndex = 24;
             vitaminoikgrpBx.TabStop = false;
             vitaminoikgrpBx.Text = "vitaminok és ásványi anyagok";
+            // 
+            // JodtextBx
+            // 
+            JodtextBx.BorderStyle = BorderStyle.FixedSingle;
+            JodtextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            JodtextBx.Location = new Point(316, 199);
+            JodtextBx.MaxLength = 16;
+            JodtextBx.Name = "JodtextBx";
+            JodtextBx.Size = new Size(80, 25);
+            JodtextBx.TabIndex = 45;
+            JodtextBx.KeyPress += textBx_KeyPress;
+            // 
+            // Jodlbl
+            // 
+            Jodlbl.AutoSize = true;
+            Jodlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            Jodlbl.ForeColor = SystemColors.ControlText;
+            Jodlbl.Location = new Point(207, 201);
+            Jodlbl.Name = "Jodlbl";
+            Jodlbl.Size = new Size(54, 17);
+            Jodlbl.TabIndex = 104;
+            Jodlbl.Text = "Jód μg:";
+            // 
+            // MolibdentextBx
+            // 
+            MolibdentextBx.BorderStyle = BorderStyle.FixedSingle;
+            MolibdentextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            MolibdentextBx.Location = new Point(315, 173);
+            MolibdentextBx.MaxLength = 16;
+            MolibdentextBx.Name = "MolibdentextBx";
+            MolibdentextBx.Size = new Size(80, 25);
+            MolibdentextBx.TabIndex = 44;
+            MolibdentextBx.KeyPress += textBx_KeyPress;
+            // 
+            // Molibdenlbl
+            // 
+            Molibdenlbl.AutoSize = true;
+            Molibdenlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            Molibdenlbl.ForeColor = SystemColors.ControlText;
+            Molibdenlbl.Location = new Point(206, 175);
+            Molibdenlbl.Name = "Molibdenlbl";
+            Molibdenlbl.Size = new Size(91, 17);
+            Molibdenlbl.TabIndex = 102;
+            Molibdenlbl.Text = "Molibdén μg:";
+            // 
+            // KromtextBx
+            // 
+            KromtextBx.BorderStyle = BorderStyle.FixedSingle;
+            KromtextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            KromtextBx.Location = new Point(316, 147);
+            KromtextBx.MaxLength = 16;
+            KromtextBx.Name = "KromtextBx";
+            KromtextBx.Size = new Size(80, 25);
+            KromtextBx.TabIndex = 43;
+            KromtextBx.KeyPress += textBx_KeyPress;
+            // 
+            // Kromlbl
+            // 
+            Kromlbl.AutoSize = true;
+            Kromlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            Kromlbl.ForeColor = SystemColors.ControlText;
+            Kromlbl.Location = new Point(207, 149);
+            Kromlbl.Name = "Kromlbl";
+            Kromlbl.Size = new Size(65, 17);
+            Kromlbl.TabIndex = 100;
+            Kromlbl.Text = "Króm μg:";
+            // 
+            // SzelentextBx
+            // 
+            SzelentextBx.BorderStyle = BorderStyle.FixedSingle;
+            SzelentextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            SzelentextBx.Location = new Point(316, 121);
+            SzelentextBx.MaxLength = 16;
+            SzelentextBx.Name = "SzelentextBx";
+            SzelentextBx.Size = new Size(80, 25);
+            SzelentextBx.TabIndex = 42;
+            SzelentextBx.KeyPress += textBx_KeyPress;
+            // 
+            // Szelenlbl
+            // 
+            Szelenlbl.AutoSize = true;
+            Szelenlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            Szelenlbl.ForeColor = SystemColors.ControlText;
+            Szelenlbl.Location = new Point(207, 124);
+            Szelenlbl.Name = "Szelenlbl";
+            Szelenlbl.Size = new Size(71, 17);
+            Szelenlbl.TabIndex = 98;
+            Szelenlbl.Text = "Szelén μg:";
+            // 
+            // FluortextBx
+            // 
+            FluortextBx.BorderStyle = BorderStyle.FixedSingle;
+            FluortextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            FluortextBx.Location = new Point(315, 95);
+            FluortextBx.MaxLength = 16;
+            FluortextBx.Name = "FluortextBx";
+            FluortextBx.Size = new Size(80, 25);
+            FluortextBx.TabIndex = 41;
+            FluortextBx.KeyPress += textBx_KeyPress;
+            // 
+            // Fluorlbl
+            // 
+            Fluorlbl.AutoSize = true;
+            Fluorlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            Fluorlbl.ForeColor = SystemColors.ControlText;
+            Fluorlbl.Location = new Point(206, 97);
+            Fluorlbl.Name = "Fluorlbl";
+            Fluorlbl.Size = new Size(68, 17);
+            Fluorlbl.TabIndex = 96;
+            Fluorlbl.Text = "Fluor mg:";
+            // 
+            // MangantextBx
+            // 
+            MangantextBx.BorderStyle = BorderStyle.FixedSingle;
+            MangantextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            MangantextBx.Location = new Point(315, 68);
+            MangantextBx.MaxLength = 16;
+            MangantextBx.Name = "MangantextBx";
+            MangantextBx.Size = new Size(80, 25);
+            MangantextBx.TabIndex = 40;
+            MangantextBx.KeyPress += textBx_KeyPress;
+            // 
+            // Manganlbl
+            // 
+            Manganlbl.AutoSize = true;
+            Manganlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            Manganlbl.ForeColor = SystemColors.ControlText;
+            Manganlbl.Location = new Point(206, 70);
+            Manganlbl.Name = "Manganlbl";
+            Manganlbl.Size = new Size(86, 17);
+            Manganlbl.TabIndex = 94;
+            Manganlbl.Text = "Mangán mg:";
+            // 
+            // ReztextBx
+            // 
+            ReztextBx.BorderStyle = BorderStyle.FixedSingle;
+            ReztextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            ReztextBx.Location = new Point(115, 590);
+            ReztextBx.MaxLength = 16;
+            ReztextBx.Name = "ReztextBx";
+            ReztextBx.Size = new Size(80, 25);
+            ReztextBx.TabIndex = 39;
+            ReztextBx.KeyPress += textBx_KeyPress;
+            // 
+            // Rezlbl
+            // 
+            Rezlbl.AutoSize = true;
+            Rezlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            Rezlbl.ForeColor = SystemColors.ControlText;
+            Rezlbl.Location = new Point(6, 590);
+            Rezlbl.Name = "Rezlbl";
+            Rezlbl.Size = new Size(57, 17);
+            Rezlbl.TabIndex = 92;
+            Rezlbl.Text = "Réz mg:";
+            // 
+            // CinktextBx
+            // 
+            CinktextBx.BorderStyle = BorderStyle.FixedSingle;
+            CinktextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            CinktextBx.Location = new Point(115, 564);
+            CinktextBx.MaxLength = 16;
+            CinktextBx.Name = "CinktextBx";
+            CinktextBx.Size = new Size(80, 25);
+            CinktextBx.TabIndex = 38;
+            CinktextBx.KeyPress += textBx_KeyPress;
+            // 
+            // Cinklbl
+            // 
+            Cinklbl.AutoSize = true;
+            Cinklbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            Cinklbl.ForeColor = SystemColors.ControlText;
+            Cinklbl.Location = new Point(6, 566);
+            Cinklbl.Name = "Cinklbl";
+            Cinklbl.Size = new Size(63, 17);
+            Cinklbl.TabIndex = 90;
+            Cinklbl.Text = "Cink mg:";
+            // 
+            // VastextBx
+            // 
+            VastextBx.BorderStyle = BorderStyle.FixedSingle;
+            VastextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            VastextBx.Location = new Point(115, 538);
+            VastextBx.MaxLength = 16;
+            VastextBx.Name = "VastextBx";
+            VastextBx.Size = new Size(80, 25);
+            VastextBx.TabIndex = 37;
+            VastextBx.KeyPress += textBx_KeyPress;
+            // 
+            // Vaslbl
+            // 
+            Vaslbl.AutoSize = true;
+            Vaslbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            Vaslbl.ForeColor = SystemColors.ControlText;
+            Vaslbl.Location = new Point(6, 539);
+            Vaslbl.Name = "Vaslbl";
+            Vaslbl.Size = new Size(57, 17);
+            Vaslbl.TabIndex = 88;
+            Vaslbl.Text = "Vas mg:";
+            // 
+            // MagneziumtextBx
+            // 
+            MagneziumtextBx.BorderStyle = BorderStyle.FixedSingle;
+            MagneziumtextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            MagneziumtextBx.Location = new Point(115, 512);
+            MagneziumtextBx.MaxLength = 16;
+            MagneziumtextBx.Name = "MagneziumtextBx";
+            MagneziumtextBx.Size = new Size(80, 25);
+            MagneziumtextBx.TabIndex = 36;
+            MagneziumtextBx.KeyPress += textBx_KeyPress;
+            // 
+            // Magneziumlbl
+            // 
+            Magneziumlbl.AutoSize = true;
+            Magneziumlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            Magneziumlbl.ForeColor = SystemColors.ControlText;
+            Magneziumlbl.Location = new Point(6, 515);
+            Magneziumlbl.Name = "Magneziumlbl";
+            Magneziumlbl.Size = new Size(108, 17);
+            Magneziumlbl.TabIndex = 86;
+            Magneziumlbl.Text = "Magnézium mg:";
+            // 
+            // FoszfortextBx
+            // 
+            FoszfortextBx.BorderStyle = BorderStyle.FixedSingle;
+            FoszfortextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            FoszfortextBx.Location = new Point(115, 486);
+            FoszfortextBx.MaxLength = 16;
+            FoszfortextBx.Name = "FoszfortextBx";
+            FoszfortextBx.Size = new Size(80, 25);
+            FoszfortextBx.TabIndex = 35;
+            FoszfortextBx.KeyPress += textBx_KeyPress;
+            // 
+            // Foszforlbl
+            // 
+            Foszforlbl.AutoSize = true;
+            Foszforlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            Foszforlbl.ForeColor = SystemColors.ControlText;
+            Foszforlbl.Location = new Point(6, 489);
+            Foszforlbl.Name = "Foszforlbl";
+            Foszforlbl.Size = new Size(81, 17);
+            Foszforlbl.TabIndex = 84;
+            Foszforlbl.Text = "Foszfor mg:";
+            // 
+            // KalciumtextBx
+            // 
+            KalciumtextBx.BorderStyle = BorderStyle.FixedSingle;
+            KalciumtextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            KalciumtextBx.Location = new Point(115, 460);
+            KalciumtextBx.MaxLength = 16;
+            KalciumtextBx.Name = "KalciumtextBx";
+            KalciumtextBx.Size = new Size(80, 25);
+            KalciumtextBx.TabIndex = 34;
+            KalciumtextBx.KeyPress += textBx_KeyPress;
+            // 
+            // Kalciumlbl
+            // 
+            Kalciumlbl.AutoSize = true;
+            Kalciumlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            Kalciumlbl.ForeColor = SystemColors.ControlText;
+            Kalciumlbl.Location = new Point(6, 463);
+            Kalciumlbl.Name = "Kalciumlbl";
+            Kalciumlbl.Size = new Size(85, 17);
+            Kalciumlbl.TabIndex = 82;
+            Kalciumlbl.Text = "Kalcium mg:";
+            // 
+            // KloridtextBx
+            // 
+            KloridtextBx.BorderStyle = BorderStyle.FixedSingle;
+            KloridtextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            KloridtextBx.Location = new Point(115, 434);
+            KloridtextBx.MaxLength = 16;
+            KloridtextBx.Name = "KloridtextBx";
+            KloridtextBx.Size = new Size(80, 25);
+            KloridtextBx.TabIndex = 33;
+            KloridtextBx.KeyPress += textBx_KeyPress;
+            // 
+            // Kloridlbl
+            // 
+            Kloridlbl.AutoSize = true;
+            Kloridlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            Kloridlbl.ForeColor = SystemColors.ControlText;
+            Kloridlbl.Location = new Point(6, 435);
+            Kloridlbl.Name = "Kloridlbl";
+            Kloridlbl.Size = new Size(77, 17);
+            Kloridlbl.TabIndex = 80;
+            Kloridlbl.Text = "Klorid  mg:";
+            // 
+            // KaliumtextBx
+            // 
+            KaliumtextBx.BorderStyle = BorderStyle.FixedSingle;
+            KaliumtextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            KaliumtextBx.Location = new Point(115, 408);
+            KaliumtextBx.MaxLength = 16;
+            KaliumtextBx.Name = "KaliumtextBx";
+            KaliumtextBx.Size = new Size(80, 25);
+            KaliumtextBx.TabIndex = 32;
+            KaliumtextBx.KeyPress += textBx_KeyPress;
+            // 
+            // Kaliumlbl
+            // 
+            Kaliumlbl.AutoSize = true;
+            Kaliumlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            Kaliumlbl.ForeColor = SystemColors.ControlText;
+            Kaliumlbl.Location = new Point(6, 410);
+            Kaliumlbl.Name = "Kaliumlbl";
+            Kaliumlbl.Size = new Size(79, 17);
+            Kaliumlbl.TabIndex = 78;
+            Kaliumlbl.Text = "Kálium mg:";
+            // 
+            // PantotensavtextBx
+            // 
+            PantotensavtextBx.BorderStyle = BorderStyle.FixedSingle;
+            PantotensavtextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            PantotensavtextBx.Location = new Point(115, 382);
+            PantotensavtextBx.MaxLength = 16;
+            PantotensavtextBx.Name = "PantotensavtextBx";
+            PantotensavtextBx.Size = new Size(80, 25);
+            PantotensavtextBx.TabIndex = 31;
+            PantotensavtextBx.KeyPress += textBx_KeyPress;
+            // 
+            // Pantotensavlbl
+            // 
+            Pantotensavlbl.AutoSize = true;
+            Pantotensavlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            Pantotensavlbl.ForeColor = SystemColors.ControlText;
+            Pantotensavlbl.Location = new Point(6, 386);
+            Pantotensavlbl.Name = "Pantotensavlbl";
+            Pantotensavlbl.Size = new Size(112, 17);
+            Pantotensavlbl.TabIndex = 76;
+            Pantotensavlbl.Text = "Pantoténsav mg:";
+            // 
+            // BiotintextBx
+            // 
+            BiotintextBx.BorderStyle = BorderStyle.FixedSingle;
+            BiotintextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            BiotintextBx.Location = new Point(115, 356);
+            BiotintextBx.MaxLength = 16;
+            BiotintextBx.Name = "BiotintextBx";
+            BiotintextBx.Size = new Size(80, 25);
+            BiotintextBx.TabIndex = 30;
+            BiotintextBx.KeyPress += textBx_KeyPress;
+            // 
+            // Biotinlbl
+            // 
+            Biotinlbl.AutoSize = true;
+            Biotinlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            Biotinlbl.ForeColor = SystemColors.ControlText;
+            Biotinlbl.Location = new Point(6, 358);
+            Biotinlbl.Name = "Biotinlbl";
+            Biotinlbl.Size = new Size(69, 17);
+            Biotinlbl.TabIndex = 74;
+            Biotinlbl.Text = "Biotin μg:";
+            // 
+            // B12_vitamintextBx
+            // 
+            B12_vitamintextBx.BorderStyle = BorderStyle.FixedSingle;
+            B12_vitamintextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            B12_vitamintextBx.Location = new Point(115, 330);
+            B12_vitamintextBx.MaxLength = 16;
+            B12_vitamintextBx.Name = "B12_vitamintextBx";
+            B12_vitamintextBx.Size = new Size(80, 25);
+            B12_vitamintextBx.TabIndex = 29;
+            B12_vitamintextBx.KeyPress += textBx_KeyPress;
+            // 
+            // B12_vitaminlbl
+            // 
+            B12_vitaminlbl.AutoSize = true;
+            B12_vitaminlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            B12_vitaminlbl.ForeColor = SystemColors.ControlText;
+            B12_vitaminlbl.Location = new Point(6, 332);
+            B12_vitaminlbl.Name = "B12_vitaminlbl";
+            B12_vitaminlbl.Size = new Size(106, 17);
+            B12_vitaminlbl.TabIndex = 72;
+            B12_vitaminlbl.Text = "B12-vitamin μg:";
+            // 
+            // FolsavtextBx
+            // 
+            FolsavtextBx.BorderStyle = BorderStyle.FixedSingle;
+            FolsavtextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            FolsavtextBx.Location = new Point(115, 304);
+            FolsavtextBx.MaxLength = 16;
+            FolsavtextBx.Name = "FolsavtextBx";
+            FolsavtextBx.Size = new Size(80, 25);
+            FolsavtextBx.TabIndex = 28;
+            FolsavtextBx.KeyPress += textBx_KeyPress;
+            // 
+            // Folsavlbl
+            // 
+            Folsavlbl.AutoSize = true;
+            Folsavlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            Folsavlbl.ForeColor = SystemColors.ControlText;
+            Folsavlbl.Location = new Point(6, 306);
+            Folsavlbl.Name = "Folsavlbl";
+            Folsavlbl.Size = new Size(71, 17);
+            Folsavlbl.TabIndex = 70;
+            Folsavlbl.Text = "Folsav μg:";
+            // 
+            // B6_vitamintextBx
+            // 
+            B6_vitamintextBx.BorderStyle = BorderStyle.FixedSingle;
+            B6_vitamintextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            B6_vitamintextBx.Location = new Point(115, 278);
+            B6_vitamintextBx.MaxLength = 16;
+            B6_vitamintextBx.Name = "B6_vitamintextBx";
+            B6_vitamintextBx.Size = new Size(80, 25);
+            B6_vitamintextBx.TabIndex = 27;
+            B6_vitamintextBx.KeyPress += textBx_KeyPress;
+            // 
+            // B6_vitaminlbl
+            // 
+            B6_vitaminlbl.AutoSize = true;
+            B6_vitaminlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            B6_vitaminlbl.ForeColor = SystemColors.ControlText;
+            B6_vitaminlbl.Location = new Point(6, 280);
+            B6_vitaminlbl.Name = "B6_vitaminlbl";
+            B6_vitaminlbl.Size = new Size(103, 17);
+            B6_vitaminlbl.TabIndex = 68;
+            B6_vitaminlbl.Text = "B6-vitamin mg:";
+            // 
+            // NiacintextBx
+            // 
+            NiacintextBx.BorderStyle = BorderStyle.FixedSingle;
+            NiacintextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            NiacintextBx.Location = new Point(115, 252);
+            NiacintextBx.MaxLength = 16;
+            NiacintextBx.Name = "NiacintextBx";
+            NiacintextBx.Size = new Size(80, 25);
+            NiacintextBx.TabIndex = 26;
+            NiacintextBx.KeyPress += textBx_KeyPress;
+            // 
+            // Niacinlbl
+            // 
+            Niacinlbl.AutoSize = true;
+            Niacinlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            Niacinlbl.ForeColor = SystemColors.ControlText;
+            Niacinlbl.Location = new Point(6, 254);
+            Niacinlbl.Name = "Niacinlbl";
+            Niacinlbl.Size = new Size(75, 17);
+            Niacinlbl.TabIndex = 66;
+            Niacinlbl.Text = "Niacin mg:";
+            // 
+            // RiboflavintextBx
+            // 
+            RiboflavintextBx.BorderStyle = BorderStyle.FixedSingle;
+            RiboflavintextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            RiboflavintextBx.Location = new Point(115, 226);
+            RiboflavintextBx.MaxLength = 16;
+            RiboflavintextBx.Name = "RiboflavintextBx";
+            RiboflavintextBx.Size = new Size(80, 25);
+            RiboflavintextBx.TabIndex = 25;
+            RiboflavintextBx.KeyPress += textBx_KeyPress;
+            // 
+            // Riboflavinlbl
+            // 
+            Riboflavinlbl.AutoSize = true;
+            Riboflavinlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            Riboflavinlbl.ForeColor = SystemColors.ControlText;
+            Riboflavinlbl.Location = new Point(6, 230);
+            Riboflavinlbl.Name = "Riboflavinlbl";
+            Riboflavinlbl.Size = new Size(99, 17);
+            Riboflavinlbl.TabIndex = 64;
+            Riboflavinlbl.Text = "Riboflavin mg:";
+            // 
+            // TitamintextBx
+            // 
+            TitamintextBx.BorderStyle = BorderStyle.FixedSingle;
+            TitamintextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            TitamintextBx.Location = new Point(115, 200);
+            TitamintextBx.MaxLength = 16;
+            TitamintextBx.Name = "TitamintextBx";
+            TitamintextBx.Size = new Size(80, 25);
+            TitamintextBx.TabIndex = 24;
+            TitamintextBx.KeyPress += textBx_KeyPress;
+            // 
+            // Titaminlbl
+            // 
+            Titaminlbl.AutoSize = true;
+            Titaminlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            Titaminlbl.ForeColor = SystemColors.ControlText;
+            Titaminlbl.Location = new Point(6, 201);
+            Titaminlbl.Name = "Titaminlbl";
+            Titaminlbl.Size = new Size(84, 17);
+            Titaminlbl.TabIndex = 62;
+            Titaminlbl.Text = "Titamin mg:";
+            // 
+            // C_vitamintextBx
+            // 
+            C_vitamintextBx.BorderStyle = BorderStyle.FixedSingle;
+            C_vitamintextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            C_vitamintextBx.Location = new Point(115, 174);
+            C_vitamintextBx.MaxLength = 16;
+            C_vitamintextBx.Name = "C_vitamintextBx";
+            C_vitamintextBx.Size = new Size(80, 25);
+            C_vitamintextBx.TabIndex = 23;
+            C_vitamintextBx.KeyPress += textBx_KeyPress;
+            // 
+            // C_vitaminlbl
+            // 
+            C_vitaminlbl.AutoSize = true;
+            C_vitaminlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            C_vitaminlbl.ForeColor = SystemColors.ControlText;
+            C_vitaminlbl.Location = new Point(6, 175);
+            C_vitaminlbl.Name = "C_vitaminlbl";
+            C_vitaminlbl.Size = new Size(96, 17);
+            C_vitaminlbl.TabIndex = 60;
+            C_vitaminlbl.Text = "C-vitamin mg:";
+            // 
+            // K_vitamintextBx
+            // 
+            K_vitamintextBx.BorderStyle = BorderStyle.FixedSingle;
+            K_vitamintextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            K_vitamintextBx.Location = new Point(115, 147);
+            K_vitamintextBx.MaxLength = 16;
+            K_vitamintextBx.Name = "K_vitamintextBx";
+            K_vitamintextBx.Size = new Size(80, 25);
+            K_vitamintextBx.TabIndex = 22;
+            K_vitamintextBx.KeyPress += textBx_KeyPress;
+            // 
+            // K_vitaminlbl
+            // 
+            K_vitaminlbl.AutoSize = true;
+            K_vitaminlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            K_vitaminlbl.ForeColor = SystemColors.ControlText;
+            K_vitaminlbl.Location = new Point(5, 151);
+            K_vitaminlbl.Name = "K_vitaminlbl";
+            K_vitaminlbl.Size = new Size(92, 17);
+            K_vitaminlbl.TabIndex = 58;
+            K_vitaminlbl.Text = "K-vitamin μg:";
+            // 
+            // E_vitamintextBx
+            // 
+            E_vitamintextBx.BorderStyle = BorderStyle.FixedSingle;
+            E_vitamintextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            E_vitamintextBx.Location = new Point(115, 121);
+            E_vitamintextBx.MaxLength = 16;
+            E_vitamintextBx.Name = "E_vitamintextBx";
+            E_vitamintextBx.Size = new Size(80, 25);
+            E_vitamintextBx.TabIndex = 21;
+            E_vitamintextBx.KeyPress += textBx_KeyPress;
+            // 
+            // E_vitaminlbl
+            // 
+            E_vitaminlbl.AutoSize = true;
+            E_vitaminlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            E_vitaminlbl.ForeColor = SystemColors.ControlText;
+            E_vitaminlbl.Location = new Point(6, 123);
+            E_vitaminlbl.Name = "E_vitaminlbl";
+            E_vitaminlbl.Size = new Size(95, 17);
+            E_vitaminlbl.TabIndex = 56;
+            E_vitaminlbl.Text = "E-vitamin mg:";
             // 
             // label7
             // 
@@ -594,11 +1258,11 @@
             // 
             D_vitamintextBx.BorderStyle = BorderStyle.FixedSingle;
             D_vitamintextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
-            D_vitamintextBx.Location = new Point(105, 92);
+            D_vitamintextBx.Location = new Point(115, 95);
             D_vitamintextBx.MaxLength = 16;
             D_vitamintextBx.Name = "D_vitamintextBx";
-            D_vitamintextBx.Size = new Size(125, 25);
-            D_vitamintextBx.TabIndex = 51;
+            D_vitamintextBx.Size = new Size(80, 25);
+            D_vitamintextBx.TabIndex = 20;
             D_vitamintextBx.KeyPress += textBx_KeyPress;
             // 
             // D_vitaminlbl
@@ -616,12 +1280,11 @@
             // 
             A_vitamintextBx.BorderStyle = BorderStyle.FixedSingle;
             A_vitamintextBx.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
-            A_vitamintextBx.Location = new Point(105, 68);
+            A_vitamintextBx.Location = new Point(115, 68);
             A_vitamintextBx.MaxLength = 16;
             A_vitamintextBx.Name = "A_vitamintextBx";
-            A_vitamintextBx.Size = new Size(125, 25);
-            A_vitamintextBx.TabIndex = 49;
-            A_vitamintextBx.Text = "1234567890123456";
+            A_vitamintextBx.Size = new Size(80, 25);
+            A_vitamintextBx.TabIndex = 19;
             A_vitamintextBx.KeyPress += textBx_KeyPress;
             // 
             // A_vitaminlbl
@@ -635,11 +1298,46 @@
             A_vitaminlbl.TabIndex = 50;
             A_vitaminlbl.Text = "A-vitamin μg:";
             // 
+            // groupBox1
+            // 
+            groupBox1.Controls.Add(infoBtn);
+            groupBox1.Controls.Add(allergianevCbb);
+            groupBox1.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 238);
+            groupBox1.ForeColor = Color.Red;
+            groupBox1.Location = new Point(12, 685);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Size = new Size(727, 80);
+            groupBox1.TabIndex = 25;
+            groupBox1.TabStop = false;
+            groupBox1.Text = "Allergiát vagy intoleranciat okozó anyag";
+            // 
+            // infoBtn
+            // 
+            infoBtn.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
+            infoBtn.ForeColor = Color.Black;
+            infoBtn.Location = new Point(9, 51);
+            infoBtn.Name = "infoBtn";
+            infoBtn.Size = new Size(111, 23);
+            infoBtn.TabIndex = 1;
+            infoBtn.Text = "Információ";
+            infoBtn.UseVisualStyleBackColor = true;
+            infoBtn.Click += infoBtn_Click;
+            // 
+            // allergianevCbb
+            // 
+            allergianevCbb.FormattingEnabled = true;
+            allergianevCbb.Location = new Point(9, 22);
+            allergianevCbb.Name = "allergianevCbb";
+            allergianevCbb.Size = new Size(690, 25);
+            allergianevCbb.TabIndex = 0;
+            allergianevCbb.SelectedValueChanged += allergianevCbb_SelectedValueChanged;
+            // 
             // osszetevokForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(845, 748);
+            ClientSize = new Size(861, 767);
+            Controls.Add(groupBox1);
             Controls.Add(vitaminoikgrpBx);
             Controls.Add(modificationbtn);
             Controls.Add(savebtn);
@@ -655,6 +1353,7 @@
             osszetevokgrpBx.PerformLayout();
             vitaminoikgrpBx.ResumeLayout(false);
             vitaminoikgrpBx.PerformLayout();
+            groupBox1.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -711,5 +1410,58 @@
         private Label D_vitaminlbl;
         private Label label6;
         private Label label7;
+        private TextBox K_vitamintextBx;
+        private Label K_vitaminlbl;
+        private TextBox E_vitamintextBx;
+        private Label E_vitaminlbl;
+        private TextBox C_vitamintextBx;
+        private Label C_vitaminlbl;
+        private TextBox TitamintextBx;
+        private Label Titaminlbl;
+        private TextBox RiboflavintextBx;
+        private Label Riboflavinlbl;
+        private TextBox NiacintextBx;
+        private Label Niacinlbl;
+        private GroupBox groupBox1;
+        private ComboBox allergianevCbb;
+        private TextBox B6_vitamintextBx;
+        private Label B6_vitaminlbl;
+        private TextBox FolsavtextBx;
+        private Label Folsavlbl;
+        private TextBox B12_vitamintextBx;
+        private Label B12_vitaminlbl;
+        private TextBox BiotintextBx;
+        private Label Biotinlbl;
+        private Button infoBtn;
+        private TextBox PantotensavtextBx;
+        private Label Pantotensavlbl;
+        private TextBox KaliumtextBx;
+        private Label Kaliumlbl;
+        private TextBox KloridtextBx;
+        private Label Kloridlbl;
+        private TextBox KalciumtextBx;
+        private Label Kalciumlbl;
+        private TextBox FoszfortextBx;
+        private Label Foszforlbl;
+        private TextBox MagneziumtextBx;
+        private Label Magneziumlbl;
+        private TextBox VastextBx;
+        private Label Vaslbl;
+        private TextBox CinktextBx;
+        private Label Cinklbl;
+        private TextBox ReztextBx;
+        private Label Rezlbl;
+        private TextBox MangantextBx;
+        private Label Manganlbl;
+        private TextBox FluortextBx;
+        private Label Fluorlbl;
+        private TextBox SzelentextBx;
+        private Label Szelenlbl;
+        private TextBox KromtextBx;
+        private Label Kromlbl;
+        private TextBox MolibdentextBx;
+        private Label Molibdenlbl;
+        private TextBox JodtextBx;
+        private Label Jodlbl;
     }
 }

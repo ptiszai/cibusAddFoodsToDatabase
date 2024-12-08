@@ -91,6 +91,7 @@ namespace cibusAddFoodsToDatabase
                 termekShortnametextBx.Text = termek.NeveShort;
                 //  termekJogszabalyiLtextBx.Text = termek.JogszabalyiNev;
                 volumentxtBx.Text = termek.Mennyiseg;
+                termekforraslinktextBx.Text = termek.Forraslink;
                 try
                 {
                     cGyartoServices _gyartoServices = new cGyartoServices();
@@ -217,27 +218,36 @@ namespace cibusAddFoodsToDatabase
                     return;
                 }
                 // mentes idejon
-                string _termeknev = termekNevtextBx.Text;
+               /* string _termeknev = termekNevtextBx.Text;
                 if (!parent.controlStringLength(ref _termeknev, termekNevlbl.Text, 128))
                 {
                     return;
-                }
+                }*/
                 string _nev = termekNevtextBx.Text;
-                if (!parent.controlStringLength(ref _nev, volumenlbl.Text, 45))
+                if (!parent.controlStringLength(ref _nev, termekNevlbl.Text, 128))
                 {
                     return;
                 }
                 string _volumen = volumentxtBx.Text;               
-                if (!parent.controlStringLength(ref _volumen, termekShortnamelbl.Text, 64))
+                if (!parent.controlStringLength(ref _volumen, volumenlbl.Text, 64))
+                {
+                    return;
+                }
+                string _forraslink = termekforraslinktextBx.Text;
+                if (!parent.controlStringLength(ref _forraslink, termekforraslinklbl.Text, 256))
                 {
                     return;
                 }
                 string _shortName = termekShortnametextBx.Text;
-                if (!parent.controlStringLength(ref _shortName, termekJogszabalyilbl.Text, 128))
+                if (!parent.controlStringLength(ref _shortName, termekShortnamelbl.Text, 128))
                 {
                     return;
                 }
-                string _jogszabalyiNev = termekJogszabalyitextBx.Text; 
+                string _jogszabalyiNev = termekJogszabalyitextBx.Text;               
+                if (!parent.controlStringLength(ref _jogszabalyiNev, termekJogszabalyilbl.Text, 128))
+                {
+                    return;
+                }
                 string _gyartoNev = gyartoNevcbb.Text;
                 string _forgalmazoNev = forgalmazoNevcbb.Text;
                 string _kategoriaNev = kategoriaNevcbb.Text;
@@ -340,6 +350,7 @@ namespace cibusAddFoodsToDatabase
                             Mennyiseg = _volumen,
                             NeveShort = _shortName,
                             JogszabalyiNev = _jogszabalyiNev,
+                            Forraslink = _forraslink,
                             //  Image = _image,                           
                             // cuser = context.cusers.FirstOrDefault(x => x.uid == 4),                           
                             //cgyarto = _gyarto,
@@ -347,6 +358,7 @@ namespace cibusAddFoodsToDatabase
                             cforgalmazoid = _forgalmazo.id,
                             ckategoriaid = _kategoria.id,
                             cegysegekid = _egyseg.id,
+                            callergiaid = 1,
                             //cosszetevokid = _osszetevokLista.Id,                           
                             cusers_uid = 4,
                         };
@@ -378,6 +390,7 @@ namespace cibusAddFoodsToDatabase
                 try
                 {
                     string _volumen = volumentxtBx.Text;
+                    string _forraskink = termekforraslinktextBx.Text;
                     string _shortName = termekShortnametextBx.Text;
                     string _jogszabalyiNev = termekJogszabalyitextBx.Text;
                     string _gyartoNev = gyartoNevcbb.Text;
@@ -465,22 +478,10 @@ namespace cibusAddFoodsToDatabase
                         termek.Mennyiseg = _volumen;
                         termek.NeveShort = _shortName;
                         termek.JogszabalyiNev = _jogszabalyiNev;
+                        termek.Forraslink = _forraskink;
                         termek.cgyartoid = _gyarto.id;
                         termek.cforgalmazoid = _forgalmazo.id;
                         termek.ckategoriaid = _kategoria.id;
-                        // termek.ckategoria.id = _kategoria.id;
-                        //_kategoria.cTermek[0].Id = _kategoria.id;
-                        /* foreach (cTermek item  in _kategoria.cTermek)
-                         {
-                             if (item != null)
-                             {
-                                 if (item.Id == _kategoria.id)
-                                 {
-                                     _kategoria.cTermek.Remove(item);
-                                     _kategoria.cTermek.Add(termek);
-                                 }
-                             }
-                         }*/
                         termek.cegysegekid = _egyseg.id;
                         //UPDATE `cibushungaricus_db2`.`ctermek` SET `cegysegekid` = '5', `ckategoriaid` = '7' WHERE (`id` = '2');
                         /*using (var context = new BloggingContext())

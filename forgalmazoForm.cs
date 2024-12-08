@@ -167,9 +167,12 @@ namespace cibusAddFoodsToDatabase
                             cuser = context.cusers.FirstOrDefault(x => x.uid == 4),
                         };
                         context.cforgalmazo.Add(_forgalmazo);
-                        context.SaveChanges();
+                        context.SaveChanges();                        
                     }
+                    //parent.LoadTermekList();
                     parent.LoadTables();
+                    _result = MessageBox.Show("Mentve", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                    Close();
                 }
                 catch (Exception ex)
                 {
@@ -183,7 +186,7 @@ namespace cibusAddFoodsToDatabase
                         MessageBox.Show(ex.Message + "\n" + "\nAdatbázis HIBA\nNem tudja a forgalmazót menteni");
                     }
                 }
-                MessageBox.Show("Mentve.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                //MessageBox.Show("Mentve.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                 Close();
             }
             else
@@ -232,7 +235,8 @@ namespace cibusAddFoodsToDatabase
                         forgalmazo.foradoszam = _adoszam;                        
                         context.Update(forgalmazo);
                         context.SaveChanges();
-                    }
+                    }                  
+                    //parent.LoadTermekList();
                     parent.LoadTables();
                     _result = MessageBox.Show("Frissítve (update).", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                     Close();
