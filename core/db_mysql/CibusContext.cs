@@ -171,10 +171,12 @@ public class CibusContext : DbContext
 
     modelBuilder.Entity<cKepek>(entity =>
     {
-        entity.HasKey(o => o.Id);
-        entity.Property(o => o.kepNev);
-        entity.Property(o => o.Format).IsRequired();
-        entity.HasOne(o => o.cTermek).WithOne(c => c.ckepek).HasForeignKey<cKepek>(o => o.ctermekid).IsRequired();
+        entity.HasKey(k => k.Id);
+        entity.Property(k => k.kepNev);
+        entity.Property(k => k.Format).IsRequired();
+        entity.Property(k => k.Image_large).IsRequired();
+        entity.Property(k => k.Image_small).IsRequired();
+        entity.HasOne(k => k.cTermek).WithOne(c => c.ckepek).HasForeignKey<cKepek>(k => k.ctermekid).IsRequired();
     });
 
     modelBuilder.Entity<cVitaminasvany>(entity =>

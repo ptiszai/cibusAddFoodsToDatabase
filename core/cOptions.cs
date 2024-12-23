@@ -11,6 +11,12 @@ namespace cibusAddFoodsToDatabase.core
         public static string? CultureInfo { get; set; }
         public static int CulturinfoIndex { get; set; }
         static public string? MySQLVersion { get; set; }
+        static public string? FTP_images_host { get; set; }
+        static public string? FTP_username { get; set; }
+        static public string? FTP_user_pwd { get; set; }
+        static public string? Images_dir_in_server { get; set; }
+
+
 
         static public void Init()
         {
@@ -26,7 +32,10 @@ namespace cibusAddFoodsToDatabase.core
             // cibus server 
             MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port=3306;database=cibushungaricus_DB2;uid=cibushungaricus_dbuser;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";   
             CultureInfo = "hu-HU";
-            CulturinfoIndex = 0;             
+            CulturinfoIndex = 0;          
+            FTP_username = "cibus";
+            FTP_user_pwd = "Alma2024#alma";
+            Images_dir_in_server = "/home/cibus/public_html/images";
         }
         #endregion
     }

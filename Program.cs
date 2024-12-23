@@ -56,6 +56,7 @@ namespace cibusAddFoodsToDatabase
                 Application.Exit();
                 return;
             }
+            //cOptions.Init();
             cGetSetDataFromIni _ini = new cGetSetDataFromIni();
             {
                 if (!_ini.LoadFormIni())
@@ -68,7 +69,7 @@ namespace cibusAddFoodsToDatabase
                 }
             }
             cOptions.Init();
-            
+
             //MessageBox.Show("Please wait...", "Loading", MessageBoxButtons.OK, MessageBoxIcon.Information);
             /*string? conn_info = cOptions.MySQLConnectionString;
             if (!checkDB_Conn(conn_info!))

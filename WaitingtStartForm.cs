@@ -14,6 +14,9 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using MySqlX.XDevAPI.Common;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.ToolBar;
 using System.Diagnostics.Metrics;
+using FluentFTP;
+using MySqlX.XDevAPI;
+using static Org.BouncyCastle.Math.EC.ECCurve;
 
 
 
@@ -22,17 +25,17 @@ namespace cibusAddFoodsToDatabase
     public partial class WaitStartForm : Form
     {
         private Thread _thread;
-        private bool result=false;
+        private bool result = false;
         public Action<bool, WaitStartForm> resultAction = (arg1, arg2) =>
         {
             Console.WriteLine("Hi, I am doing work.");
-           // arg2.Close();
+            // arg2.Close();
             //if (!arg1)
             //{
-                // MessageBox.Show("HIBA1:Nem fut a MySQL adatbázis!");
-                arg2.close(arg1);
+            // MessageBox.Show("HIBA1:Nem fut a MySQL adatbázis!");
+            arg2.close(arg1);
             //    Application.ExitThread();
-           // }
+            // }
             Console.WriteLine("Hi, I am doing work.");
         };
 
@@ -41,20 +44,20 @@ namespace cibusAddFoodsToDatabase
             InitializeComponent();
             CenterToScreen();
             waitnigprogressBar.Style = ProgressBarStyle.Marquee;
-            _thread = new Thread(new ThreadStart(() => 
+            _thread = new Thread(new ThreadStart(() =>
             {
                 //bool _result = false;
                 int _count = 1;
-                proba(_count);
-                //Thread.Sleep(1000);
+                probaMySQL(_count);
+                Thread.Sleep(500);
                 while ((result == false) && (_count < 6))
-                {                    
-                   result = checkDB_Conn(cOptions.MySQLConnectionString!);
+                {
+                    result = checkDB_Conn(cOptions.MySQLConnectionString!);
                     Thread.Sleep(1000);
-                    if (result == true) 
+                    if (result == true)
                         break;
                     _count++;
-                    proba(_count);
+                    probaMySQL(_count);
                 }
                 if (result == true)
                 {
@@ -63,11 +66,27 @@ namespace cibusAddFoodsToDatabase
                         // Creates the database if not exists
                         context.Database.EnsureCreated();
                     }
+                    _count = 1;
+                    result = false;
+                    probaFTP(_count);
+                    while ((result == false) && (_count < 6))
+                    {
+                        result = checkFTP_Conn();
+                        Thread.Sleep(500);
+                        if (result == true)
+                            break;
+                        _count++;
+                        probaFTP(_count);
+                    }
+                    if (!result)
+                    {
+                        MessageBox.Show("HIBA:Nem fut a FTP szerver!");
+                    }
                 }
-                else 
+                else
                 {
-                    MessageBox.Show("HIBA1:Nem fut a MySQL adatbázis!");
-                   
+                    MessageBox.Show("HIBA:Nem fut a MySQL adatbázis!");
+
                 }
                 resultAction(result, this);
             }));
@@ -80,8 +99,8 @@ namespace cibusAddFoodsToDatabase
                 {
                     this.DialogResult = DialogResult.OK;
                 }
-                else 
-                { 
+                else
+                {
                     this.DialogResult = DialogResult.No;
                 }
 
@@ -90,38 +109,22 @@ namespace cibusAddFoodsToDatabase
             }
             catch (Exception ex)
             {
-              //  CreateLogFiles.ErrorLog($"Main1Page:close() {ex.Message}");
+                //  CreateLogFiles.ErrorLog($"Main1Page:close() {ex.Message}");
             }
         });
 
-        public void proba(int count_a) => Invoke(() =>
+        public void probaMySQL(int count_a) => Invoke(() =>
         {
-            probalbl.Text = $"Kapcsolódás próba:{count_a}";
+            probalbl.Text = $"Kapcsolódás MySQL:{count_a}";
+        });
+        public void probaFTP(int count_a) => Invoke(() =>
+        {
+            probalbl.Text = $"Kapcsolódás FTP:{count_a}";
         });
 
         private void WaitStartForm_Load(object sender, EventArgs e)
         {
             _thread.Start();
-          /*  if (!result)
-            {
-               // MessageBox.Show("HIBA1:Nem fut a MySQL adatbázis!");
-                Close();
-                Application.ExitThread();
-            }*/
-          /*  if (!checkDB_Conn(cOptions.MySQLConnectionString!))
-            {
-                MessageBox.Show("HIBA1:Nem fut a MySQL adatbázis!");
-                Thread.Sleep(1000);
-                Close();
-                Application.ExitThread();
-                return;
-            }*/
-           /* using (var context = new CibusContext(cOptions.MySQLConnectionString!))
-            {
-                // Creates the database if not exists
-                context.Database.EnsureCreated();
-            }*/
-         //   Close();
         }
 
         public void DoWork()
@@ -134,7 +137,7 @@ namespace cibusAddFoodsToDatabase
             }
             Console.WriteLine("Hi, I am doing work.");
         }
-        public static bool checkDB_Conn(string conn_info_a)
+        public bool checkDB_Conn(string conn_info_a)
         {
             // return true;
             // network SSH/SSL DB
@@ -190,14 +193,36 @@ namespace cibusAddFoodsToDatabase
             return isConn;
         }
 
-        private void WaitStartForm_FormClosed(object sender, FormClosedEventArgs e)
+        public bool checkFTP_Conn()
         {
-
+            bool isConn = false;
+            FtpConfig _config = new FtpConfig();
+            _config.ReadTimeout = 10000;
+            _config.DataConnectionConnectTimeout = 5000;
+            _config.DataConnectionReadTimeout = 5000;
+            FTPClientClass _ftp = new FTPClientClass(_config);
+            if (_ftp != null)
+            {
+                FtpClient? _client = _ftp.Connect();
+                if (_client != null)
+                {
+                    if (_ftp.DirExist())
+                    {
+                        isConn = _ftp.PrintFiles();
+                    }
+                }
+            }
+            return isConn;
         }
+   
+         private void WaitStartForm_FormClosed(object sender, FormClosedEventArgs e)
+         {
 
-        private void exitBtn_Click(object sender, EventArgs e)
-        {
-            Close();
-        }
+         }
+
+         private void exitBtn_Click(object sender, EventArgs e)
+         {
+             Close();
+         }
     }
 }

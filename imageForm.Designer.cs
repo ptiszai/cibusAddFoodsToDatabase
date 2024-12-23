@@ -32,10 +32,6 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(imageForm));
             loadimagefilebtn = new Button();
             openFileDialog1 = new OpenFileDialog();
-            webpoutrbtn = new RadioButton();
-            formatgrpBx = new GroupBox();
-            jpgoutrbtn = new RadioButton();
-            avifoutrbtn = new RadioButton();
             label1 = new Label();
             infilelengthValue = new Label();
             inimagenameValue = new Label();
@@ -59,15 +55,16 @@
             label6 = new Label();
             toolTip = new ToolTip(components);
             groupBox2 = new GroupBox();
-            label10 = new Label();
+            formatgrpBx = new GroupBox();
+            jpgoutrbtn = new RadioButton();
             saveBtn = new Button();
             termekNevlbl = new Label();
             termekNevValue = new Label();
             groupBox1 = new GroupBox();
             clearBtn = new Button();
-            formatgrpBx.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBx).BeginInit();
             groupBox2.SuspendLayout();
+            formatgrpBx.SuspendLayout();
             groupBox1.SuspendLayout();
             SuspendLayout();
             // 
@@ -89,56 +86,6 @@
             openFileDialog1.FileName = "openFileDialog1";
             openFileDialog1.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.avif;";
             openFileDialog1.InitialDirectory = "c:\\Users\\Public\\cibusAddFoodsToDatabase\\input_images";
-            // 
-            // webpoutrbtn
-            // 
-            webpoutrbtn.AutoSize = true;
-            webpoutrbtn.ForeColor = Color.Black;
-            webpoutrbtn.Location = new Point(13, 80);
-            webpoutrbtn.Name = "webpoutrbtn";
-            webpoutrbtn.Size = new Size(58, 21);
-            webpoutrbtn.TabIndex = 1;
-            webpoutrbtn.Text = "webp";
-            webpoutrbtn.UseVisualStyleBackColor = true;
-            // 
-            // formatgrpBx
-            // 
-            formatgrpBx.Controls.Add(jpgoutrbtn);
-            formatgrpBx.Controls.Add(avifoutrbtn);
-            formatgrpBx.Controls.Add(webpoutrbtn);
-            formatgrpBx.Enabled = false;
-            formatgrpBx.ForeColor = Color.Blue;
-            formatgrpBx.Location = new Point(15, 84);
-            formatgrpBx.Name = "formatgrpBx";
-            formatgrpBx.Size = new Size(143, 144);
-            formatgrpBx.TabIndex = 2;
-            formatgrpBx.TabStop = false;
-            formatgrpBx.Text = "kép konvertálása formátumra";
-            // 
-            // jpgoutrbtn
-            // 
-            jpgoutrbtn.AutoSize = true;
-            jpgoutrbtn.ForeColor = Color.Black;
-            jpgoutrbtn.Location = new Point(13, 107);
-            jpgoutrbtn.Name = "jpgoutrbtn";
-            jpgoutrbtn.Size = new Size(45, 21);
-            jpgoutrbtn.TabIndex = 3;
-            jpgoutrbtn.Text = "jpg";
-            jpgoutrbtn.UseVisualStyleBackColor = true;
-            // 
-            // avifoutrbtn
-            // 
-            avifoutrbtn.AutoSize = true;
-            avifoutrbtn.Checked = true;
-            avifoutrbtn.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
-            avifoutrbtn.ForeColor = Color.Red;
-            avifoutrbtn.Location = new Point(13, 53);
-            avifoutrbtn.Name = "avifoutrbtn";
-            avifoutrbtn.Size = new Size(49, 21);
-            avifoutrbtn.TabIndex = 2;
-            avifoutrbtn.TabStop = true;
-            avifoutrbtn.Text = "avif";
-            avifoutrbtn.UseVisualStyleBackColor = true;
             // 
             // label1
             // 
@@ -288,7 +235,7 @@
             label8.AutoSize = true;
             label8.Location = new Point(8, 64);
             label8.Name = "label8";
-            label8.Size = new Size(113, 15);
+            label8.Size = new Size(112, 15);
             label8.TabIndex = 17;
             label8.Text = "kép nagysága  pixel:";
             // 
@@ -339,7 +286,6 @@
             // 
             // groupBox2
             // 
-            groupBox2.Controls.Add(label10);
             groupBox2.Controls.Add(label4);
             groupBox2.Controls.Add(outimagenameValue);
             groupBox2.Controls.Add(conversionBtn);
@@ -360,16 +306,30 @@
             groupBox2.TabStop = false;
             groupBox2.Text = "termék kép konvertálás";
             // 
-            // label10
+            // formatgrpBx
             // 
-            label10.AutoSize = true;
-            label10.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
-            label10.ForeColor = Color.Red;
-            label10.Location = new Point(6, 263);
-            label10.Name = "label10";
-            label10.Size = new Size(244, 17);
-            label10.TabIndex = 20;
-            label10.Text = "avif formátumot, ha lehet ezt válassza";
+            formatgrpBx.Controls.Add(jpgoutrbtn);
+            formatgrpBx.Enabled = false;
+            formatgrpBx.ForeColor = Color.Blue;
+            formatgrpBx.Location = new Point(15, 84);
+            formatgrpBx.Name = "formatgrpBx";
+            formatgrpBx.Size = new Size(143, 72);
+            formatgrpBx.TabIndex = 2;
+            formatgrpBx.TabStop = false;
+            formatgrpBx.Text = "kép konvertálása formátumra";
+            // 
+            // jpgoutrbtn
+            // 
+            jpgoutrbtn.AutoSize = true;
+            jpgoutrbtn.Checked = true;
+            jpgoutrbtn.ForeColor = Color.Black;
+            jpgoutrbtn.Location = new Point(6, 39);
+            jpgoutrbtn.Name = "jpgoutrbtn";
+            jpgoutrbtn.Size = new Size(45, 21);
+            jpgoutrbtn.TabIndex = 3;
+            jpgoutrbtn.TabStop = true;
+            jpgoutrbtn.Text = "jpg";
+            jpgoutrbtn.UseVisualStyleBackColor = true;
             // 
             // saveBtn
             // 
@@ -454,11 +414,11 @@
             FormClosing += imageForm_FormClosing;
             FormClosed += imageForm_FormClosed;
             Load += Form1_Load;
-            formatgrpBx.ResumeLayout(false);
-            formatgrpBx.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBx).EndInit();
             groupBox2.ResumeLayout(false);
             groupBox2.PerformLayout();
+            formatgrpBx.ResumeLayout(false);
+            formatgrpBx.PerformLayout();
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             ResumeLayout(false);
@@ -469,10 +429,6 @@
 
         private Button loadimagefilebtn;
         private OpenFileDialog openFileDialog1;
-        private RadioButton webpoutrbtn;
-        private GroupBox formatgrpBx;
-        private RadioButton avifoutrbtn;
-        private RadioButton jpgoutrbtn;
         private Label label1;
         private Label infilelengthValue;
         private Label inimagenameValue;
@@ -500,7 +456,8 @@
         private Label termekNevlbl;
         private Label termekNevValue;
         private GroupBox groupBox1;
-        private Label label10;
         private Button clearBtn;
+        private GroupBox formatgrpBx;
+        private RadioButton jpgoutrbtn;
     }
 }

@@ -7,16 +7,16 @@ using Google.Protobuf.WellKnownTypes;
 using System.Data;
 using System.Diagnostics;
 using System.Globalization;
-using System.Security.Policy;
+/*using System.Security.Policy;
 using System.Windows.Forms;
 using System.Xml.Linq;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;*/
 namespace cibusAddFoodsToDatabase
 {
     public partial class cMainForm : Form
     {
         public CultureInfo Culture;
-        private string version = "1.1.10";
+        private string version = "1.1.11";
         private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
@@ -185,7 +185,7 @@ namespace cibusAddFoodsToDatabase
                            $"Hiba esetén ide kell írni, ha tud, képet is küldjön: tiszaii@hotmail.com\n" +
                            $"https://ptiszai.com/ \n" +
                            $"Program version: {version}\n" +
-                           $"2024.12.08\n" +
+                           $"2024.12.23\n" +
                            $"MySQL version: {cOptions.MySQLVersion}\n" +
                            $"Cibus VPS Linux server IP address: {cOptions.MySQLIPAddress}\n" +
                            $"Budapest Datacenter.\n";

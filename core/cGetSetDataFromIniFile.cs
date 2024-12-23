@@ -124,6 +124,8 @@ namespace cibusAddFoodsToDatabase.core
                 cOptions.MySQLIPAddress = _value1;
                 _value1 = dataIni["General"]["mysql_version"];
                 cOptions.MySQLVersion = _value1;
+                _value1 = dataIni["General"]["images_host"];
+                cOptions.FTP_images_host = _value1;
                 Ready = true;
                 return true;
             }

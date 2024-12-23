@@ -1,12 +1,14 @@
 using cibusAddFoodsToDatabase.core;
 using cibusAddFoodsToDatabase.core.db_mysql;
 using cibusAddFoodsToDatabase.core.db_mysql.models;
+using FluentFTP;
 using ImageMagick;
 using Microsoft.EntityFrameworkCore;
-using Org.BouncyCastle.Crypto.IO;
+using Microsoft.Extensions.Options;
+/*using Org.BouncyCastle.Crypto.IO;
 using System.Windows.Forms;
 using static System.Runtime.InteropServices.JavaScript.JSType;
-
+*/
 
 namespace cibusAddFoodsToDatabase
 {
@@ -55,8 +57,7 @@ namespace cibusAddFoodsToDatabase
             if (_result == DialogResult.OK)
             {
                 try
-                {
-                    //pictureBx.Image.
+                {                    
                     filename = openFileDialog1.FileName;
                     var _fi1eInfo = new FileInfo(filename);
                     long _filesize = _fi1eInfo.Length;
@@ -64,48 +65,15 @@ namespace cibusAddFoodsToDatabase
                     filenamebase = Path.GetFileNameWithoutExtension(filename);
                     var _fileext = Path.GetExtension(filename);
                     inimagenameValue.Text = filenamebase + _fileext;
-                    inimageextValue.Text = _fileext;
-                    // avifoutrbtn.Enabled = false;
-                    // webpoutrbtn.Enabled = false;
-                    //  jpgoutrbtn.Enabled = false;
-                    /* if (string.Equals(_fileext, ".jpg") || string.Equals(_fileext, ".jpeg"))
-                     {
-                         avifoutrbtn.Enabled = true;
-                         webpoutrbtn.Enabled = true;
-                     }
-                     else
-                     if (string.Equals(_fileext, ".png"))
-                     {
-                         avifoutrbtn.Enabled = true;
-                         webpoutrbtn.Enabled = true;
-                         jpgoutrbtn.Enabled = true;
-                     }
-                     else
-                     if (string.Equals(_fileext, ".webp"))
-                     {
-                         avifoutrbtn.Enabled = true;
-                         jpgoutrbtn.Enabled = true;
-                     }
-                     else
-                     if (string.Equals(_fileext, ".avif"))
-                     {
-                         webpoutrbtn.Enabled = true;
-                         jpgoutrbtn.Enabled = true;
-                     }*/
+                    inimageextValue.Text = _fileext;                    
                     conversionBtn.Enabled = true;
-                    formatgrpBx.Enabled = true;
-                    // return;
-
-
+                    formatgrpBx.Enabled = true;                   
                 }
                 catch (Exception ex)
                 {
                     MessageBox.Show(ex.Message + "\n1.");
-
                 }
-
-            }
-            // DialogResult = DialogResult.OK;
+            }            
         }
         private string GetOutputPath(string name)
         {
@@ -117,8 +85,6 @@ namespace cibusAddFoodsToDatabase
             //return $"/images/output_{name}_{InputExtension}_.{OutputExtension}";
             return $"c:/Users/Public/cibusAddFoodsToDatabase/temp_images/output_{name}.jpg";
         }
-
-
         private MemoryStream LoadMemoryStreamImage()
        => new MemoryStream(LoadImageBytes());
 
@@ -129,7 +95,7 @@ namespace cibusAddFoodsToDatabase
             Close();
         }
         private void conversionBtn_Click(object sender, EventArgs e)
-        { // vips
+        { 
             try
             {
                 var _info = new MagickImageInfo(filename);
@@ -142,18 +108,18 @@ namespace cibusAddFoodsToDatabase
                 if (_w > _h)
                 {
                     _keepRatio = (double)_h / (double)_w;
-                    if (_w > 500)
+                    if (_w > 400)
                     {
-                        _nw = 500;
+                        _nw = 400;
                         _nh = (uint)(_nw * _keepRatio);
                     }
                 }
                 else
                 {
                     _keepRatio = (double)_w / (double)_h;
-                    if (_h > 500)
+                    if (_h > 400)
                     {
-                        _nh = 500;
+                        _nh = 400;
                         _nw = (uint)(_nh * _keepRatio);
                     }
                 }
@@ -163,14 +129,7 @@ namespace cibusAddFoodsToDatabase
                 magicimage = new MagickImage(filename);
                 magicimage.Resize(size);
 
-                /*      if (noneoutrbtn.Checked)
-                      {
-                          OutputExtension = inimageextValue.Text;
-                         // MessageBox.Show("Nincs konverzio", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                         // return;
-                      }
-                      else*/
-                if (avifoutrbtn.Checked)
+              /*  if (avifoutrbtn.Checked)
                 {
                     magicimage.Format = MagickFormat.Avif;
                     OutputExtension = "avif";
@@ -181,42 +140,21 @@ namespace cibusAddFoodsToDatabase
                     magicimage.Format = MagickFormat.WebP;
                     OutputExtension = "webp";
                 }
-                else
+                else*/
                 if (jpgoutrbtn.Checked)
                 {
                     magicimage.Format = MagickFormat.Jpg;
                     OutputExtension = "jpg";
                 }
-
                 filename_out = GetOutputPath(Path.GetFileNameWithoutExtension(filenamebase));
-                /*if (textInImagetextBx.Text.Length > 0)
-                {
-                    var settings = new MagickReadSettings
-                    {
-                        Font = "Calibri",
-                        TextGravity = Gravity.Center,
-                        BackgroundColor = MagickColors.Transparent,
-                        Height = 10, // height of text box
-                        Width = 200 // width of text box
-                    };
-                    using var caption = new MagickImage($"caption:{textInImagetextBx.Text}", settings);
-                    image.Composite(caption, 10, 10, CompositeOperator.Over);
-                }*/
-          /*      if (noneoutrbtn.Checked)
-                {
-                    magicimage.Write(filename_out);
-                }
-                else
-                {*/
-                    magicimage.Write(filename_out, magicimage.Format);
-                //}
+                magicimage.Write(filename_out, magicimage.Format);
+                
                 var _fi1eInfo = new FileInfo(filename_out);
                 long _filesize = _fi1eInfo.Length;
                 outfilelengthValue.Text = _filesize.ToString();
                 string _filename_temp = GetTempPath(filenamebase);
                 if (!jpgoutrbtn.Checked)
-                {
-                    // _filename_temp = GetTempPath(filenamebase);
+                {                    
                     using var _imageDraw = new MagickImage(filename_out);
                     _imageDraw.Format = MagickFormat.Jpeg;
                     _imageDraw.Write(_filename_temp);
@@ -261,11 +199,50 @@ namespace cibusAddFoodsToDatabase
                     {
                         return;
                     }
+                /*   if ((kepek.Image_large == "nincs") || (kepek.Image_large == ""))
+                   {
+                       MessageBox.Show("Nem tudja beolvasni a termék nagy képet\nüres vagy hibás!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                       return;
+                   }
+                   if ((kepek.Image_small == "nincs") || (kepek.Image_small == ""))
+                   {
+                       MessageBox.Show("Nem tudja beolvasni a termék kicsi képet\nüres vagy hibás!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                       return;
+                   }*/
+                // https://github.com/robinrodricks/FluentFTP/wiki/Quick-Start-Example
+                    var client = new FtpClient("cpanel.ptiszai.com", "ptiszai", "Ti60@Pi0205@");
+                    if (client != null)
+                    {
+                        var _ftp = client.AutoConnect();
+                        if (client.DirectoryExists(path: "/public_html/images"))
+                        {
+                            // get a list of files and directories in the "/htdocs" folder
+                            foreach (FtpListItem item in client.GetListing("/public_html/images"))
+                            {
+
+                                // if this is a file
+                                if (item.Type == FtpObjectType.File)
+                                {
+
+                                    // get the file size
+                                    long size = client.GetFileSize(item.FullName);
+                                    Console.WriteLine($"FullName, size : {item.FullName}, {size}");
+                                    // calculate a hash for the file on the server side (default algorithm)
+                                    //  FtpHash hash = client.GetChecksum(item.FullName).Result;
+                                }
+
+                                // get modified date/time of the file or folder
+                                //DateTime time = client.GetModifiedTime(item.FullName).Result;
+                            }
+                        }
+                        client.Disconnect();
+                    }
+                    
+                    //kepek.Image_large
                     byte[]? _image = kepek!.Image;
                     var _memStream = new MemoryStream(_image!);
-                    //  MagickFormat _magickFormat = MagickFormat.Jpg;
-                    MagickImage _magicimageFromStream = new MagickImage(_memStream);
-                    //  imagesizeinValue.Text = $"{_magicimageFromStream.Width} x {_magicimageFromStream.Height}";
+                   
+                    MagickImage _magicimageFromStream = new MagickImage(_memStream);                    
                     infilelengthValue.Text = _image!.Length.ToString();
                     inimageextValue.Text = kepek!.Format;
                     if (string.Equals(kepek!.Format, "avif"))
@@ -285,21 +262,21 @@ namespace cibusAddFoodsToDatabase
                     {
                         _magicimageFromStream.Format = MagickFormat.Jpeg;
                         inimageextValue.Text = "jpeg";
-                        //_imageFromStream = _memStream;
+                       
                     }
                     else
                     if (string.Equals(kepek!.Format, "jpg"))
                     {
                         _magicimageFromStream.Format = MagickFormat.Jpg;
                         inimageextValue.Text = "jpg";
-                        //_imageFromStream = _memStream;
+                        
                     }
                     else
                     {
                         MessageBox.Show("Nem tudja beolvasni a termék képet\nformátum üres vagy hibás!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                         return;
                     }
-                    //MagickImage _magicimageFromStream = new MagickImage(_memStream);
+                    
                     imagesizeinValue.Text = $"{_magicimageFromStream.Width} x {_magicimageFromStream.Height}";
                     clearBtn.Enabled = true;
                     var data = _magicimageFromStream.ToByteArray();
@@ -320,16 +297,14 @@ namespace cibusAddFoodsToDatabase
                 }
             }
             catch (Exception ex)
-            {
-                //   MessageBox.Show(ex.Message + ex.InnerException!.Message + "\nForm1_Load()");
+            {               
                 if (ex.InnerException != null)
                 {
                     MessageBox.Show(ex.Message + "\n" + ex.InnerException!.Message + "\nForm1_Load()");
                 }
                 else
                 {
-                    MessageBox.Show(ex.Message + "\n" + "Kép formátum üres vagy hibás!" + "\nForm1_Load()", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                    // MessageBox.Show(ex.Message + "\n" + "\nForm1_Load()");
+                    MessageBox.Show(ex.Message + "\n" + "Kép formátum üres vagy hibás!" + "\nForm1_Load()", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);                    
                 }
             }
         }
@@ -355,7 +330,7 @@ namespace cibusAddFoodsToDatabase
 
                         }
                         string _format = string.Empty;
-                        if (magicimage.Format == MagickFormat.Avif)
+                    /*    if (magicimage.Format == MagickFormat.Avif)
                         {
                             _format = "avif";
                         }
@@ -365,6 +340,7 @@ namespace cibusAddFoodsToDatabase
                             _format = "webp";
                         }
                         else
+                    */
                         if (magicimage.Format == MagickFormat.Jpeg)
                         {
                             _format = "jpeg";
@@ -381,15 +357,14 @@ namespace cibusAddFoodsToDatabase
                         }
                         _kepek.Format = _format;
                         _kepek.kepNev = termek!.Neve;
-                        //_kepek.ctermekid = ctermek!.Id;
-                        //image.write
+                       
                         var _bytedata = magicimage.ToByteArray();
-                        // var _memStream = new MemoryStream(_bytedata);
+                      
                         _kepek.Image = _bytedata.ToArray();
-                        //_kepek.Image =
+                       
                         using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                         {
-                            //  termek.ckepek = _kepek;
+                            
                             termek!.cIsImage = 1;
                             if (_new)
                             {
@@ -401,13 +376,9 @@ namespace cibusAddFoodsToDatabase
                             else
                             {
                                 context.Entry(termek).State = EntityState.Modified;
-                                context.Entry(_kepek).State = EntityState.Modified;
-                                //context.ckepek.Update(_kepek);
-                                //context.ctermek.Update(termek);
-                            }
-                            //context.ctermek.Update(termek);
-                            context.SaveChanges();
-                           // parent.LoadTermekList();
+                                context.Entry(_kepek).State = EntityState.Modified;                                
+                            }                           
+                            context.SaveChanges();                          
                             parent.LoadTables();
                             MessageBox.Show("Mentve", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                             Close();
@@ -451,9 +422,7 @@ namespace cibusAddFoodsToDatabase
                 {
                     MessageBox.Show("Kép törlésénél hiba történt.", "Hiba", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                 }
-                Close();
-                //loadimagefilebtn.Enabled = true;
-
+                Close();                
             }
         }
 
@@ -473,25 +442,6 @@ namespace cibusAddFoodsToDatabase
               //  magicimage.c
                 magicimage.Dispose();
             }
-
-        }
-        /*   public Image byteArrayToImage(byte[] byteArrayIn)
-{
-MemoryStream ms = new MemoryStream(byteArrayIn);
-Image returnImage = Image.FromStream(ms);
-return returnImage;
-}
-
-private byte[] ImageToByteArray(string ImageFile)
-{
-FileStream stream = new FileStream(
-ImageFile, FileMode.Open, FileAccess.Read);
-BinaryReader reader = new BinaryReader(stream);
-
-// Convert image to byte array.
-byte[] photo = reader.ReadBytes((int)stream.Length);
-
-return photo;
-}*/
+        }        
     }
 }
