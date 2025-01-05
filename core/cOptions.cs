@@ -5,19 +5,21 @@ namespace cibusAddFoodsToDatabase.core
     static public class cOptions
     {
         #region public properties       
-        public static readonly string Base_dir = @"c:\\Users\\Public\\cibusAddFoodsToDatabase\\";       
+        public static readonly string Base_dir = @"c:\\Users\\Public\\cibusAddFoodsToDatabase\\";        
+       // public static readonly string? Images_dir_in_server = @"/home/cibus/public_html/images/";
+        public static readonly string? Images_dir_in_server = @"/public_html/images/";
+        public static readonly string? Images_dir_in_local = @"c:\\Users\\Public\\cibusAddFoodsToDatabase\\input_from_server\\";        
+        public static string? Domain { get; set; }
+        public static string? HTTP_images_dir_in_server { get; set; }
+        public static string? Images_http_dir_server { get; set; }
         static public string? MySQLConnectionString { get; set; }
         static public string? MySQLIPAddress { get; set; }
         public static string? CultureInfo { get; set; }
         public static int CulturinfoIndex { get; set; }
         static public string? MySQLVersion { get; set; }
-        static public string? FTP_images_host { get; set; }
+        static public string? FTP_address { get; set; }
         static public string? FTP_username { get; set; }
         static public string? FTP_user_pwd { get; set; }
-        static public string? Images_dir_in_server { get; set; }
-
-
-
         static public void Init()
         {
             //Log_info_tofile = false;
@@ -28,14 +30,19 @@ namespace cibusAddFoodsToDatabase.core
             // localhost, csak root
             //MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port=3306;database=cibushungaricus_db2;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
             // ptiszai
-            //MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port=3306;database=ptiszai_foods;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
+            // MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port=3306;database=ptiszai_foods;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
             // cibus server 
             MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port=3306;database=cibushungaricus_DB2;uid=cibushungaricus_dbuser;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";   
             CultureInfo = "hu-HU";
-            CulturinfoIndex = 0;          
-            FTP_username = "cibus";
-            FTP_user_pwd = "Alma2024#alma";
-            Images_dir_in_server = "/home/cibus/public_html/images";
+            CulturinfoIndex = 0;
+            // cibus VPN dedikalt szerver
+            // FTP_username = "cibus";
+            // FTP_user_pwd = "Alma2024#alma";
+            // ptisyai.com
+            FTP_username = "ptiszai";
+            FTP_user_pwd = "86bj8CJlfPn3qfSdot";
+            HTTP_images_dir_in_server = $"https://{cOptions.Domain}/images/";
+            return;
         }
         #endregion
     }

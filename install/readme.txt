@@ -10,6 +10,7 @@ verzio:1.1.01  test : 2024.10.29 -- cibus VPS Linux szerverrel múködik.
 verzio:1.1.07  test : 2024.11.20 -- cibus VPS Linux szerverrel múködik.
 verzio:1.1.09  test : 2024.11.26 -- cibus VPS Linux szerverrel múködik.
 verzio:1.1.10 : 2024.12.08
+verzio:1.1.11 : 2025.01.03
 
 
 

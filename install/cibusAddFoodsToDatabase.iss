@@ -9,7 +9,7 @@
 
 #define AppName "cibusAddFoodsToDatabase"
 #define AppExeName "cibusAddFoodsToDatabase.exe"
-#define AppVersion "1.1.10"
+#define AppVersion "1.1.11"
 #define AppNameVersion "cibusAddFoodsToDatabase program" + AppVersion 
 #define ConfigDir "c:\Users\Public\cibusAddFoodsToDatabase"
 ; #define ConfigAssetsDir "c:\Users\Public\cibusAddFoodsToDatabase\Assets"
@@ -39,7 +39,7 @@ WizardSmallImageFile=compiler:WizClassicImage.bmp
 DisableDirPage=yes
 DisableProgramGroupPage=yes
 AllowNoIcons=yes
-SetupIconFile="bin\cibus-server32x32.ico" 
+SetupIconFile="icons\cibus-server32x32.ico" 
 
 
 [Languages]
