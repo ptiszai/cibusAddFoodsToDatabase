@@ -162,7 +162,7 @@
             termekdataGridView.RowHeadersWidth = 60;
             dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
             termekdataGridView.RowsDefaultCellStyle = dataGridViewCellStyle4;
-            termekdataGridView.RowTemplate.Height = 40;
+            termekdataGridView.RowTemplate.Height = 45;
             termekdataGridView.ScrollBars = ScrollBars.Vertical;
             termekdataGridView.Size = new Size(1297, 650);
             termekdataGridView.TabIndex = 0;

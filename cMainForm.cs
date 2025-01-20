@@ -1,40 +1,31 @@
 using cibusAddFoodsToDatabase.core;
 using cibusAddFoodsToDatabase.core.db_mysql;
 using cibusAddFoodsToDatabase.core.db_mysql.models;
-using Google.Protobuf.WellKnownTypes;
-
-//using NetTopologySuite.Algorithm;
+//using Google.Protobuf.WellKnownTypes;
 using System.Data;
 using System.Diagnostics;
 using System.Globalization;
-/*using System.Security.Policy;
-using System.Windows.Forms;
-using System.Xml.Linq;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;*/
+
 namespace cibusAddFoodsToDatabase
 {
     public partial class cMainForm : Form
     {
         public CultureInfo Culture;
-        private string version = "1.1.11";
+        private string version = "1.1.12";
         private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
 
-        private BindingSource forgalmazobindingSource = new BindingSource();
-        //private BindingSource forgalmazobindingSourceCB = new BindingSource();
+        private BindingSource forgalmazobindingSource = new BindingSource();        
         private List<cForgalmazo> forgalmazoList;
 
-        private BindingSource gyartobindingSource = new BindingSource();
-        //private BindingSource gyartobindingSourceCB = new BindingSource();
+        private BindingSource gyartobindingSource = new BindingSource();        
         private List<cGyarto> gyartoList;
 
-        private BindingSource kategoriabindingSource = new BindingSource();
-        //private BindingSource kategoriabindingSourceCB = new BindingSource();
+        private BindingSource kategoriabindingSource = new BindingSource();        
         private List<cKategoria> kategoriaList;
 
-        private BindingSource egysegbindingSource = new BindingSource();
-        //private BindingSource egysegbindingSourceCB = new BindingSource();
+        private BindingSource egysegbindingSource = new BindingSource();        
         private List<cEgyseg> egysegList;
         private readonly BindingSource gyartocomboBoxBindingSource = new();
 
@@ -107,23 +98,18 @@ namespace cibusAddFoodsToDatabase
 
                 forgalmazodataGridView.AutoGenerateColumns = false;
                 cForgalmazoServices forgalmazoServices = new cForgalmazoServices();
-                forgalmazoList = forgalmazoServices.GetForgalmazoAllList();
-                //forgalmazobindingSourceCB.DataSource = forgalmazoList;
+                forgalmazoList = forgalmazoServices.GetForgalmazoAllList();                
                 forgalmazobindingSource.DataSource = forgalmazoList;
                 forgalmazodataGridView.DataSource = forgalmazobindingSource;
-                forgalmazodataGridView.RowHeadersWidth = 60;
-                //forgalmazodataGridView.FirstDisplayedScrollingRowIndex = forgalmazodataGridView.RowCount - 1;
+                forgalmazodataGridView.RowHeadersWidth = 60;               
 
                 gyartodataGridView.AutoGenerateColumns = false;
                 cGyartoServices gyartoServices = new cGyartoServices();
                 gyartoList = gyartoServices.GetGyartoAllList();
-                //gyartobindingSourceCB.DataSource = gyartoList;
-                //gyartoNev.DataSource = gyartobindingSourceCB;
                 gyartobindingSource.DataSource = gyartoList;
                 gyartodataGridView.DataSource = gyartobindingSource;
                 gyartodataGridView.RowHeadersWidth = 60;
                 gyartodataGridView.FirstDisplayedScrollingRowIndex = gyartodataGridView.RowCount - 1;
-
 
                 kategoriadataGridView.AutoGenerateColumns = false;
                 cKategoriaServices kategoriaServices = new cKategoriaServices();
@@ -131,9 +117,6 @@ namespace cibusAddFoodsToDatabase
                 kategoriabindingSource.DataSource = kategoriaList;
                 kategoriadataGridView.DataSource = kategoriabindingSource;
                 kategoriadataGridView.FirstDisplayedScrollingRowIndex = kategoriadataGridView.RowCount - 1;
-
-                //kategoriabindingSourceCB.DataSource = kategoriaList;
-                //kategoriaNev.DataSource = kategoriabindingSourceCB;
 
                 egysegdataGridView.AutoGenerateColumns = false;
                 cEgysegServices egysegServices = new cEgysegServices();
@@ -185,7 +168,7 @@ namespace cibusAddFoodsToDatabase
                            $"Hiba esetén ide kell írni, ha tud, képet is küldjön: tiszaii@hotmail.com\n" +
                            $"https://ptiszai.com/ \n" +
                            $"Program version: {version}\n" +
-                           $"2025.01.03\n" +
+                           $"2025.01.20\n" +
                            $"MySQL version: {cOptions.MySQLVersion}\n" +
                            $"Cibus VPS Linux server IP address: {cOptions.MySQLIPAddress}\n" +
                            $"Budapest Datacenter.\n" + 
@@ -959,7 +942,7 @@ namespace cibusAddFoodsToDatabase
                 cTermekServices termekServices = new cTermekServices();
                 if (termekSorbarendezesradioBtn.Checked)
                 {
-                    termekList = termekServices.GetTermekAllList();
+                    termekList = termekServices.GetTermekOrderList();
                 }
                 else
                 if (forgalmazokSorbarendezesradioBtn.Checked)
