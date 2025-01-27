@@ -77,9 +77,9 @@
             gyartoEngedelyszam1 = new DataGridViewTextBoxColumn();
             gyartoFelir1 = new DataGridViewTextBoxColumn();
             forgalmazokPage = new TabPage();
-            forgalmazoSorbarendezesCbx = new CheckBox();
             forgalmazominuszBtn = new Button();
             forgalmazoaddBtn = new Button();
+            forgalmazoSorbarendezesCbx = new CheckBox();
             forgalmazodataGridView = new DataGridView();
             forgalmazoNev1 = new DataGridViewTextBoxColumn();
             forgalmazoshortName1 = new DataGridViewTextBoxColumn();
@@ -114,6 +114,7 @@
             label1 = new Label();
             toolTip = new ToolTip(components);
             toplbl = new Label();
+            webLabel = new LinkLabel();
             ((System.ComponentModel.ISupportInitialize)termekdataGridView).BeginInit();
             tabControl.SuspendLayout();
             termekekPage.SuspendLayout();
@@ -136,7 +137,7 @@
             termekdataGridView.AllowUserToDeleteRows = false;
             termekdataGridView.AllowUserToResizeColumns = false;
             termekdataGridView.AllowUserToResizeRows = false;
-            termekdataGridView.ColumnHeadersHeight = 40;
+            termekdataGridView.ColumnHeadersHeight = 60;
             termekdataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             termekdataGridView.Columns.AddRange(new DataGridViewColumn[] { Neve, volumen, egysegNev, neveShort, JogszabalyiNev, image, forgalmazoNev, gyartoNev, kategoriaNev, osszetevokBazis, forrasLink, id });
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
@@ -147,11 +148,10 @@
             dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             termekdataGridView.DefaultCellStyle = dataGridViewCellStyle2;
-            termekdataGridView.Location = new Point(5, 5);
+            termekdataGridView.Location = new Point(3, 3);
             termekdataGridView.MultiSelect = false;
             termekdataGridView.Name = "termekdataGridView";
             termekdataGridView.ReadOnly = true;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = SystemColors.Window;
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
             dataGridViewCellStyle3.ForeColor = SystemColors.WindowText;
@@ -162,9 +162,9 @@
             termekdataGridView.RowHeadersWidth = 60;
             dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
             termekdataGridView.RowsDefaultCellStyle = dataGridViewCellStyle4;
-            termekdataGridView.RowTemplate.Height = 45;
+            termekdataGridView.RowTemplate.Height = 50;
             termekdataGridView.ScrollBars = ScrollBars.Vertical;
-            termekdataGridView.Size = new Size(1297, 650);
+            termekdataGridView.Size = new Size(1395, 452);
             termekdataGridView.TabIndex = 0;
             termekdataGridView.AllowUserToDeleteRowsChanged += termekdataGridView_AllowUserToDeleteRowsChanged;
             termekdataGridView.CellClick += termekdataGridView_CellClick;
@@ -184,37 +184,42 @@
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.WindowText;
             Neve.DefaultCellStyle = dataGridViewCellStyle1;
             Neve.HeaderText = "név";
+            Neve.MinimumWidth = 8;
             Neve.Name = "Neve";
             Neve.ReadOnly = true;
             Neve.Resizable = DataGridViewTriState.False;
             Neve.ToolTipText = "termék neve";
-            Neve.Width = 128;
+            Neve.Width = 150;
             // 
             // volumen
             // 
             volumen.HeaderText = "mennyiség";
+            volumen.MinimumWidth = 8;
             volumen.Name = "volumen";
             volumen.ReadOnly = true;
-            volumen.Width = 70;
+            volumen.Width = 80;
             // 
             // egysegNev
             // 
             egysegNev.HeaderText = "egység";
+            egysegNev.MinimumWidth = 8;
             egysegNev.Name = "egysegNev";
             egysegNev.ReadOnly = true;
             egysegNev.Resizable = DataGridViewTriState.True;
-            egysegNev.Width = 50;
+            egysegNev.Width = 80;
             // 
             // neveShort
             // 
             neveShort.DataPropertyName = "NeveShort";
             neveShort.HeaderText = "rövid név";
+            neveShort.MinimumWidth = 8;
             neveShort.Name = "neveShort";
             neveShort.ReadOnly = true;
             // 
             // JogszabalyiNev
             // 
             JogszabalyiNev.HeaderText = "Jogszabályi név";
+            JogszabalyiNev.MinimumWidth = 8;
             JogszabalyiNev.Name = "JogszabalyiNev";
             JogszabalyiNev.ReadOnly = true;
             JogszabalyiNev.Visible = false;
@@ -224,42 +229,47 @@
             // 
             image.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
             image.HeaderText = "kép név (klikk)";
+            image.MinimumWidth = 8;
             image.Name = "image";
             image.ReadOnly = true;
             image.Resizable = DataGridViewTriState.False;
             image.SortMode = DataGridViewColumnSortMode.Programmatic;
-            image.Width = 90;
+            image.Width = 80;
             // 
             // forgalmazoNev
             // 
             forgalmazoNev.HeaderText = "forgalmazó";
+            forgalmazoNev.MinimumWidth = 8;
             forgalmazoNev.Name = "forgalmazoNev";
             forgalmazoNev.ReadOnly = true;
             forgalmazoNev.Resizable = DataGridViewTriState.True;
             forgalmazoNev.SortMode = DataGridViewColumnSortMode.Automatic;
-            forgalmazoNev.Width = 200;
+            forgalmazoNev.Width = 180;
             // 
             // gyartoNev
             // 
             gyartoNev.HeaderText = "gyártó";
+            gyartoNev.MinimumWidth = 8;
             gyartoNev.Name = "gyartoNev";
             gyartoNev.ReadOnly = true;
             gyartoNev.Resizable = DataGridViewTriState.True;
             gyartoNev.SortMode = DataGridViewColumnSortMode.Automatic;
-            gyartoNev.Width = 200;
+            gyartoNev.Width = 180;
             // 
             // kategoriaNev
             // 
             kategoriaNev.HeaderText = "kategória";
+            kategoriaNev.MinimumWidth = 8;
             kategoriaNev.Name = "kategoriaNev";
             kategoriaNev.ReadOnly = true;
             kategoriaNev.Resizable = DataGridViewTriState.True;
             kategoriaNev.SortMode = DataGridViewColumnSortMode.Programmatic;
-            kategoriaNev.Width = 150;
+            kategoriaNev.Width = 130;
             // 
             // osszetevokBazis
             // 
             osszetevokBazis.HeaderText = "tápérték adatok (klikk)";
+            osszetevokBazis.MinimumWidth = 8;
             osszetevokBazis.Name = "osszetevokBazis";
             osszetevokBazis.ReadOnly = true;
             osszetevokBazis.SortMode = DataGridViewColumnSortMode.Programmatic;
@@ -268,25 +278,29 @@
             // forrasLink
             // 
             forrasLink.HeaderText = "forrás link (klikk)";
+            forrasLink.MinimumWidth = 8;
             forrasLink.Name = "forrasLink";
             forrasLink.ReadOnly = true;
             forrasLink.Resizable = DataGridViewTriState.False;
             forrasLink.SortMode = DataGridViewColumnSortMode.Automatic;
+            forrasLink.Width = 150;
             // 
             // id
             // 
             id.DataPropertyName = "Idtermek";
             id.HeaderText = "id";
+            id.MinimumWidth = 8;
             id.Name = "id";
             id.ReadOnly = true;
             id.Visible = false;
+            id.Width = 150;
             // 
             // exitBtn
             // 
             exitBtn.BackColor = Color.Snow;
             exitBtn.Font = new Font("Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 238);
             exitBtn.ForeColor = SystemColors.ActiveCaptionText;
-            exitBtn.Location = new Point(10, 5);
+            exitBtn.Location = new Point(5, 1);
             exitBtn.Name = "exitBtn";
             exitBtn.Size = new Size(75, 23);
             exitBtn.TabIndex = 0;
@@ -296,7 +310,7 @@
             // 
             // aboutBtn
             // 
-            aboutBtn.Location = new Point(93, 5);
+            aboutBtn.Location = new Point(80, 1);
             aboutBtn.Name = "aboutBtn";
             aboutBtn.Size = new Size(138, 23);
             aboutBtn.TabIndex = 1;
@@ -312,10 +326,10 @@
             tabControl.Controls.Add(kategoriakPage);
             tabControl.Controls.Add(egysegekPage);
             tabControl.Controls.Add(osszetevokPage);
-            tabControl.Location = new Point(10, 30);
+            tabControl.Location = new Point(0, 25);
             tabControl.Name = "tabControl";
             tabControl.SelectedIndex = 0;
-            tabControl.Size = new Size(1316, 730);
+            tabControl.Size = new Size(1280, 539);
             tabControl.TabIndex = 1;
             tabControl.Selected += tabControl_Selected;
             // 
@@ -329,7 +343,7 @@
             termekekPage.Location = new Point(4, 24);
             termekekPage.Name = "termekekPage";
             termekekPage.Padding = new Padding(3);
-            termekekPage.Size = new Size(1308, 702);
+            termekekPage.Size = new Size(1272, 511);
             termekekPage.TabIndex = 0;
             termekekPage.Text = "termékek";
             termekekPage.ToolTipText = "termék";
@@ -342,7 +356,7 @@
             sorbarendezesgrpBx.Controls.Add(kategoriaSorbarendezesradioBtn);
             sorbarendezesgrpBx.Controls.Add(nincsradioBtn);
             sorbarendezesgrpBx.Controls.Add(termekSorbarendezesradioBtn);
-            sorbarendezesgrpBx.Location = new Point(6, 655);
+            sorbarendezesgrpBx.Location = new Point(3, 461);
             sorbarendezesgrpBx.Name = "sorbarendezesgrpBx";
             sorbarendezesgrpBx.Size = new Size(432, 47);
             sorbarendezesgrpBx.TabIndex = 8;
@@ -413,7 +427,7 @@
             // termekdeleteBtn
             // 
             termekdeleteBtn.Image = Properties.Resources.minus_32x32;
-            termekdeleteBtn.Location = new Point(1240, 655);
+            termekdeleteBtn.Location = new Point(500, 470);
             termekdeleteBtn.Name = "termekdeleteBtn";
             termekdeleteBtn.Size = new Size(32, 32);
             termekdeleteBtn.TabIndex = 3;
@@ -423,7 +437,7 @@
             // termekaddBtn
             // 
             termekaddBtn.Image = (Image)resources.GetObject("termekaddBtn.Image");
-            termekaddBtn.Location = new Point(1275, 655);
+            termekaddBtn.Location = new Point(460, 470);
             termekaddBtn.Name = "termekaddBtn";
             termekaddBtn.Size = new Size(32, 32);
             termekaddBtn.TabIndex = 1;
@@ -438,7 +452,7 @@
             gyartokPage.Controls.Add(gyartodataGridView);
             gyartokPage.Location = new Point(4, 24);
             gyartokPage.Name = "gyartokPage";
-            gyartokPage.Size = new Size(1308, 702);
+            gyartokPage.Size = new Size(1272, 511);
             gyartokPage.TabIndex = 2;
             gyartokPage.Text = "gyártók";
             gyartokPage.UseVisualStyleBackColor = true;
@@ -446,18 +460,18 @@
             // gyartoSorbarendezesCbx
             // 
             gyartoSorbarendezesCbx.AutoSize = true;
-            gyartoSorbarendezesCbx.Location = new Point(20, 662);
+            gyartoSorbarendezesCbx.Location = new Point(8, 470);
             gyartoSorbarendezesCbx.Name = "gyartoSorbarendezesCbx";
-            gyartoSorbarendezesCbx.Size = new Size(141, 19);
+            gyartoSorbarendezesCbx.Size = new Size(150, 19);
             gyartoSorbarendezesCbx.TabIndex = 3;
-            gyartoSorbarendezesCbx.Text = "cégek sorbarendezése";
+            gyartoSorbarendezesCbx.Text = "gyártók sorbarendezése";
             gyartoSorbarendezesCbx.UseVisualStyleBackColor = true;
             gyartoSorbarendezesCbx.CheckedChanged += gyartoSorbarendezesCbx_CheckedChanged;
             // 
             // gyartominuszBtn
             // 
             gyartominuszBtn.Image = Properties.Resources.minus_32x32;
-            gyartominuszBtn.Location = new Point(1240, 655);
+            gyartominuszBtn.Location = new Point(500, 470);
             gyartominuszBtn.Name = "gyartominuszBtn";
             gyartominuszBtn.Size = new Size(32, 32);
             gyartominuszBtn.TabIndex = 2;
@@ -467,7 +481,7 @@
             // gyartoaddBtn
             // 
             gyartoaddBtn.Image = Properties.Resources.addgreen32x32;
-            gyartoaddBtn.Location = new Point(1273, 655);
+            gyartoaddBtn.Location = new Point(460, 470);
             gyartoaddBtn.Name = "gyartoaddBtn";
             gyartoaddBtn.Size = new Size(32, 32);
             gyartoaddBtn.TabIndex = 1;
@@ -496,11 +510,12 @@
             gyartodataGridView.MultiSelect = false;
             gyartodataGridView.Name = "gyartodataGridView";
             gyartodataGridView.ReadOnly = true;
+            gyartodataGridView.RowHeadersWidth = 62;
             gyartodataGridView.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
             gyartodataGridView.RowsDefaultCellStyle = dataGridViewCellStyle6;
-            gyartodataGridView.RowTemplate.Height = 40;
-            gyartodataGridView.Size = new Size(1308, 650);
+            gyartodataGridView.RowTemplate.Height = 50;
+            gyartodataGridView.Size = new Size(1395, 452);
             gyartodataGridView.TabIndex = 0;
             gyartodataGridView.CellFormatting += gyartodataGridView_CellFormatting;
             gyartodataGridView.RowHeaderMouseDoubleClick += gyartodataGridView_RowHeaderMouseDoubleClick;
@@ -508,6 +523,7 @@
             // gyartoNev1
             // 
             gyartoNev1.HeaderText = "név";
+            gyartoNev1.MinimumWidth = 8;
             gyartoNev1.Name = "gyartoNev1";
             gyartoNev1.ReadOnly = true;
             gyartoNev1.Width = 250;
@@ -515,6 +531,7 @@
             // gyartoCim1
             // 
             gyartoCim1.HeaderText = "cím";
+            gyartoCim1.MinimumWidth = 8;
             gyartoCim1.Name = "gyartoCim1";
             gyartoCim1.ReadOnly = true;
             gyartoCim1.Width = 250;
@@ -522,6 +539,7 @@
             // gyartoUrl1
             // 
             gyartoUrl1.HeaderText = "url";
+            gyartoUrl1.MinimumWidth = 8;
             gyartoUrl1.Name = "gyartoUrl1";
             gyartoUrl1.ReadOnly = true;
             gyartoUrl1.Width = 200;
@@ -529,6 +547,7 @@
             // gyartoAdoszam1
             // 
             gyartoAdoszam1.HeaderText = "adószám";
+            gyartoAdoszam1.MinimumWidth = 8;
             gyartoAdoszam1.Name = "gyartoAdoszam1";
             gyartoAdoszam1.ReadOnly = true;
             gyartoAdoszam1.Width = 150;
@@ -536,6 +555,7 @@
             // gyartoEngedelyszam1
             // 
             gyartoEngedelyszam1.HeaderText = "engedélyszám";
+            gyartoEngedelyszam1.MinimumWidth = 8;
             gyartoEngedelyszam1.Name = "gyartoEngedelyszam1";
             gyartoEngedelyszam1.ReadOnly = true;
             gyartoEngedelyszam1.Width = 150;
@@ -543,55 +563,56 @@
             // gyartoFelir1
             // 
             gyartoFelir1.HeaderText = "FELIR szám";
+            gyartoFelir1.MinimumWidth = 8;
             gyartoFelir1.Name = "gyartoFelir1";
             gyartoFelir1.ReadOnly = true;
             gyartoFelir1.Width = 150;
             // 
             // forgalmazokPage
             // 
-            forgalmazokPage.Controls.Add(forgalmazoSorbarendezesCbx);
             forgalmazokPage.Controls.Add(forgalmazominuszBtn);
             forgalmazokPage.Controls.Add(forgalmazoaddBtn);
+            forgalmazokPage.Controls.Add(forgalmazoSorbarendezesCbx);
             forgalmazokPage.Controls.Add(forgalmazodataGridView);
             forgalmazokPage.Location = new Point(4, 24);
             forgalmazokPage.Name = "forgalmazokPage";
             forgalmazokPage.Padding = new Padding(3);
-            forgalmazokPage.Size = new Size(1308, 702);
+            forgalmazokPage.Size = new Size(1272, 511);
             forgalmazokPage.TabIndex = 1;
             forgalmazokPage.Text = "forgalmazók";
             forgalmazokPage.UseVisualStyleBackColor = true;
             // 
-            // forgalmazoSorbarendezesCbx
-            // 
-            forgalmazoSorbarendezesCbx.AutoSize = true;
-            forgalmazoSorbarendezesCbx.Location = new Point(20, 662);
-            forgalmazoSorbarendezesCbx.Name = "forgalmazoSorbarendezesCbx";
-            forgalmazoSorbarendezesCbx.Size = new Size(141, 19);
-            forgalmazoSorbarendezesCbx.TabIndex = 3;
-            forgalmazoSorbarendezesCbx.Tag = " ";
-            forgalmazoSorbarendezesCbx.Text = "cégek sorbarendezése";
-            forgalmazoSorbarendezesCbx.UseVisualStyleBackColor = true;
-            forgalmazoSorbarendezesCbx.CheckedChanged += forgalmazoSorbarendezesCbx_CheckedChanged;
-            // 
             // forgalmazominuszBtn
             // 
-            forgalmazominuszBtn.BackgroundImage = Properties.Resources.minus_32x32;
-            forgalmazominuszBtn.Location = new Point(1240, 655);
+            forgalmazominuszBtn.Image = Properties.Resources.minus_32x32;
+            forgalmazominuszBtn.Location = new Point(538, 470);
             forgalmazominuszBtn.Name = "forgalmazominuszBtn";
             forgalmazominuszBtn.Size = new Size(32, 32);
-            forgalmazominuszBtn.TabIndex = 2;
+            forgalmazominuszBtn.TabIndex = 6;
             forgalmazominuszBtn.UseVisualStyleBackColor = true;
             forgalmazominuszBtn.Click += forgalmazominuszBtn_Click;
             // 
             // forgalmazoaddBtn
             // 
-            forgalmazoaddBtn.BackgroundImage = Properties.Resources.addgreen32x32;
-            forgalmazoaddBtn.Location = new Point(1273, 655);
+            forgalmazoaddBtn.Image = Properties.Resources.addgreen32x32;
+            forgalmazoaddBtn.Location = new Point(500, 470);
             forgalmazoaddBtn.Name = "forgalmazoaddBtn";
             forgalmazoaddBtn.Size = new Size(32, 32);
-            forgalmazoaddBtn.TabIndex = 1;
+            forgalmazoaddBtn.TabIndex = 5;
             forgalmazoaddBtn.UseVisualStyleBackColor = true;
             forgalmazoaddBtn.Click += forgalmazoaddBtn_Click;
+            // 
+            // forgalmazoSorbarendezesCbx
+            // 
+            forgalmazoSorbarendezesCbx.AutoSize = true;
+            forgalmazoSorbarendezesCbx.Location = new Point(8, 478);
+            forgalmazoSorbarendezesCbx.Name = "forgalmazoSorbarendezesCbx";
+            forgalmazoSorbarendezesCbx.Size = new Size(176, 19);
+            forgalmazoSorbarendezesCbx.TabIndex = 3;
+            forgalmazoSorbarendezesCbx.Tag = " ";
+            forgalmazoSorbarendezesCbx.Text = "forgalmazók sorbarendezése";
+            forgalmazoSorbarendezesCbx.UseVisualStyleBackColor = true;
+            forgalmazoSorbarendezesCbx.CheckedChanged += forgalmazoSorbarendezesCbx_CheckedChanged;
             // 
             // forgalmazodataGridView
             // 
@@ -614,11 +635,12 @@
             forgalmazodataGridView.MultiSelect = false;
             forgalmazodataGridView.Name = "forgalmazodataGridView";
             forgalmazodataGridView.ReadOnly = true;
+            forgalmazodataGridView.RowHeadersWidth = 62;
             dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle8.WrapMode = DataGridViewTriState.True;
             forgalmazodataGridView.RowsDefaultCellStyle = dataGridViewCellStyle8;
-            forgalmazodataGridView.RowTemplate.Height = 40;
-            forgalmazodataGridView.Size = new Size(1302, 650);
+            forgalmazodataGridView.RowTemplate.Height = 50;
+            forgalmazodataGridView.Size = new Size(1395, 452);
             forgalmazodataGridView.TabIndex = 0;
             forgalmazodataGridView.CellFormatting += forgalmazodataGridView_CellFormatting;
             forgalmazodataGridView.RowHeaderMouseDoubleClick += forgalmazodataGridView_RowHeaderMouseDoubleClick;
@@ -627,6 +649,7 @@
             // forgalmazoNev1
             // 
             forgalmazoNev1.HeaderText = "név";
+            forgalmazoNev1.MinimumWidth = 8;
             forgalmazoNev1.Name = "forgalmazoNev1";
             forgalmazoNev1.ReadOnly = true;
             forgalmazoNev1.SortMode = DataGridViewColumnSortMode.Programmatic;
@@ -635,6 +658,7 @@
             // forgalmazoshortName1
             // 
             forgalmazoshortName1.HeaderText = "rövid név";
+            forgalmazoshortName1.MinimumWidth = 8;
             forgalmazoshortName1.Name = "forgalmazoshortName1";
             forgalmazoshortName1.ReadOnly = true;
             forgalmazoshortName1.SortMode = DataGridViewColumnSortMode.Programmatic;
@@ -643,6 +667,7 @@
             // forgalmazoCim1
             // 
             forgalmazoCim1.HeaderText = "cím";
+            forgalmazoCim1.MinimumWidth = 8;
             forgalmazoCim1.Name = "forgalmazoCim1";
             forgalmazoCim1.ReadOnly = true;
             forgalmazoCim1.SortMode = DataGridViewColumnSortMode.Programmatic;
@@ -651,6 +676,7 @@
             // forgalmazoUrl1
             // 
             forgalmazoUrl1.HeaderText = "url";
+            forgalmazoUrl1.MinimumWidth = 8;
             forgalmazoUrl1.Name = "forgalmazoUrl1";
             forgalmazoUrl1.ReadOnly = true;
             forgalmazoUrl1.Width = 200;
@@ -658,6 +684,7 @@
             // forgalmazoAdoszam1
             // 
             forgalmazoAdoszam1.HeaderText = "adószám";
+            forgalmazoAdoszam1.MinimumWidth = 8;
             forgalmazoAdoszam1.Name = "forgalmazoAdoszam1";
             forgalmazoAdoszam1.ReadOnly = true;
             forgalmazoAdoszam1.Width = 150;
@@ -669,7 +696,7 @@
             kategoriakPage.ForeColor = SystemColors.ControlText;
             kategoriakPage.Location = new Point(4, 24);
             kategoriakPage.Name = "kategoriakPage";
-            kategoriakPage.Size = new Size(1308, 702);
+            kategoriakPage.Size = new Size(1272, 511);
             kategoriakPage.TabIndex = 3;
             kategoriakPage.Text = "kategóriák";
             // 
@@ -687,11 +714,12 @@
             kategoriadataGridView.MultiSelect = false;
             kategoriadataGridView.Name = "kategoriadataGridView";
             kategoriadataGridView.ReadOnly = true;
+            kategoriadataGridView.RowHeadersWidth = 62;
             dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle9.WrapMode = DataGridViewTriState.True;
             kategoriadataGridView.RowsDefaultCellStyle = dataGridViewCellStyle9;
             kategoriadataGridView.RowTemplate.Height = 40;
-            kategoriadataGridView.Size = new Size(1308, 702);
+            kategoriadataGridView.Size = new Size(1272, 511);
             kategoriadataGridView.TabIndex = 0;
             kategoriadataGridView.CellFormatting += kategoriadataGridView_CellFormatting;
             // 
@@ -699,6 +727,7 @@
             // 
             kategoriaNev1.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
             kategoriaNev1.HeaderText = "név";
+            kategoriaNev1.MinimumWidth = 8;
             kategoriaNev1.Name = "kategoriaNev1";
             kategoriaNev1.ReadOnly = true;
             kategoriaNev1.SortMode = DataGridViewColumnSortMode.Programmatic;
@@ -709,7 +738,7 @@
             egysegekPage.Controls.Add(egysegdataGridView);
             egysegekPage.Location = new Point(4, 24);
             egysegekPage.Name = "egysegekPage";
-            egysegekPage.Size = new Size(1308, 702);
+            egysegekPage.Size = new Size(1272, 511);
             egysegekPage.TabIndex = 4;
             egysegekPage.Text = "egységek";
             egysegekPage.UseVisualStyleBackColor = true;
@@ -728,9 +757,10 @@
             egysegdataGridView.MultiSelect = false;
             egysegdataGridView.Name = "egysegdataGridView";
             egysegdataGridView.ReadOnly = true;
+            egysegdataGridView.RowHeadersWidth = 62;
             egysegdataGridView.RowTemplate.Height = 40;
             egysegdataGridView.ScrollBars = ScrollBars.Vertical;
-            egysegdataGridView.Size = new Size(1308, 702);
+            egysegdataGridView.Size = new Size(1272, 511);
             egysegdataGridView.TabIndex = 0;
             egysegdataGridView.CellFormatting += egysegdataGridView_CellFormatting;
             // 
@@ -738,6 +768,7 @@
             // 
             egysegNev1.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
             egysegNev1.HeaderText = "név";
+            egysegNev1.MinimumWidth = 8;
             egysegNev1.Name = "egysegNev1";
             egysegNev1.ReadOnly = true;
             egysegNev1.SortMode = DataGridViewColumnSortMode.Programmatic;
@@ -747,6 +778,7 @@
             // 
             egysegLeiras1.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
             egysegLeiras1.HeaderText = "leírás";
+            egysegLeiras1.MinimumWidth = 8;
             egysegLeiras1.Name = "egysegLeiras1";
             egysegLeiras1.ReadOnly = true;
             egysegLeiras1.SortMode = DataGridViewColumnSortMode.Programmatic;
@@ -757,7 +789,7 @@
             osszetevokPage.Controls.Add(osszetevokdataGridView);
             osszetevokPage.Location = new Point(4, 24);
             osszetevokPage.Name = "osszetevokPage";
-            osszetevokPage.Size = new Size(1308, 702);
+            osszetevokPage.Size = new Size(1272, 511);
             osszetevokPage.TabIndex = 6;
             osszetevokPage.Text = "összetevők";
             osszetevokPage.UseVisualStyleBackColor = true;
@@ -774,7 +806,8 @@
             osszetevokdataGridView.Location = new Point(0, 0);
             osszetevokdataGridView.Name = "osszetevokdataGridView";
             osszetevokdataGridView.ReadOnly = true;
-            osszetevokdataGridView.RowTemplate.Height = 40;
+            osszetevokdataGridView.RowHeadersWidth = 62;
+            osszetevokdataGridView.RowTemplate.Height = 50;
             osszetevokdataGridView.Size = new Size(1297, 650);
             osszetevokdataGridView.TabIndex = 0;
             osszetevokdataGridView.CellFormatting += osszetevokdataGridView_CellFormatting;
@@ -782,13 +815,15 @@
             // osszetevokNev
             // 
             osszetevokNev.HeaderText = "Neve";
+            osszetevokNev.MinimumWidth = 8;
             osszetevokNev.Name = "osszetevokNev";
             osszetevokNev.ReadOnly = true;
-            osszetevokNev.Width = 110;
+            osszetevokNev.Width = 150;
             // 
             // bazisMennyiseg
             // 
             bazisMennyiseg.HeaderText = "Bázis mennyiség";
+            bazisMennyiseg.MinimumWidth = 8;
             bazisMennyiseg.Name = "bazisMennyiseg";
             bazisMennyiseg.ReadOnly = true;
             bazisMennyiseg.Width = 70;
@@ -796,87 +831,113 @@
             // EnergiaEgyseg1
             // 
             EnergiaEgyseg1.HeaderText = "Energia";
+            EnergiaEgyseg1.MinimumWidth = 8;
             EnergiaEgyseg1.Name = "EnergiaEgyseg1";
             EnergiaEgyseg1.ReadOnly = true;
+            EnergiaEgyseg1.Width = 150;
             // 
             // MennyisegEgyseg1
             // 
             MennyisegEgyseg1.HeaderText = "Mennyiség, egység 1.";
+            MennyisegEgyseg1.MinimumWidth = 8;
             MennyisegEgyseg1.Name = "MennyisegEgyseg1";
             MennyisegEgyseg1.ReadOnly = true;
+            MennyisegEgyseg1.Width = 150;
             // 
             // MennyisegEgyseg2
             // 
             MennyisegEgyseg2.HeaderText = "Mennyiség, egység 2.";
+            MennyisegEgyseg2.MinimumWidth = 8;
             MennyisegEgyseg2.Name = "MennyisegEgyseg2";
             MennyisegEgyseg2.ReadOnly = true;
+            MennyisegEgyseg2.Width = 150;
             // 
             // MennyisegEgyseg3
             // 
             MennyisegEgyseg3.HeaderText = "Mennyiség, egység 3.";
+            MennyisegEgyseg3.MinimumWidth = 8;
             MennyisegEgyseg3.Name = "MennyisegEgyseg3";
             MennyisegEgyseg3.ReadOnly = true;
+            MennyisegEgyseg3.Width = 150;
             // 
             // MennyisegEgyseg4
             // 
             MennyisegEgyseg4.HeaderText = "Mennyiség, egység 4.";
+            MennyisegEgyseg4.MinimumWidth = 8;
             MennyisegEgyseg4.Name = "MennyisegEgyseg4";
             MennyisegEgyseg4.ReadOnly = true;
+            MennyisegEgyseg4.Width = 150;
             // 
             // MennyisegEgyseg5
             // 
             MennyisegEgyseg5.HeaderText = "Mennyiség, egység 5.";
+            MennyisegEgyseg5.MinimumWidth = 8;
             MennyisegEgyseg5.Name = "MennyisegEgyseg5";
             MennyisegEgyseg5.ReadOnly = true;
+            MennyisegEgyseg5.Width = 150;
             // 
             // MennyisegEgyseg6
             // 
             MennyisegEgyseg6.HeaderText = "Mennyiség, egység 6.";
+            MennyisegEgyseg6.MinimumWidth = 8;
             MennyisegEgyseg6.Name = "MennyisegEgyseg6";
             MennyisegEgyseg6.ReadOnly = true;
+            MennyisegEgyseg6.Width = 150;
             // 
             // MennyisegEgyseg7
             // 
             MennyisegEgyseg7.HeaderText = "Mennyiség, egység 7.";
+            MennyisegEgyseg7.MinimumWidth = 8;
             MennyisegEgyseg7.Name = "MennyisegEgyseg7";
             MennyisegEgyseg7.ReadOnly = true;
+            MennyisegEgyseg7.Width = 150;
             // 
             // MennyisegEgyseg8
             // 
             MennyisegEgyseg8.HeaderText = "Mennyiség, egység 8.";
+            MennyisegEgyseg8.MinimumWidth = 8;
             MennyisegEgyseg8.Name = "MennyisegEgyseg8";
             MennyisegEgyseg8.ReadOnly = true;
+            MennyisegEgyseg8.Width = 150;
             // 
             // MennyisegEgyseg9
             // 
             MennyisegEgyseg9.HeaderText = "Mennyiség, egység 9.";
+            MennyisegEgyseg9.MinimumWidth = 8;
             MennyisegEgyseg9.Name = "MennyisegEgyseg9";
             MennyisegEgyseg9.ReadOnly = true;
+            MennyisegEgyseg9.Width = 150;
             // 
             // MennyisegEgyseg10
             // 
             MennyisegEgyseg10.HeaderText = "Mennyiség, egység 10.";
+            MennyisegEgyseg10.MinimumWidth = 8;
             MennyisegEgyseg10.Name = "MennyisegEgyseg10";
             MennyisegEgyseg10.ReadOnly = true;
+            MennyisegEgyseg10.Width = 150;
             // 
             // MennyisegEgyseg11
             // 
             MennyisegEgyseg11.HeaderText = "Mennyiség, egység 11.";
+            MennyisegEgyseg11.MinimumWidth = 8;
             MennyisegEgyseg11.Name = "MennyisegEgyseg11";
             MennyisegEgyseg11.ReadOnly = true;
+            MennyisegEgyseg11.Width = 150;
             // 
             // MennyisegEgyseg12
             // 
             MennyisegEgyseg12.HeaderText = "Mennyiség, egység 12.";
+            MennyisegEgyseg12.MinimumWidth = 8;
             MennyisegEgyseg12.Name = "MennyisegEgyseg12";
             MennyisegEgyseg12.ReadOnly = true;
+            MennyisegEgyseg12.Width = 150;
             // 
             // termekCountValue
             // 
             termekCountValue.AutoSize = true;
             termekCountValue.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 238);
             termekCountValue.ForeColor = Color.Red;
-            termekCountValue.Location = new Point(1239, 10);
+            termekCountValue.Location = new Point(1061, 1);
             termekCountValue.Name = "termekCountValue";
             termekCountValue.Size = new Size(22, 17);
             termekCountValue.TabIndex = 9;
@@ -885,7 +946,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(1138, 9);
+            label1.Location = new Point(960, 1);
             label1.Name = "label1";
             label1.Size = new Size(95, 15);
             label1.TabIndex = 8;
@@ -896,18 +957,34 @@
             toplbl.AutoSize = true;
             toplbl.FlatStyle = FlatStyle.Flat;
             toplbl.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            toplbl.Location = new Point(490, 10);
+            toplbl.Location = new Point(490, 1);
             toplbl.Name = "toplbl";
             toplbl.Size = new Size(56, 21);
             toplbl.TabIndex = 2;
             toplbl.Text = "toplbl";
             toplbl.TextAlign = ContentAlignment.TopCenter;
             // 
+            // webLabel
+            // 
+            webLabel.AutoSize = true;
+            webLabel.Location = new Point(653, 25);
+            webLabel.Name = "webLabel";
+            webLabel.Size = new Size(59, 15);
+            webLabel.TabIndex = 10;
+            webLabel.TabStop = true;
+            webLabel.Text = "Cibus test";
+            webLabel.Visible = false;
+            webLabel.LinkClicked += webLabel_LinkClicked;
+            // 
             // cMainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1338, 770);
+            AutoScroll = true;
+            AutoSize = true;
+            AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            ClientSize = new Size(984, 701);
+            Controls.Add(webLabel);
             Controls.Add(termekCountValue);
             Controls.Add(toplbl);
             Controls.Add(label1);
@@ -917,7 +994,6 @@
             ForeColor = SystemColors.ControlText;
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Icon = (Icon)resources.GetObject("$this.Icon");
-            MaximizeBox = false;
             Name = "cMainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Cibus MySQL Szerver Adatfeltötlő App.";
@@ -971,14 +1047,25 @@
         private DataGridViewTextBoxColumn kategoriaNev1;
         private Button gyartoaddBtn;
         private Button gyartominuszBtn;
-        private Button forgalmazominuszBtn;
-        private Button forgalmazoaddBtn;
         private Label toplbl;
         private DataGridViewTextBoxColumn egysegNev1;
         private DataGridViewTextBoxColumn egysegLeiras1;
         private CheckBox gyartoSorbarendezesCbx;
         private CheckBox forgalmazoSorbarendezesCbx;
         private DataGridView osszetevokdataGridView;
+        private DataGridViewTextBoxColumn forgalmazoNev1;
+        private DataGridViewTextBoxColumn forgalmazoshortName1;
+        private DataGridViewTextBoxColumn forgalmazoCim1;
+        private DataGridViewTextBoxColumn forgalmazoUrl1;
+        private DataGridViewTextBoxColumn forgalmazoAdoszam1;
+        private Label label1;
+        private Label termekCountValue;
+        private GroupBox sorbarendezesgrpBx;
+        private RadioButton nincsradioBtn;
+        private RadioButton termekSorbarendezesradioBtn;
+        private RadioButton kategoriaSorbarendezesradioBtn;
+        private RadioButton forgalmazokSorbarendezesradioBtn;
+        private RadioButton gyartokSorbarendezesradioBtn;
         private DataGridViewTextBoxColumn osszetevokNev;
         private DataGridViewTextBoxColumn bazisMennyiseg;
         private DataGridViewTextBoxColumn EnergiaEgyseg1;
@@ -994,19 +1081,8 @@
         private DataGridViewTextBoxColumn MennyisegEgyseg10;
         private DataGridViewTextBoxColumn MennyisegEgyseg11;
         private DataGridViewTextBoxColumn MennyisegEgyseg12;
-        private DataGridViewTextBoxColumn forgalmazoNev1;
-        private DataGridViewTextBoxColumn forgalmazoshortName1;
-        private DataGridViewTextBoxColumn forgalmazoCim1;
-        private DataGridViewTextBoxColumn forgalmazoUrl1;
-        private DataGridViewTextBoxColumn forgalmazoAdoszam1;
-        private Label label1;
-        private Label termekCountValue;
-        private GroupBox sorbarendezesgrpBx;
-        private RadioButton nincsradioBtn;
-        private RadioButton termekSorbarendezesradioBtn;
-        private RadioButton kategoriaSorbarendezesradioBtn;
-        private RadioButton forgalmazokSorbarendezesradioBtn;
-        private RadioButton gyartokSorbarendezesradioBtn;
+        private Button forgalmazominuszBtn;
+        private Button forgalmazoaddBtn;
         private DataGridViewTextBoxColumn Neve;
         private DataGridViewTextBoxColumn volumen;
         private DataGridViewTextBoxColumn egysegNev;
@@ -1019,5 +1095,6 @@
         private DataGridViewTextBoxColumn osszetevokBazis;
         private DataGridViewLinkColumn forrasLink;
         private DataGridViewTextBoxColumn id;
+        private LinkLabel webLabel;
     }
 }

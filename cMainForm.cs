@@ -5,27 +5,28 @@ using cibusAddFoodsToDatabase.core.db_mysql.models;
 using System.Data;
 using System.Diagnostics;
 using System.Globalization;
+using System.Windows.Forms;
 
 namespace cibusAddFoodsToDatabase
 {
     public partial class cMainForm : Form
     {
         public CultureInfo Culture;
-        private string version = "1.1.12";
+        private string version = "1.1.13";
         private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
 
-        private BindingSource forgalmazobindingSource = new BindingSource();        
+        private BindingSource forgalmazobindingSource = new BindingSource();
         private List<cForgalmazo> forgalmazoList;
 
-        private BindingSource gyartobindingSource = new BindingSource();        
+        private BindingSource gyartobindingSource = new BindingSource();
         private List<cGyarto> gyartoList;
 
-        private BindingSource kategoriabindingSource = new BindingSource();        
+        private BindingSource kategoriabindingSource = new BindingSource();
         private List<cKategoria> kategoriaList;
 
-        private BindingSource egysegbindingSource = new BindingSource();        
+        private BindingSource egysegbindingSource = new BindingSource();
         private List<cEgyseg> egysegList;
         private readonly BindingSource gyartocomboBoxBindingSource = new();
 
@@ -72,6 +73,11 @@ namespace cibusAddFoodsToDatabase
             this.Visible = true;
             this.Enabled = true;
 
+            //https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.linklabel.linkclicked?view=windowsdesktop-9.0#system-windows-forms-linklabel-linkclicked
+            LinkLabel.Link link = new LinkLabel.Link();
+            //link.LinkData = "http://ptiszai.com/cibus";
+            link.LinkData = "www.microsoft.com";
+            webLabel.Links.Add(link);
             if (!LoadTables())
             {
                 return;
@@ -98,10 +104,10 @@ namespace cibusAddFoodsToDatabase
 
                 forgalmazodataGridView.AutoGenerateColumns = false;
                 cForgalmazoServices forgalmazoServices = new cForgalmazoServices();
-                forgalmazoList = forgalmazoServices.GetForgalmazoAllList();                
+                forgalmazoList = forgalmazoServices.GetForgalmazoAllList();
                 forgalmazobindingSource.DataSource = forgalmazoList;
                 forgalmazodataGridView.DataSource = forgalmazobindingSource;
-                forgalmazodataGridView.RowHeadersWidth = 60;               
+                forgalmazodataGridView.RowHeadersWidth = 60;
 
                 gyartodataGridView.AutoGenerateColumns = false;
                 cGyartoServices gyartoServices = new cGyartoServices();
@@ -168,10 +174,10 @@ namespace cibusAddFoodsToDatabase
                            $"Hiba esetén ide kell írni, ha tud, képet is küldjön: tiszaii@hotmail.com\n" +
                            $"https://ptiszai.com/ \n" +
                            $"Program version: {version}\n" +
-                           $"2025.01.20\n" +
+                           $"2025.01.26\n" +
                            $"MySQL version: {cOptions.MySQLVersion}\n" +
                            $"Cibus VPS Linux server IP address: {cOptions.MySQLIPAddress}\n" +
-                           $"Budapest Datacenter.\n" + 
+                           $"Budapest Datacenter.\n" +
                            $"https://fooddatacentral.hu\n";
             DialogResult _result = MessageBox.Show(_text, "Kik vagyunk?", MessageBoxButtons.OKCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
             if (_result == DialogResult.Yes)
@@ -183,7 +189,9 @@ namespace cibusAddFoodsToDatabase
         private void termekdataGridView_CellFormatting(object sender, DataGridViewCellFormattingEventArgs ev)
         {
             DebugText = "";
+            //termekdataGridView.RowHeaderCell.
             termekdataGridView.Rows[ev.RowIndex].HeaderCell.Value = "klikk";
+            termekdataGridView.RowHeadersWidth = 80;
             try
             {
                 if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("Neve"))
@@ -365,7 +373,7 @@ namespace cibusAddFoodsToDatabase
             try
             {
                 gyartodataGridView.Rows[ev.RowIndex].HeaderCell.Value = "klikk";
-                // gyartodataGridView.RowHeadersWidth = 60;
+                gyartodataGridView.RowHeadersWidth = 80;
                 if (gyartodataGridView.Columns[ev.ColumnIndex].Name.Contains("gyartoNev1"))
                 {
                     gyartodataGridView.Columns[ev.ColumnIndex].DefaultCellStyle.BackColor = Color.LightPink;
@@ -410,6 +418,7 @@ namespace cibusAddFoodsToDatabase
             try
             {
                 forgalmazodataGridView.Rows[ev.RowIndex].HeaderCell.Value = "klikk";
+                forgalmazodataGridView.RowHeadersWidth = 80;
                 if (forgalmazodataGridView.Columns[ev.ColumnIndex].Name.Contains("forgalmazoNev1"))
                 {
                     forgalmazodataGridView.Columns[ev.ColumnIndex].DefaultCellStyle.BackColor = Color.LightPink;
@@ -968,7 +977,7 @@ namespace cibusAddFoodsToDatabase
                 termekdataGridView.FirstDisplayedScrollingRowIndex = termekdataGridView.RowCount - 1;
             }
             catch (Exception ex)
-            {               
+            {
                 if (ex.InnerException != null)
                 {
                     MessageBox.Show(ex.Message + "\n" + ex.InnerException!.Message + "\nHIBA\nLoadTermekList()");
@@ -983,17 +992,17 @@ namespace cibusAddFoodsToDatabase
         {
             if (nincsradioBtn.Checked)
             {
-              //  LoadTermekList();
+                //  LoadTermekList();
                 cTermekServices termekServices = new cTermekServices();
                 termekList = termekServices.GetTermekAllList();
                 termekbindingSource.DataSource = termekList;
                 termekdataGridView.DataSource = termekbindingSource;
-                termekdataGridView.FirstDisplayedScrollingRowIndex = termekdataGridView.RowCount - 1;               
-                
+                termekdataGridView.FirstDisplayedScrollingRowIndex = termekdataGridView.RowCount - 1;
+
             }
         }
 
- 
+
         private void termekSorbarendezesradioBtn_CheckedChanged(object? sender, EventArgs? e)
         {
             if (termekSorbarendezesradioBtn.Checked)
@@ -1229,6 +1238,13 @@ namespace cibusAddFoodsToDatabase
                 return false;
             }
             //  return false;
-        }       
+        }
+
+        private void webLabel_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            webLabel.LinkVisited = true;
+
+            System.Diagnostics.Process.Start(e.Link.LinkData as string);
+        }
     }
 }

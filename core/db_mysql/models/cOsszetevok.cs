@@ -25,6 +25,8 @@ namespace cibusAddFoodsToDatabase.core.db_mysql.models
         public string? Rost_g { get; set; }
         public string? Feherje_g { get; set; }
         public string? So_g { get; set; }
+        public string? Osszetevoktext { get; set; }
+        public UInt32? Allergia { get; set; }
         public string? Mennyiseg_egyseg14 { get; set; }
         public string? Mennyiseg_egyseg15 { get; set; }
 

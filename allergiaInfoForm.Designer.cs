@@ -29,13 +29,13 @@
         private void InitializeComponent()
         {
             okbtn = new Button();
-            infotextBx = new TextBox();
+            infotextBx = new RichTextBox();
             SuspendLayout();
             // 
             // okbtn
             // 
             okbtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            okbtn.Location = new Point(359, 157);
+            okbtn.Location = new Point(350, 533);
             okbtn.Name = "okbtn";
             okbtn.Size = new Size(75, 23);
             okbtn.TabIndex = 0;
@@ -45,33 +45,28 @@
             // 
             // infotextBx
             // 
-            infotextBx.BackColor = Color.White;
-            infotextBx.HideSelection = false;
-            infotextBx.Location = new Point(12, 12);
-            infotextBx.Multiline = true;
+            infotextBx.Location = new Point(5, 5);
             infotextBx.Name = "infotextBx";
             infotextBx.ReadOnly = true;
-            infotextBx.ScrollBars = ScrollBars.Vertical;
-            infotextBx.Size = new Size(748, 129);
-            infotextBx.TabIndex = 1;
-            infotextBx.TabStop = false;
+            infotextBx.Size = new Size(760, 522);
+            infotextBx.TabIndex = 2;
+            infotextBx.Text = "";
             // 
             // allergiaInfoForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(772, 199);
+            ClientSize = new Size(772, 559);
             Controls.Add(infotextBx);
             Controls.Add(okbtn);
             Name = "allergiaInfoForm";
             Text = "ALLERGIÁT VAGY INTOLERANCIÁT OKOZÓ ANYAGOK ÉS TERMÉKEK AZ EU-BAN";
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
 
         private Button okbtn;
-        private TextBox infotextBx;
+        private RichTextBox infotextBx;
     }
 }

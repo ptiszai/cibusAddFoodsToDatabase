@@ -140,7 +140,7 @@ namespace cibusAddFoodsToDatabase
                     return;
                 }
                 string _URL = forgalmazoURLtextBx.Text;
-                if (!parent.controlStringLength(ref _URL, forgalmazoURLlbl.Text, 128))
+                if (!parent.controlStringLength(ref _URL, forgalmazoURLlbl.Text, 512))
                 {
                     return;
                 }
@@ -150,7 +150,6 @@ namespace cibusAddFoodsToDatabase
                     return;
                 }
                
-
                 try
                 {
                     using (var context = new CibusContext(cOptions.MySQLConnectionString!))

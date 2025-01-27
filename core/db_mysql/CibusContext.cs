@@ -159,7 +159,9 @@ public class CibusContext : DbContext
         entity.Property(o => o.Kemenyíto_g);
         entity.Property(o => o.Rost_g);
         entity.Property(o => o.Feherje_g).IsRequired();
-        entity.Property(o => o.So_g).IsRequired();      
+        entity.Property(o => o.So_g).IsRequired();  
+        entity.Property(o => o.Osszetevoktext);
+        entity.Property(o => o.Allergia);
         entity.Property(o => o.Mennyiseg_egyseg14);
         entity.Property(o => o.Mennyiseg_egyseg15);
 
