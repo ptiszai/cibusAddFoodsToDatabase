@@ -15,16 +15,6 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
         //-------------------------------------------------------
         public bool GetTermekCount(out int sumTotal_a)
         {
-         /*   var param = new MySqlParameter[]
-            {
-                new MySqlParameter()
-                {
-                    ParameterName = "@SumTotal",
-                    MySqlDbType = MySqlDbType.Int32,
-                    Direction = System.Data.ParameterDirection.Output,
-                    Value = 0,
-                }
-            };*/
             sumTotal_a = 0;
             try
             {
@@ -33,10 +23,6 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                     int _termekcount = context.ctermek
                                         .Count();
                     sumTotal_a = _termekcount;
-                    // select count(*) from table1
-                    /* int tt = context.Database.ExecuteSqlRaw("CALL CountTermek(@SumTotal)",
-                            parameters: param);                 
-                     sumTotal_a = Convert.ToInt32(param[0].Value);*/
                 }
                 return true;
             }
@@ -109,7 +95,36 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 return new List<cTermek>();
             }
         }
-        //public cTermek GetTermekOrderKategoriaList()
+
+        //-------------------------------------------------------
+        public List<cTermek> GetTermekOrderIdList()
+        {
+            try
+            {
+                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                {
+                    var termekList = context.ctermek
+                                      .OrderBy(e => e.Id)
+                                      // .Include(t => t.cuser)
+                                      .Include(t => t.cgyarto)
+                                      .Include(t => t.cforgalmazo)
+                                      .Include(t => t.ckategoria)
+                                      .Include(t => t.cegysegek)
+                                      .Include(t => t.cosszetevok)
+                                      .AsNoTracking()
+                                      .ToList();
+
+                    return termekList;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a Termekeket karakter szerint sorba rendezni listázni 1.");
+                return new List<cTermek>();
+            }
+        }
+
+
         public List<cTermek> GetTermekOrderKategoriaList()
         {// https://stackoverflow.com/questions/54859088/orderby-in-include-child-using-ef-core
             try

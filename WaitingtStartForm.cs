@@ -17,8 +17,7 @@ using System.Diagnostics.Metrics;
 using FluentFTP;
 using MySqlX.XDevAPI;
 using static Org.BouncyCastle.Math.EC.ECCurve;
-
-
+using System.Diagnostics;
 
 namespace cibusAddFoodsToDatabase
 {
@@ -26,9 +25,14 @@ namespace cibusAddFoodsToDatabase
     {
         private Thread _thread;
         private bool result = false;
+        public int imageNumber = 0;
+        public string elapsedTime_mysql;
+        public string elapsedTime_ftp;
+        Stopwatch stopWatch = new Stopwatch();
+        
         public Action<bool, WaitStartForm> resultAction = (arg1, arg2) =>
         {
-            Console.WriteLine("Hi, I am doing work.");
+            Console.WriteLine("Ready.");
             // arg2.Close();
             //if (!arg1)
             //{
@@ -36,7 +40,7 @@ namespace cibusAddFoodsToDatabase
             arg2.close(arg1);
             //    Application.ExitThread();
             // }
-            Console.WriteLine("Hi, I am doing work.");
+           // Console.WriteLine("Hi, I am doing work.");
         };
 
         public WaitStartForm()
@@ -48,31 +52,38 @@ namespace cibusAddFoodsToDatabase
             {
                 //bool _result = false;
                 int _count = 1;
+                stopWatch.Start();                
                 probaMySQL(_count);
-                Thread.Sleep(500);
+                Thread.Sleep(100);
                 while ((result == false) && (_count < 6))
                 {
-                    result = checkDB_Conn(cOptions.MySQLConnectionString!);
-                    Thread.Sleep(1000);
+                    result = checkDB_Conn(cOptions.MySQLConnectionString!);                    
                     if (result == true)
                         break;
+                    Thread.Sleep(1000);
                     _count++;
                     probaMySQL(_count);
                 }
+                stopWatch.Stop();
+                TimeSpan ts = stopWatch.Elapsed;
+                elapsedTime_mysql = String.Format("{0:00}:{1:00}:{2:00}",
+                            ts.Hours, ts.Minutes, ts.Seconds,
+                            ts.Milliseconds / 10);
                 if (result == true)
-                {
-                    using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                { // FTP
+                   /* using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                     {
                         // Creates the database if not exists
                         context.Database.EnsureCreated();
-                    }
+                    }*/
                     _count = 1;
                     result = false;
+                    stopWatch.Start();
                     probaFTP(_count);
                     while ((result == false) && (_count < 6))
                     {
                         result = checkFTP_Conn();
-                        Thread.Sleep(500);
+                        Thread.Sleep(1000);
                         if (result == true)
                             break;
                         _count++;
@@ -80,13 +91,20 @@ namespace cibusAddFoodsToDatabase
                     }
                     if (!result)
                     {
-                        MessageBox.Show("HIBA:Nem fut a FTP szerver!");
+                        MessageBox.Show("HIBA:Nem fut a FTP szerver!");                        
+                    }
+                    else
+                    {
+                        stopWatch.Stop();
+                        TimeSpan ts0 = stopWatch.Elapsed;
+                        elapsedTime_ftp = String.Format("{0:00}:{1:00}:{2:00}",
+                                    ts.Hours, ts0.Minutes, ts0.Seconds,
+                                    ts0.Milliseconds / 10);
                     }
                 }
                 else
                 {
                     MessageBox.Show("HIBA:Nem fut a MySQL adatbázis!");
-
                 }
                 resultAction(result, this);
             }));
@@ -145,7 +163,7 @@ namespace cibusAddFoodsToDatabase
             // var conn_info = $"Data Source=.;server={Options.MySQLIPAddress};port=3306;database=titan;uid=schmetzkemence;persistsecurityinfo=True;database=titan;allowuservariables=True;password=Kalapos59Harkaly41@";
             // local DB
             //var conn_info = $"server={cOptions.MySQLIPAddress};port=3306;database=ptiszai_foods;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
-
+            //https://stackoverflow.com/questions/40783150/mysql-connection-timeout-on-c-sharp
             bool isConn = false;
             Console.WriteLine("WAITING : Connection cibus to the server!");
             MySqlConnection conn = new MySqlConnection(conn_info_a);
@@ -197,20 +215,22 @@ namespace cibusAddFoodsToDatabase
         {
             bool isConn = false;
             FtpConfig _config = new FtpConfig();
-            _config.ReadTimeout = 10000;
-            _config.DataConnectionConnectTimeout = 5000;
-            _config.DataConnectionReadTimeout = 5000;
+            _config.ReadTimeout = 15000;
+            _config.DataConnectionConnectTimeout = 6000;
+            _config.DataConnectionReadTimeout = 6000;
             FTPClientClass _ftp = new FTPClientClass(_config);
             if (_ftp != null)
             {
                 FtpClient? _client = _ftp.Connect();
+                //int _imageNumber = 0;
                 if (_client != null)
                 {
                     if (_ftp.DirExist())
-                    {
-                        isConn = _ftp.PrintFiles();
+                    {                        
+                        isConn = _ftp.PrintFiles(ref imageNumber);
                     }
                 }
+                Console.WriteLine($"image number : {imageNumber}");
             }
             return isConn;
         }

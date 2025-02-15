@@ -228,10 +228,11 @@ namespace cibusAddFoodsToDatabase.core
             }
         }
 
-        public bool PrintFiles()
+        public bool PrintFiles(ref int imageNumber_a)
         {
             try
             {
+                imageNumber_a = 0;
                 foreach (FtpListItem item in client!.GetListing(cOptions.Images_dir_in_server))
                 {
                     // if this is a file
@@ -239,7 +240,12 @@ namespace cibusAddFoodsToDatabase.core
                     {
                         // get the file size
                         long size = client!.GetFileSize(item.FullName);
-                        Console.WriteLine($"FullName, size : {item.FullName}, {size}");
+                        //Console.WriteLine($"FullName, size : {item.FullName}, {size}");
+                        if (size <= 0)
+                        {
+                            return false;
+                        }
+                        imageNumber_a++;
                     }
                 }
                 return true;

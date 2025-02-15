@@ -32,6 +32,7 @@ namespace cibusAddFoodsToDatabase.core
             // ptiszai
             // MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port=3306;database=ptiszai_foods;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
             // cibus server 
+            //kvm2.webspacecontrol.com ipv6-os
             MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port=3306;database=cibushungaricus_DB2;uid=cibushungaricus_dbuser;persistsecurityinfo=False;allowuservariables=False;password=Alma2024#alma";   
             CultureInfo = "hu-HU";
             CulturinfoIndex = 0;
