@@ -48,8 +48,6 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             }
         }
 
-
-
         //-------------------------------------------------------
         public cKepek? GetKepekSingle(int? id_a)
         {

@@ -130,7 +130,7 @@ public class CibusContext : DbContext
 
       entity.HasOne(t => t.cosszetevok).WithOne(o => o.cTermek).HasForeignKey<cOsszetevok>(o => o.ctermekid).IsRequired();
 
-      entity.HasOne(t => t.ckepek).WithOne(o => o.cTermek).HasForeignKey<cKepek>(o => o.ctermekid).IsRequired();
+      //entity.HasOne(t => t.ckepek).WithOne(o => o.cTermek).HasForeignKey<cKepek>(o => o.ctermekid).IsRequired();
 
       entity.Property(t => t.callergiaid);
       entity.HasOne(t => t.callergiak).WithMany(a => a.cTermek);
@@ -178,7 +178,7 @@ public class CibusContext : DbContext
         entity.Property(k => k.Format).IsRequired();
         entity.Property(k => k.Image_large).IsRequired();
         entity.Property(k => k.Image_small).IsRequired();
-        entity.HasOne(k => k.cTermek).WithOne(c => c.ckepek).HasForeignKey<cKepek>(k => k.ctermekid).IsRequired();
+      //  entity.HasOne(k => k.cTermek).WithOne(c => c.ckepek).HasForeignKey<cKepek>(k => k.ctermekid).IsRequired();
     });
 
     modelBuilder.Entity<cVitaminasvany>(entity =>

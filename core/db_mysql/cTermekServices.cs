@@ -1,6 +1,7 @@
 ﻿using cibusAddFoodsToDatabase.core.db_mysql.models;
 using Microsoft.EntityFrameworkCore;
 using MySql.Data.MySqlClient;
+using Org.BouncyCastle.Crypto;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -364,6 +365,10 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                             .SingleOrDefault(t => t.Neve == Neve_a);
                         if (value != null)
                         {
+                            if (!DeleteKep(ref value))
+                            {
+                                return false;
+                            }
                             context.Remove(value);
                             context.SaveChanges();
                         }
@@ -378,10 +383,59 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message + $"\nAdatbázis HIBA\nNem tudta a terméket törölni nev: {Neve_a}");
+                if (ex.InnerException != null)
+                {
+                    MessageBox.Show(ex.Message + "\n" + ex.InnerException!.Message + $"\nAdatbázis HIBA\nNem tudta a terméket törölni nev: {Neve_a}");
+                }
+                else
+                {
+                    MessageBox.Show(ex.Message + "\n" + $"\nAdatbázis HIBA\nNem tudta a terméket törölni nev: {Neve_a}");
+                }
+              //  MessageBox.Show(ex.Message + $"\nAdatbázis HIBA\nNem tudta a terméket törölni nev: {Neve_a}");
                 return false;
             }
         }
+
+        //-------------------------------------------------------
+          public bool DeleteKep(ref cTermek termek_a)
+           {
+               if (termek_a != null)
+               {
+                int _tid = termek_a.Id;
+                   try
+                   {
+                       using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                       {
+                        var _kep = context.ckepek
+                           .AsNoTracking()                        
+                           .SingleOrDefault(k => k.ctermekid == _tid);
+                            if ( _kep == null)
+                            {
+                                return false;
+                            }
+                           context.Remove(_kep);
+                           termek_a.cIsImage = 0;
+                           context.Update(termek_a);
+                           context.SaveChanges();
+                           return true;
+                       }
+                   }
+                   catch (Exception ex)
+                   {
+                       // MessageBox.Show(ex.Message + $"\nAdatbázis HIBA\nNem tudta a képet törölni.");
+                       if (ex.InnerException != null)
+                       {
+                           MessageBox.Show(ex.Message + "\n" + ex.InnerException!.Message + "\nAdatbázis HIBA\nNem tudta a képet törölni.");
+                       }
+                       else
+                       {
+                           MessageBox.Show(ex.Message + "\n" + "\nAdatbázis HIBA\nNem tudta a képet törölni.");
+                       }
+                       return false;
+                   }
+               }
+               return false;
+           }
 
         //-------------------------------------------------------
         public void PrintTermekData(string conn_info_a)

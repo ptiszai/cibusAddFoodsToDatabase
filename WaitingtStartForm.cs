@@ -1,23 +1,9 @@
-﻿using cibusAddFoodsToDatabase.core.db_mysql;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using cibusAddFoodsToDatabase.core;
+﻿using cibusAddFoodsToDatabase.core;
 using MySql.Data.MySqlClient;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
-using MySqlX.XDevAPI.Common;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.ToolBar;
-using System.Diagnostics.Metrics;
 using FluentFTP;
 using MySqlX.XDevAPI;
-using static Org.BouncyCastle.Math.EC.ECCurve;
 using System.Diagnostics;
+using cibusAddFoodsToDatabase.core.db_mysql;
 
 namespace cibusAddFoodsToDatabase
 {
@@ -71,14 +57,13 @@ namespace cibusAddFoodsToDatabase
                             ts.Milliseconds / 10);
                 if (result == true)
                 { // FTP
-                   /* using (var context = new CibusContext(cOptions.MySQLConnectionString!))
-                    {
-                        // Creates the database if not exists
-                        context.Database.EnsureCreated();
-                    }*/
+ 
                     _count = 1;
                     result = false;
-                    stopWatch.Start();
+                    stopWatch.Reset();
+                    stopWatch.Start();                    
+                    Thread.Sleep(2000);
+                    //result = true;// !!!!!!!!!!!!!!!!!!!
                     probaFTP(_count);
                     while ((result == false) && (_count < 6))
                     {
@@ -223,12 +208,21 @@ namespace cibusAddFoodsToDatabase
             {
                 FtpClient? _client = _ftp.Connect();
                 //int _imageNumber = 0;
+                int sumTotal = 0;
                 if (_client != null)
                 {
                     if (_ftp.DirExist())
-                    {                        
-                        isConn = _ftp.PrintFiles(ref imageNumber);
+                    {
+                        cTermekServices termekServices = new cTermekServices();                        
+                        if (!termekServices.GetTermekCount(out sumTotal))
+                        {
+                            MessageBox.Show("\nAdatbázis HIBA\nNem tudja a termék képeinek a számát beolvasni.");
+                        }
+                        //isConn = _ftp.PrintFiles(ref imageNumber);
+                        isConn = true;
                     }
+                    //sumTotal = 2;
+                    imageNumber = 2 * sumTotal;
                 }
                 Console.WriteLine($"image number : {imageNumber}");
             }

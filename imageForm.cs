@@ -243,6 +243,8 @@ namespace cibusAddFoodsToDatabase
                         loadimagefilebtn.Enabled = true;
                         return;
                     }
+
+                    string _rfile_large;
                     // https://github.com/robinrodricks/FluentFTP/wiki/Quick-Start-Example
                     FtpConfig _config = new FtpConfig();
                     _config.ReadTimeout = 10000;
@@ -254,7 +256,7 @@ namespace cibusAddFoodsToDatabase
                         FtpClient? _client = _ftp.Connect();
                         if (_client != null)
                         {
-                            string _rfile_large =  "tr" + kepek.ctermekid.ToString() + "_large.jpg";
+                            _rfile_large =  "tr" + kepek.ctermekid.ToString() + "_large.jpg";
                             //string _rfile_small = "tr" + kepek.ctermekid.ToString() + "_small.jpg";
                             if (!_ftp.FileExist(_rfile_large))                            
                             {
