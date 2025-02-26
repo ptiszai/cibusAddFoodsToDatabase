@@ -12,7 +12,7 @@ namespace cibusAddFoodsToDatabase
     public partial class cMainForm : Form
     {
         public CultureInfo Culture;
-        private string version = "1.1.16";
+        private string version = "1.1.17";
         private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
@@ -193,7 +193,7 @@ namespace cibusAddFoodsToDatabase
                            $"Hiba esetén ide kell írni, ha tud, képet is küldjön: tiszaii@hotmail.com\n" +
                            $"https://ptiszai.com/ \n" +
                            $"Program version: {version}\n" +
-                           $"2025.02.23\n" +
+                           $"2025.02.26\n" +
                            $"MySQL version: {cOptions.MySQLVersion}\n" +
                            $"Cibus VPS Linux server IP address: {cOptions.MySQLIPAddress}\n" +
                            $"Budapest Datacenter.\n" +
@@ -631,7 +631,7 @@ namespace cibusAddFoodsToDatabase
                     }
                     imageForm _imageform = new imageForm(this, ref _termek);
                     {
-                        _imageform.Show();
+                        _imageform.ShowDialog();
                     }
                 }
                 else

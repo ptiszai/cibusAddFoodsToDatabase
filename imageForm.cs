@@ -416,11 +416,11 @@ namespace cibusAddFoodsToDatabase
                             return;
                         }
                         _kepek.Format = _format;
-                        _kepek.kepNev = termek!.Neve;                        
+                        _kepek.kepNev = termek!.Neve;
                         //var _bytedata = magicimage.ToByteArray();
-                      
+
                         //_kepek.Image = _bytedata.ToArray();
-                       
+                        exitBtn.Enabled = false;
                         using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                         {                            
                             termek!.cIsImage = 1;
@@ -457,12 +457,14 @@ namespace cibusAddFoodsToDatabase
                                     {
                                         MessageBox.Show("Nem tudja szerver kimenteni a termék nagy képet\nfeltöltés hibás, vagy leállítva!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                                         _ftp.Disconnect();
+                                        exitBtn.Enabled = true;
                                         return;
                                     }
                                     if (!_ftp.UploadFile("tr" + _kepek.ctermekid.ToString() + "_small.jpg", "tr" + _kepek.ctermekid.ToString() + "_small.jpg"))
                                     {
                                         MessageBox.Show("Nem tudja szerver kimenteni a termék kicsi képet\nfeltöltés hibás, vagy leállítva!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                                         _ftp.Disconnect();
+                                        exitBtn.Enabled = true;
                                         return;
                                     }
                                     _ftp.Disconnect();
@@ -470,10 +472,12 @@ namespace cibusAddFoodsToDatabase
                             }
                             // Ftp part end
 
-                            parent.LoadTables();
+                          //  parent.LoadTables();
                             MessageBox.Show("Mentve", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                            parent.LoadTables();
                             Close();
                         }
+                        exitBtn.Enabled = true;
                     }
                     catch (Exception ex)
                     {
@@ -485,17 +489,20 @@ namespace cibusAddFoodsToDatabase
                         {
                             MessageBox.Show(ex.Message + "\n" + "\nAdatbázis HIBA\nNem tudja a termék képet elmenteni");
                         }
+                        exitBtn.Enabled = true;
                         return;
                     }
                 }
                 else
                 {
                     MessageBox.Show("Kép mentésénél hiba történt.", "Hiba", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                    exitBtn.Enabled = true;
                     return;
                 }
 
             }
             Close();
+            exitBtn.Enabled = true;
         }
 
         private void clearBtn_Click(object sender, EventArgs e)
