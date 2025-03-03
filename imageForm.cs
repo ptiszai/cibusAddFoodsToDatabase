@@ -246,36 +246,37 @@ namespace cibusAddFoodsToDatabase
 
                     string _rfile_large;
                     // https://github.com/robinrodricks/FluentFTP/wiki/Quick-Start-Example
-                    FtpConfig _config = new FtpConfig();
+               /*     FtpConfig _config = new FtpConfig();
                     _config.ReadTimeout = 10000;
                     _config.DataConnectionConnectTimeout = 5000;
                     _config.DataConnectionReadTimeout = 5000;
                     FTPClientClass _ftp = new FTPClientClass(_config);
-                    if (_ftp != null)
+                    if (_ftp != null)*/
                     {
-                        FtpClient? _client = _ftp.Connect();
-                        if (_client != null)
+                        //FtpClient? _client = _ftp.Connect();
+                       // if (cMainForm.FtpClientConnect != null)
+                        if ((cMainForm.Ftp != null) && (cMainForm.FtpClientConnect != null))
                         {
                             _rfile_large =  "tr" + kepek.ctermekid.ToString() + "_large.jpg";
                             //string _rfile_small = "tr" + kepek.ctermekid.ToString() + "_small.jpg";
-                            if (!_ftp.FileExist(_rfile_large))                            
+                            if (!cMainForm.Ftp.FileExist(_rfile_large))                            
                             {
                                 MessageBox.Show("Nem tudja beolvasni a termék nagy képet\nüres vagy hibás 3.!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                                 loadimagefilebtn.Enabled = true;
-                                _ftp.Disconnect();
+                               // _ftp.Disconnect();
                                 return;
                             }
-                            _rsize_large = _ftp.GetFileSize(_rfile_large);
+                            _rsize_large = cMainForm.Ftp.GetFileSize(_rfile_large);
                             Console.WriteLine($"file: {_rfile_large} size: {_rsize_large}");
                             string _lfile = _rfile_large;
 
                             // download the file again
                             // FtpStatus _state = _client.DownloadFile(cOptions.Images_dir_in_local + Path.GetFileName(kepek.Image_large!), _rfile);                            
-                            if (!_ftp.DownloadFile(_lfile, _rfile_large))
+                            if (!cMainForm.Ftp.DownloadFile(_lfile, _rfile_large))
                             {
                                 MessageBox.Show("Nem tudja beolvasni a termék nagy képet\nletöltés hibás, vagy leállítva 4!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                                 loadimagefilebtn.Enabled = true;
-                                _ftp.Disconnect();
+                               // _ftp.Disconnect();
                                 return;
                             }
                             //string _lfile = _rfile;
@@ -296,16 +297,16 @@ namespace cibusAddFoodsToDatabase
                             }*/
                             lfile_from_server = _lfile;
                             string _rfile_small = "tr" + kepek.ctermekid.ToString() + "_small.jpg";
-                            if (!_ftp.FileExist(_rfile_small))
+                            if (!cMainForm.Ftp.FileExist(_rfile_small))
                             {
                                 MessageBox.Show("Nem tudja beolvasni a termék kicsi képet\nüres vagy hibás 1.!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                                 loadimagefilebtn.Enabled = true;
-                                _ftp.Disconnect();
+                              //  _ftp.Disconnect();
                                 return;
                             }
-                            long _rsize_small = _ftp.GetFileSize(_rfile_small);
+                            long _rsize_small = cMainForm.Ftp.GetFileSize(_rfile_small);
                             Console.WriteLine($"file: {_rfile_small} size: {_rsize_small}");
-                            _ftp.Disconnect();
+                           // _ftp.Disconnect();
                         }
                     }
 
@@ -443,31 +444,31 @@ namespace cibusAddFoodsToDatabase
 
                             context.SaveChanges();
                             // Ftp part begin
-                            FtpConfig _config = new FtpConfig();
+                           /* FtpConfig _config = new FtpConfig();
                             _config.ReadTimeout = 10000;
                             _config.DataConnectionConnectTimeout = 5000;
                             _config.DataConnectionReadTimeout = 5000;
                             FTPClientClass _ftp = new FTPClientClass(_config);
-                            if (_ftp != null)
+                            if (_ftp != null)*/
                             {
-                                FtpClient? _client = _ftp.Connect();
-                                if (_client != null)
+                               // FtpClient? _client = _ftp.Connect();
+                                if ((cMainForm.Ftp != null) && (cMainForm.FtpClientConnect != null))
                                 {
-                                    if (!_ftp.UploadFile("tr" + _kepek.ctermekid.ToString() + "_large.jpg", "tr" + _kepek.ctermekid.ToString() + "_large.jpg"))
+                                    if (!cMainForm.Ftp.UploadFile("tr" + _kepek.ctermekid.ToString() + "_large.jpg", "tr" + _kepek.ctermekid.ToString() + "_large.jpg"))
                                     {
                                         MessageBox.Show("Nem tudja szerver kimenteni a termék nagy képet\nfeltöltés hibás, vagy leállítva!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                                        _ftp.Disconnect();
+                                      //  cMainForm.Ftp.Disconnect();
                                         exitBtn.Enabled = true;
                                         return;
                                     }
-                                    if (!_ftp.UploadFile("tr" + _kepek.ctermekid.ToString() + "_small.jpg", "tr" + _kepek.ctermekid.ToString() + "_small.jpg"))
+                                    if (!cMainForm.Ftp.UploadFile("tr" + _kepek.ctermekid.ToString() + "_small.jpg", "tr" + _kepek.ctermekid.ToString() + "_small.jpg"))
                                     {
                                         MessageBox.Show("Nem tudja szerver kimenteni a termék kicsi képet\nfeltöltés hibás, vagy leállítva!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                                        _ftp.Disconnect();
+                                      //  cMainForm.Ftp.Disconnect();
                                         exitBtn.Enabled = true;
                                         return;
                                     }
-                                    _ftp.Disconnect();
+                                   // cMainForm.Ftp.Disconnect();
                                 }
                             }
                             // Ftp part end

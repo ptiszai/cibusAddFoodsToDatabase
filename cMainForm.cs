@@ -1,6 +1,8 @@
 using cibusAddFoodsToDatabase.core;
 using cibusAddFoodsToDatabase.core.db_mysql;
 using cibusAddFoodsToDatabase.core.db_mysql.models;
+using FluentFTP;
+
 //using Google.Protobuf.WellKnownTypes;
 using System.Data;
 using System.Diagnostics;
@@ -12,7 +14,9 @@ namespace cibusAddFoodsToDatabase
     public partial class cMainForm : Form
     {
         public CultureInfo Culture;
-        private string version = "1.1.17";
+        public static FTPClientClass Ftp;
+        public static FtpClient? FtpClientConnect;
+        private string version = "1.1.18";
         private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
@@ -193,7 +197,7 @@ namespace cibusAddFoodsToDatabase
                            $"Hiba esetén ide kell írni, ha tud, képet is küldjön: tiszaii@hotmail.com\n" +
                            $"https://ptiszai.com/ \n" +
                            $"Program version: {version}\n" +
-                           $"2025.02.26\n" +
+                           $"2025.03.04\n" +
                            $"MySQL version: {cOptions.MySQLVersion}\n" +
                            $"Cibus VPS Linux server IP address: {cOptions.MySQLIPAddress}\n" +
                            $"Budapest Datacenter.\n" +

@@ -18,12 +18,16 @@ namespace cibusAddFoodsToDatabase
         
         public Action<bool, WaitStartForm> resultAction = (arg1, arg2) =>
         {
-            Console.WriteLine("Ready.");
+            //Console.WriteLine("Ready.");
             // arg2.Close();
             //if (!arg1)
             //{
             // MessageBox.Show("HIBA1:Nem fut a MySQL adatbázis!");
             arg2.close(arg1);
+            if (arg1 == false)
+            {
+                Application.Exit();
+            }
             //    Application.ExitThread();
             // }
            // Console.WriteLine("Hi, I am doing work.");
@@ -41,12 +45,14 @@ namespace cibusAddFoodsToDatabase
                 stopWatch.Start();                
                 probaMySQL(_count);
                 Thread.Sleep(100);
-                while ((result == false) && (_count < 6))
+                while ((result == false) && (_count < 5))
                 {
-                    result = checkDB_Conn(cOptions.MySQLConnectionString!);                    
+                    result = checkDB_Conn(cOptions.MySQLConnectionString!);
                     if (result == true)
+                    {
                         break;
-                    Thread.Sleep(1000);
+                    }
+                    Thread.Sleep(500);
                     _count++;
                     probaMySQL(_count);
                 }
@@ -62,15 +68,18 @@ namespace cibusAddFoodsToDatabase
                     result = false;
                     stopWatch.Reset();
                     stopWatch.Start();                    
-                    Thread.Sleep(2000);
+                    Thread.Sleep(1000);
                     //result = true;// !!!!!!!!!!!!!!!!!!!
                     probaFTP(_count);
-                    while ((result == false) && (_count < 6))
+                    while ((result == false) && (_count < 5))
+                    //while ((result == true))
                     {
                         result = checkFTP_Conn();
-                        Thread.Sleep(1000);
+                        Thread.Sleep(500);
                         if (result == true)
                             break;
+                       /* if (result == false)
+                            break;*/
                         _count++;
                         probaFTP(_count);
                     }
@@ -203,15 +212,17 @@ namespace cibusAddFoodsToDatabase
             _config.ReadTimeout = 15000;
             _config.DataConnectionConnectTimeout = 6000;
             _config.DataConnectionReadTimeout = 6000;
-            FTPClientClass _ftp = new FTPClientClass(_config);
-            if (_ftp != null)
+            cMainForm.Ftp = new FTPClientClass(_config);
+            if (cMainForm.Ftp != null)
+              //  if (_ftp != null)
             {
-                FtpClient? _client = _ftp.Connect();
+                //FtpClient? _client = _ftp.Connect();
+                cMainForm.FtpClientConnect = cMainForm.Ftp.Connect();
                 //int _imageNumber = 0;
                 int sumTotal = 0;
-                if (_client != null)
+                if (cMainForm.FtpClientConnect != null)
                 {
-                    if (_ftp.DirExist())
+                    if (cMainForm.Ftp.DirExist())
                     {
                         cTermekServices termekServices = new cTermekServices();                        
                         if (!termekServices.GetTermekCount(out sumTotal))
