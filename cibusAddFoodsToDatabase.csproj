@@ -6,8 +6,8 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyVersion>1.1.18</AssemblyVersion>
-    <FileVersion>1.1.18</FileVersion>
+    <AssemblyVersion>1.1.20</AssemblyVersion>
+    <FileVersion>1.1.20</FileVersion>
     <ApplicationIcon>images\cibus-server32x32.ico</ApplicationIcon>
     <SupportedOSPlatformVersion>8.0</SupportedOSPlatformVersion>
     <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>

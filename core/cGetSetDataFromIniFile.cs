@@ -1,4 +1,5 @@
-﻿using IniParser;
+﻿using Google.Protobuf.WellKnownTypes;
+using IniParser;
 using IniParser.Model;
 using IniParser.Parser;
 
@@ -128,6 +129,27 @@ namespace cibusAddFoodsToDatabase.core
                 cOptions.Domain = _value1;
                 _value1 = dataIni["General"]["ftp_address"];
                 cOptions.FTP_address = _value1;
+                try
+                {
+                    _value1 = dataIni["General"]["ftpReadTimeout"];
+                    cOptions.FtpReadTimeout = int.Parse(_value1) * 1000;
+                    _value1 = dataIni["General"]["ftpDataConnectionConnectTimeout"];
+                    cOptions.FtpDataConnectionConnectTimeout  = int.Parse(_value1) * 1000;
+                    _value1 = dataIni["General"]["ftpDataConnectionReadTimeout"];
+                    cOptions.FtpDataConnectionReadTimeout = int.Parse(_value1) * 1000   ;
+                }
+                catch (FormatException)
+                {
+                    Console.WriteLine("{0}: Bad Format", _value1);
+                    return false;
+                }
+                catch (OverflowException)
+                {
+                    Console.WriteLine("{0}: Overflow", _value1);
+                    return false;
+                }
+
+               
                 Ready = true;
                 return true;
             }

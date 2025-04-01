@@ -28,24 +28,35 @@ namespace cibusAddFoodsToDatabase
 
         private void gyartoForm_Load(object sender, EventArgs e)
         {
-            if (addormofified)
+
+            WaitCursorClass _wcc = new WaitCursorClass();
+            Enabled = false;
+            try
             {
-                modificationbtn.Enabled = false;
-                savebtn.Enabled = true;
+                if (addormofified)
+                {
+                    modificationbtn.Enabled = false;
+                    savebtn.Enabled = true;
+                }
+                else
+                { // modosit
+                    modificationbtn.Enabled = true;
+                    savebtn.Enabled = false;
+                    gyartoNevtextBx.ReadOnly = true;
+                    gyartoNevtextBx.Text = gyarto.gyarnev;
+                    gyartoCimtextBx.Text = gyarto.gyarcim;
+                    gyartoURLtextBx.Text = gyarto.gyarURL;
+                    gyartoAdoszamtextBx.Text = gyarto.gyaradoszam;
+                    gyartoEngedelyszamtextBx.Text = gyarto.gyarEngedelyszam;
+                    gyartoFelirtextBx.Text = gyarto.gyarFELIR;
+                    gyartoNevcheckbtn.Visible = false;
+                    gyartoNevchecklbl.Visible = false;
+                }
             }
-            else
-            { // modosit
-                modificationbtn.Enabled = true;
-                savebtn.Enabled = false;
-                gyartoNevtextBx.ReadOnly = true;
-                gyartoNevtextBx.Text = gyarto.gyarnev;
-                gyartoCimtextBx.Text = gyarto.gyarcim;
-                gyartoURLtextBx.Text = gyarto.gyarURL;
-                gyartoAdoszamtextBx.Text = gyarto.gyaradoszam;
-                gyartoEngedelyszamtextBx.Text = gyarto.gyarEngedelyszam;
-                gyartoFelirtextBx.Text = gyarto.gyarFELIR;
-                gyartoNevcheckbtn.Visible = false;
-                gyartoNevchecklbl.Visible = false;
+            finally
+            {
+                Enabled = true;
+                _wcc.Dispose();
             }
         }
 
@@ -101,92 +112,100 @@ namespace cibusAddFoodsToDatabase
             DialogResult _result = MessageBox.Show("Akarod az új gyártót az adatbázsba menteni?", "Mentés?", MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
             if (_result == DialogResult.Yes)
             {
-                if (!string.IsNullOrWhiteSpace(gyartoNevtextBx.Text))
-                {
-                    cGyartoServices gyartoServices = new cGyartoServices();
-                    if (gyartoServices.GyartosingleOrDefaultRecordExists(gyartoNevtextBx.Text))
-                    {
-                        MessageBox.Show("Van már hasonló nevű gyártó, írj másikat!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                        return;
-                    }
-                    else
-                    {
-                    }
-                }
-                else
-                {
-                    _result = MessageBox.Show("Üres a Megnevezés!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                    gyartoNevchecklbl.ForeColor = Color.Red;
-                    gyartoNevchecklbl.Text = "Üres";
-                    return;
-                }
-                // mentes idejon
-                string _nev = gyartoNevtextBx.Text;
-                if (!parent.controlStringLength(ref _nev, gyartoNev0lbl.Text, 128))
-                {
-                    return;
-                }
-                string _cim = gyartoCimtextBx.Text;
-                if (!parent.controlStringLength(ref _cim, gyartoCimlbl.Text, 128))
-                {
-                    return;
-                }
-                string _URL = gyartoURLtextBx.Text;
-                if (!parent.controlStringLength(ref _URL, gyartoURLlbl.Text, 64))
-                {
-                    return;
-                }
-                string _adoszam = gyartoAdoszamtextBx.Text;
-                if (!parent.controlStringLength(ref _adoszam, gyartoAdoszamlbl.Text, 32))
-                {
-                    return;
-                }
-                string _engedely = gyartoEngedelyszamtextBx.Text;
-                if (!parent.controlStringLength(ref _engedely, gyartoEngedelyszamlbl.Text, 32))
-                {
-                    return;
-                }
-                string _FELIR = gyartoFelirtextBx.Text;
-                if (!parent.controlStringLength(ref _FELIR, gyartoFelirlbl.Text, 32))
-                {
-                    return;
-                }
-                
+                WaitCursorClass _wcc = new WaitCursorClass();
+                Enabled = false;
                 try
                 {
-                    using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                    if (!string.IsNullOrWhiteSpace(gyartoNevtextBx.Text))
                     {
-                        var _gyarto = new cGyarto
+                        cGyartoServices gyartoServices = new cGyartoServices();
+                        if (gyartoServices.GyartosingleOrDefaultRecordExists(gyartoNevtextBx.Text))
                         {
-                            gyarnev = _nev,
-                            gyarcim = _cim,
-                            gyarURL = _URL,
-                            gyaradoszam = _adoszam,
-                            gyarFELIR = _FELIR,
-                            cusers_uid = 4,
-                        };
-                        context.cgyarto.Add(_gyarto);
-                        context.SaveChanges();
-                    }
-                  //  parent.LoadTermekList();
-                    parent.LoadTables();
-                    _result = MessageBox.Show("Mentve", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
-                    Close();
-                }
-                catch (Exception ex)
-                {                    
-                    if (ex.InnerException != null)
-                    {
-                        MessageBox.Show(ex.Message + "\n" + ex.InnerException!.Message + "\nAdatbázis HIBA\nNem tudja a gyártót menteni");
+                            MessageBox.Show("Van már hasonló nevű gyártó, írj másikat!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                            return;
+                        }
+                        else
+                        {
+                        }
                     }
                     else
                     {
-                        MessageBox.Show(ex.Message + "\n" + "\nAdatbázis HIBA\nNem tudja a gyártót menteni");
+                        _result = MessageBox.Show("Üres a Megnevezés!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                        gyartoNevchecklbl.ForeColor = Color.Red;
+                        gyartoNevchecklbl.Text = "Üres";
+                        return;
                     }
+                // mentes idejon
+                    string _nev = gyartoNevtextBx.Text;
+                    if (!parent.controlStringLength(ref _nev, gyartoNev0lbl.Text, 128))
+                    {
+                        return;
+                    }
+                    string _cim = gyartoCimtextBx.Text;
+                    if (!parent.controlStringLength(ref _cim, gyartoCimlbl.Text, 128))
+                    {
+                        return;
+                    }
+                    string _URL = gyartoURLtextBx.Text;
+                    if (!parent.controlStringLength(ref _URL, gyartoURLlbl.Text, 512))
+                    {
+                        return;
+                    }
+                    string _adoszam = gyartoAdoszamtextBx.Text;
+                    if (!parent.controlStringLength(ref _adoszam, gyartoAdoszamlbl.Text, 32))
+                    {
+                        return;
+                    }
+                    string _engedely = gyartoEngedelyszamtextBx.Text;
+                    if (!parent.controlStringLength(ref _engedely, gyartoEngedelyszamlbl.Text, 32))
+                    {
+                        return;
+                    }
+                    string _FELIR = gyartoFelirtextBx.Text;
+                    if (!parent.controlStringLength(ref _FELIR, gyartoFelirlbl.Text, 32))
+                    {
+                        return;
+                    }                
+                    try
+                    {
+                        using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                        {
+                            var _gyarto = new cGyarto
+                            {
+                                gyarnev = _nev,
+                                gyarcim = _cim,
+                                gyarURL = _URL,
+                                gyaradoszam = _adoszam,
+                                gyarFELIR = _FELIR,
+                                cusers_uid = 4,
+                            };
+                            context.cgyarto.Add(_gyarto);
+                            context.SaveChanges();
+                        }
+                      //  parent.LoadTermekList();
+                        parent.LoadTables();
+                        _result = MessageBox.Show("Mentve", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                        Close();
+                    }
+                    catch (Exception ex)
+                    {                    
+                        if (ex.InnerException != null)
+                        {
+                            MessageBox.Show(ex.Message + "\n" + ex.InnerException!.Message + "\nAdatbázis HIBA\nNem tudja a gyártót menteni");
+                        }
+                        else
+                        {
+                            MessageBox.Show(ex.Message + "\n" + "\nAdatbázis HIBA\nNem tudja a gyártót menteni");
+                        }
+                    }
+                    _result = MessageBox.Show("Mentve.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                  //  Close();
                 }
-
-                _result = MessageBox.Show("Mentve.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
-
+                finally
+                {
+                    Enabled = true;
+                    _wcc.Dispose();
+                }
                 Close();
             }
             else

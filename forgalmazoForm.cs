@@ -26,24 +26,37 @@ namespace cibusAddFoodsToDatabase
         }
         private void forgalmazoForm_Load(object sender, EventArgs e)
         {
-            if (addormofified)
+            WaitCursorClass _wcc = new WaitCursorClass();
+            Enabled = false;
+            try
             {
-                modificationbtn.Enabled = false;
-                savebtn.Enabled = true;
+                if (addormofified)
+                {
+                    modificationbtn.Enabled = false;
+                    savebtn.Enabled = true;
+                    return;
+                }
+                else
+                { // modosit
+                    modificationbtn.Enabled = true;
+                    savebtn.Enabled = false;
+                    forgalmazoNevtextBx.ReadOnly = true;
+                    forgalmazoNevtextBx.Text = forgalmazo.fornev;
+                    forgalmazoshortNametextBx.Text = forgalmazo.forshortname;
+                    forgalmazoCimtextBx.Text = forgalmazo.forcim;
+                    forgalmazoURLtextBx.Text = forgalmazo.forURL;
+                    forgalmazoAdoszamtextBx.Text = forgalmazo.foradoszam;
+                    forgalmazoNevcheckbtn.Visible = false;
+                    forgalmazoNevchecklbl.Visible = false;
+                    return;
+                }
             }
-            else
-            { // modosit
-                modificationbtn.Enabled = true;
-                savebtn.Enabled = false;
-                forgalmazoNevtextBx.ReadOnly = true;
-                forgalmazoNevtextBx.Text = forgalmazo.fornev;
-                forgalmazoshortNametextBx.Text = forgalmazo.forshortname;
-                forgalmazoCimtextBx.Text = forgalmazo.forcim;
-                forgalmazoURLtextBx.Text = forgalmazo.forURL;
-                forgalmazoAdoszamtextBx.Text = forgalmazo.foradoszam;
-                forgalmazoNevcheckbtn.Visible = false;
-                forgalmazoNevchecklbl.Visible = false;
+            finally
+            {
+                Enabled = true;
+                _wcc.Dispose();
             }
+          //  Enabled = true;
         }
 
         private void forgalmazoNevcheckbtn_Click(object sender, EventArgs e)
@@ -98,95 +111,112 @@ namespace cibusAddFoodsToDatabase
             DialogResult _result = MessageBox.Show("Akarod az új forgalmazót az adatbázisba menteni?", "Mentés?", MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
             if (_result == DialogResult.Yes)
             {
-
-                if (!string.IsNullOrWhiteSpace(forgalmazoNevtextBx.Text))
-                {
-                    cForgalmazoServices forgalmazoServices = new cForgalmazoServices();
-                    //forgalmazoServices.GetForgalmazoAllList();
-                    if (forgalmazoServices.ForgalmazosingleOrDefaultRecordExists(forgalmazoNevtextBx.Text))
-                    {
-                        MessageBox.Show("Van már hasonló nevű forgalmazó, írj másikat!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                        //  forgalmazoNevchecklbl.ForeColor = Color.Red;
-                        //  forgalmazoNevchecklbl.Text = "Van már hasonló";
-                        return;
-                    }
-                    else
-                    { // nincs, jo
-
-                    }
-                }
-                else
-                {
-                    _result = MessageBox.Show("Üres a Megnevezés!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                    //   forgalmazoNevchecklbl.ForeColor = Color.Red;
-                    //   forgalmazoNevchecklbl.Text = "Üres";
-                    return;
-                }
-                // mentes idejon
-                string _nev = forgalmazoNevtextBx.Text;
-                if (!parent.controlStringLength(ref _nev, forgalmazoNevlbl.Text, 128))
-                {
-                    return;
-                }
-                //string _nev = forgalmazoNevtextBx.Text;
-                string _shortname = forgalmazoshortNametextBx.Text;
-                if (!parent.controlStringLength(ref _shortname, forgalmazoShortnamelbl.Text, 128))
-                {
-                    return;
-                }
-                string _cim = forgalmazoCimtextBx.Text;
-                if (!parent.controlStringLength(ref _cim, forgalmazoCimlbl.Text, 128))
-                {
-                    return;
-                }
-                string _URL = forgalmazoURLtextBx.Text;
-                if (!parent.controlStringLength(ref _URL, forgalmazoURLlbl.Text, 512))
-                {
-                    return;
-                }
-                string _adoszam = forgalmazoAdoszamtextBx.Text;
-                if (!parent.controlStringLength(ref _adoszam, forgalmazoAdoszamlbl.Text, 32))
-                {
-                    return;
-                }
-               
+                //using (new WaitCursorClass())
+                Enabled = false;
+                //https://stackoverflow.com/questions/3247617/what-happens-if-i-return-before-the-end-of-using-statement-will-the-dispose-be
+                WaitCursorClass _wcc = new WaitCursorClass();
                 try
                 {
-                    using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                    if (!string.IsNullOrWhiteSpace(forgalmazoNevtextBx.Text))
                     {
-                        var _forgalmazo = new cForgalmazo
+                        cForgalmazoServices forgalmazoServices = new cForgalmazoServices();
+                        //forgalmazoServices.GetForgalmazoAllList();
+                        if (forgalmazoServices.ForgalmazosingleOrDefaultRecordExists(forgalmazoNevtextBx.Text))
                         {
-                            // idforgalmazo = 6,
-                            fornev = _nev,
-                            forshortname = _shortname,
-                            forcim = _cim,
-                            forURL = _URL,
-                            foradoszam = _adoszam,
-                            cusers_uid = 4,
-                            cuser = context.cusers.FirstOrDefault(x => x.uid == 4),
-                        };
-                        context.cforgalmazo.Add(_forgalmazo);
-                        context.SaveChanges();                        
-                    }
-                    //parent.LoadTermekList();
-                    parent.LoadTables();
-                    _result = MessageBox.Show("Mentve", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
-                    Close();
-                }
-                catch (Exception ex)
-                {
-                    // MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a cforgalmazot hozzádni.");
-                    if (ex.InnerException != null)
-                    {
-                        MessageBox.Show(ex.Message + "\n" + ex.InnerException!.Message + "\nAdatbázis HIBA\nNem tudja a forgalmazót menteni");
+                            MessageBox.Show("Van már hasonló nevű forgalmazó, írj másikat!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                            //  forgalmazoNevchecklbl.ForeColor = Color.Red;
+                            //  forgalmazoNevchecklbl.Text = "Van már hasonló";
+                            return;
+                            
+                        }
+                        else
+                        { // nincs, jo
+
+                        }
                     }
                     else
                     {
-                        MessageBox.Show(ex.Message + "\n" + "\nAdatbázis HIBA\nNem tudja a forgalmazót menteni");
+                        _result = MessageBox.Show("Üres a Megnevezés!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                        //   forgalmazoNevchecklbl.ForeColor = Color.Red;
+                        //   forgalmazoNevchecklbl.Text = "Üres";
+                        return;
                     }
+                    // mentes idejon
+                    string _nev = forgalmazoNevtextBx.Text;
+                    if (!parent.controlStringLength(ref _nev, forgalmazoNevlbl.Text, 128))
+                    {
+                        return;
+                    }
+                    //string _nev = forgalmazoNevtextBx.Text;
+                    string _shortname = forgalmazoshortNametextBx.Text;
+                    if (!parent.controlStringLength(ref _shortname, forgalmazoShortnamelbl.Text, 128))
+                    {
+                        return;
+                    }
+                    string _cim = forgalmazoCimtextBx.Text;
+                    if (!parent.controlStringLength(ref _cim, forgalmazoCimlbl.Text, 128))
+                    {
+                        return;
+                    }
+                    string _URL = forgalmazoURLtextBx.Text;
+                    if (!parent.controlStringLength(ref _URL, forgalmazoURLlbl.Text, 512))
+                    {
+                        return;
+                    }
+                    string _adoszam = forgalmazoAdoszamtextBx.Text;
+                    if (!parent.controlStringLength(ref _adoszam, forgalmazoAdoszamlbl.Text, 32))
+                    {
+                        return;
+                    }
+
+                    try
+                    {
+                        using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                        {
+                            var _forgalmazo = new cForgalmazo
+                            {
+                                // idforgalmazo = 6,
+                                fornev = _nev,
+                                forshortname = _shortname,
+                                forcim = _cim,
+                                forURL = _URL,
+                                foradoszam = _adoszam,
+                                cusers_uid = 4,
+                                cuser = context.cusers.FirstOrDefault(x => x.uid == 4),
+                            };
+                            context.cforgalmazo.Add(_forgalmazo);
+                            context.SaveChanges();
+                        }
+                        //parent.LoadTermekList();
+                        parent.LoadTables();
+                        _result = MessageBox.Show("Mentve", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                       // Close();
+                    }
+                    catch (Exception ex)
+                    {
+                        // MessageBox.Show(ex.Message + "\nAdatbázis HIBA\nNem tudja a cforgalmazot hozzádni.");
+                        if (ex.InnerException != null)
+                        {
+                            MessageBox.Show(ex.Message + "\n" + ex.InnerException!.Message + "\nAdatbázis HIBA\nNem tudja a forgalmazót menteni");
+                        }
+                        else
+                        {
+                            MessageBox.Show(ex.Message + "\n" + "\nAdatbázis HIBA\nNem tudja a forgalmazót menteni");
+                        }
+                    }
+                   
                 }
-                //MessageBox.Show("Mentve.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                finally
+                {
+                    Enabled = true;
+                    _wcc.Dispose();
+                }
                 Close();
+
+                //MessageBox.Show("Mentve.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+
+                //}
+                // WaitCursorClass()
             }
             else
             {

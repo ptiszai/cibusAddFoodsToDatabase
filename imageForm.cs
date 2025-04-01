@@ -213,171 +213,181 @@ namespace cibusAddFoodsToDatabase
         private void Form1_Load(object sender, EventArgs e)
         {
             long _rsize_large = 0;
+            WaitCursorClass _wcc = new WaitCursorClass();
+            Enabled = false;
             try
             {
-                if (termek != null)
+                try
                 {
-                    termekNevValue.Text = termek.Neve;
-                }
-                else
-                {
-                    termekNevValue.Text = "HIBA, termék üres.";
-                }
-                if (termek!.cIsImage == 1)
-                {
-                    cKepekServices? ckepekServices = new cKepekServices();
-                    kepek = ckepekServices!.GetKepekSingle(termek!.Id);
-                    if (kepek == null)
+                    if (termek != null)
                     {
-                        return;
+                        termekNevValue.Text = termek.Neve;
                     }
-                    if ((kepek.Image_large == "nincs") || (kepek.Image_large == ""))
+                    else
                     {
-                        MessageBox.Show("Nem tudja beolvasni a termék nagy képet\nüres vagy hibás 1!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                        loadimagefilebtn.Enabled = true;
-                        return;
+                        termekNevValue.Text = "HIBA, termék üres.";
                     }
-                    if ((kepek.Image_small == "nincs") || (kepek.Image_small == ""))
+                    if (termek!.cIsImage == 1)
                     {
-                        MessageBox.Show("Nem tudja beolvasni a termék kicsi képet\nüres vagy hibás 2!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                        loadimagefilebtn.Enabled = true;
-                        return;
-                    }
-
-                    string _rfile_large;
-                    // https://github.com/robinrodricks/FluentFTP/wiki/Quick-Start-Example
-               /*     FtpConfig _config = new FtpConfig();
-                    _config.ReadTimeout = 10000;
-                    _config.DataConnectionConnectTimeout = 5000;
-                    _config.DataConnectionReadTimeout = 5000;
-                    FTPClientClass _ftp = new FTPClientClass(_config);
-                    if (_ftp != null)*/
-                    {
-                        //FtpClient? _client = _ftp.Connect();
-                       // if (cMainForm.FtpClientConnect != null)
-                        if ((cMainForm.Ftp != null) && (cMainForm.FtpClientConnect != null))
+                        cKepekServices? ckepekServices = new cKepekServices();
+                        kepek = ckepekServices!.GetKepekSingle(termek!.Id);
+                        if (kepek == null)
                         {
-                            _rfile_large =  "tr" + kepek.ctermekid.ToString() + "_large.jpg";
-                            //string _rfile_small = "tr" + kepek.ctermekid.ToString() + "_small.jpg";
-                            if (!cMainForm.Ftp.FileExist(_rfile_large))                            
-                            {
-                                MessageBox.Show("Nem tudja beolvasni a termék nagy képet\nüres vagy hibás 3.!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                                loadimagefilebtn.Enabled = true;
-                               // _ftp.Disconnect();
-                                return;
-                            }
-                            _rsize_large = cMainForm.Ftp.GetFileSize(_rfile_large);
-                            Console.WriteLine($"file: {_rfile_large} size: {_rsize_large}");
-                            string _lfile = _rfile_large;
+                            return;
+                        }
+                        if ((kepek.Image_large == "nincs") || (kepek.Image_large == ""))
+                        {
+                            MessageBox.Show("Nem tudja beolvasni a termék nagy képet\nüres vagy hibás 1!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                            loadimagefilebtn.Enabled = true;
+                            return;
+                        }
+                        if ((kepek.Image_small == "nincs") || (kepek.Image_small == ""))
+                        {
+                            MessageBox.Show("Nem tudja beolvasni a termék kicsi képet\nüres vagy hibás 2!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                            loadimagefilebtn.Enabled = true;
+                            return;
+                        }
 
-                            // download the file again
-                            // FtpStatus _state = _client.DownloadFile(cOptions.Images_dir_in_local + Path.GetFileName(kepek.Image_large!), _rfile);                            
-                            if (!cMainForm.Ftp.DownloadFile(_lfile, _rfile_large))
+                        string _rfile_large;
+                        // https://github.com/robinrodricks/FluentFTP/wiki/Quick-Start-Example
+                   /*     FtpConfig _config = new FtpConfig();
+                        _config.ReadTimeout = 10000;
+                        _config.DataConnectionConnectTimeout = 5000;
+                        _config.DataConnectionReadTimeout = 5000;
+                        FTPClientClass _ftp = new FTPClientClass(_config);
+                        if (_ftp != null)*/
+                        {
+                            //FtpClient? _client = _ftp.Connect();
+                           // if (cMainForm.FtpClientConnect != null)
+                            if ((cMainForm.Ftp != null) && (cMainForm.FtpClientConnect != null))
                             {
-                                MessageBox.Show("Nem tudja beolvasni a termék nagy képet\nletöltés hibás, vagy leállítva 4!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                                loadimagefilebtn.Enabled = true;
+                                _rfile_large =  "tr" + kepek.ctermekid.ToString() + "_large.jpg";
+                                //string _rfile_small = "tr" + kepek.ctermekid.ToString() + "_small.jpg";
+                                if (!cMainForm.Ftp.FileExist(_rfile_large))                            
+                                {
+                                    MessageBox.Show("Nem tudja beolvasni a termék nagy képet\nüres vagy hibás 3.!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                                    loadimagefilebtn.Enabled = true;
+                                   // _ftp.Disconnect();
+                                    return;
+                                }
+                                _rsize_large = cMainForm.Ftp.GetFileSize(_rfile_large);
+                                Console.WriteLine($"file: {_rfile_large} size: {_rsize_large}");
+                                string _lfile = _rfile_large;
+
+                                // download the file again
+                                // FtpStatus _state = _client.DownloadFile(cOptions.Images_dir_in_local + Path.GetFileName(kepek.Image_large!), _rfile);                            
+                                if (!cMainForm.Ftp.DownloadFile(_lfile, _rfile_large))
+                                {
+                                    MessageBox.Show("Nem tudja beolvasni a termék nagy képet\nletöltés hibás, vagy leállítva 4!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                                    loadimagefilebtn.Enabled = true;
+                                   // _ftp.Disconnect();
+                                    return;
+                                }
+                                //string _lfile = _rfile;
+                                /* NEM MUKODIK ay algortimus
+                                if (!_ftp.GetChecksum(_lfile, _rfile))
+                                {
+                                    MessageBox.Show("Nem tudja beolvasni a termék nagy képet\nüres vagy hibás 2.!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                                    return;
+                                }
+                                */
+                                /*
+                                // compare the downloaded file with the server
+                                // NEM MUKODIK, CheckSummaNotSupport
+                                if (!_ftp.CompareFile(_lfile, _rfile))
+                                {
+                                    MessageBox.Show("Nem tudja beolvasni a termék nagy képet\nletöltés hibás, vagy leállítva 3!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                                    return;
+                                }*/
+                                lfile_from_server = _lfile;
+                                string _rfile_small = "tr" + kepek.ctermekid.ToString() + "_small.jpg";
+                                if (!cMainForm.Ftp.FileExist(_rfile_small))
+                                {
+                                    MessageBox.Show("Nem tudja beolvasni a termék kicsi képet\nüres vagy hibás 1.!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                                    loadimagefilebtn.Enabled = true;
+                                  //  _ftp.Disconnect();
+                                    return;
+                                }
+                                long _rsize_small = cMainForm.Ftp.GetFileSize(_rfile_small);
+                                Console.WriteLine($"file: {_rfile_small} size: {_rsize_small}");
                                // _ftp.Disconnect();
-                                return;
                             }
-                            //string _lfile = _rfile;
-                            /* NEM MUKODIK ay algortimus
-                            if (!_ftp.GetChecksum(_lfile, _rfile))
-                            {
-                                MessageBox.Show("Nem tudja beolvasni a termék nagy képet\nüres vagy hibás 2.!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                                return;
-                            }
-                            */
-                            /*
-                            // compare the downloaded file with the server
-                            // NEM MUKODIK, CheckSummaNotSupport
-                            if (!_ftp.CompareFile(_lfile, _rfile))
-                            {
-                                MessageBox.Show("Nem tudja beolvasni a termék nagy képet\nletöltés hibás, vagy leállítva 3!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                                return;
-                            }*/
-                            lfile_from_server = _lfile;
-                            string _rfile_small = "tr" + kepek.ctermekid.ToString() + "_small.jpg";
-                            if (!cMainForm.Ftp.FileExist(_rfile_small))
-                            {
-                                MessageBox.Show("Nem tudja beolvasni a termék kicsi képet\nüres vagy hibás 1.!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                                loadimagefilebtn.Enabled = true;
-                              //  _ftp.Disconnect();
-                                return;
-                            }
-                            long _rsize_small = cMainForm.Ftp.GetFileSize(_rfile_small);
-                            Console.WriteLine($"file: {_rfile_small} size: {_rsize_small}");
-                           // _ftp.Disconnect();
+                        }
+
+                        //kepek.Image_large
+                        /*byte[]? _image = kepek!.Image;
+                        var _memStream = new MemoryStream(_image!);
+                   
+                        MagickImage _magicimageFromStream = new MagickImage(_memStream);  
+                        */
+                        MagickImage _magicimageFromFile = new MagickImage(cOptions.Images_dir_in_local + lfile_from_server);
+                        if (_magicimageFromFile == null)
+                        {
+                            MessageBox.Show("Nem tudja beolvasni a termék nagy képet\n! new MagickImage", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                            loadimagefilebtn.Enabled = true;
+                            return;
+                        }
+                        filenamebase = Path.GetFileNameWithoutExtension(kepek!.Image_large!);                    
+                        inimagenameValue.Text = filenamebase;
+                        infilelengthValue.Text = _rsize_large.ToString();
+                        inimageextValue.Text = kepek!.Format;
+
+                        if (string.Equals(kepek!.Format, "jpeg"))
+                        {
+                            _magicimageFromFile.Format = MagickFormat.Jpeg;
+                            inimageextValue.Text = "jpeg";
+                       
+                        }
+                        else
+                        if (string.Equals(kepek!.Format, "jpg"))
+                        {
+                            _magicimageFromFile.Format = MagickFormat.Jpg;
+                            inimageextValue.Text = "jpg";
+                        
+                        }
+                        else
+                        {
+                            MessageBox.Show("Nem tudja beolvasni a termék képet\nformátum üres vagy hibás!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                            loadimagefilebtn.Enabled = true;
+                            return;
+                        }
+                    
+                        imagesizeinValue.Text = $"{_magicimageFromFile.Width} x {_magicimageFromFile.Height}";
+                        clearBtn.Enabled = true;
+                        var data = _magicimageFromFile.ToByteArray();
+                        var _memJpgStream = new MemoryStream(data);
+                        Image _source = Bitmap.FromStream(_memJpgStream);
+                        if (_source == null)
+                        {
+                            MessageBox.Show("Kép formátum üres vagy hibás!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                            loadimagefilebtn.Enabled = true;
+                        }
+                        else
+                        {
+                            pictureBx.Image = _source;
                         }
                     }
-
-                    //kepek.Image_large
-                    /*byte[]? _image = kepek!.Image;
-                    var _memStream = new MemoryStream(_image!);
-                   
-                    MagickImage _magicimageFromStream = new MagickImage(_memStream);  
-                    */
-                    MagickImage _magicimageFromFile = new MagickImage(cOptions.Images_dir_in_local + lfile_from_server);
-                    if (_magicimageFromFile == null)
-                    {
-                        MessageBox.Show("Nem tudja beolvasni a termék nagy képet\n! new MagickImage", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                        loadimagefilebtn.Enabled = true;
-                        return;
-                    }
-                    filenamebase = Path.GetFileNameWithoutExtension(kepek!.Image_large!);                    
-                    inimagenameValue.Text = filenamebase;
-                    infilelengthValue.Text = _rsize_large.ToString();
-                    inimageextValue.Text = kepek!.Format;
-
-                    if (string.Equals(kepek!.Format, "jpeg"))
-                    {
-                        _magicimageFromFile.Format = MagickFormat.Jpeg;
-                        inimageextValue.Text = "jpeg";
-                       
-                    }
-                    else
-                    if (string.Equals(kepek!.Format, "jpg"))
-                    {
-                        _magicimageFromFile.Format = MagickFormat.Jpg;
-                        inimageextValue.Text = "jpg";
-                        
-                    }
                     else
                     {
-                        MessageBox.Show("Nem tudja beolvasni a termék képet\nformátum üres vagy hibás!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                         loadimagefilebtn.Enabled = true;
-                        return;
-                    }
-                    
-                    imagesizeinValue.Text = $"{_magicimageFromFile.Width} x {_magicimageFromFile.Height}";
-                    clearBtn.Enabled = true;
-                    var data = _magicimageFromFile.ToByteArray();
-                    var _memJpgStream = new MemoryStream(data);
-                    Image _source = Bitmap.FromStream(_memJpgStream);
-                    if (_source == null)
-                    {
-                        MessageBox.Show("Kép formátum üres vagy hibás!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                        loadimagefilebtn.Enabled = true;
-                    }
-                    else
-                    {
-                        pictureBx.Image = _source;
                     }
                 }
-                else
-                {
-                    loadimagefilebtn.Enabled = true;
+                catch (Exception ex)
+                {               
+                    if (ex.InnerException != null)
+                    {
+                        MessageBox.Show(ex.Message + "\n" + ex.InnerException!.Message + "\nForm1_Load()");
+                    }
+                    else
+                    {
+                        MessageBox.Show(ex.Message + "\n" + "Kép formátum üres vagy hibás!" + "\nForm1_Load()", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);                    
+                    }
                 }
             }
-            catch (Exception ex)
-            {               
-                if (ex.InnerException != null)
-                {
-                    MessageBox.Show(ex.Message + "\n" + ex.InnerException!.Message + "\nForm1_Load()");
-                }
-                else
-                {
-                    MessageBox.Show(ex.Message + "\n" + "Kép formátum üres vagy hibás!" + "\nForm1_Load()", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);                    
-                }
+            finally
+            {
+                Enabled = true;
+                _wcc.Dispose();
             }
         }
 
@@ -390,108 +400,120 @@ namespace cibusAddFoodsToDatabase
                 //  ctermek!.cIsImage = 1;
                 if (magicimage != null)
                 {
+                    WaitCursorClass _wcc = new WaitCursorClass();
+                    Enabled = false;
                     try
                     {
-                        cKepekServices ckepekServices = new cKepekServices();
-                        var _kepek = ckepekServices.GetKepekSingle(termek!.Id);
-                        if (_kepek == null)
+                        try
                         {
-                            _kepek = new cKepek();
-                            //_kepek.ctermekid = ctermek!.Id;
-                            _new = true;
-
-                        }
-                        string _format = string.Empty;
-                        if (magicimage.Format == MagickFormat.Jpeg)
-                        {
-                            _format = "jpeg";
-                        }
-                        else
-                        if (magicimage.Format == MagickFormat.Jpg)
-                        {
-                            _format = "jpg";
-                        }
-                        else
-                        {
-                            MessageBox.Show("Kép formátum üres vagy hibás!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                            return;
-                        }
-                        _kepek.Format = _format;
-                        _kepek.kepNev = termek!.Neve;
-                        //var _bytedata = magicimage.ToByteArray();
-
-                        //_kepek.Image = _bytedata.ToArray();
-                        exitBtn.Enabled = false;
-                        using (var context = new CibusContext(cOptions.MySQLConnectionString!))
-                        {                            
-                            termek!.cIsImage = 1;
-                            if (_new)
+                            cKepekServices ckepekServices = new cKepekServices();
+                            var _kepek = ckepekServices.GetKepekSingle(termek!.Id);
+                            if (_kepek == null)
                             {
-                                _kepek.ctermekid = termek!.Id;
-                                //ctermek!.cIsImage = 1;                               
-                                context.ckepek.Add(_kepek);
-                                context.Entry(termek).State = EntityState.Modified;
+                                _kepek = new cKepek();
+                                //_kepek.ctermekid = ctermek!.Id;
+                                _new = true;
+
+                            }
+                            string _format = string.Empty;
+                            if (magicimage.Format == MagickFormat.Jpeg)
+                            {
+                                _format = "jpeg";
+                            }
+                            else
+                            if (magicimage.Format == MagickFormat.Jpg)
+                            {
+                                _format = "jpg";
                             }
                             else
                             {
-                                context.Entry(termek).State = EntityState.Modified;
-                                context.Entry(_kepek).State = EntityState.Modified;                                
+                                MessageBox.Show("Kép formátum üres vagy hibás!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                                return;
                             }
-                            string _rfile_large = $"{cOptions.HTTP_images_dir_in_server}" + "tr" + _kepek.ctermekid.ToString() + "_large.jpg";
-                            _kepek.Image_large = _rfile_large;
-                            string _rfile_small = $"{cOptions.HTTP_images_dir_in_server}" + "tr" + _kepek.ctermekid.ToString() + "_small.jpg";
-                            _kepek.Image_small = _rfile_small;
+                            _kepek.Format = _format;
+                            _kepek.kepNev = termek!.Neve;
+                            //var _bytedata = magicimage.ToByteArray();
 
-                            context.SaveChanges();
-                            // Ftp part begin
-                           /* FtpConfig _config = new FtpConfig();
-                            _config.ReadTimeout = 10000;
-                            _config.DataConnectionConnectTimeout = 5000;
-                            _config.DataConnectionReadTimeout = 5000;
-                            FTPClientClass _ftp = new FTPClientClass(_config);
-                            if (_ftp != null)*/
-                            {
-                               // FtpClient? _client = _ftp.Connect();
-                                if ((cMainForm.Ftp != null) && (cMainForm.FtpClientConnect != null))
+                            //_kepek.Image = _bytedata.ToArray();
+                            exitBtn.Enabled = false;
+                            using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                            {                            
+                                termek!.cIsImage = 1;
+                                if (_new)
                                 {
-                                    if (!cMainForm.Ftp.UploadFile("tr" + _kepek.ctermekid.ToString() + "_large.jpg", "tr" + _kepek.ctermekid.ToString() + "_large.jpg"))
-                                    {
-                                        MessageBox.Show("Nem tudja szerver kimenteni a termék nagy képet\nfeltöltés hibás, vagy leállítva!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                                      //  cMainForm.Ftp.Disconnect();
-                                        exitBtn.Enabled = true;
-                                        return;
-                                    }
-                                    if (!cMainForm.Ftp.UploadFile("tr" + _kepek.ctermekid.ToString() + "_small.jpg", "tr" + _kepek.ctermekid.ToString() + "_small.jpg"))
-                                    {
-                                        MessageBox.Show("Nem tudja szerver kimenteni a termék kicsi képet\nfeltöltés hibás, vagy leállítva!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                                      //  cMainForm.Ftp.Disconnect();
-                                        exitBtn.Enabled = true;
-                                        return;
-                                    }
-                                   // cMainForm.Ftp.Disconnect();
+                                    _kepek.ctermekid = termek!.Id;
+                                    //ctermek!.cIsImage = 1;                               
+                                    context.ckepek.Add(_kepek);
+                                    context.Entry(termek).State = EntityState.Modified;
                                 }
-                            }
-                            // Ftp part end
+                                else
+                                {
+                                    context.Entry(termek).State = EntityState.Modified;
+                                    context.Entry(_kepek).State = EntityState.Modified;                                
+                                }
+                                string _rfile_large = $"{cOptions.HTTP_images_dir_in_server}" + "tr" + _kepek.ctermekid.ToString() + "_large.jpg";
+                                _kepek.Image_large = _rfile_large;
+                                string _rfile_small = $"{cOptions.HTTP_images_dir_in_server}" + "tr" + _kepek.ctermekid.ToString() + "_small.jpg";
+                                _kepek.Image_small = _rfile_small;
 
-                          //  parent.LoadTables();
-                            MessageBox.Show("Mentve", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
-                            parent.LoadTables();
-                            Close();
+                                context.SaveChanges();
+                                // Ftp part begin
+                               /* FtpConfig _config = new FtpConfig();
+                                _config.ReadTimeout = 10000;
+                                _config.DataConnectionConnectTimeout = 5000;
+                                _config.DataConnectionReadTimeout = 5000;
+                                FTPClientClass _ftp = new FTPClientClass(_config);
+                                if (_ftp != null)*/
+                                {
+                                   // FtpClient? _client = _ftp.Connect();
+                                    if ((cMainForm.Ftp != null) && (cMainForm.FtpClientConnect != null))
+                                    {
+                                        if (!cMainForm.Ftp.UploadFile("tr" + _kepek.ctermekid.ToString() + "_large.jpg", "tr" + _kepek.ctermekid.ToString() + "_large.jpg"))
+                                        {
+                                            MessageBox.Show("Nem tudja szerver kimenteni a termék nagy képet\nfeltöltés hibás, vagy leállítva!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                                          //  cMainForm.Ftp.Disconnect();
+                                            exitBtn.Enabled = true;
+                                            return;
+                                        }
+                                        if (!cMainForm.Ftp.UploadFile("tr" + _kepek.ctermekid.ToString() + "_small.jpg", "tr" + _kepek.ctermekid.ToString() + "_small.jpg"))
+                                        {
+                                            MessageBox.Show("Nem tudja szerver kimenteni a termék kicsi képet\nfeltöltés hibás, vagy leállítva!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                                          //  cMainForm.Ftp.Disconnect();
+                                            exitBtn.Enabled = true;
+                                            return;
+                                        }
+                                       // cMainForm.Ftp.Disconnect();
+                                    }
+                                }
+                                // Ftp part end
+
+                              //  parent.LoadTables();
+                                MessageBox.Show("Mentve", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                                parent.LoadTables();
+                                
+                            }
+                            exitBtn.Enabled = true;
+                            return;
                         }
-                        exitBtn.Enabled = true;
+                        catch (Exception ex)
+                        {
+                            if (ex.InnerException != null)
+                            {
+                                MessageBox.Show(ex.Message + "\n" + ex.InnerException!.Message + "\nAdatbázis HIBA\nNem tudja a termék képet elmenteni");
+                            }
+                            else
+                            {
+                                MessageBox.Show(ex.Message + "\n" + "\nAdatbázis HIBA\nNem tudja a termék képet elmenteni");
+                            }
+                            exitBtn.Enabled = true;
+                            return;
+                        }
                     }
-                    catch (Exception ex)
+                    finally
                     {
-                        if (ex.InnerException != null)
-                        {
-                            MessageBox.Show(ex.Message + "\n" + ex.InnerException!.Message + "\nAdatbázis HIBA\nNem tudja a termék képet elmenteni");
-                        }
-                        else
-                        {
-                            MessageBox.Show(ex.Message + "\n" + "\nAdatbázis HIBA\nNem tudja a termék képet elmenteni");
-                        }
-                        exitBtn.Enabled = true;
-                        return;
+                        Enabled = true;
+                        _wcc.Dispose();
+                        Close();
                     }
                 }
                 else

@@ -954,7 +954,7 @@
             termekCountValue.AutoSize = true;
             termekCountValue.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 238);
             termekCountValue.ForeColor = Color.Red;
-            termekCountValue.Location = new Point(890, 9);
+            termekCountValue.Location = new Point(920, 9);
             termekCountValue.Name = "termekCountValue";
             termekCountValue.Size = new Size(29, 17);
             termekCountValue.TabIndex = 9;
@@ -963,7 +963,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(800, 9);
+            label1.Location = new Point(830, 9);
             label1.Name = "label1";
             label1.Size = new Size(95, 15);
             label1.TabIndex = 8;

@@ -24,9 +24,9 @@ namespace cibusAddFoodsToDatabase.core
             else
             {
                 config = new FtpConfig();
-                config.ReadTimeout = 10000;
-                config.DataConnectionConnectTimeout = 10000;
-                config.DataConnectionReadTimeout = 10000;
+                config.ReadTimeout = cOptions.FtpReadTimeout;
+                config.DataConnectionConnectTimeout = cOptions.FtpDataConnectionConnectTimeout;
+                config.DataConnectionReadTimeout = cOptions.FtpDataConnectionReadTimeout;
             }
         }
 

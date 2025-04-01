@@ -209,9 +209,9 @@ namespace cibusAddFoodsToDatabase
         {
             bool isConn = false;
             FtpConfig _config = new FtpConfig();
-            _config.ReadTimeout = 15000;
-            _config.DataConnectionConnectTimeout = 6000;
-            _config.DataConnectionReadTimeout = 6000;
+            _config.ReadTimeout = cOptions.FtpReadTimeout;//15000
+            _config.DataConnectionConnectTimeout = cOptions.FtpDataConnectionConnectTimeout; //6000;
+            _config.DataConnectionReadTimeout = cOptions.FtpDataConnectionReadTimeout; //6000;
             cMainForm.Ftp = new FTPClientClass(_config);
             if (cMainForm.Ftp != null)
               //  if (_ftp != null)
