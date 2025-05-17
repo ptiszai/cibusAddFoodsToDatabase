@@ -16,7 +16,7 @@ namespace cibusAddFoodsToDatabase
         public CultureInfo Culture;
         public static FTPClientClass Ftp;
         public static FtpClient? FtpClientConnect;
-        private string version = "pt-server:1.1.20";
+        private string version = "pt-server:1.1.21";
         private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
@@ -66,7 +66,7 @@ namespace cibusAddFoodsToDatabase
             //I like the solution that uses the CellFormatting event.
             this.Visible = false;
             this.Enabled = false;
-
+            Console.WriteLine($"Display scaling: {GetWindowsScaling()}");
             // Stopwatch stopWatch = new Stopwatch();
             // stopWatch.Start();           
             WaitStartForm _waitingStartForm = new WaitStartForm();
@@ -87,6 +87,7 @@ namespace cibusAddFoodsToDatabase
                 {
                     Close();
                 }
+               
             }
             // stopWatch.Stop();
             /*  string elapsedTime = String.Format("{0:00}:{1:00}:{2:00}.{3:00}",
@@ -106,6 +107,13 @@ namespace cibusAddFoodsToDatabase
             {
                 return;
             }
+        }
+        private float GetWindowsScaling()
+        {
+            const int DefaultDpi = 96; // 100 %
+            float scaling = ((float)DeviceDpi / DefaultDpi)*100; // = 1.25 with a 125%
+            return scaling;                                           // 
+            //return (int)(100 * Screen.PrimaryScreen.Bounds.Width / SystemParameters.PrimaryScreenWidth);
         }
 
         //------------------------------------------------
@@ -215,9 +223,10 @@ namespace cibusAddFoodsToDatabase
                            $"Hiba esetén ide kell írni, ha tud, képet is küldjön: tiszaii@hotmail.com\n" +
                            $"https://ptiszai.com/ \n" +
                            $"Program version: {version}\n" +
-                           $"2025.04.02\n" +
+                           $"2025.05.20\n" +
                            $"MySQL version: {cOptions.MySQLVersion}\n" +
                            $"Cibus VPS Linux server IP address: {cOptions.MySQLIPAddress}\n" +
+                           $"Display Scale: {GetWindowsScaling()} %\n" +
                            $"Budapest Datacenter.\n" +
                            $"https://fooddatacentral.hu\n";
             DialogResult _result = MessageBox.Show(_text, "Kik vagyunk?", MessageBoxButtons.OKCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);

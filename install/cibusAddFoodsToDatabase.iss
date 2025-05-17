@@ -9,7 +9,7 @@
 
 #define AppName "cibusAddFoodsToDatabase"
 #define AppExeName "cibusAddFoodsToDatabase.exe"
-#define AppVersion "1.1.16"
+#define AppVersion "1.1.21 pt server"
 #define AppNameVersion "cibusAddFoodsToDatabase program" + AppVersion 
 #define ConfigDir "c:\Users\Public\cibusAddFoodsToDatabase"
 ; #define ConfigAssetsDir "c:\Users\Public\cibusAddFoodsToDatabase\Assets"

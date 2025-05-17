@@ -16,7 +16,12 @@ verzio:1.1.13 : 2025.01.26
 verzio:1.1.14 : 2025.02.15
 verzio:1.1.15 : 2025.02.20
 verzio:1.1.16 : 2025.02.23
-
+verzio:1.1.17 : 2025.02.26
+verzio:1.1.18 : 2025.03.03
+verzio:1.1.19 : 2025.03.05
+verzio:1.1.19 : 2025.03.12  -- ptiszai ftp images szerver.
+verzio:1.1.20 : 2025.04.02  -- ptiszai ftp images szerver.
+verzio:1.1.21 : 2025.05.20  -- ptiszai ftp images szerver.
 
 
 
