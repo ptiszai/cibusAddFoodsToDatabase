@@ -16,7 +16,7 @@ namespace cibusAddFoodsToDatabase
         public CultureInfo Culture;
         public static FTPClientClass Ftp;
         public static FtpClient? FtpClientConnect;
-        private string version = "pt-server:1.1.21";
+        private string version = "pt-server:1.2.0";
         private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
@@ -53,7 +53,7 @@ namespace cibusAddFoodsToDatabase
             toolTip.SetToolTip(termekaddBtn, "Új termék hozzáadás");
             toolTip.SetToolTip(termekdeleteBtn, "Termék törlés");
             toolTip.SetToolTip(forgalmazoaddBtn, "Új forgalmazó hozzáadás");
-            toolTip.SetToolTip(termekdeleteBtn, "Forgalmazó törlés");
+            toolTip.SetToolTip(forgalmazominuszBtn, "Forgalmazó törlés");
             toolTip.SetToolTip(gyartoaddBtn, "Új gyártó hozzáadás");
             toolTip.SetToolTip(gyartominuszBtn, "Gyártó törlés");
         }
@@ -67,6 +67,9 @@ namespace cibusAddFoodsToDatabase
             this.Visible = false;
             this.Enabled = false;
             Console.WriteLine($"Display scaling: {GetWindowsScaling()}");
+            Console.WriteLine($"Display Orientation: {SystemInformation.ScreenOrientation}");//Angle0, Angle90, Angle180, Angle270
+            //var orientation = SystemInformation.ScreenOrientation;
+            //Console.WriteLine(orientation);
             // Stopwatch stopWatch = new Stopwatch();
             // stopWatch.Start();           
             WaitStartForm _waitingStartForm = new WaitStartForm();
@@ -223,12 +226,12 @@ namespace cibusAddFoodsToDatabase
                            $"Hiba esetén ide kell írni, ha tud, képet is küldjön: tiszaii@hotmail.com\n" +
                            $"https://ptiszai.com/ \n" +
                            $"Program version: {version}\n" +
-                           $"2025.05.20\n" +
-                           $"MySQL version: {cOptions.MySQLVersion}\n" +
+                           $"2025.09.22\n" +
+                           $"MariaDB version: {cOptions.MySQLVersion}\n" +
                            $"Cibus VPS Linux server IP address: {cOptions.MySQLIPAddress}\n" +
                            $"Display Scale: {GetWindowsScaling()} %\n" +
-                           $"Budapest Datacenter.\n" +
-                           $"https://fooddatacentral.hu\n";
+                           $"Budapest Versanus servers.\n" +
+                           $"https://foodsdbcibus.eu\n";
             DialogResult _result = MessageBox.Show(_text, "Kik vagyunk?", MessageBoxButtons.OKCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
             if (_result == DialogResult.Yes)
             {
@@ -987,14 +990,16 @@ namespace cibusAddFoodsToDatabase
                          }*/
 
                         cTermekServices _termekServices = new cTermekServices();
-                        if (_termekServices.DeleteTermek(_nev))
+                        using (new WaitCursorClass())
                         {
-                            MessageBox.Show("Törölte.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
-                        }
-                        else
-                        {
-                            MessageBox.Show("Nem törölte.", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                            return;
+                            if (_termekServices.DeleteTermek(_nev))
+                            {
+                                MessageBox.Show("Törölte.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                            }
+                            else
+                            {
+                                MessageBox.Show("Nem törölte.", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);                                
+                            }
                         }
                     }
                     LoadTables();

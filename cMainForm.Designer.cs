@@ -1012,7 +1012,7 @@
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "cMainForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Cibus MySQL Szerver Adatfeltötlő Applikáció";
+            Text = "Cibus MariaDB Szerver Adatfeltötlő Applikáció";
             Load += cMainForm_Load;
             ((System.ComponentModel.ISupportInitialize)termekdataGridView).EndInit();
             tabControl.ResumeLayout(false);

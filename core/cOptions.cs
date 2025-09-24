@@ -8,7 +8,8 @@ namespace cibusAddFoodsToDatabase.core
         public static readonly string Base_dir = @"c:\\Users\\Public\\cibusAddFoodsToDatabase\\";
         // public static readonly string? Images_dir_in_server = @"/home/cibus/public_html/images/";
         //public static readonly string? Images_dir_in_server = @"/home/cibus/public_html/images/";// cibus
-        public static readonly string? Images_dir_in_server = @"/public_html/images/";// ptiszai
+        //public static readonly string? Images_dir_in_server = @"/public_html/images/";// ptiszai
+        public static readonly string? Images_dir_in_server = @"/home/ptiszai/images/";// versanus
         public static readonly string? Images_dir_in_local = @"c:\\Users\\Public\\cibusAddFoodsToDatabase\\input_from_server\\";        
         public static string? Domain { get; set; }
         public static string? HTTP_images_dir_in_server { get; set; }

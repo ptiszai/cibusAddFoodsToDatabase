@@ -1,7 +1,6 @@
 ﻿using cibusAddFoodsToDatabase.core;
 using MySql.Data.MySqlClient;
 using FluentFTP;
-using MySqlX.XDevAPI;
 using System.Diagnostics;
 using cibusAddFoodsToDatabase.core.db_mysql;
 
@@ -98,7 +97,7 @@ namespace cibusAddFoodsToDatabase
                 }
                 else
                 {
-                    MessageBox.Show("HIBA:Nem fut a MySQL adatbázis!");
+                    MessageBox.Show("HIBA:Nem fut a MariaDB adatbázis!");
                 }
                 resultAction(result, this);
             }));
@@ -127,7 +126,7 @@ namespace cibusAddFoodsToDatabase
 
         public void probaMySQL(int count_a) => Invoke(() =>
         {
-            probalbl.Text = $"Kapcsolódás MySQL:{count_a}";
+            probalbl.Text = $"Kapcsolódás MariaDB:{count_a}";
         });
         public void probaFTP(int count_a) => Invoke(() =>
         {
