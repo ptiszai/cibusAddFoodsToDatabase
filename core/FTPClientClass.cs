@@ -123,7 +123,7 @@ namespace cibusAddFoodsToDatabase.core
             }
         }
 
-        public bool GetChecksum(string lfilename_a, string rfilename_a)
+      /*  public bool GetChecksum(string lfilename_a, string rfilename_a)
         { // NEM MUKODIK AZ ALGORITMUS.
             try
             {
@@ -150,9 +150,9 @@ namespace cibusAddFoodsToDatabase.core
                 }
                 return false;
             }
-        }
+        }*/
 
-        public bool CompareFile(string lfilename_a, string rfilename_a)
+     /*   public bool CompareFile(string lfilename_a, string rfilename_a)
         { // NEM MUKODIK, CheckSummaNotSupport
             try
             {
@@ -175,7 +175,7 @@ namespace cibusAddFoodsToDatabase.core
                 }
                 return false;
             }
-        }
+        }*/
 
 
         public bool DownloadFile(string lfilename_a, string rfilename_a)

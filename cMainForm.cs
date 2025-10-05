@@ -16,7 +16,7 @@ namespace cibusAddFoodsToDatabase
         public CultureInfo Culture;
         public static FTPClientClass Ftp;
         public static FtpClient? FtpClientConnect;
-        private string version = "pt-server:1.2.0";
+        private string version = "pt-server:1.2.1";
         private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
@@ -56,6 +56,8 @@ namespace cibusAddFoodsToDatabase
             toolTip.SetToolTip(forgalmazominuszBtn, "Forgalmazó törlés");
             toolTip.SetToolTip(gyartoaddBtn, "Új gyártó hozzáadás");
             toolTip.SetToolTip(gyartominuszBtn, "Gyártó törlés");
+            toolTip.SetToolTip(mysqlBackupBtn, "Adatbázis és termék képek letöltése");
+            
         }
 
         private void cMainForm_Load(object sender, EventArgs e)
@@ -90,7 +92,7 @@ namespace cibusAddFoodsToDatabase
                 {
                     Close();
                 }
-               
+
             }
             // stopWatch.Stop();
             /*  string elapsedTime = String.Format("{0:00}:{1:00}:{2:00}.{3:00}",
@@ -114,7 +116,7 @@ namespace cibusAddFoodsToDatabase
         private float GetWindowsScaling()
         {
             const int DefaultDpi = 96; // 100 %
-            float scaling = ((float)DeviceDpi / DefaultDpi)*100; // = 1.25 with a 125%
+            float scaling = ((float)DeviceDpi / DefaultDpi) * 100; // = 1.25 with a 125%
             return scaling;                                           // 
             //return (int)(100 * Screen.PrimaryScreen.Bounds.Width / SystemParameters.PrimaryScreenWidth);
         }
@@ -126,11 +128,11 @@ namespace cibusAddFoodsToDatabase
             //using (new WaitCursorClass())
             WaitCursorClass _wcc = new WaitCursorClass();
             try
-            {           
+            {
                 try
                 {
-                 //   this.UseWaitCursor = true;//from the Form/Window instance
-                 //   Application.DoEvents();
+                    //   this.UseWaitCursor = true;//from the Form/Window instance
+                    //   Application.DoEvents();
                     //this.UseWaitCursor = true;//from the Form/Window instance
 
                     termekdataGridView.AutoGenerateColumns = false;
@@ -226,7 +228,7 @@ namespace cibusAddFoodsToDatabase
                            $"Hiba esetén ide kell írni, ha tud, képet is küldjön: tiszaii@hotmail.com\n" +
                            $"https://ptiszai.com/ \n" +
                            $"Program version: {version}\n" +
-                           $"2025.09.22\n" +
+                           $"2025.10.04\n" +
                            $"MariaDB version: {cOptions.MySQLVersion}\n" +
                            $"Cibus VPS Linux server IP address: {cOptions.MySQLIPAddress}\n" +
                            $"Display Scale: {GetWindowsScaling()} %\n" +
@@ -998,7 +1000,7 @@ namespace cibusAddFoodsToDatabase
                             }
                             else
                             {
-                                MessageBox.Show("Nem törölte.", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);                                
+                                MessageBox.Show("Nem törölte.", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                             }
                         }
                     }
@@ -1030,7 +1032,7 @@ namespace cibusAddFoodsToDatabase
                 if (termekIdSorbarendezesradioBtn.Checked)
                 {
                     //termekList = termekServices.GetTermekOrderList();
-                     termekList = termekServices.GetTermekOrderIdList();
+                    termekList = termekServices.GetTermekOrderIdList();
                 }
                 else
                 if (forgalmazokSorbarendezesradioBtn.Checked)
@@ -1093,7 +1095,7 @@ namespace cibusAddFoodsToDatabase
 
         private void termekSorbarendezesradioBtn_CheckedChanged(object? sender, EventArgs? e)
         {
-            Enabled = false;            
+            Enabled = false;
             using (new WaitCursorClass())
             {
                 if (termekSorbarendezesradioBtn.Checked)
@@ -1105,7 +1107,7 @@ namespace cibusAddFoodsToDatabase
                     termekdataGridView.DataSource = termekbindingSource;
                     termekdataGridView.FirstDisplayedScrollingRowIndex = termekdataGridView.RowCount - 1;
                 }
-            }           
+            }
             Enabled = true;
         }
 
@@ -1123,7 +1125,7 @@ namespace cibusAddFoodsToDatabase
                     termekdataGridView.DataSource = termekbindingSource;
                     termekdataGridView.FirstDisplayedScrollingRowIndex = termekdataGridView.RowCount - 1;
                 }
-            }            
+            }
             Enabled = true;
         }
 
@@ -1140,7 +1142,7 @@ namespace cibusAddFoodsToDatabase
                     termekdataGridView.DataSource = termekbindingSource;
                     termekdataGridView.FirstDisplayedScrollingRowIndex = termekdataGridView.RowCount - 1;
                 }
-            }           
+            }
             Enabled = true;
         }
 
@@ -1157,7 +1159,7 @@ namespace cibusAddFoodsToDatabase
                     termekdataGridView.DataSource = termekbindingSource;
                     termekdataGridView.FirstDisplayedScrollingRowIndex = termekdataGridView.RowCount - 1;
                 }
-            }           
+            }
             Enabled = true;
         }
 
@@ -1174,7 +1176,7 @@ namespace cibusAddFoodsToDatabase
                     termekdataGridView.DataSource = termekbindingSource;
                     termekdataGridView.FirstDisplayedScrollingRowIndex = termekdataGridView.RowCount - 1;
                 }
-            }            
+            }
             Enabled = true;
         }
 
@@ -1216,7 +1218,7 @@ namespace cibusAddFoodsToDatabase
                 forgalmazobindingSource.DataSource = forgalmazoList;
                 forgalmazodataGridView.DataSource = forgalmazobindingSource;
                 forgalmazodataGridView.FirstDisplayedScrollingRowIndex = forgalmazodataGridView.RowCount - 1;
-            }            
+            }
             Enabled = true;
         }
 
@@ -1387,6 +1389,12 @@ namespace cibusAddFoodsToDatabase
                 _osszetevokInfoForm.Show();
             }
             //return;
+        }
+
+        private void mysqlBackupBtn_Click(object sender, EventArgs e)
+        {
+            mysqlBackup exe = new mysqlBackup();
+            exe.Execute();
         }
         //https://stackoverflow.com/questions/1568557/how-can-i-make-the-cursor-turn-to-the-wait-cursor
         //BeginWaitCursor

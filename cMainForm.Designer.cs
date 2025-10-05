@@ -57,6 +57,7 @@
             aboutBtn = new Button();
             tabControl = new TabControl();
             termekekPage = new TabPage();
+            mysqlBackupBtn = new Button();
             sorbarendezesgrpBx = new GroupBox();
             gyartokSorbarendezesradioBtn = new RadioButton();
             termekIdSorbarendezesradioBtn = new RadioButton();
@@ -330,6 +331,7 @@
             // 
             // termekekPage
             // 
+            termekekPage.Controls.Add(mysqlBackupBtn);
             termekekPage.Controls.Add(sorbarendezesgrpBx);
             termekekPage.Controls.Add(termekdataGridView);
             termekekPage.Controls.Add(termekdeleteBtn);
@@ -343,6 +345,17 @@
             termekekPage.Text = "termékek";
             termekekPage.ToolTipText = "termék";
             termekekPage.UseVisualStyleBackColor = true;
+            // 
+            // mysqlBackupBtn
+            // 
+            mysqlBackupBtn.Image = (Image)resources.GetObject("mysqlBackupBtn.Image");
+            mysqlBackupBtn.Location = new Point(916, 531);
+            mysqlBackupBtn.Name = "mysqlBackupBtn";
+            mysqlBackupBtn.Size = new Size(32, 40);
+            mysqlBackupBtn.TabIndex = 9;
+            mysqlBackupBtn.UseVisualStyleBackColor = true;
+            mysqlBackupBtn.Visible = false;
+            mysqlBackupBtn.Click += mysqlBackupBtn_Click;
             // 
             // sorbarendezesgrpBx
             // 
@@ -1115,5 +1128,6 @@
         private DataGridViewTextBoxColumn So;
         private DataGridViewTextBoxColumn Allergia;
         private RadioButton termekIdSorbarendezesradioBtn;
+        private Button mysqlBackupBtn;
     }
 }

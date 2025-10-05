@@ -6,6 +6,7 @@ using ImageMagick;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using MySqlX.XDevAPI;
+using System.Windows.Forms;
 /*using Org.BouncyCastle.Crypto.IO;
 using System.Windows.Forms;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -55,6 +56,7 @@ namespace cibusAddFoodsToDatabase
 
         private void loadimagefilebtn_Click(object sender, EventArgs e)
         {
+            openFileDialog1.InitialDirectory = $"c:\\Users\\{Environment.UserName}\\Downloads\\";
             DialogResult _result = openFileDialog1.ShowDialog(this);
             if (_result == DialogResult.OK)
             {
@@ -202,6 +204,7 @@ namespace cibusAddFoodsToDatabase
                 conversionBtn.Enabled = false;
                 formatgrpBx.Enabled = false;
                 loadimagefilebtn.Enabled = false;
+               // loadimagefilebtn.Enabled = true;
                 saveBtn.Enabled = true;
             }
             catch (Exception ex)

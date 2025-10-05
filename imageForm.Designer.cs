@@ -71,9 +71,9 @@
             loadimagefilebtn.Enabled = false;
             loadimagefilebtn.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
             loadimagefilebtn.ForeColor = Color.FromArgb(192, 0, 0);
-            loadimagefilebtn.Location = new Point(12, 223);
+            loadimagefilebtn.Location = new Point(12, 253);
             loadimagefilebtn.Name = "loadimagefilebtn";
-            loadimagefilebtn.Size = new Size(130, 23);
+            loadimagefilebtn.Size = new Size(130, 26);
             loadimagefilebtn.TabIndex = 0;
             loadimagefilebtn.Text = "kép betöltése fájlból";
             loadimagefilebtn.UseVisualStyleBackColor = true;
@@ -88,34 +88,34 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(6, 19);
+            label1.Location = new Point(6, 22);
             label1.Name = "label1";
-            label1.Size = new Size(54, 15);
+            label1.Size = new Size(59, 17);
             label1.TabIndex = 3;
             label1.Text = "fájl neve:";
             // 
             // infilelengthValue
             // 
             infilelengthValue.AutoSize = true;
-            infilelengthValue.Location = new Point(122, 49);
+            infilelengthValue.Location = new Point(122, 56);
             infilelengthValue.Name = "infilelengthValue";
-            infilelengthValue.Size = new Size(13, 15);
+            infilelengthValue.Size = new Size(15, 17);
             infilelengthValue.TabIndex = 4;
             infilelengthValue.Text = "0";
             // 
             // inimagenameValue
             // 
             inimagenameValue.AutoSize = true;
-            inimagenameValue.Location = new Point(66, 19);
+            inimagenameValue.Location = new Point(66, 22);
             inimagenameValue.Name = "inimagenameValue";
-            inimagenameValue.Size = new Size(27, 15);
+            inimagenameValue.Size = new Size(28, 17);
             inimagenameValue.TabIndex = 5;
             inimagenameValue.Text = "----";
             // 
             // outimagenameValue
             // 
             outimagenameValue.AutoSize = true;
-            outimagenameValue.Location = new Point(77, 30);
+            outimagenameValue.Location = new Point(77, 34);
             outimagenameValue.Name = "outimagenameValue";
             outimagenameValue.Size = new Size(28, 17);
             outimagenameValue.TabIndex = 7;
@@ -124,7 +124,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(7, 30);
+            label4.Location = new Point(7, 34);
             label4.Name = "label4";
             label4.Size = new Size(63, 17);
             label4.TabIndex = 6;
@@ -133,16 +133,16 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(6, 49);
+            label2.Location = new Point(6, 56);
             label2.Name = "label2";
-            label2.Size = new Size(97, 15);
+            label2.Size = new Size(108, 17);
             label2.TabIndex = 8;
             label2.Text = "nagysága  (byte):";
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(8, 47);
+            label3.Location = new Point(8, 53);
             label3.Name = "label3";
             label3.Size = new Size(104, 17);
             label3.TabIndex = 10;
@@ -151,7 +151,7 @@
             // outfilelengthValue
             // 
             outfilelengthValue.AutoSize = true;
-            outfilelengthValue.Location = new Point(118, 47);
+            outfilelengthValue.Location = new Point(118, 53);
             outfilelengthValue.Name = "outfilelengthValue";
             outfilelengthValue.Size = new Size(15, 17);
             outfilelengthValue.TabIndex = 9;
@@ -160,9 +160,9 @@
             // exitBtn
             // 
             exitBtn.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 238);
-            exitBtn.Location = new Point(592, 452);
+            exitBtn.Location = new Point(592, 512);
             exitBtn.Name = "exitBtn";
-            exitBtn.Size = new Size(75, 30);
+            exitBtn.Size = new Size(75, 34);
             exitBtn.TabIndex = 11;
             exitBtn.Text = "kilép";
             exitBtn.UseVisualStyleBackColor = true;
@@ -173,9 +173,9 @@
             conversionBtn.Enabled = false;
             conversionBtn.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
             conversionBtn.ForeColor = Color.Green;
-            conversionBtn.Location = new Point(12, 194);
+            conversionBtn.Location = new Point(12, 220);
             conversionBtn.Name = "conversionBtn";
-            conversionBtn.Size = new Size(130, 23);
+            conversionBtn.Size = new Size(130, 26);
             conversionBtn.TabIndex = 12;
             conversionBtn.Text = "konverzió";
             conversionBtn.UseVisualStyleBackColor = true;
@@ -184,25 +184,25 @@
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(6, 34);
+            label5.Location = new Point(6, 39);
             label5.Name = "label5";
-            label5.Size = new Size(64, 15);
+            label5.Size = new Size(68, 17);
             label5.TabIndex = 13;
             label5.Text = "formátum:";
             // 
             // inimageextValue
             // 
             inimageextValue.AutoSize = true;
-            inimageextValue.Location = new Point(79, 34);
+            inimageextValue.Location = new Point(79, 39);
             inimageextValue.Name = "inimageextValue";
-            inimageextValue.Size = new Size(27, 15);
+            inimageextValue.Size = new Size(28, 17);
             inimageextValue.TabIndex = 14;
             inimageextValue.Text = "----";
             // 
             // imagesizeoutValue
             // 
             imagesizeoutValue.AutoSize = true;
-            imagesizeoutValue.Location = new Point(118, 64);
+            imagesizeoutValue.Location = new Point(118, 73);
             imagesizeoutValue.Name = "imagesizeoutValue";
             imagesizeoutValue.Size = new Size(28, 17);
             imagesizeoutValue.TabIndex = 18;
@@ -211,25 +211,25 @@
             // label8
             // 
             label8.AutoSize = true;
-            label8.Location = new Point(8, 64);
+            label8.Location = new Point(8, 73);
             label8.Name = "label8";
-            label8.Size = new Size(112, 15);
+            label8.Size = new Size(127, 17);
             label8.TabIndex = 17;
             label8.Text = "kép nagysága  pixel:";
             // 
             // imagesizeinValue
             // 
             imagesizeinValue.AutoSize = true;
-            imagesizeinValue.Location = new Point(122, 64);
+            imagesizeinValue.Location = new Point(122, 73);
             imagesizeinValue.Name = "imagesizeinValue";
-            imagesizeinValue.Size = new Size(27, 15);
+            imagesizeinValue.Size = new Size(28, 17);
             imagesizeinValue.TabIndex = 20;
             imagesizeinValue.Text = "----";
             // 
             // label9
             // 
             label9.AutoSize = true;
-            label9.Location = new Point(7, 64);
+            label9.Location = new Point(7, 73);
             label9.Name = "label9";
             label9.Size = new Size(98, 17);
             label9.TabIndex = 19;
@@ -238,26 +238,26 @@
             // pictureBx
             // 
             pictureBx.Image = (Image)resources.GetObject("pictureBx.Image");
-            pictureBx.Location = new Point(267, 23);
+            pictureBx.Location = new Point(267, 26);
             pictureBx.Name = "pictureBx";
-            pictureBx.Size = new Size(400, 400);
+            pictureBx.Size = new Size(400, 453);
             pictureBx.TabIndex = 21;
             pictureBx.TabStop = false;
             // 
             // textInImagetextBx
             // 
-            textInImagetextBx.Location = new Point(323, 458);
+            textInImagetextBx.Location = new Point(323, 519);
             textInImagetextBx.Name = "textInImagetextBx";
-            textInImagetextBx.Size = new Size(216, 23);
+            textInImagetextBx.Size = new Size(216, 25);
             textInImagetextBx.TabIndex = 22;
             textInImagetextBx.Visible = false;
             // 
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(323, 440);
+            label6.Location = new Point(323, 499);
             label6.Name = "label6";
-            label6.Size = new Size(149, 15);
+            label6.Size = new Size(166, 17);
             label6.TabIndex = 23;
             label6.Text = "képen a szöveg,watermark:";
             label6.Visible = false;
@@ -275,9 +275,9 @@
             groupBox2.Controls.Add(outfilelengthValue);
             groupBox2.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 238);
             groupBox2.ForeColor = Color.Black;
-            groupBox2.Location = new Point(15, 152);
+            groupBox2.Location = new Point(15, 172);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(246, 271);
+            groupBox2.Size = new Size(246, 307);
             groupBox2.TabIndex = 24;
             groupBox2.TabStop = false;
             groupBox2.Text = "termék kép konvertálás";
@@ -287,9 +287,9 @@
             formatgrpBx.Controls.Add(jpgoutrbtn);
             formatgrpBx.Enabled = false;
             formatgrpBx.ForeColor = Color.Blue;
-            formatgrpBx.Location = new Point(12, 84);
+            formatgrpBx.Location = new Point(12, 95);
             formatgrpBx.Name = "formatgrpBx";
-            formatgrpBx.Size = new Size(143, 72);
+            formatgrpBx.Size = new Size(143, 82);
             formatgrpBx.TabIndex = 2;
             formatgrpBx.TabStop = false;
             formatgrpBx.Text = "kép konvertálása formátumra";
@@ -299,7 +299,7 @@
             jpgoutrbtn.AutoSize = true;
             jpgoutrbtn.Checked = true;
             jpgoutrbtn.ForeColor = Color.Black;
-            jpgoutrbtn.Location = new Point(6, 39);
+            jpgoutrbtn.Location = new Point(6, 44);
             jpgoutrbtn.Name = "jpgoutrbtn";
             jpgoutrbtn.Size = new Size(45, 21);
             jpgoutrbtn.TabIndex = 3;
@@ -312,9 +312,9 @@
             saveBtn.Enabled = false;
             saveBtn.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 238);
             saveBtn.ForeColor = Color.Red;
-            saveBtn.Location = new Point(15, 440);
+            saveBtn.Location = new Point(15, 499);
             saveBtn.Name = "saveBtn";
-            saveBtn.Size = new Size(126, 30);
+            saveBtn.Size = new Size(126, 34);
             saveBtn.TabIndex = 21;
             saveBtn.Text = "mentés";
             saveBtn.UseVisualStyleBackColor = true;
@@ -324,7 +324,7 @@
             // 
             termekNevlbl.AutoSize = true;
             termekNevlbl.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
-            termekNevlbl.Location = new Point(15, 9);
+            termekNevlbl.Location = new Point(15, 10);
             termekNevlbl.Name = "termekNevlbl";
             termekNevlbl.Size = new Size(81, 17);
             termekNevlbl.TabIndex = 25;
@@ -335,7 +335,7 @@
             termekNevValue.AutoSize = true;
             termekNevValue.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 238);
             termekNevValue.ForeColor = Color.Blue;
-            termekNevValue.Location = new Point(108, 9);
+            termekNevValue.Location = new Point(108, 10);
             termekNevValue.Name = "termekNevValue";
             termekNevValue.Size = new Size(28, 17);
             termekNevValue.TabIndex = 26;
@@ -351,9 +351,9 @@
             groupBox1.Controls.Add(imagesizeinValue);
             groupBox1.Controls.Add(infilelengthValue);
             groupBox1.Controls.Add(label8);
-            groupBox1.Location = new Point(15, 46);
+            groupBox1.Location = new Point(15, 52);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(246, 100);
+            groupBox1.Size = new Size(246, 113);
             groupBox1.TabIndex = 27;
             groupBox1.TabStop = false;
             groupBox1.Text = "termék beolvasott kép";
@@ -362,9 +362,9 @@
             // 
             clearBtn.Enabled = false;
             clearBtn.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 238);
-            clearBtn.Location = new Point(149, 440);
+            clearBtn.Location = new Point(149, 499);
             clearBtn.Name = "clearBtn";
-            clearBtn.Size = new Size(106, 30);
+            clearBtn.Size = new Size(106, 34);
             clearBtn.TabIndex = 28;
             clearBtn.Text = "kép törlése";
             clearBtn.UseVisualStyleBackColor = true;
@@ -372,9 +372,9 @@
             // 
             // imageForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(688, 493);
+            ClientSize = new Size(688, 559);
             Controls.Add(clearBtn);
             Controls.Add(saveBtn);
             Controls.Add(groupBox1);

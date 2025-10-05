@@ -84,6 +84,7 @@ namespace cibusAddFoodsToDatabase
                     }
                     if (!result)
                     {
+                        stopWatch.Stop();
                         MessageBox.Show("HIBA:Nem fut a FTP szerver!");                        
                     }
                     else
@@ -157,9 +158,12 @@ namespace cibusAddFoodsToDatabase
             // local DB
             //var conn_info = $"server={cOptions.MySQLIPAddress};port=3306;database=ptiszai_foods;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
             //https://stackoverflow.com/questions/40783150/mysql-connection-timeout-on-c-sharp
+            //https://dev.to/shiviyer/mysqlexception-0x80004005-the-command-timeout-expired-before-the-operation-completed-2jag
             bool isConn = false;
             Console.WriteLine("WAITING : Connection cibus to the server!");
+
             MySqlConnection conn = new MySqlConnection(conn_info_a);
+            int time = conn.ConnectionTimeout;
             try
             {
                 //conn = new MySqlConnection(conn_info);
@@ -186,6 +190,8 @@ namespace cibusAddFoodsToDatabase
                 {
                     //http://dev.mysql.com/doc/refman/5.0/en/error-messages-server.html
                     case 1042: // Unable to connect to any of the specified MySQL hosts (Check Server,Port)
+                        break;
+                    case 1045: // Unable to connect to any of the specified MySQL hosts (Check Server,Port)
                         break;
                     case 0: // Access denied (Check DB name,username,password)
                         break;

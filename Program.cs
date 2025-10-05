@@ -35,6 +35,13 @@ namespace cibusAddFoodsToDatabase
             {
                 dir.Delete(true);
             }
+
+            di = new DirectoryInfo("c:/Users/Public/cibusAddFoodsToDatabase/input_from_server");
+            foreach (FileInfo file in di.GetFiles())
+            {
+                file.Delete();
+            }
+
             if (!Directory.Exists(cOptions.Base_dir))
             {
                 string _message = $"Not founded the {cOptions.Base_dir} directory!" + Environment.NewLine + "Exit the program!";
