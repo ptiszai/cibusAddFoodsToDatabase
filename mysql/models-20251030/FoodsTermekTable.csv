@@ -1,0 +1,774 @@
+id,neve,mennyiseg,neveShort,jogszabalyiNev,cisImage,forraslink,cusers_uid,cforgalmazoid,cegysegekid,ckategoriaid,cgyartoid,callergiaid
+1,nincs,NULL,nincs,nincs,0,nincs,4,1,1,1,1,1
+3,"OPERA Abate körte, Fetel fajta lédig",260,körte,,1,https://www.kifli.hu/30985-opera-abate-korte-fetel-fajta-70-75-mm-es-atmero-eszak-tirolbol-ledig?hp=true&ftu=true&source=%7B%22touchpoint%22%3A%22Search%20Suggest%22%2C%22favorite%22%3Afalse%2C%22searchQuery%22%3A%22OPERA%20Abate%20k%C3%B6rte%2C%20Fetel%20fajta%20l%C3%A9dig%22%7D,4,3,2,4,4,1
+4,"BIO banán lédig",650,banán,,1,https://www.spar.hu/onlineshop/bio-banan-ledig/p/494246007,4,4,2,4,3,1
+5,"Coca-Cola Zero",2.5,cola,,1,https://www.spar.hu/onlineshop/coca-cola-zero-cukor-colaizu-energiamentes-szensavas-uditoital-edesitoszerekkel-175-l/p/600092009?way=Search,4,4,6,11,2,1
+6,"Csirkenyak védőgázas csomagolásban",0.4,csirkenyak,,1,https://auchan.hu/shop/auchan-tipp-friss-csirkenyak-vedogazas-csomagolasban-ftkg.p-207789,4,2,3,2,5,1
+7,"Ammarlender szeletelt Trappista sajt",125,"trappista sajt",,1,https://auchan.hu/shop/ammerlander-szeletelt-trappista-sajt-125-g.p-699588,4,2,2,3,1,1
+8,"Nagyi titka búzafinomliszt BL 55",1,búzafinomliszt,,1,https://www.kifli.hu/2956-nagyi-titka-buzafinomliszt-bl-55?hp=true&ftu=true&source=%7B%22touchpoint%22%3A%22Search%20Suggest%22%2C%22favorite%22%3Afalse%2C%22searchQuery%22%3A%22Nagyi%20titka%20b%C3%BAzafinomliszt%20BL%2055%22%7D,4,3,3,13,6,2
+9,"Reál “A” minőségű rizs",1,rizs,,1,https://real.hu/sajat-markas-termek/real-a-minosegu-rizs/,4,8,3,13,7,1
+10,"Reál Fodros kocka tojás nélküli száraztészta",1,"fodros tészta",,1,https://real.hu/sajat-markas-termek/real-fodros-kocka-tojas-nelkuli-szarazteszta/,4,8,3,12,1,1
+11,"Reál Feketeáfonya dzsem csökkentett energiatartalommal",400,"feketeáfonyás dzsem",,1,https://real.hu/sajat-markas-termek/real-feketeafonya-dzsem-csokkentett-energiatartalommal/,4,8,2,4,1,1
+12,"Maggi Tyúkhúsleveskocka",60,húsleveskocka,,1,https://www.kifli.hu/103543-maggi-tyukhusleveskocka?hp=true&ftu=true&source=%7B%22touchpoint%22%3A%22Search%20Suggest%22%2C%22favorite%22%3Afalse%2C%22searchQuery%22%3A%22Maggi%20Ty%C3%BAkh%C3%BAsleveskocka%22%7D,4,11,2,8,8,8
+13,"Gyulai Végvári csípős parasztkolbász",1,"Gyulai Végvári csípős",,1,https://www.spar.hu/onlineshop/gyulai-vegvari-csipos-parasztkolbasz/p/520336009?way=Search,4,4,3,2,5,1
+14,"Mackó kenhető, félzsíros ömlesztett sajt",1,"mackó sajt",,1,https://www.spar.hu/onlineshop/macko-kenheto-felzsiros-omlesztett-sajt-100-g/p/302479009?way=Search,4,12,3,3,9,8
+15,"Farm Prémium Mélyalmos Tojás M",10,"prémium tojás",,1,https://www.kifli.hu/36274-farm-premium-melyalmos-tojas-m?hp=true&ftu=true&source=%7B%22touchpoint%22%3A%22Search%20Suggest%22%2C%22favorite%22%3Afalse%2C%22searchQuery%22%3A%22Farm%20Pr%C3%A9mium%20M%C3%A9lyalmos%20Toj%C3%A1s%20M%22%7D,4,3,9,2,10,1
+16,"Lecker Trappista darabolt sajt",230,"Lecker Trappista ",,1,https://www.kifli.hu/85776-lecker-trappista-darabolt-sajt?hp=true&ftu=true&source=%7B%22touchpoint%22%3A%22Search%20Suggest%22%2C%22favorite%22%3Afalse%2C%22searchQuery%22%3A%22Lecker%20Trappista%20darabolt%20sajt%22%7D,4,13,2,3,11,8
+18,"GMO mentes friss csirkemellfilé, védőgázas csomagolásban","0,71",csirkemellfilé,,1,https://www.kifli.hu/78291-gmo-mentes-friss-csirkemellfile-vedogazas-csomagolasban?hp=true&ftu=true&source=%7B%22touchpoint%22%3A%22Search%20Suggest%22%2C%22favorite%22%3Afalse%2C%22searchQuery%22%3A%22GMO%20mentes%20friss%20csirkemellfil%C3%A9%2C%20v%C3%A9d%C5%91g%C3%A1zas%20csomagol%C3%A1sban%22%7D,4,14,3,2,12,1
+19,"Prímhús darált sertés lapocka",500,"darált sertés lapocka",,1,https://www.kifli.hu/15571-primhus-daralt-sertes-lapocka?hp=true&ftu=true&source=%7B%22touchpoint%22%3A%22Search%20Suggest%22%2C%22favorite%22%3Afalse%2C%22searchQuery%22%3A%22Pr%C3%ADmh%C3%BAs%20dar%C3%A1lt%20sert%C3%A9s%20lapocka%22%7D,4,15,2,2,13,1
+20,"REGNUM extra sertéssonka",1,"extra sertéssonka",,1,https://www.spar.hu/onlineshop/regnum-extra-sertessonka/p/487137008?way=Search,4,4,3,2,14,1
+21,"FRoSTA Tepsis zöldségek-burgonya, cukkini, sárgarépa",400,"FRoSTA zöldségek",,1,https://www.kifli.hu/101402-frosta-tepsis-zoldsegek-burgonya-cukkini-sargarepa?hp=true&ftu=true&source=%7B%22touchpoint%22%3A%22Search%20Suggest%22%2C%22favorite%22%3Afalse%2C%22searchQuery%22%3A%22FRoSTA%20Tepsis%20z%C3%B6lds%C3%A9gek-burgonya%2C%20cukkini%2C%20s%C3%A1rgar%C3%A9pa%22%7D,4,16,2,14,15,4
+22,"Bonduelle Fagyasztott Karfiol Rizs",400,"fagyasztott karfiol",,1,https://www.bonduelle.hu/termekek/p/gyorsfagyasztott-karfiolrizs/03083681130218,4,17,2,14,16,1
+23,"Milli Perfecto UHT főzőtejszín 20%",200,"UHT főzőtejszín",,1,https://www.kifli.hu/12706-milli-perfecto-uht-fozotejszin-20?hp=true&ftu=true&source=%7B%22touchpoint%22%3A%22Search%20Suggest%22%2C%22favorite%22%3Afalse%2C%22searchQuery%22%3A%22Milli%20Perfecto%20UHT%20f%C5%91z%C5%91tejsz%C3%ADn%2020%25%22%7D,4,18,5,3,17,8
+24,"Tibi étcsokoládé banán ízű krémmel",90,"Tibi csoki",,1,https://bonbonetti.hu/tibi/,4,19,2,10,18,2
+25,"Szentandrási dán szalámi",80,"dán szalámi",,1,https://www.spar.hu/onlineshop/szentandrasi-dan-szalami-80-g/p/416151006?way=Search,4,4,2,2,19,1
+26,"Wiesbauer Puszta debreceni",250,"Puszta debreceni",,1,https://www.spar.hu/onlineshop/wiesbauer-puszta-debreceni-250-g/p/256061008?way=Search,4,4,2,2,20,1
+27,"SPAR BBQ magyaros tarja",1,"magyaros tarja",,1,https://www.spar.hu/onlineshop/spar-bbq-magyaros-tarja/p/400018001?way=Search,4,4,3,2,14,1
+28,"Yutto BIO Rizsital",1,"BIO Rizsital",,1,https://www.kifli.hu/89610-yutto-bio-rizsital?hp=true&ftu=true&source=%7B%22touchpoint%22%3A%22Search%20Suggest%22%2C%22favorite%22%3Afalse%2C%22searchQuery%22%3A%22FYutto%20BIO%20Rizsital%22%7D,4,3,6,3,21,1
+29,"Valdor Friss csirkemellfilé",1,csirkemellfilé,,1,https://www.kifli.hu/49055-valdor-friss-csirkemellfile?hp=true&ftu=true&source=%7B%22touchpoint%22%3A%22Search%20Suggest%22%2C%22favorite%22%3Afalse%2C%22searchQuery%22%3A%22Valdor%20Friss%20csirkemellfil%C3%A9%22%7D,4,20,3,2,22,1
+31,"VALDOR Pácolt, csípős Smoky Buffalo csirkeszárny VALDOR Pácolt, csípős Smoky Buffalo csirkeszárny ",500,"VALDOR csirkeszárny ",,1,https://valdor.hu/termek/valdor-pacolt-csipos-smoky-buffalo-csirkeszarny-500g,4,20,2,2,22,2
+32,"VALDOR Baromfiérmék",1,"VALDOR Baromfiérmék",,1,https://valdor.hu/termek/valdor-baromfiermek-1000g,4,20,3,2,22,10
+33,"VALDOR Antibiotikummentes nevelésből származó csirke alsó- és felsőcomb mix",700,"VALDOR Baromfiérmék",,1,https://valdor.hu/termek/valdor-antibiotikummentes-nevelesbol-szarmazo-csirke-also-es-felsocomb-mix-700g,4,20,2,2,22,1
+34,"S-Budget darált sertés- és marhahús",400,"darált marha hús",,1,https://www.spar.hu/onlineshop/s-budget-daralt-sertes-es-marhahus-mix-400-g/p/339313000,4,4,2,2,14,1
+36,"SPAR PREMIUM tejföl 25%",270,tejföl,,1,https://www.spar.hu/onlineshop/spar-premium-tejfol-25-270-g/p/366897009,4,4,2,3,23,1
+37,"SPAR PREMIUM birsalma lekvár 200 g",200,birsalma,,1,https://www.spar.hu/onlineshop/spar-premium-birsalma-lekvar-200-g/p/495069001,4,4,2,10,14,1
+38,"Olympos citrom ízesítő 50% citromlé tartalommal",1.5,citromlé,,1,https://www.spar.hu/onlineshop/olympos-citrom-izesito-50-citromle-tartalommal-15-l/p/601820007,4,4,6,11,24,1
+39,"Gyulai sertés májas",250,"sertés májas",,1,https://www.kifli.hu/31045-gyulai-sertes-majas?hp=true&ftu=true&source=%7B%22id%22%3A%22price-hits%22%2C%22touchpoint%22%3A%22Homepage%20Product%20Slider%22%2C%22favorite%22%3Afalse%7D,4,3,2,2,25,7
+40,"Golden Imperial finomított napraforgó-étolaj",1,étolaj,,1,https://www.kifli.hu/92788-golden-imperial-finomitott-napraforgo-etolaj?hp=true&ftu=true&source=%7B%22id%22%3A%22300113035%22%2C%22touchpoint%22%3A%22Homepage%20Product%20Slider%22%2C%22favorite%22%3Afalse%7D,4,3,6,5,26,1
+44,"REGNUM SERTÉSLAPOCKA CSONT NÉLKÜL LÉDIG",1,Sertéslapocka,,1,https://www.spar.hu/onlineshop/regnum-serteslapocka-csont-nelkul-ledig/p/282055002,4,4,3,2,14,1
+45,"Magyar Tej ESL Tej 2,8%",1,"Magyar Tej",,1,https://www.kifli.hu/16321-magyar-tej-esl-tej-2-8?utm_source=google&utm_medium=cpc&utm_campaign=HU%2520%257C%2520ALL%2520%257C%2520DO%2520%257C%2520GAds%2520%257C%2520MIX%2520%257C%2520SEA-Brand%2520%257C%2520FTU%2520%257C%2520Brand&utm_id=13383883611&gad_source=1&gclid=EAIaIQobChMI9d281fSIiwMVO4ODBx1RwSM4EAAYASAAEgKnq_D_BwE&source=%7B%22id%22%3A%22300113137%22%2C%22touchpoint%22%3A%22Homepage%20Product%20Slider%22%2C%22favorite%22%3Afalse%7D,4,21,6,3,27,8
+47,"Univer Majonéz",420,Majonéz,,1,https://www.kifli.hu/17638-univer-majonez,4,22,2,8,28,4
+48,"Magyar Trappista Sajt zsíros, félkemény",1,"Trappista sajt",,1,https://www.spar.hu/onlineshop/magyar-trappista-sajt-zsiros-felkemeny-trappista-sajt/p/489724008,4,21,3,3,27,8
+49,"Iglo gyorsfagyasztott krémes parajpüré ",450,Parajpüré,,1,https://www.spar.hu/onlineshop/iglo-gyorsfagyasztott-kremes-parajpure-450-g/p/483457001,4,23,2,14,29,8
+50,"Paco Bulgur",500,Bulgur,,1,https://www.kifli.hu/11089-paco-bulgur?categorySlug=300115666-rizs-teszta-huvelyes&source=%7B%22id%22%3A300115669%2C%22touchpoint%22%3A%22Category%22%2C%22favorite%22%3Afalse%7D,4,24,2,13,30,2
+51,"Nagykun BIO barna rizsliszt",1,Rizsliszt,,1,https://www.spar.hu/onlineshop/nagykun-bio-barna-rizsliszt-1-kg/p/480514004,4,25,3,13,31,1
+52,"Magyar szürkeharcsa filé (Silurus glanis)",1,"Szürkeharcsa filé",,1,https://www.spar.hu/onlineshop/magyar-szurkeharcsa-file-silurus-glanis/p/370829003,4,4,3,2,14,5
+53,"Douwe Egberts Omnia Classic szemes pörkölt kávé",1,"Omnia Classic",,1,https://www.spar.hu/onlineshop/douwe-egberts-omnia-classic-szemes-porkolt-kave-1000-g/p/411130006,4,1,3,9,32,1
+54,"Hársméz ",250,"Hársméz ",,1,https://www.spar.hu/onlineshop/harsmez-250-g/p/335653001,4,26,2,10,33,1
+55,"Queen of Peas Pritaminos vegán szendvicsfeltét, gluténmentes",100,"Pritaminos vegán szendvicsfeltét",,1,https://www.kifli.hu/81425-queen-of-peas-pritaminos-vegan-szendvicsfeltet-glutenmentes?categorySlug=300121569-novenyi-alapu&source=%7B%22id%22%3A300121571%2C%22touchpoint%22%3A%22Category%22%2C%22favorite%22%3Afalse%7D,4,27,2,12,19,1
+56,"Magyar Tejföl 20%-os félzsíros tejföl",330,Tejföl,,1,https://www.kifli.hu/28042-magyar-tejfol-20-os-felzsiros-tejfol?source=%7B%22touchpoint%22%3A%22Search%20Recommended%22%2C%22favorite%22%3Afalse%2C%22searchQuery%22%3A%22%22%7D,4,21,2,3,27,8
+57,"Magic Milk Laktózmentes tejföl 20%",325,"Laktózmentes tejföl",,1,https://www.kifli.hu/16516-magic-milk-laktozmentes-tejfol-20,4,28,2,3,35,8
+58,"Budafoki sütőélesztő",50,Sütőélesztő,,1,https://www.kifli.hu/33982-budafoki-sutoeleszto?q=magya&companyId=1&source=%7B%22favorite%22%3Afalse%2C%22touchpoint%22%3A%22Search%20Results%22,4,29,2,12,36,1
+59,"Ceres Sütő Selyem kalács",350,Kalács,,1,https://www.kifli.hu/1198-ceres-suto-selyem-kalacs,4,30,2,12,37,2
+60,"Kotányi Paprika I. oszt. csípős, őrölt, Szegedi tájkörzet",50,"Szegedi őrölt paprika",,1,https://www.kifli.hu/5101-kotanyi-paprika-i-oszt-csipos-orolt-szegedi-tajkorzet,4,31,2,9,38,2
+61,"Nádudvari magyaros szendvicskrém",130,"Szendvicskrém magyaros",,1,https://www.kifli.hu/88186-nadudvari-magyaros-szendvicskrem,4,32,2,3,23,8
+62,"Tarka Félzsíros Tehéntúró",450,Tehéntúró,,1,https://www.kifli.hu/90222-tarka-felzsiros-tehenturo,4,28,2,3,35,8
+63,"Gesztenye Marci Natúr gesztenyerúd",30,Gesztenyerúd,,1,https://www.kifli.hu/50465-gesztenye-marci-natur-gesztenyerud,4,33,2,10,39,1
+64,"Meggle UHT Habtejszín 30%",200,"Habtejszín 30%",,1,https://www.kifli.hu/79360-meggle-uht-habtejszin-30,4,34,5,3,40,8
+65,"Gazda Márkázott vaj",200,Vaj,,1,https://www.kifli.hu/48776-gazda-markazott-vaj,4,35,2,3,41,8
+66,"Danone Oikos Habdesszert habosított tejtermék epres öntettel",125,"Habdesszert epres",,1,https://www.kifli.hu/76350-danone-oikos-habdesszert-habositott-tejtermek-epres-ontettel,4,36,2,3,42,8
+67,"Real Nature Proxy natúr élőflórás görög joghurt",1,"Görög joghurt",,1,https://www.kifli.hu/41117-real-nature-proxy-natur-elofloras-gorog-joghurt,4,37,3,3,43,8
+68,"Zöldfarm BIO Kefir",150,"Bio Kefir",,1,https://www.kifli.hu/16567-zoldfarm-bio-kefir,4,28,2,3,35,8
+69,"Tolle fokhagymás-petrezselymes vajkrém ",200,Vajkrém,,1,https://www.spar.hu/onlineshop/tolle-fokhagymas-petrezselymes-vajkrem-200-g/p/477494005,4,38,2,3,44,8
+70,"Medve natúr kenhető, zsíros ömlesztett sajt 8 x 17,5 g",140,"Medve sajt natúr",,1,https://www.spar.hu/onlineshop/medve-natur-kenheto-zsiros-omlesztett-sajt-8-x-175-g-140-g/p/255532004,4,12,2,3,9,8
+71,"Dr. Oetker Paula vaníliaízű puding csokoládéízű foltokkal 2 x 100 g",200,"Vaníliaízű puding",,1,https://www.spar.hu/onlineshop/dr-oetker-paula-vaniliaizu-puding-csokoladeizu-foltokkal-2-x-100-g-200-g/p/366464003,4,39,2,3,45,8
+72,"Loyd aromatizált filteres gyümölcstea málna és eper ízesítéssel 20 filter ",40,"Gyümölcstea málna eper",,1,https://www.spar.hu/onlineshop/loyd-aromatizalt-filteres-gyumolcstea-malna-es-eper-izesitessel-20-filter-40-g/p/344842007,4,40,2,9,46,1
+73,"Nesquik Instant Kakaóitalpor",600,"Instant Kakaóitalpor",,1,https://www.kifli.hu/96739-nesquik-instant-kakaoitalpor,4,11,2,10,47,7
+74,"Carte D'Or Vanília Jégkrém",1000,Jégkrém,,1,https://www.kifli.hu/9751-carte-d-or-vanilia-jegkrem,4,41,5,3,48,8
+75,"Noszlopi Finomságok "Nagypapa" Falusi Uborka",710,"Falusi Uborka",,1,https://www.kifli.hu/97975-noszlopi-finomsagok-nagypapa-falusi-uborka-710-g,4,42,2,14,49,1
+76,"Burg Ecet ételecet 20%",1,Ételecet,,1,https://www.kifli.hu/547-burg-ecet-etelecet-20,4,43,6,1,50,1
+77,"Vegabond vörös lencse",500,"Vörös Lencse",,1,https://www.kifli.hu/18793-vegabond-voros-lencse,4,44,2,13,51,2
+78,"Mayer Sárgabarack lekvár",392," Sárgabarack lekvár",,1,https://www.kifli.hu/78269-mayer-sargabarack-lekvar,4,45,2,14,52,1
+79,"Győri Édes omlós, édes keksz",150,"Omlós édes keksz",,1,https://www.kifli.hu/91539-gyori-edes-omlos-edes-keksz,4,46,2,10,1,2
+80,"FRoSTA Tepsis halfilé brokkolis szósszal",330,"Halfilé brokkolis szósszal",,1,https://www.kifli.hu/42035-frosta-tepsis-halfile-brokkolis-szosszal,4,16,2,6,15,5
+81,"Hohes C Plus+ Vas alma-gránátalma-málna vegyes gyümölcs-zöldséglé",1,"Vegyes gyümölcs-zöldséglé",,1,https://www.kifli.hu/10561-hohes-c-plus-vas-alma-granatalma-malna-vegyes-gyumolcs-zoldsegle,4,47,6,11,53,1
+82,"Cserpes Tejberizsa natúr",200,"Cserpes Tejberizsa ",,1,https://www.kifli.hu/76487-cserpes-tejberizsa-natur,4,48,2,3,54,8
+83,"Fevita Gyümölcskeverék",300,Gyümölcskeverék,,1,https://www.kifli.hu/88024-fevita-gyumolcskeverek,4,49,2,14,55,1
+84,"JÓkenyér Kovászos Búzakenyér",500,"Kovászos Búzakenyér",,1,https://www.kifli.hu/5884-jokenyer-kovaszos-buzakenyer,4,50,2,12,56,2
+85,"Mákos rétes",105,"Mákos rétes",,1,https://www.kifli.hu/93608-makos-retes,4,51,2,12,57,2
+86,"Magic Milk Laktózmentes UHT tej 2,8%",1,"Laktózmentes tej 2,8%",,1,https://www.kifli.hu/16495-magic-milk-laktozmentes-uht-tej-2-8,4,28,6,3,35,8
+87,"Magic Milk Laktózmentes UHT tejszín 30%",500,"Laktózmentes UHT tejszín 30%",,1,https://www.kifli.hu/16507-magic-milk-laktozmentes-uht-tejszin-30,4,28,5,3,35,8
+88,"Mogyi mazsola",200,Mazsola,,1,https://www.kifli.hu/80634-mogyi-mazsola,4,52,2,9,58,2
+89,"Paco Tarkabab nagy szemű",500,"Tarkabab ",,1,https://www.kifli.hu/11071-paco-tarkabab-nagy-szemu,4,24,2,9,30,2
+90,"JÓkenyér Vajas Kakaós Kalács",350," Kakaós Kalács",,1,https://www.kifli.hu/5824-jokenyer-vajas-kakaos-kalacs,4,50,2,12,56,2
+91,"Alpro Rizs főzőkrém",250,"Rizs főzőkrém",,1,https://www.kifli.hu/10816-alpro-rizs-fozokrem,4,36,5,3,93,1
+92,"Lecker Elősütött Egyiptomi Típusú Pita",300," Elősütött  Pita",,1,https://www.kifli.hu/2668-lecker-elosutott-egyiptomi-tipusu-pita,4,13,2,12,59,1
+93,"Roberto Tortillas kenyér napraforgóolajjal 4 db",240," Tortillas kenyér ",,1,https://www.spar.hu/onlineshop/roberto-tortillas-kenyer-napraforgoolajjal-4-db-240-g/p/413962001,4,53,2,12,60,1
+94,"Ceres Sütő Gépi Pizzatészta",300,Pizzatészta,,1,https://www.kifli.hu/1255-ceres-suto-gepi-pizzateszta,4,30,2,12,37,1
+95,"Wasa Fibre teljes kiőrlésű ropogós kenyér",230,"Kiőrlésű ropogós kenyér",,1,https://www.kifli.hu/5581-wasa-fibre-teljes-kiorlesu-ropogos-kenyer,4,53,2,12,61,1
+96,"Abonett Gluténmentes Extrudált Kenyér Quinoával",100,"Extrudált Kenyér Quinoával",,1,https://www.kifli.hu/13855-abonett-glutenmentes-extrudalt-kenyer-quinoaval,4,54,2,12,62,1
+97,"Marmorstein Kézműves Hamburger Puffancs Szezámos",100," Hamburger Puffancs ",,1,https://www.kifli.hu/37636-marmorstein-kezmuves-hamburger-puffancs-szezamos,4,55,2,12,63,1
+98,"Maszlik Natúr gomolya",200,"Natúr gomolya",,1,https://www.kifli.hu/83636-maszlik-natur-gomolya,4,56,2,3,64,1
+99,"Trend+ Fitt & Well szeletelt csomagolt",350,"Fitt& Well Kenyér",,1,https://www.kifli.hu/5806-trend-fitt-well-szeletelt-csomagolt,4,50,2,12,56,1
+100,"VeganChef "ZSÍR!" pecsenye jellegű növényi krém",150," növényi krém",,1,https://www.kifli.hu/101932-veganchef-zsir-pecsenye-jellegu-novenyi-krem,4,57,2,5,65,1
+101,"All in Natural Food Pisztácia jégkrém",120,"Pisztácia jégkrém",,1,https://www.kifli.hu/33223-all-in-natural-food-pisztacia-jegkrem,4,58,5,10,66,1
+102,"Magyar Tej ESL Zsírszegény tej 1,5%",1," Tej  1,5%",,1,https://www.kifli.hu/16324-magyar-tej-esl-zsirszegeny-tej-1-5,4,21,6,3,27,1
+103,"Magyar Tejföl 12%-os Félzsíros tejföl",330,"Tejföl 12%-os tejföl",,1,https://www.kifli.hu/16336-magyar-tejfol-12-os-felzsiros-tejfol,4,21,2,3,27,1
+104,"Magyar Rögös Túró",400,"Rögös Túró",,1,https://www.kifli.hu/20176-magyar-rogos-turo,4,21,2,3,27,1
+105,"Magyar főzőtejszín 10%",180,"Főzőtejszín 10%",,1,https://www.kifli.hu/35569-magyar-fozotejszin-10,4,21,2,3,27,1
+106,"Magyar Kefir",140,Kefir,,1,https://www.kifli.hu/38753-magyar-kefir,4,21,2,3,27,1
+107,"Magyar Túródesszert gesztenyés túródesszert",100,"Túródesszert gesztenyés ",,1,https://www.kifli.hu/99217-magyar-turodesszert-gesztenyes-turodesszert,4,21,2,3,27,1
+108,"Magyar Vaj teavaj",100,Teavaj,,1,https://www.spar.hu/onlineshop/magyar-vaj-teavaj-100-g/p/324962008,4,21,2,3,27,1
+109,"Magyar Trappista Sajt zsíros, félkemény, szeletelt trappista sajt",125,"Szeletelt Trappista Sajt",,1,https://www.spar.hu/onlineshop/magyar-trappista-sajt-zsiros-felkemeny-szeletelt-trappista-sajt-125-g/p/541747006,4,21,2,3,27,1
+110,"Magyar Joghurt natúr joghurt ",140," Joghurt natúr",,1,https://www.spar.hu/onlineshop/magyar-joghurt-natur-joghurt-140-g/p/501862008,4,21,2,3,27,1
+111,"Magyar Sajt felezett gouda sajt",1,"Gouda sajt",,1,https://www.spar.hu/onlineshop/magyar-sajt-felezett-gouda-sajt/p/541075000,4,21,3,3,27,1
+112,"Magic Milk Laktózmentes UHT tej 1,5%",1,"Laktózmentes TEJ 1,5%",,1,https://www.kifli.hu/16492-magic-milk-laktozmentes-uht-tej-1-5,4,28,6,3,35,1
+113,"Magic Milk Laktózmentes görög krémjoghurt",150,"Laktózmentes krémjoghurt",,1,https://www.kifli.hu/16531-magic-milk-laktozmentes-gorog-kremjoghurt,4,28,2,3,35,1
+114,"Magic Milk Laktózmentes vajkrém",180,"Laktózmentes vajkrém",,1,https://www.kifli.hu/16543-magic-milk-laktozmentes-vajkrem?q=MAGIC%2520MILK&companyId=1&source=%7B%22favorite%22%3Afalse%2C%22touchpoint%22%3A%22Search%20Results%22%2C%22searchQuery%22%3A%22MAGIC%20MILK%22%7D,4,28,2,3,35,1
+115,"Magic Milk Laktózmentes vaj",100,"Laktózmentes vaj",,1,https://www.kifli.hu/16546-magic-milk-laktozmentes-vaj,4,28,2,3,35,1
+116,"Magic Milk Laktózmentes joghurt natúr",150,"Laktózmentes joghurt ",,1,https://www.kifli.hu/16519-magic-milk-laktozmentes-joghurt-natur,4,28,2,3,35,1
+117,"Magic Milk Laktózmentes kefir",150,"Laktózmentes kefir",,1,https://www.kifli.hu/94550-magic-milk-laktozmentes-kefir-2-8,4,28,2,3,35,1
+118,"Mizo UHT zsírszegény, GMO-mentes laktózmentes tej 1,5%",1,"Laktózmentes tej 1,5%",,1,https://www.kifli.hu/16351-mizo-uht-zsirszegeny-gmo-mentes-laktozmentes-tej-1-5,4,35,6,3,41,1
+119,"Mizo GMO-mentes UHT tej 2,8%",1,"Tej 2,8%",,1,https://www.kifli.hu/16345-mizo-gmo-mentes-uht-tej-2-8,4,35,6,3,41,1
+120,"Mizo GMO-mentes UHT tej 1,5%",1,"Tej 1,5%",,1,https://www.kifli.hu/20131-mizo-gmo-mentes-uht-tej-1-5,4,35,6,3,41,1
+121,"Mizo Eper-popcorn ízű tejital",450,"Eper-popcorn ízű tejital",,1,https://www.kifli.hu/105069-mizo-eper-popcorn-izu-tejital,4,35,5,3,41,1
+122,"Mizo GMO-mentes UHT tej 3,5%",1,"Tej 3,5%",,1,https://www.kifli.hu/20134-mizo-gmo-mentes-uht-tej-3-5,4,35,6,3,41,1
+123,"Mizo Laktózmentes félzsíros tehéntúró",250,"Félzsíros tehéntúró",,1,https://www.kifli.hu/48302-mizo-laktozmentes-felzsiros-tehenturo,4,35,2,3,41,1
+124,"Mizo Félzsíros rögös túró",450," Rögös túró",,1,https://www.kifli.hu/89482-mizo-felzsiros-rogos-turo,4,35,2,3,41,1
+125,"Mizo Immun+ Meggyes-csipkebogyós gyümölcsjoghurt 0% hozzáadott cukorra",125,Gyümölcsjoghurt,,1,https://www.kifli.hu/98226-mizo-immun-meggyes-csipkebogyos-gyumolcsjoghurt-0-hozzaadott-cukorral,4,35,2,3,41,1
+126,"Mizo Laktózmentes light kakaó, hozzáadott cukor nélkül",450,"Light kakaó",,1,https://www.kifli.hu/75776-mizo-laktozmentes-light-kakao-hozzaadott-cukor-nelkul,4,35,5,3,41,1
+127,"Mizo Zsírszegény kakaós ital",450,"Kakaós ital",,1,https://www.kifli.hu/74105-mizo-zsirszegeny-kakaos-ital,4,35,5,3,41,1
+128,"Mizo Immun+ Grapefruitos-maracujás gyümölcsjoghurt 0% hozzáadott cukorral",125,Gyümölcsjoghurt,,1,https://www.kifli.hu/98225-mizo-immun-grapefruitos-maracujas-gyumolcsjoghurt-0-hozzaadott-cukorral,4,35,2,3,41,1
+129,"Mizo Coffee Selection Laktózmentes pisztáciás latte 0% hozzáadott cukorral",250,"Pisztáciás latte",,1,https://www.kifli.hu/98223-mizo-coffee-selection-laktozmentes-pisztacias-latte-0-hozzaadott-cukorral,4,35,5,3,41,1
+130,"Mizo Barista 3,6 %",1,Kávétej,,1,https://www.kifli.hu/16348-mizo-barista-3-6,4,35,6,3,41,1
+131,"Mizo Túró Rudi natúr túródesszert étcsokoládé bevonattal ",30,"Natúr túródesszert",,1,https://www.spar.hu/onlineshop/mizo-turo-rudi-natur-turodesszert-etcsokolade-bevonattal-2-x-15-g-30-g/p/524128006,4,35,2,3,41,1
+132,"Mizo kefir ",150,Kefir,,1,https://www.spar.hu/onlineshop/mizo-kefir-150-g/p/292825008,4,35,2,3,41,1
+133,"Mizo laktózmentes natúr vajkrém 200 g",200,"Natúr vajkrém",,1,https://www.spar.hu/onlineshop/mizo-laktozmentes-natur-vajkrem-200-g/p/534330000,4,35,2,3,41,1
+134,"Mizo laktózmentes vaj 82%",100,"Laktózmentes vaj",,1,https://www.spar.hu/onlineshop/mizo-laktozmentes-vaj-82-100-g/p/534314000,4,35,2,3,41,1
+135,"Mizo laktózmentes trappista sajt",700,"Laktózmentes  sajt",,1,https://www.spar.hu/onlineshop/mizo-laktozmentes-trappista-sajt-700-g/p/534335005,4,35,2,3,41,1
+136,"Mizo vaj 82%",100,"Vaj ",,1,https://www.spar.hu/onlineshop/mizo-vaj-82-100-g/p/531307005,4,35,2,3,41,1
+137,"Mizo tejföl 20% ",330,"Tejföl 20% ",,1,https://www.spar.hu/onlineshop/mizo-tejfol-20-330-g/p/361462004,4,35,2,3,41,1
+138,"Mizo Coffee Selection Kókusz-Mandula ízű Latte UHT zsírszegény kávés tej édesítőszerekkel 250 ml",250,"Kókusz-Mandula latte",,1,https://www.spar.hu/onlineshop/mizo-coffee-selection-kokusz-mandula-izu-latte-uht-zsirszegeny-kaves-tej-edesitoszerekkel-250-ml/p/544946000,4,35,5,3,41,1
+139,"Mizo Anikó sajt",1,Sajt,,1,https://www.spar.hu/onlineshop/mizo-aniko-sajt/p/37065003,4,35,3,3,41,1
+140,"Mizo kaukázusi kefir",450,"Kaukázusi kefir",,1,https://www.spar.hu/onlineshop/mizo-kaukazusi-kefir-450-g/p/295610007,4,35,2,3,41,1
+141,"Mizo félzsíros madártej ízű tej",450,"Madártej ízű tej",,1,https://www.spar.hu/onlineshop/mizo-felzsiros-madartej-izu-tej-450-ml/p/348242001,4,35,5,3,41,1
+142,"SPAR Hazai Szeretem szeletelt csemege-paprikás szalámi mix",100,"Szeletelt  szalámi mix",,1,https://www.spar.hu/onlineshop/spar-hazai-szeretem-szeletelt-csemege-paprikas-szalami-mix-100-g/p/371002009,4,4,2,2,67,1
+143,"SPAR Hazai Szeretem szeletelt paprikás kolbász ",100,"Szeletelt paprikás kolbász ",,1,https://www.spar.hu/onlineshop/spar-hazai-szeretem-szeletelt-paprikas-kolbasz-100-g/p/378710006,4,4,2,2,67,1
+144,"SPAR Hazai Szeretem szeletelt csemege szalámi",100,"Szeletelt csemege szalámi",,1,https://www.spar.hu/onlineshop/spar-hazai-szeretem-szeletelt-csemege-szalami-100-g/p/405682009,4,4,2,2,67,1
+145,"SPAR Hazai Szeretem pároskolbász ",300,"Kolbász ",,1,https://www.spar.hu/onlineshop/spar-hazai-szeretem-paroskolbasz-300-g/p/402531003,4,4,2,2,14,1
+146,"SPAR Hazai Szeretem csemege kolbász",500,"Csemege kolbász",,1,https://www.spar.hu/onlineshop/spar-hazai-szeretem-csemege-kolbasz-500-g/p/378701004,4,4,2,2,67,1
+147,"SPAR Hazai Szeretem csípős parasztkolbász ",400,"Csípős parasztkolbász ",,1,https://www.spar.hu/onlineshop/spar-hazai-szeretem-csipos-parasztkolbasz-400-g/p/508193006,4,4,2,2,14,1
+148,"SPAR Hazai Szeretem ESL zsírszegény, homogénezett tej 1,5%",1,"Tej 1,5%",,1,https://www.spar.hu/onlineshop/spar-hazai-szeretem-esl-zsirszegeny-homogenezett-tej-15-1-l/p/511452008,4,4,6,3,41,1
+149,"Gallio szeletelt natúr pulykamellsonka ",100,"Pulykamellsonka ",,1,https://www.spar.hu/onlineshop/gallio-szeletelt-natur-pulykamellsonka-100-g/p/512980005,4,59,2,2,68,1
+150,"Gallio szeletelt aszalt paradicsomos pulykamell sonka ",100,"Pulykamell sonka ",,1,https://www.spar.hu/onlineshop/gallio-szeletelt-aszalt-paradicsomos-pulykamell-sonka-100-g/p/512978002,4,59,2,2,68,1
+151,"Gallio pulykapárizsi",2200,Pulykapárizsi,,1,https://www.spar.hu/onlineshop/gallio-pulykaparizsi-2200-g/p/521784007,4,59,2,2,68,1
+152,"Gallio gyorsfagyasztott panírozott pulykamell csíkok cornflakes bundában ",350,"Panírozott pulykamell csíkok",,1,https://www.spar.hu/onlineshop/gallio-gyorsfagyasztott-panirozott-pulykamell-csikok-cornflakes-bundaban-350-g/p/544457001,4,59,7,2,68,1
+153,"Gallio szeletelt roppantott borsos pulykamellsonka",100,"Borsos pulykamellsonka",,1,https://www.spar.hu/onlineshop/gallio-szeletelt-roppantott-borsos-pulykamellsonka-100-g/p/512979009,4,59,2,2,68,1
+154,"Gallio pulykamellfilé",450,Pulykamellfilé,,1,https://www.spar.hu/onlineshop/gallio-pulykamellfile-450-g/p/362078006,4,59,2,2,68,1
+155,"Gallio gyorsfagyasztott roppanós panírozott pulykamell szeletek",440,"Panírozott pulykamell szeletek",,1,https://www.spar.hu/onlineshop/gallio-gyorsfagyasztott-roppanos-panirozott-pulykamell-szeletek-440-g/p/544459005,4,59,2,2,68,1
+156,"Gallicoop gyorsfagyasztott panírozott, sajttal töltött pulykamellérme ",1000,"Sajttal töltött pulykamellérme",,1,https://www.spar.hu/onlineshop/gallicoop-gyorsfagyasztott-panirozott-sajttal-toltott-pulykamellerme-1000-g/p/352456005,4,59,2,14,68,1
+157,"Gallicoop Körös pulykamellsonka ",2200,"Pulykamellsonka ",,1,https://www.spar.hu/onlineshop/gallicoop-koros-pulykamellsonka-2200-g/p/129949006,4,59,2,2,68,1
+158,"Gallicoop friss, bőr nélküli kicsontozott pulyka felsőcomb, kockázva ",500,"Pulyka felsőcomb",,1,https://www.spar.hu/onlineshop/gallicoop-friss-bor-nelkuli-kicsontozott-pulyka-felsocomb-kockazva-500-g/p/506464009,4,59,2,2,68,1
+159,"REGNUM Frissen Szeletelve szeletelt extra sonka sertéscombból ",100,"Szeletelt extra sonka ",,1,https://www.spar.hu/onlineshop/regnum-frissen-szeletelve-szeletelt-extra-sonka-sertescombbol-100-g/p/469375008,4,4,2,2,14,1
+160,"REGNUM juhbeles virsli",400,"Juhbeles virsli",,1,https://www.spar.hu/onlineshop/regnum-juhbeles-virsli-400-g/p/367011008,4,4,2,2,14,1
+161,"REGNUM Frissen Szeletelve szeletelt olasz felvágott sertés- és marhahúsból ",300,"Szeletelt olasz felvágott ",,1,https://www.spar.hu/onlineshop/regnum-frissen-szeletelve-szeletelt-olasz-felvagott-sertes-es-marhahusbol-300-g/p/506176001,4,4,2,2,14,1
+162,"SPAR Wellness csökkentett zsírtartalmú light sertésvirsli ",200,"Light sertésvirsli ",,1,https://www.spar.hu/onlineshop/spar-wellness-csokkentett-zsirtartalmu-light-sertesvirsli-200-g/p/527021007,4,4,2,2,14,1
+163,"SPAR sertéspárizsi",1,Sertéspárizsi,,1,https://www.spar.hu/onlineshop/spar-sertesparizsi/p/250965005,4,4,3,2,14,1
+164,"REGNUM marha hamburger húspogácsa",200,"Hamburger húspogácsa",,1,https://www.spar.hu/onlineshop/regnum-marha-hamburger-huspogacsa-200-g/p/503197009,4,4,2,2,14,1
+165,"SPAR felvágott sertés csülökhússal",1,"Sertés csülökhússal",,1,https://www.spar.hu/onlineshop/spar-felvagott-sertes-csulokhussal/p/284041003,4,4,3,2,14,1
+166,"REGNUM cheddar sajtos hámozott frankfurti virsli",230,"Frankfurti virsli",,1,https://www.spar.hu/onlineshop/regnum-cheddar-sajtos-hamozott-frankfurti-virsli-230-g/p/503120007,4,4,2,2,14,1
+167,"PICK Nosztalgia párizsi",1,"Nosztalgia párizsi",,1,https://www.spar.hu/onlineshop/pick-nosztalgia-parizsi/p/39546005,4,60,3,2,67,1
+168,"PICK Mátyás csemege nemespenészes szalámi",600,"PICK csemege szalámi",,1,https://www.spar.hu/onlineshop/pick-matyas-csemege-nemespeneszes-szalami-600-g/p/510321008,4,60,2,2,67,1
+169,"PICK Szalametti szeletelt sajtos szalámi",60,"Szeletelt sajtos szalámi",,1,https://www.spar.hu/onlineshop/pick-szalametti-szeletelt-sajtos-szalami-60-g/p/529779005,4,60,2,2,67,1
+170,"PICK szeletelt eredeti téliszalámi",100,"PICK téliszalámi",,1,https://www.spar.hu/onlineshop/pick-szeletelt-eredeti-teliszalami-100-g/p/477797007,4,60,2,2,67,1
+171,"PICK Füst ízesítésű párizsi",2200,"Füst ízesítésű párizsi",,1,https://www.spar.hu/onlineshop/pick-fust-izesitesu-parizsi-2200-g/p/527675002,4,60,2,2,67,1
+172,"PICK téliszalámi",380,Téliszalámi,,1,https://www.spar.hu/onlineshop/pick-teliszalami-380-g/p/508024003,4,60,2,2,67,1
+173,"PICK Fresh Corner magyaros hot-dog kolbász",300,"Hot-dog kolbász",,1,https://www.spar.hu/onlineshop/pick-fresh-corner-magyaros-hot-dog-kolbasz-300-g/p/543877008,4,60,2,2,67,1
+174,"PICK Rákóczi nemespenészes paprikás szalámi ",400,"PICK paprikás szalámi ",,1,https://www.spar.hu/onlineshop/pick-rakoczi-nemespeneszes-paprikas-szalami-400-g/p/323455006,4,60,2,2,67,1
+175,"PICK Pickolino roppanós frankfurti virsli sertéshúsból",300,"Frankfurti virsli ",,1,https://www.spar.hu/onlineshop/pick-pickolino-roppanos-frankfurti-virsli-serteshusbol-300-g/p/528376007,4,60,2,2,67,1
+176,"PICK Szalametti szeletelt paprikás szalámi ",70,"Paprikás szalámi ",,1,https://www.spar.hu/onlineshop/pick-szalametti-szeletelt-paprikas-szalami-70-g/p/509034001,4,60,2,2,67,1
+177,"PICK Pickolino roppanós sajtos frankfurti virsli sertéshúsból",300,"Sajtos frankfurti virsli ",,1,https://www.spar.hu/onlineshop/pick-pickolino-roppanos-sajtos-frankfurti-virsli-serteshusbol-300-g/p/528377004,4,60,2,2,67,1
+178,"PICK Míves csípős páros kolbász",200,"Csípős páros kolbász",,1,https://www.spar.hu/onlineshop/pick-mives-csipos-paros-kolbasz-200-g/p/369009003,4,60,2,2,67,1
+179,"PICK Szalametti szeletelt borsos szalámi",60,"Borsos szalámi",,1,https://www.spar.hu/onlineshop/pick-szalametti-szeletelt-borsos-szalami-60-g/p/529777001,4,60,2,2,67,1
+180,"PICK Pickstick Snack csípős ",60,"Snack csípős ",,1,https://www.spar.hu/onlineshop/pick-pickstick-snack-csipos-60-g/p/421763003,4,60,2,2,67,1
+181,"PICK Rákóczi nemespenészes szalámi",400,"Nemespenészes szalámi",,1,https://www.spar.hu/onlineshop/pick-rakoczi-nemespeneszes-szalami-400-g/p/372454005,4,60,2,2,67,1
+182,"PICK Fresh Corner klasszikus hot-dog kolbász ",300,"Hot-dog kolbász ",,1,https://www.spar.hu/onlineshop/pick-fresh-corner-klasszikus-hot-dog-kolbasz-300-g/p/543873000,4,60,2,2,67,1
+183,"PICK Szalametti szeletelt csemege szalámi ",70,"Csemege szalámi ",,1,https://www.spar.hu/onlineshop/pick-szalametti-szeletelt-csemege-szalami-70-g/p/509033004,4,60,2,2,67,1
+184,"PICK Pickolino virsli csirkehúsból",140,"Virsli csirkehúsból",,1,https://www.spar.hu/onlineshop/pick-pickolino-virsli-csirkehusbol-140-g/p/501992002,4,60,2,2,67,1
+185,"PICK Pickolino virsli sertéshúsból ",140,"Virsli sertéshúsból ",,1,https://www.spar.hu/onlineshop/pick-pickolino-virsli-serteshusbol-140-g/p/478197004,4,60,2,2,67,1
+186,"PICK Snack csemege",100,"Snack csemege",,1,https://www.spar.hu/onlineshop/pick-snack-csemege-100-g/p/269069008,4,60,2,2,67,1
+187,"PICK Nosztalgia párizsi szeletelt ",100,"Nosztalgia párizsi szeletelt ",,1,https://www.spar.hu/onlineshop/pick-nosztalgia-parizsi-szeletelt-100-g/p/527670007,4,60,2,2,67,1
+188,"PICK Szalametti szeletelt fokhagymás szalámi",60,"Fokhagymás szalámi",,1,https://www.spar.hu/onlineshop/pick-szalametti-szeletelt-fokhagymas-szalami-60-g/p/529776004,4,60,2,2,67,1
+189,"PICK Sertés párizsi szeletelt ",100,"Párizsi szeletelt ",,1,https://www.spar.hu/onlineshop/pick-sertes-parizsi-szeletelt-100-g/p/392988009,4,60,2,2,67,1
+190,"PICK Góliát fokhagymás szalámi",100," Fokhagymás szalámi",,1,https://www.spar.hu/onlineshop/pick-goliat-fokhagymas-szalami/p/303062002,4,60,2,2,67,1
+191,"PICK Fresh Corner sajtos hot-dog kolbász ",300,"Sajtos hot-dog kolbász ",,1,https://www.spar.hu/onlineshop/pick-fresh-corner-sajtos-hot-dog-kolbasz-300-g/p/543875004,4,60,2,2,67,1
+192,"PICK Diákcsemege",1,"PICK Diákcsemege",,1,https://www.spar.hu/onlineshop/pick-diakcsemege/p/372865009,4,60,3,2,67,1
+193,"PICK Füst ízesítésű párizsi szeletelt",100,"Füst ízesítésű párizsi ",,1,https://www.spar.hu/onlineshop/pick-fust-izesitesu-parizsi-szeletelt-100-g/p/528945005,4,60,2,2,67,1
+194,"PICK Bükkerdei szeletelt sonka, bükkfával füstölt, érlelt ",90,"Szeletelt sonka",,1,https://www.spar.hu/onlineshop/pick-bukkerdei-szeletelt-sonka-bukkfaval-fustolt-erlelt-90-g/p/522280003,4,60,2,2,67,1
+195,"PICK Báthory paprikás szalámi",1,"Paprikás szalámi",,1,https://www.spar.hu/onlineshop/pick-bathory-paprikas-szalami/p/331245002,4,60,3,2,67,1
+196,"PICK Míves enyhén csípős parasztkolbász",400,Parasztkolbász,,1,https://www.spar.hu/onlineshop/pick-mives-enyhen-csipos-parasztkolbasz-400-g/p/363241003,4,60,2,2,67,1
+197,"PICK Pickstick Snack csemege",60,"Snack csemege",,1,https://www.spar.hu/onlineshop/pick-pickstick-snack-csemege-60-g/p/421762006,4,60,2,2,67,1
+198,"PICK Pickolino sajtos virsli csirkehúsból",140,"Sajtos virsli csirkehúsból",,1,https://www.spar.hu/onlineshop/pick-pickolino-sajtos-virsli-csirkehusbol-140-g/p/501993009,4,60,2,2,67,1
+199,"PICK Szeletelt borjú párizsi",100,"Borjú párizsi",,1,https://www.spar.hu/onlineshop/pick-szeletelt-borju-parizsi-100-g/p/171088005,4,60,2,2,67,1
+200,"PICK Kenőmájas",1,Kenőmájas,,1,https://www.spar.hu/onlineshop/pick-kenomajas/p/369972000,4,60,3,2,67,1
+201,"PICK Pickolino sajtos virsli sertéshúsból",140,"Sajtos virsli sertéshúsból",,1,https://www.spar.hu/onlineshop/pick-pickolino-sajtos-virsli-serteshusbol-140-g/p/484121000,4,60,2,2,67,1
+202,"Cserpes Trudi",30,"Cserpes Trudi",,1,https://www.kifli.hu/76486-cserpes-trudi?source=%7B%22favorite%22%3Afalse%2C%22touchpoint%22%3A%22Search%20Results%22%2C%22searchQuery%22%3A%22cserpes%22,4,48,2,3,54,1
+203,"Cserpes Epres joghurt",250,"Epres joghurt",,1,https://www.kifli.hu/76483-cserpes-epres-joghurt,4,48,2,3,54,1
+204,"Cserpes Málnás joghurt",250,"Málnás joghurt",,1,https://www.kifli.hu/76484-cserpes-malnas-joghurt,4,48,2,3,54,1
+205,"Cserpes Sárgabarackos joghurt",250,"Sárgabarackos joghurt",,1,https://www.kifli.hu/76481-cserpes-sargabarackos-joghurt,4,48,2,3,54,1
+206,"Cserpes áfonyás élőflórás rétegzett joghurt",250,"Áfonyás élőflórás  joghurt",,1,https://www.kifli.hu/102230-cserpes-afonyas-elofloras-retegzett-joghurt,4,48,2,3,54,1
+207,"Cserpes Erdei gyümölcsös joghurt",250,"Erdei gyümölcsös joghurt",,1,https://www.kifli.hu/76482-cserpes-erdei-gyumolcsos-joghurt,4,48,2,3,54,1
+208,"Cserpes Piros ribizlis joghurt",250,"Ribizlis joghurt",,1,https://www.kifli.hu/76485-cserpes-piros-ribizlis-joghurt,4,48,2,3,54,1
+209,"Cserpes natúr joghurt élőflórás",250,"Joghurt élőflórás",,1,https://www.kifli.hu/100963-cserpes-natur-joghurt-elofloras,4,48,2,3,54,1
+210,"Cserpes homoktövises joghurt élőflórás",250,"Homoktövises joghurt",,1,https://www.kifli.hu/100962-cserpes-homoktovises-joghurt-elofloras,4,48,2,3,54,1
+211,"Cserpes Homogénezett tejföl",250,Tejföl,,1,https://www.kifli.hu/76480-cserpes-homogenezett-tejfol-20,4,48,2,3,54,1
+212,"Cserpes Kefír",500,Kefír,,1,https://www.kifli.hu/83521-cserpes-kefir,4,48,5,3,54,1
+213,"Cserpes Tej 2,8%",1,"Tej 2,8%",,1,https://www.kifli.hu/76478-cserpes-tej-2-8,4,48,6,3,54,1
+214,"Cserpes Laktózmentes teljes tej",1,"Laktózmentes tej",,1,https://www.kifli.hu/76493-cserpes-laktozmentes-teljes-tej,4,48,6,3,54,1
+215,"Cserpes Tej 3,5 %",1,"Tej 3,5 %",,1,https://www.kifli.hu/76477-cserpes-tej-3-5,4,48,6,3,54,1
+216,"Cserpes Karamellás tej",500,"Karamellás tej",,1,https://www.kifli.hu/83522-cserpes-karamellas-tej,4,48,5,3,54,1
+217,"Cserpes Parenyica sajt",150,"Parenyica sajt",,1,https://www.kifli.hu/76476-cserpes-parenyica-sajt,4,48,2,3,54,1
+218,"Cserpes Vaniliás krém ricotta",100,"Vaniliás krém ricotta",,1,https://www.kifli.hu/83523-cserpes-vanilias-krem-ricotta,4,48,2,3,54,1
+219,"Cserpes Tejberizsa csokis",200,"Tejberizsa csokis",,1,https://www.kifli.hu/76489-cserpes-tejberizsa-csokis,4,48,2,3,54,1
+220,"Cafe Frei by Cserpes costa ricai kókusz tejeskávé","0,77","Kókusz tejeskávé",,1,https://www.kifli.hu/76490-cafe-frei-by-cserpes-costa-ricai-kokusz-tejeskave,4,48,6,3,69,1
+221,"Cafe Frei by Cserpes guatemalai mogyoró tejeskávé","0,77","Mogyoró tejeskávé",,1,https://www.kifli.hu/76492-cafe-frei-by-cserpes-guatemalai-mogyoro-tejeskave,4,48,6,3,69,1
+222,"Milli Power Bowl zsírszegény eredeti görög krémjoghurt eperrel, ribizlivel",350,"Görög krémjoghurt ",,1,https://www.spar.hu/onlineshop/milli-power-bowl-zsirszegeny-eredeti-gorog-kremjoghurt-eperrel-ribizlivel-2-x-175-g-350-g/p/542845008,4,18,2,3,17,1
+223,"Milli Power Bowl zsírszegény eredeti görög krémjoghurt teljes kiőrlésű keksszel",350,"Görög krémjoghurt ",,1,https://www.spar.hu/onlineshop/milli-power-bowl-zsirszegeny-eredeti-gorog-kremjoghurt-teljes-kiorlesu-keksszel-2-x-175-g-350-g/p/542843004,4,18,2,3,17,1
+224,"Milli meggyes-mákos rétes ízű krémtúró ",90,"Krémtúró ",,1,https://www.spar.hu/onlineshop/milli-meggyes-makos-retes-izu-kremturo-90-g/p/536529006,4,18,2,3,17,1
+225,"Milli vaníliás-mazsolás krémtúró ",90,"Krémtúró ",,1,https://www.spar.hu/onlineshop/milli-vanilias-mazsolas-kremturo-90-g/p/355626009,4,18,2,3,17,1
+226,"Milli epres krémtúró",90,Krémtúró,,1,https://www.spar.hu/onlineshop/milli-epres-kremturo-90-g/p/463306008,4,18,2,3,17,1
+227,"Milli Kanalazoo vadmálna ízű túródesszert",150,Túródesszert,,1,https://www.spar.hu/onlineshop/milli-kanalazoo-vadmalna-izu-turodesszert-150-g/p/533281006,4,18,2,3,17,1
+228,"Milli karamellás körte krémtúró",90,Krémtúró,,1,https://www.spar.hu/onlineshop/milli-karamellas-korte-kremturo-90-g/p/536782005,4,18,2,3,17,1
+229,"Milli sárgabarackos-kekszes ízű krémtúró",90,Krémtúró,,1,https://www.spar.hu/onlineshop/milli-sargabarackos-kekszes-izu-kremturo-90-g/p/524544004,4,18,2,3,17,1
+230,"Milli vaníliás krémtúró hozzáadott cukor nélkül, édesítőszerekkel ",90,"Krémtúró  cukor nélkül",,1,https://www.spar.hu/onlineshop/milli-vanilias-kremturo-hozzaadott-cukor-nelkul-edesitoszerekkel-90-g/p/516105008,4,18,2,3,17,1
+231,"Milli laktózmentes vaníliás krémtúró",90,"Laktózmentes  krémtúró",,1,https://www.spar.hu/onlineshop/milli-laktozmentes-vanilias-kremturo-90-g/p/465302008,4,18,2,3,17,1
+232,"Milli banános krémtúró",90,Krémtúró,,1,https://www.spar.hu/onlineshop/milli-bananos-kremturo-90-g/p/512257008,4,18,2,3,17,1
+233,"Milli Power Bowl zsírszegény eredeti görög krémjoghurt őszibarackkal",350,"Görög krémjoghurt ",,1,https://www.spar.hu/onlineshop/milli-power-bowl-zsirszegeny-eredeti-gorog-kremjoghurt-oszibarackkal-2-x-175-g-350-g/p/542844001,4,18,2,3,17,1
+234,"Milli Kanalazoo vaníliaízű kekszes túródesszert",150,"Kekszes túródesszert",,1,https://www.spar.hu/onlineshop/milli-kanalazoo-vaniliaizu-kekszes-turodesszert-150-g/p/533278006,4,18,2,3,17,1
+235,"Milli ananász-kókusz krémtúró",90,Krémtúró,,1,https://www.spar.hu/onlineshop/milli-ananasz-kokusz-kremturo-90-g/p/536783002,4,18,2,3,17,1
+236,"Milli natúr szendvicskrém ",200,"Szendvicskrém ",,1,https://www.spar.hu/onlineshop/milli-natur-szendvicskrem-200-g/p/525131005,4,18,2,3,17,1
+237,"Milli magyaros szendvicskrém ",200,"Szendvicskrém ",,1,https://www.spar.hu/onlineshop/milli-magyaros-szendvicskrem-200-g/p/525134006,4,18,2,3,17,1
+238,"Milli Frico füstölt sajtos szendvicskrém ",200,"Szendvicskrém ",,1,https://www.spar.hu/onlineshop/milli-frico-fustolt-sajtos-szendvicskrem-200-g/p/525139001,4,18,2,3,17,1
+239,"Milli gyulai kolbászos szendvicskrém",200,Szendvicskrém,,1,https://www.spar.hu/onlineshop/milli-gyulai-kolbaszos-szendvicskrem-200-g/p/525141004,4,18,2,3,17,1
+240,"Milli fokhagymás-zöldfűszeres szendvicskrém",200,Szendvicskrém,,1,https://www.spar.hu/onlineshop/milli-fokhagymas-zoldfuszeres-szendvicskrem-200-g/p/525135003,4,18,2,3,17,1
+241,"Milli natúr kaukázusi kefir",300,"Kaukázusi kefir",,1,https://www.spar.hu/onlineshop/milli-natur-kaukazusi-kefir-300-g/p/539407004,4,18,2,3,17,1
+242,"Milli UHT habtejszín 30%",200,"Habtejszín 30%",,1,https://www.spar.hu/onlineshop/milli-uht-habtejszin-30-200-ml/p/537258004,4,18,5,3,17,1
+243,"Milli UHT kakaós tej",450,"Kakaós tej",,1,https://www.spar.hu/onlineshop/milli-uht-kakaos-tej-450-ml/p/431516002,4,18,5,3,17,1
+244,"Milli UHT jegeskávé",300,Jegeskávé,,1,https://www.spar.hu/onlineshop/milli-uht-jegeskave-300-ml/p/393596005,4,18,5,3,17,1
+245,"Milli Professzionális UHT tejszínhab spray",513,"Tejszínhab spray",,1,https://www.spar.hu/onlineshop/milli-professzionalis-uht-tejszinhab-spray-513-g/p/536891004,4,18,2,3,17,1
+246,"Milli UHT zsírszegény kakaós tej",400,"Kakaós tej",,1,https://www.spar.hu/onlineshop/milli-uht-zsirszegeny-kakaos-tej-400-ml/p/524448005,4,18,5,3,17,1
+247,"Sága Füstli Klasszik füst ízesítésű virsli csirkehúsból",350,"Virsli csirkehúsból",,1,https://www.spar.hu/onlineshop/saga-fustli-klasszik-fust-izesitesu-virsli-csirkehusbol-350-g/p/128371006,4,61,2,2,70,1
+248,"Sága Füstlizer füst ízesítésű párizsi ",400," Füstlizer  párizsi ",,1,https://www.spar.hu/onlineshop/saga-fustlizer-fust-izesitesu-parizsi-400-g/p/383417006,4,61,2,2,70,1
+249,"Sága füstízű pulykapárizsi",2000,Pulykapárizsi,,1,https://www.spar.hu/onlineshop/saga-fustizu-pulykaparizsi-2000-g/p/222318006,4,61,2,2,70,1
+250,"Sága Füstlizer sajtos párizsi",400,"Sajtos párizsi",,1,https://www.spar.hu/onlineshop/saga-fustlizer-sajtos-parizsi-400-g/p/383418003,4,61,2,2,70,1
+251,"Sága Mini Kijev gyorsfagyasztott hús sajtos fokhagymás és petrezselymes töltelékkel",250,"Sága Mini Kijev",,1,https://www.spar.hu/onlineshop/saga-mini-kijev-gyorsfagyasztott-hus-sajtos-fokhagymas-es-petrezselymes-toltelekkel-250-g/p/230474008,4,61,2,14,70,1
+252,"Gyulai Natural szeletelt adalékmentes paprikás szárazkolbász",80,"Paprikás szárazkolbász",,1,https://www.kifli.hu/31084-gyulai-natural-szeletelt-adalekmentes-paprikas-szarazkolbasz,4,62,2,2,25,1
+253,"Gyulai szeletelt kolbász",80,"Gyulai  kolbász",,1,https://www.kifli.hu/31063-gyulai-szeletelt-kolbasz?q=gyulai&companyId=1&source={%22favorite%22%3Afalse%2C%22touchpoint%22%3A%22Search%20Results%22%2C%22searchQuery%22%3A%22gyulai%22},4,62,2,2,25,1
+254,"Gyulai kolbász",250,"Gyulai kolbász",,1,https://www.kifli.hu/41108-gyulai-kolbasz,4,62,2,2,25,1
+255,"Gyulai Natural adalékmentes sertés májas",150,"Sertés májas",,1,https://www.kifli.hu/31078-gyulai-natural-adalekmentes-sertes-majas,4,62,2,2,25,1
+256,"Gyulai majorannás májas",250,"Majorannás májas",,1,https://www.kifli.hu/31042-gyulai-majorannas-majas,4,62,2,2,25,1
+257,"Gyulai lángolt kolbász",250,"Lángolt kolbász",,1,https://www.kifli.hu/76386-gyulai-langolt-kolbasz,4,62,2,2,25,1
+258,"Gyulai kézműves csípős vékony kolbász",400," Kézműves csípős  kolbász",,1,https://www.kifli.hu/76385-gyulai-kezmuves-csipos-vekony-kolbasz,4,62,2,2,25,1
+259,"Szarvasi Mascarpone ",500,"Mascarpone ",,1,https://www.spar.hu/onlineshop/szarvasi-mascarpone-500-g/p/243771002,4,63,2,3,71,1
+260,"Szarvasi Mozzarella Snack",20,"Mozzarella Snack",,1,https://www.spar.hu/onlineshop/szarvasi-mozzarella-snack-20-g/p/350660008,4,63,2,3,71,1
+261,"Szarvasi Mozzarella Fiordilatte",400,"Mozzarella Fiordilatte",,1,https://www.spar.hu/onlineshop/szarvasi-mozzarella-fiordilatte-400-g/p/525344009,4,63,2,3,71,1
+262,"Szarvasi Pizza Mozzarella",350,"Pizza Mozzarella",,1,https://www.spar.hu/onlineshop/szarvasi-pizza-mozzarella-350-g/p/534562005,4,63,2,3,71,1
+263,"Szarvasi Mozzarella laktózmentes mini",100,"Mozzarella laktózmentes ",,1,https://www.spar.hu/onlineshop/szarvasi-mozzarella-laktozmentes-mini-100-g/p/429982000,4,63,2,3,71,1
+264,"Szarvasi Szeletelt Mozzarella light",100,"Szeletelt Mozzarella ",,1,https://www.spar.hu/onlineshop/szarvasi-szeletelt-mozzarella-light-100-g/p/343792006,4,63,2,3,71,1
+265,"Szarvasi Szeletelt Mozzarella füstölt",100,"Szarvasi Szeletelt Mozzarella füstölt",,1,https://www.spar.hu/onlineshop/szarvasi-szeletelt-mozzarella-fustolt-100-g/p/343793003,4,63,2,3,71,1
+266,"Szarvasi Mozzarella laktózmentes",100,"Mozzarella laktózmentes",,1,https://www.spar.hu/onlineshop/szarvasi-mozzarella-laktozmentes-100-g/p/429980006,4,63,2,3,71,1
+267,"Szarvasi Mozzarella light",100,"Mozzarella light",,1,https://www.spar.hu/onlineshop/szarvasi-mozzarella-light-100-g/p/301613008,4,63,2,3,71,1
+268,"Szarvasi Mozzarella Snack füstölt ",20,"Mozzarella Snack füstölt ",,1,https://www.spar.hu/onlineshop/szarvasi-mozzarella-snack-fustolt-20-g/p/350656001,4,63,2,3,71,1
+269,"Szarvasi Mascarpone laktózmentes",250," Mascarpone laktózmentes",,1,https://www.spar.hu/onlineshop/szarvasi-mascarpone-laktozmentes-250-g/p/492636008,4,63,2,3,71,1
+270,"Szarvasi Mozzarella ",100,"Mozzarella ",,1,https://www.spar.hu/onlineshop/szarvasi-mozzarella-100-g/p/243498008,4,63,2,3,71,1
+271,"Szarvasi Mozzarella mini ",100,"Mozzarella mini ",,1,https://www.spar.hu/onlineshop/szarvasi-mozzarella-mini-100-g/p/243500008,4,63,2,3,71,1
+272,"Szarvasi pulyka vastag kolbász",1,"Pulyka kolbász",,1,https://www.spar.hu/onlineshop/szarvasi-pulyka-vastag-kolbasz/p/466888006,4,59,3,2,72,1
+273,"Szarvasi Ricotta",250,Ricotta,,1,https://www.spar.hu/onlineshop/szarvasi-ricotta-250-g/p/369360005,4,63,2,3,71,1
+274,"Szarvasi Szeletelt Mozzarella laktózmentes",100,"Mozzarella laktózmentes",,1,https://www.spar.hu/onlineshop/szarvasi-szeletelt-mozzarella-laktozmentes-100-g/p/464186005,4,63,2,3,71,1
+275,"Bauer Diplomat Gourmet zsíros, félkemény sajt szarvasgombás ízesítéssel",1,"Gourmet sajt szarvasgombás ízesítéssel",,1,https://www.spar.hu/onlineshop/bauer-diplomat-gourmet-zsiros-felkemeny-sajt-szarvasgombas-izesitessel/p/387441007,4,64,3,3,73,1
+276,"Nádudvari gyorsfagyasztott hamburger",1,Hamburger,,1,https://www.spar.hu/onlineshop/nadudvari-gyorsfagyasztott-hamburger-10-db-1000-g/p/416096000,4,32,3,2,23,1
+277,"Nádudvari gyorsfagyasztott húsgombóc",250,"Gyorsfagyasztott húsgombóc",,1,https://www.spar.hu/onlineshop/nadudvari-gyorsfagyasztott-husgomboc-levesbetet-250-g/p/360529005,4,32,2,14,23,1
+278,"Nádudvari gyorsfagyasztott rántott gomba",400,"Rántott gomba",,1,https://www.spar.hu/onlineshop/nadudvari-gyorsfagyasztott-rantott-gomba-400-g/p/522092002,4,32,2,14,23,1
+279,"Nádudvari élőflórás kefir ",330,"Élőflórás kefir ",,1,https://www.spar.hu/onlineshop/nadudvari-elofloras-kefir-330-g/p/416340004,4,32,2,3,23,1
+280,"Nádudvari félzsíros, élőflórás tejföl 12% ",330,"Tejföl 12% ",,1,https://www.spar.hu/onlineshop/nadudvari-felzsiros-elofloras-tejfol-12-330-g/p/471209001,4,32,2,3,23,1
+281,"Nádudvari kefir 1,4%",330,"Kefir ",,1,https://www.kifli.hu/90079-nadudvari-kefir-3?q=n%25C3%25A1dudvari&companyId=1&source=%7B%22favorite%22%3Afalse%2C%22touchpoint%22%3A%22Search%20Results%22%2C%22searchQuery%22%3A%22n%C3%A1dudvari%22%7D,4,32,5,3,23,1
+282,"Nádudvari gyorsfagyasztott rántott trappista sajt ",450,"Rántott trappista sajt ",,1,https://www.spar.hu/onlineshop/nadudvari-gyorsfagyasztott-rantott-trappista-sajt-450-g/p/326538003,4,32,2,14,23,1
+283,"Nádudvari glutén- és laktózmentes snidlinges sertés májas",110,"Snidlinges sertés májas",,1,https://www.spar.hu/onlineshop/nadudvari-gluten-es-laktozmentes-snidlinges-sertes-majas-110-g/p/405563001,4,32,2,2,23,1
+284,"Nádudvari E-mentes snidlinges vajkrém ",180,"Snidlinges vajkrém ",,1,https://www.spar.hu/onlineshop/nadudvari-e-mentes-snidlinges-vajkrem-180-g/p/415204000,4,32,2,3,23,1
+285,"Nádudvari réteges élőflórás krémjoghurt kajszibarackkal",180,"Réteges élőflórás krémjoghurt ",,1,https://www.spar.hu/onlineshop/nadudvari-reteges-elofloras-kremjoghurt-kajszibarackkal-180-g/p/527107008,4,32,2,3,23,1
+286,"Nádudvari Fittness Réteges joghurt 0% zsírtartalommal, erdei gyümölcsös",180,"Réteges joghurt",,1,https://www.kifli.hu/94857-nadudvari-fittness-reteges-joghurt-0-zsirtartalommal-erdei-gyumolcsos,4,32,2,3,23,1
+287,"Nádudvari gyümölcsjoghurt epres , C-, és D-vitaminnal",125,"Gyümölcsjoghurt epres",,1,https://www.kifli.hu/94860-nadudvari-gyumolcsjoghurt-epres-c-es-d-vitaminnal,4,32,2,3,23,1
+288,"Nádudvari Réteges élőflórás krémjoghurt áfonyával",180,"Réteges élőflórás krémjoghurt",,1,https://www.kifli.hu/89351-nadudvari-reteges-elofloras-kremjoghurt-afonyaval,4,32,2,3,23,1
+289,"Nádudvari Fitness Réteges joghurt 0% zsírtartalommal, meggyes vaníliás",180,"Joghurt 0% zsírtartalommal",,1,https://www.kifli.hu/94858-nadudvari-fitness-reteges-joghurt-0-zsirtartalommal-meggyes-vanilias,4,32,2,3,23,1
+290,"Nádudvari gyümölcsjoghurt barackos , C-, és D-vitaminnal",125,"Gyümölcsjoghurt barackos",,1,https://www.kifli.hu/94859-nadudvari-gyumolcsjoghurt-barackos-c-es-d-vitaminnal,4,32,2,3,23,1
+291,"Nádudvari Prémium Tejföl 25%",270,"Tejföl 25%",,1,https://www.kifli.hu/75734-nadudvari-premium-tejfol-25,4,32,2,3,23,1
+292,"Nádudvari Tejföl 12%",330,"Tejföl 12%",,1,https://www.kifli.hu/78701-nadudvari-tejfol-12,4,32,2,3,23,1
+293,"Nádudvari Natúr élőflórás joghurt 1,4%",150,"Joghurt 1,4%",,1,https://www.kifli.hu/78703-nadudvari-natur-elofloras-joghurt-1-4,4,32,2,3,23,1
+294,"Nádudvari Laktózmentes élőflórás joghurt 3%",315,"Laktózmentes  joghurt ",,1,https://www.kifli.hu/88184-nadudvari-laktozmentes-elofloras-joghurt-3,4,32,2,3,23,1
+295,"Nádudvari Natúr élőflórás krémjoghurt 10%",180,"Natúr krémjoghurt 10%",,1,https://www.kifli.hu/78702-nadudvari-natur-elofloras-kremjoghurt-10,4,32,2,3,23,1
+296,"Nádudvari Félzsíros túró",250,"Félzsíros túró",,1,https://www.kifli.hu/20188-nadudvari-felzsiros-turo,4,32,2,3,23,1
+297,"Nádudvari Félzsíros laktózmentes túró",250,"Laktózmentes túró",,1,https://www.kifli.hu/20185-nadudvari-felzsiros-laktozmentes-turo,4,32,2,3,23,1
+298,"Nádudvari Túró Sovány",250,"Sovány túró",,1,https://www.kifli.hu/78700-nadudvari-turo-sovany,4,32,2,3,23,1
+299,"Nádudvari zsírszegény tehéntúró C-vitaminnal",250,"Tehéntúró C-vitaminnal",,1,https://www.kifli.hu/78699-nadudvari-zsirszegeny-tehenturo-c-vitaminnal,4,32,2,3,23,1
+300,"Nádudvari viaszos borjú májas",250,"Borjú májas",,1,https://www.kifli.hu/98247-nadudvari-viaszos-borju-majas,4,32,2,2,23,1
+301,"Nádudvari Viaszos Borjú májas, sülthagymás",250,"Borjú májas",,1,https://www.kifli.hu/98248-nadudvari-viaszos-borju-majas-sulthagymas,4,32,2,2,23,1
+302,"Nádudvari Csemege debreceni sertés kolbász, Ementáli sajtos",300,"Nádudvari Csemege debreceni sajtos",,1,https://www.kifli.hu/98246-nadudvari-csemege-debreceni-sertes-kolbasz-ementali-sajtos,4,32,2,2,23,1
+303,"Nádudvari sertés lecsókolbász",500,"Sertés lecsókolbász",,1,https://www.kifli.hu/91593-nadudvari-sertes-lecsokolbasz,4,32,2,2,23,1
+304,"Nádudvari Chef Exclusive debrecziner",240,"Exclusive debrecziner",,1,https://www.kifli.hu/91594-nadudvari-chef-exclusive-debrecziner,4,32,2,2,23,1
+305,"Nádudvari főtt füstölt tarja","0,96","Főtt füstölt tarja",,1,https://www.kifli.hu/102302-nadudvari-fott-fustolt-tarja,4,49,3,2,23,1
+306,"Nádudvari Májas Hurka",350,"Májas Hurka",,1,https://www.kifli.hu/105044-nadudvari-majas-hurka,4,32,2,2,23,1
+307,"Nádudvari Véres Hurka",350,"Véres Hurka",,1,https://www.kifli.hu/105045-nadudvari-veres-hurka,4,32,2,2,23,1
+308,"Nádudvari Sütnivaló Kolbász",350,"Sütnivaló Kolbász",,1,https://www.kifli.hu/105046-nadudvari-sutnivalo-kolbasz,4,32,2,2,23,1
+309,"Nádudvari Chef Exclusive nürnbergi",240," Chef Exclusive nürnbergi",,1,https://www.kifli.hu/91595-nadudvari-chef-exclusive-nurnbergi,4,32,2,2,23,1
+310,"Ébredj - Palackozott specialty cold brew kávéital",150,"Cold brew kávéital",,1,https://www.kifli.hu/105462-ebredj-palackozott-specialty-cold-brew-kaveital-kenya,4,65,5,9,74,1
+311,"Ébredj - Palackozott specialty cold brew kávéital - Winter spice",150,"Cold brew kávéital ",,1,https://www.kifli.hu/105464-ebredj-palackozott-specialty-cold-brew-kaveital-winter-spice,4,65,5,9,74,1
+312,"Ébredj - Palackozott specialty cold brew kávéital - Ethiopia",150,"Cold brew kávéital",,1,https://www.kifli.hu/105461-ebredj-palackozott-specialty-cold-brew-kaveital-ethiopia,4,65,5,9,74,1
+313,"Ébred - Palackozott specialty cold brew kávéital - Kenya",150,"Cold brew kávéital",,1,https://www.kifli.hu/105462-ebredj-palackozott-specialty-cold-brew-kaveital-kenya,4,65,5,9,74,1
+314,"Kifli Szelekció Extra sárga friss tojás "M/L"",10,"Friss tojás",,1,https://www.kifli.hu/87906-kifli-szelekcio-extra-sarga-friss-tojas-m-l-10-darab,4,3,9,2,75,1
+315,"Kifli Szelekció Szabadtartású friss tojás "M/L"",10,"Friss tojás ",,1,https://www.kifli.hu/101025-kifli-szelekcio-szabadtartasu-friss-tojas-m-l-10-darab,4,3,9,2,75,1
+316,"Kifli Szelekció Mélyalmos Tojás "M/L"",10,"Mélyalmos Tojás",,1,https://www.kifli.hu/87905-kifli-szelekcio-melyalmos-tojas-m-l-10-darab,4,3,9,2,75,1
+317,"Miil UHT tej 1,5%",1,"Tej 1,5%",,1,https://www.kifli.hu/93089-miil-uht-tej-1-5,4,3,6,3,76,1
+318,"Hajdú laktózmentes serpenyős & grillsajt ",225,"Serpenyős & grillsajt ",,1,https://www.spar.hu/onlineshop/hajdu-laktozmentes-serpenyos-grillsajt-225-g/p/498488007,4,66,2,3,77,1
+319,"Hajdú chili-lime grillsajt",240,Grillsajt,,1,https://www.spar.hu/onlineshop/hajdu-chili-lime-grillsajt-240-g/p/413573009,4,66,2,3,77,1
+320,"Hajdú mézes-mustáros grillsajt",240,Grillsajt,,1,https://www.spar.hu/onlineshop/hajdu-mezes-mustaros-grillsajt-240-g/p/518150006,4,66,2,3,77,1
+321,"Hajdú parenyica ",105,"parenyica ",,1,https://www.spar.hu/onlineshop/hajdu-parenyica-105-g/p/413375009,4,66,2,3,77,1
+322,"Hajdú gourmet krém olaszosan szárított paradicsommal és bazsalikommal",180,"Gourmet krém ",,1,https://www.spar.hu/onlineshop/hajdu-gourmet-krem-olaszosan-szaritott-paradicsommal-es-bazsalikommal-180-g/p/467623002,4,66,2,3,77,1
+323,"Hajdú natúr gourmet krém",180,"Gourmet krém",,1,https://www.spar.hu/onlineshop/hajdu-natur-gourmet-krem-180-g/p/413376006,4,66,2,3,77,1
+324,"Hajdú grillsajt gyros fűszerekkel",240,"Grillsajt ",,1,https://www.spar.hu/onlineshop/hajdu-grillsajt-gyros-fuszerekkel-240-g/p/489185007,4,66,2,3,77,1
+325,"Hajdú natúr grillsajt ",240,"Grillsajt ",,1,https://www.spar.hu/onlineshop/hajdu-natur-grillsajt-240-g/p/361592008,4,66,1,3,77,1
+326,"Hajdú reszelt trappista sajt",200,"Trappista sajt",,1,https://www.spar.hu/onlineshop/hajdu-reszelt-trappista-sajt-200-g/p/541332004,4,66,2,3,77,1
+327,"Hajdú krémfehér sajt",185,"Krémfehér sajt",,1,https://www.spar.hu/onlineshop/hajdu-kremfeher-sajt-185-g/p/380192005,4,66,2,3,77,1
+328,"Hajdú Kőrös félkemény sajtkorong ",700,"Félkemény sajtkorong ",,1,https://www.spar.hu/onlineshop/hajdu-koros-felkemeny-sajtkorong-700-g/p/508222003,4,66,2,3,77,1
+329,"Hajdú natúr vajkrém ",200,"Vajkrém ",,1,https://www.spar.hu/onlineshop/hajdu-natur-vajkrem-200-g/p/546884003,4,66,2,3,77,1
+330,"Hajdú magyaros vajkrém ",200,"Vajkrém ",,1,https://www.spar.hu/onlineshop/hajdu-magyaros-vajkrem-200-g/p/546885000,4,66,2,3,77,1
+331,"Hajdúhús hagyományos mangalicazsír",500,Mangalicazsír,,1,https://www.spar.hu/onlineshop/hajduhus-hagyomanyos-mangalicazsir-500-g/p/484357003,4,67,2,2,78,1
+332,"Medve Szendvics zsíros, kemény, szeletelt ementáli",90,"Szeletelt ementáli",,1,https://www.spar.hu/onlineshop/medve-szendvics-zsiros-kemeny-szeletelt-ementali-sajt-90-g/p/517714001,4,12,2,3,9,1
+333,"Medve téliszalámis kenhető, félzsíros ömlesztett sajt 8 x 17,5 g ",140,"Félzsíros sajt",,1,https://www.spar.hu/onlineshop/medve-teliszalamis-kenheto-felzsiros-omlesztett-sajt-8-x-175-g-140-g/p/209122008,4,12,2,3,9,1
+334,"Medve Sajti Pajtik Csavarka füstölt mozzarella sajt snack ",98,"Mozzarella sajt snack ",,1,https://www.spar.hu/onlineshop/medve-sajti-pajtik-csavarka-fustolt-mozzarella-sajt-snack-6-db-98-g/p/528306004,4,12,2,3,9,1
+335,"Medve natúr, kenhető, zsíros ömlesztett sajt",100,"Ömlesztett sajt",,1,https://www.spar.hu/onlineshop/medve-natur-kenheto-zsiros-omlesztett-sajt-100-g/p/100058000,4,12,2,3,9,1
+336,"Medve csípős paprikás kenhető, félzsíros ömlesztett sajt ",140,"Félzsíros ömlesztett sajt ",,1,https://www.spar.hu/onlineshop/medve-csipos-paprikas-kenheto-felzsiros-omlesztett-sajt-8-x-175-g-140-g/p/209121001,4,12,2,3,9,1
+337,"Medve fitt kenhető, félzsíros ömlesztett sajt",140,"Félzsíros ömlesztett sajt",,1,https://www.spar.hu/onlineshop/medve-fitt-kenheto-felzsiros-omlesztett-sajt-8-x-175-g-140-g/p/118428000,4,12,2,3,9,1
+338,"Medve tejszínes kenhető, félzsíros ömlesztett sajt",140,"Félzsíros ömlesztett sajt",,1,https://www.spar.hu/onlineshop/medve-tejszines-kenheto-felzsiros-omlesztett-sajt-8-x-175-g-140-g/p/96089002,4,12,2,3,9,1
+339,"Medve Sajti Pajtik Tekergő mozzarella sajt snack",100,"Mozzarella sajt snack",,1,https://www.spar.hu/onlineshop/medve-sajti-pajtik-tekergo-mozzarella-sajt-snack-6-db-100-g/p/521085005,4,12,2,3,9,1
+340,"Medve zöldfűszeres kenhető, félzsíros ömlesztett sajt",140,"Félzsíros ömlesztett sajt",,1,https://www.spar.hu/onlineshop/medve-zoldfuszeres-kenheto-felzsiros-omlesztett-sajt-8-x-175-g-140-g/p/222027007,4,12,2,3,9,1
+341,"Medve Szendvics félzsíros, félkemény, szeletelt edami sajt",100,"Szeletelt edami sajt",,1,https://www.spar.hu/onlineshop/medve-szendvics-felzsiros-felkemeny-szeletelt-edami-sajt-100-g/p/517811007,4,12,2,3,9,1
+342,"Medve sonkás kenhető, félzsíros ömlesztett sajt ",140,"Félzsíros ömlesztett sajt ",,1,https://www.spar.hu/onlineshop/medve-sonkas-kenheto-felzsiros-omlesztett-sajt-8-x-175-g-140-g/p/208992008,4,12,2,3,9,1
+343,"Medve natúr kenhető, zsíros ömlesztett sajt",140,"Zsíros ömlesztett sajt",,1,https://www.spar.hu/onlineshop/medve-natur-kenheto-zsiros-omlesztett-sajt-8-x-175-g-140-g/p/255532004,4,12,2,3,9,1
+344,"Medve laktózmentes natúr kenhető, félzsíros ömlesztett sajt 8 x 17,5 g",140,"Félzsíros ömlesztett sajt ",,1,https://www.spar.hu/onlineshop/medve-laktozmentes-natur-kenheto-felzsiros-omlesztett-sajt-8-x-175-g-140-g/p/357648009,4,12,2,3,9,1
+345,"Medve Gouda szeletelt sajt",100," Gouda szeletelt sajt",,1,https://www.kifli.hu/81596-medve-gouda-szeletelt-sajt,4,12,2,3,9,1
+346,"Medve Sajti Pajtik Pálci snack sajt",40,"Snack sajt",,1,https://www.kifli.hu/91913-medve-sajti-pajtik-palci-snack-sajt,4,12,2,3,9,1
+347,"Medve Ementáli szeletelt sajt",90,"Szeletelt sajt",,1,https://www.kifli.hu/81594-medve-ementali-szeletelt-sajt,4,12,2,3,9,1
+348,"Hajdú Rókagombás-medvehagymás grillsajt",240,Grillsajt,,1,https://www.kifli.hu/100655-hajdu-rokagombas-medvehagymas-grillsajt,4,66,2,3,77,1
+349,"Président Cheddar szeletelt sajt",100," Cheddar  sajt",,1,https://www.spar.hu/onlineshop/president-cheddar-szeletelt-sajt-100-g/p/488614003,4,68,2,3,80,1
+350,"Président Gouda szeletelt sajt",100,"Gouda  sajt",,1,https://www.groby.hu/termekek/5741-president-gouda-szeletelt-sajt-100-g,4,68,2,3,80,1
+351,"Président Brie diós lágy sajt",100," Brie lágy sajt",,1,https://www.spar.hu/onlineshop/president-brie-dios-lagy-sajt/p/293297002,4,69,2,3,81,1
+352,"Président Brie natúr lágy sajt",100," Brie  lágy sajt",,1,https://www.spar.hu/onlineshop/president-brie-natur-lagy-sajt/p/251953001,4,69,2,3,81,1
+353,"Président Camembert sajt",120,"Camembert sajt",,1,https://www.kifli.hu/5509-president-camembert-sajt,4,69,2,3,81,1
+354,"Président Diós camembert sajt",120,"Camembert sajt",,1,"Président Diós camembert sajt",4,69,2,3,81,1
+355,"Président Camembert natúr",75," Camembert natúr",,1,https://www.kifli.hu/46280-president-camembert-natur?q=pr%25C3%25A9sident&companyId=1&source=%7B%22favorite%22%3Afalse%2C%22touchpoint%22%3A%22Search%20Results%22%2C%22searchQuery%22%3A%22pr%C3%A9sident%22%7D,4,69,2,3,81,1
+356,"Président Camembert Light félzsíros, lágy sajt",120,"Camembert Light  lágy sajt",,1,https://www.kifli.hu/5482-president-camembert-light-felzsiros-lagy-sajt,4,69,2,3,81,1
+358,"Président Camembert L'Original fehér nemespenésszel érlelt zsíros lágy sajt",250,"Camembert L'Original ",,1,https://www.kifli.hu/5464-president-camembert-l-original-feher-nemespenesszel-erlelt-zsiros-lagy-sajt,4,69,2,3,81,1
+359,"Président BIO Engagé Camembert sajt",250," Camembert sajt",,1,https://www.kifli.hu/48632-president-bio-engage-camembert-sajt,4,68,2,3,80,1
+360,"Président Cottage Cheese",180,"Cottage Cheese",,1,https://www.kifli.hu/96950-president-cottage-cheese,4,70,2,3,82,1
+361,"Président Petits Chèvres zsíros, lágy, natúr kecskesajt",100,Kecskesajt,,1,https://www.kifli.hu/5533-president-petits-chevres-zsiros-lagy-natur-kecskesajt,4,68,2,3,80,1
+362,"Président vaj ",200,"Président vaj ",,1,https://www.spar.hu/onlineshop/president-vaj-200-g/p/400987000,4,68,2,3,80,1
+363,"SPAR Hazai Szeretem vaj",250,Vaj,,1,https://www.spar.hu/onlineshop/spar-hazai-szeretem-vaj-250-g/p/511135000,4,4,2,3,44,1
+364,"SPAR Hazai Szeretem ESL homogénezett teljes tej 3,5%",1,"Tej 3,5%",,1,https://www.spar.hu/onlineshop/spar-hazai-szeretem-esl-homogenezett-teljes-tej-35-1-l/p/511160002,4,4,6,3,44,1
+365,"SPAR Hazai Szeretem ESL homogénezett tej 2,8%",1,"Tej 2,8%",,1,https://www.spar.hu/onlineshop/spar-hazai-szeretem-esl-homogenezett-tej-28-1-l/p/511455009,4,4,6,3,44,1
+366,"SPAR Hazai Szeretem paprikás kolbász",500,"Paprikás kolbász",,1,https://www.spar.hu/onlineshop/spar-hazai-szeretem-paprikas-kolbasz-500-g/p/378702001,4,4,2,2,67,1
+367,"SPAR Hazai Szeretem csemege paraszt kolbász",400,"Paraszt kolbász",,1,https://www.spar.hu/onlineshop/spar-hazai-szeretem-csemege-paraszt-kolbasz-400-g/p/402533007,4,4,2,2,14,1
+368,"SPAR Hazai Szeretem szeletelt paprikás szalámi",100,"Paprikás szalámi",,1,https://www.spar.hu/onlineshop/spar-hazai-szeretem-szeletelt-paprikas-szalami-100-g/p/405683006,4,4,2,2,67,1
+369,"SPAR tanyasi kenhető húskészítmény",105,"Tanyasi húskészítmény",,1,https://www.spar.hu/onlineshop/spar-tanyasi-kenheto-huskeszitmeny-105-g/p/358674007,4,4,2,2,83,1
+370," SPAR szeletelt dán szalámi ",100," SPAR szeletelt dán szalámi ",,1,,4,4,2,2,67,1
+371,"SPAR szeletelt dán szalámi ",100,"Dán szalámi ",,1,https://www.spar.hu/onlineshop/spar-szeletelt-dan-szalami-100-g/p/367387004,4,4,2,2,67,1
+372,"SPAR Rudi natúr túródesszert kakaós bevonómasszával 5 x 51 g",255," Rudi natúr túródesszert",,1,https://www.spar.hu/onlineshop/spar-rudi-natur-turodesszert-kakaos-bevonomasszaval-5-x-51-g/p/269880009,4,4,2,3,41,1
+373,"SPAR tejberizs",200,Tejberizs,,1,https://www.spar.hu/onlineshop/spar-tejberizs-200-g/p/505729000,4,4,2,3,84,1
+374,"SPAR friss csirke felsőcomb",650,"Csirke felsőcomb",,1,https://www.spar.hu/onlineshop/spar-friss-csirke-felsocomb-650-g/p/546685006,4,4,2,2,12,1
+375,"SPAR Hazai Szeretem kacsa májas",100,"Kacsa májas",,1,https://www.spar.hu/onlineshop/spar-hazai-szeretem-kacsa-majas-100-g/p/534614001,4,4,2,2,85,1
+376,"SPAR szeletelt csirkemell sonka",100,"Csirkemell sonka",,1,https://www.spar.hu/onlineshop/spar-szeletelt-csirkemell-sonka-100-g/p/535439009,4,4,2,2,86,1
+377,"SPAR BBQ füstölt grillsajt",200,Grillsajt,,1,https://www.spar.hu/onlineshop/spar-bbq-fustolt-grillsajt-200-g/p/517291007,4,4,2,3,77,1
+378,"SPAR viaszos sülthagymás borjú májas ",400,"Borjú májas ",,1,https://www.spar.hu/onlineshop/spar-viaszos-sulthagymas-borju-majas-400-g/p/507811000,4,4,2,2,14,1
+379,"SPAR füstölt, gyorspácolt kolozsvári szalonna",300,"Kolozsvári szalonna",,1,https://www.spar.hu/onlineshop/spar-fustolt-gyorspacolt-kolozsvari-szalonna/p/382974005,4,4,2,2,87,1
+380,"SPAR Frissen SzeletelveWiesbauer borjú párizsi",100,"Borjú párizsi",,1,https://www.spar.hu/onlineshop/spar-frissen-szeletelvewiesbauer-borju-parizsi-100-g/p/535644007,4,4,2,2,88,1
+381,"SPAR free from UHT laktózmentes tej 2,8%",1,"Laktózmentes tej 2,8%",,1,https://www.spar.hu/onlineshop/spar-free-from-uht-laktozmentes-tej-28-1-l/p/506851007,4,4,6,3,27,1
+382,"SPAR free from laktózmentes tejföl 20%",150,"Laktózmentes tejföl ",,1,https://www.spar.hu/onlineshop/spar-free-from-laktozmentes-tejfol-20-150-g/p/506848007,4,4,2,3,27,1
+383,"SPAR free from laktózmentes félzsíros rögös túró ",250,"Félzsíros rögös túró ",,1,https://www.spar.hu/onlineshop/spar-free-from-laktozmentes-felzsiros-rogos-turo-250-g/p/506845006,4,4,2,3,27,1
+384,"SPAR free from ESL laktózmentes, zsírszegény tej 1,5%",1,"Laktózmentes tej 1,5%",,1,https://www.spar.hu/onlineshop/spar-free-from-esl-laktozmentes-zsirszegeny-tej-15-1-l/p/508057001,4,4,6,3,27,1
+385,"SPAR free from gyorsfagyasztott laktózmentes sajttal töltött csirkemell gluténmentes panírban ",560,"Sajttal töltött csirkemell",,1,https://www.spar.hu/onlineshop/spar-free-from-gyorsfagyasztott-laktozmentes-sajttal-toltott-csirkemell-glutenmentes-panirban-560-g/p/,4,4,2,2,22,1
+386,"SPAR free from laktózmentes vaj",100,"Laktózmentes vaj",,1,https://www.spar.hu/onlineshop/spar-free-from-laktozmentes-vaj-100-g/p/510330000,4,4,2,3,27,1
+387,"SPAR free from laktózmentes kaukázusi kefir",450,"Laktózmentes kaukázusi kefir",,1,https://www.spar.hu/onlineshop/spar-free-from-laktozmentes-kaukazusi-kefir-450-g/p/536831000,4,4,2,3,89,1
+388,"SPAR free from laktózmentes, szeletelt trappista sajt ",125,"Laktózmentes trappista sajt ",,1,https://www.spar.hu/onlineshop/spar-free-from-laktozmentes-szeletelt-trappista-sajt-125-g/p/499828000,4,4,2,3,44,1
+389,"SPAR free from laktózmentes félzsíros tejföl 15%",250,"Laktózmentes tejföl ",,1,https://www.spar.hu/onlineshop/spar-free-from-laktozmentes-felzsiros-tejfol-15-250-g/p/321384001,4,4,2,3,90,1
+390,"SPAR free from laktózmentes natúr joghurt ",250,"Laktózmentes joghurt ",,1,https://www.spar.hu/onlineshop/spar-free-from-laktozmentes-natur-joghurt-250-g/p/504990005,4,4,2,3,90,1
+391,"SPAR free from laktózmentes trappista sajt",700,"Laktózmentes trappista sajt",,1,https://www.spar.hu/onlineshop/spar-free-from-laktozmentes-trappista-sajt-700-g/p/499827003,4,4,2,3,44,1
+392,"DESPAR free from laktózmentes, görög stílusú, élőflórás, sovány natúr joghurt ",150,"Élőflórás natúr joghurt",,1,https://www.spar.hu/onlineshop/despar-free-from-laktozmentes-gorog-stilusu-elofloras-sovany-natur-joghurt-150-g/p/516309000,4,4,2,3,90,1
+393,"SPAR free from laktózmentes mascarpone",250,"Laktózmentes mascarpone",,1,https://www.spar.hu/onlineshop/spar-free-from-laktozmentes-mascarpone-250-g/p/516718000,4,4,2,3,71,1
+394,"SPAR free from UHT laktózmentes habtejszín 30%",200,"Laktózmentes habtejszín ",,1,https://www.spar.hu/onlineshop/spar-free-from-uht-laktozmentes-habtejszin-30-200-ml/p/510328007,4,4,5,3,27,1
+395,"SPAR free from UHT laktózmentes hab- és főzőtejszín 30%",500,"Hab- és főzőtejszín ",,1,https://www.spar.hu/onlineshop/spar-free-from-uht-laktozmentes-hab-es-fozotejszin-30-05-l/p/518471002,4,4,5,3,44,1
+396,"SPAR free from UHT laktózmentes főzőtejszín 10%",200,"Laktózmentes főzőtejszín ",,1,https://www.spar.hu/onlineshop/spar-free-from-uht-laktozmentes-fozotejszin-10-200-ml/p/510329004,4,4,5,3,27,1
+397,"SPAR free from laktózmentes túródesszert",30,"Laktózmentes túródesszert",,1,https://www.spar.hu/onlineshop/spar-free-from-laktozmentes-turodesszert-30-g/p/527781000,4,4,2,3,90,1
+398,"Cafe Frei vanília ízű kávés szénsavas ital koffeinnel ",200,"Vanília ízű kávés szénsavas ital",,1,https://www.spar.hu/onlineshop/cafe-frei-vanilia-izu-kaves-szensavas-ital-koffeinnel-200-ml/p/600075002,4,71,5,9,69,1
+399,"Cafe Frei mangós kávés szénsavas ital koffeinnel",200,"Mangós kávés szénsavas ital ",,1,https://www.spar.hu/onlineshop/cafe-frei-mangos-kaves-szensavas-ital-koffeinnel-200-ml/p/600076009,4,71,5,9,69,1
+400,"Golden Food friss pecsenyekacsa csontnélküli bőrös fél mellfilé",420,"Pecsenyekacsa  mellfilé",,1,https://www.spar.hu/onlineshop/golden-food-friss-pecsenyekacsa-csontnelkuli-boros-fel-mellfile-420-g/p/531204007,4,72,2,2,91,1
+401,"Golden Food friss pecsenyekacsa comb",480,"Pecsenyekacsa comb",,1,https://www.spar.hu/onlineshop/golden-food-friss-pecsenyekacsa-comb-480-g/p/531241002,4,72,2,2,91,1
+402,"REGNUM Frissen Szeletelve zala felvágott sertéshúsból",150,"Zala felvágott ",,1,https://www.spar.hu/onlineshop/regnum-frissen-szeletelve-zala-felvagott-serteshusbol-150-g/p/535642003,4,4,2,2,14,1
+403,"REGNUM szeletelt borjú párizsi",100,"Borjú párizsi",,1,https://www.spar.hu/onlineshop/regnum-szeletelt-borju-parizsi-100-g/p/507909004,4,4,2,2,14,1
+404,"REGNUM marha hátszín steak csont nélkül",300,"Marha hátszín steak ",,1,https://www.spar.hu/onlineshop/regnum-marha-hatszin-steak-csont-nelkul/p/426626006,4,4,2,2,14,1
+405,"REGNUM marha tatár bifsztek",400,"Marha tatár bifsztek",,1,https://www.spar.hu/onlineshop/regnum-marha-tatar-bifsztek-400-g/p/522078006,4,4,2,2,14,1
+406,"REGNUM szeletelt sertéspárizsi",100,Sertéspárizsi,,1,https://www.spar.hu/onlineshop/regnum-szeletelt-sertesparizsi-100-g/p/484742007,4,4,2,2,14,1
+407,"REGNUM szeletelt sajtos sertéspárizsi",100,"Sajtos sertéspárizsi",,1,https://www.spar.hu/onlineshop/regnum-szeletelt-sajtos-sertesparizsi-100-g/p/525163006,4,4,2,2,14,1
+408,"REGNUM főtt-füstölt sertéscomb szeletek ",150,"Főtt-füstölt sertéscomb",,1,https://www.spar.hu/onlineshop/regnum-fott-fustolt-sertescomb-szeletek-150-g/p/536899000,4,4,2,2,14,1
+409,"REGNUM hámozott kölyök virsli ",130,Virsli,,1,https://www.spar.hu/onlineshop/regnum-hamozott-kolyok-virsli-130-g/p/495006006,4,4,2,2,14,1
+410,"Nádudvari E-mentes magyaros vajkrém",180,"Magyaros vajkrém",,1,https://www.spar.hu/onlineshop/nadudvari-e-mentes-magyaros-vajkrem-180-g/p/415203003,4,32,2,3,23,1
+411,"Nádudvari Erős Pistás májas",110,"Erős Pistás májas",,1,https://www.spar.hu/onlineshop/nadudvari-eros-pistas-majas-110-g/p/535951006,4,32,2,2,23,1
+412,"Nádudvari disznótoros",350,Disznótoros,,1,https://www.spar.hu/onlineshop/nadudvari-disznotoros-350-g/p/454182000,4,32,2,2,23,1
+413,"Nádudvari csípős körözött",135,"Csípős körözött",,1,https://www.spar.hu/onlineshop/nadudvari-csipos-korozott-135-g/p/530657002,4,32,2,3,23,1
+414,"Nádudvari E-mentes natúr vajkrém ",180,"Natúr vajkrém",,1,https://www.spar.hu/onlineshop/nadudvari-e-mentes-natur-vajkrem-180-g/p/415201009,4,32,2,3,23,1
+415,"Nádudvari glutén- és laktózmentes majorannás sertés májas",110,"Majorannás sertés májas",,1,https://www.spar.hu/onlineshop/nadudvari-gluten-es-laktozmentes-majorannas-sertes-majas-110-g/p/405559004,4,32,2,2,23,1
+416,"Nádudvari glutén- és laktózmentes sertés májas",110,"Sertés májas",,1,https://www.spar.hu/onlineshop/nadudvari-gluten-es-laktozmentes-sertes-majas-110-g/p/405555006,4,32,2,2,23,1
+417,"Nádudvari házias körözött",135,"Házias körözött",,1,https://www.spar.hu/onlineshop/nadudvari-hazias-korozott-135-g/p/530655008,4,32,2,3,23,1
+418,"Nádudvari gyorsfagyasztott bélszínroló",500,Bélszínroló,,1,https://www.spar.hu/onlineshop/nadudvari-gyorsfagyasztott-belszinrolo-500-g/p/376376006,4,32,2,14,23,1
+419,"Nádudvari gyorsfagyasztott szeletelt, készre sütött rántott sertéskaraj ",600,"Rántott sertéskaraj ",,1,https://www.spar.hu/onlineshop/nadudvari-gyorsfagyasztott-szeletelt-keszre-sutott-rantott-serteskaraj-600-g/p/367440006,4,32,2,14,23,1
+420,"Nádudvari gyorsfagyasztott szeletelt, készre sütött rántott csirkemell ",600,"Rántott csirkemell ",,1,https://www.spar.hu/onlineshop/nadudvari-gyorsfagyasztott-szeletelt-keszre-sutott-rantott-csirkemell-600-g/p/360536003,4,32,2,14,23,1
+421,"Nádudvari gyorsfagyasztott rántott karfiol",450,"Rántott karfiol",,1,https://www.spar.hu/onlineshop/nadudvari-gyorsfagyasztott-rantott-karfiol-450-g/p/327719005,4,32,2,14,23,1
+422,"Nádudvari gyorsfagyasztott májgombóc levesbetét",250,"Májgombóc levesbetét",,1,https://www.spar.hu/onlineshop/nadudvari-gyorsfagyasztott-majgomboc-levesbetet-250-g/p/360534009,4,32,2,14,23,1
+423,"Nádudvari gyorsfagyasztott rántott camembert sajt",350,"Rántott camembert sajt",,1,https://www.spar.hu/onlineshop/nadudvari-gyorsfagyasztott-rantott-camembert-sajt-350-g/p/413221009,4,32,2,14,23,1
+424,"Nádudvari gyorsfagyasztott rántott ementáli sajt",350,"Rántott ementáli sajt",,1,https://www.spar.hu/onlineshop/nadudvari-gyorsfagyasztott-rantott-ementali-sajt-350-g/p/482253000,4,32,2,14,23,1
+425,"Nádudvari gyorsfagyasztott rántott brokkoli ",450,"Rántott brokkoli ",,1,https://www.spar.hu/onlineshop/nadudvari-gyorsfagyasztott-rantott-brokkoli-450-g/p/360537000,4,32,2,14,23,1
+426,"Nádudvari Rántott szezámmagos csirkemell",550,"Szezámmagos csirkemell",,1,https://www.kifli.hu/88015-nadudvari-rantott-szezammagos-csirkemell,4,49,2,14,23,1
+427,"Nádudvari panírozott Hagymakarika",450,Hagymakarika,,1,https://www.kifli.hu/84068-nadudvari-panirozott-hagymakarika,4,32,2,14,23,1
+428,"Nádudvari Chef Exclusive rántott húsgolyó csirkemell húsból sajtos töltelékkel",500,"Húsgolyó  sajtos töltelékkel",,1,https://www.kifli.hu/95042-nadudvari-chef-exclusive-rantott-husgolyo-csirkemell-husbol-sajtos-toltelekkel,4,32,2,14,23,1
+429,"Nádudvari Panírozott mozzarella snack",350,"Panírozott mozzarella snack",,1,https://www.kifli.hu/88019-nadudvari-panirozott-mozzarella-snack,4,49,2,14,23,1
+430,"Nádudvari Rántott zöldséggolyók",450,"Rántott zöldséggolyók",,1,https://www.kifli.hu/93529-nadudvari-rantott-zoldseggolyok,4,49,2,14,23,1
+431,"Nádudvari Csevapcsicsa",450,Csevapcsicsa,,1,https://www.kifli.hu/93530-nadudvari-csevapcsicsa,4,49,2,14,23,1
+432,"Nádudvari Chef Exclusive rántott húsgolyó csirkemell húsból jalapeno-s – sajtos töltelékkel",500,"Rántott húsgolyó",,1,https://www.kifli.hu/95043-nadudvari-chef-exclusive-rantott-husgolyo-csirkemell-husbol-jalapeno-s-sajtos-toltelekkel,4,32,2,14,23,1
+433,"Nádudvari Chef Exclusive rántott húsgolyó csirkemell húsból brokkolis töltelékkel",500,"Rántott húsgolyó",,1,https://www.kifli.hu/95044-nadudvari-chef-exclusive-rantott-husgolyo-csirkemell-husbol-brokkolis-toltelekkel,4,32,2,14,23,1
+434,"Nádudvari Panírozott harcsa nuggets",340,"Harcsa nuggets",,1,https://www.kifli.hu/96848-nadudvari-panirozott-harcsa-nuggets,4,32,2,14,23,1
+435,"Nádudvari Panírozott harcsa szelet",350,"Panírozott harcsa szelet",,1,https://www.kifli.hu/96849-nadudvari-panirozott-harcsa-szelet,4,32,2,14,23,1
+436,"Nádudvari Gyorsfagyasztott zöldségburger",450,Zöldségburger,,1,https://www.kifli.hu/89311-nadudvari-gyorsfagyasztott-zoldsegburger,4,32,2,14,23,1
+437,"Nádudvari Szilvatöltelékes gombóc",450,"Szilvatöltelékes gombóc",,1,https://www.kifli.hu/88018-nadudvari-szilvatoltelekes-gomboc,4,49,2,14,23,1
+438,"Nádudvari gyorsfagyasztott túrótöltelékes gombóc",450,"Túrótöltelékes gombóc",,1,https://www.kifli.hu/97152-nadudvari-gyorsfagyasztott-turotoltelekes-gomboc,4,32,2,14,23,1
+439,"Nádudvari Mogyorótöltelékes gombóc",350,"Mogyorótöltelékes gombóc",,1,https://www.kifli.hu/92457-nadudvari-mogyorotoltelekes-gomboc,4,49,2,14,23,1
+440,"eFeF szeletelt csirkemell sonka chili ízű bevonattal ",100,"Szeletelt csirkemell sonka ",,1,https://www.spar.hu/onlineshop/efef-szeletelt-csirkemell-sonka-chili-izu-bevonattal-100-g/p/476208009,4,73,2,2,86,1
+441,"eFeF baromfi rúd",1,"Baromfi rúd",,1,https://www.spar.hu/onlineshop/efef-baromfi-rud-1000-g/p/40483009,4,73,3,2,86,1
+442,"eFeF Royal King szeletelt csirkemell sonka ",100,"Szeletelt csirkemell sonka ",,1,https://www.spar.hu/onlineshop/efef-royal-king-szeletelt-csirkemell-sonka-100-g/p/476205008,4,73,2,2,86,1
+443,"eFeF fokhagymás csirkemell csemege fűszeres ízű bevonattal",100,"Csirkemell csemege ",,1,https://www.spar.hu/onlineshop/efef-fokhagymas-csirkemell-csemege-fuszeres-izu-bevonattal/p/541275004,4,73,2,2,86,1
+444,"eFeF szeletelt pritamin paprikás csirkemell sonka paradicsomos-paprikás ízű bevonattal",100,"Csirkemell sonka",,1,https://www.spar.hu/onlineshop/efef-szeletelt-pritamin-paprikas-csirkemell-sonka-paradicsomos-paprikas-izu-bevonattal-100-g/p/523070009,4,73,2,2,86,1
+445,"eFeF baromfi párizsi ",500,"Baromfi párizsi ",,1,https://www.spar.hu/onlineshop/efef-baromfi-parizsi-500-g/p/533814006,4,73,2,2,86,1
+446,"Orsi libamáj mousse pikánsan csípős",50,"Libamáj mousse ",,1,https://www.spar.hu/onlineshop/orsi-libamaj-mousse-pikansan-csipos-50-g/p/491412009,4,74,2,2,85,1
+447,"Orsi sajtos klasszik ",240,"Sajtos virsli",,1,https://www.spar.hu/onlineshop/orsi-sajtos-klasszik-240-g/p/210900008,4,74,2,2,85,1
+448,"Orsi finomság kacsamájjal",100,"Finomság kacsamájjal",,1,https://www.spar.hu/onlineshop/orsi-finomsag-kacsamajjal-100-g/p/491409009,4,74,2,2,85,1
+449,"Orsi tavaszi rolád",1900,"Tavaszi rolád",,1,https://www.spar.hu/onlineshop/orsi-tavaszi-rolad-1900-g/p/315659009,4,74,2,2,85,1
+450,"Orsi kacsamájpástétom",50,Kacsamájpástétom,,1,https://www.spar.hu/onlineshop/orsi-kacsamajpastetom-50-g/p/479111009,4,74,2,2,85,1
+451,"Orsi kolbász fűszerezésű húskrém",50,Húskrém,,1,https://www.spar.hu/onlineshop/orsi-kolbasz-fuszerezesu-huskrem-50-g/p/2995007,4,74,2,2,85,1
+452,"Orsi baromfi klasszik",240,Virsli,,1,https://www.spar.hu/onlineshop/orsi-baromfi-klasszik-240-g/p/200430003,4,74,2,2,85,1
+453,"Orsi ízes uzsonnakrém",65,Uzsonnakrém,,1,https://www.spar.hu/onlineshop/orsi-izes-uzsonnakrem-65-g/p/500816002,4,74,2,2,85,1
+454,"Orsi kacsamájas",150,Kacsamájas,,1,https://www.spar.hu/onlineshop/orsi-kacsamajas-150-g/p/530753001,4,74,2,2,85,1
+455,"Orsi finomság libamájjal",100,"Finomság libamájjal",,1,https://www.spar.hu/onlineshop/orsi-finomsag-libamajjal-100-g/p/491411002,4,74,2,2,85,1
+456,"Orsi libamájpástétom",50,Libamájpástétom,,1,https://www.spar.hu/onlineshop/orsi-libamajpastetom-50-g/p/478608005,4,74,2,2,85,1
+457,"Orsi szárnyaskrém készítmény",65,"Szárnyaskrém ",,1,https://www.spar.hu/onlineshop/orsi-szarnyaskrem-keszitmeny-65-g/p/2967004,4,74,2,2,85,1
+458,"Orsi füstölt sajtos baromfi párizsi ",2200,"Baromfi párizsi",,1,https://www.spar.hu/onlineshop/orsi-fustolt-sajtos-baromfi-parizsi-2200-g/p/381036001,4,74,2,2,85,1
+459,"Orsi libamájpüré",50,Libamájpüré,,1,https://www.spar.hu/onlineshop/orsi-libamajpure-50-g/p/478610008,4,74,2,2,85,1
+460,"Orsi baromfikrém csirkemájjal",50,"Baromfikrém ",,1,https://www.spar.hu/onlineshop/orsi-baromfikrem-csirkemajjal-50-g/p/2990002,4,74,2,2,85,1
+461,"Berger Wellness sonka",100,"Wellness sonka",,1,https://www.kifli.hu/41921-berger-wellness-sonka,4,75,2,2,92,1
+462,"Berger Gourmet sonka",150,"Gourmet sonka",,1,https://www.kifli.hu/41942-berger-gourmet-sonka,4,75,2,2,92,1
+463,"Berger Extra párizsi",150,"Extra párizsi",,1,https://www.kifli.hu/41936-berger-extra-parizsi,4,75,2,2,92,1
+464,"Berger Wellness párizsi",100,"Wellness párizsi",,1,https://www.kifli.hu/41933-berger-wellness-parizsi,4,75,2,2,92,1
+465,"Berger Sült sonka",100,"Sült sonka",,1,https://www.kifli.hu/41924-berger-sult-sonka,4,75,2,2,92,1
+466,"Berger Ropogós sonka",150,"Ropogós sonka",,1,https://www.kifli.hu/76121-berger-ropogos-sonka?q=berger&companyId=1&source=%7B%22favorite%22%3Afalse%2C%22touchpoint%22%3A%22Search%20Results%22%2C%22searchQuery%22%3A%22berger%22%7D,4,75,2,2,92,1
+467,"Berger Pulykamell sonka",100,"Pulykamell sonka",,1,https://www.kifli.hu/41927-berger-pulykamell-sonka,4,75,2,2,92,1
+468,"Berger Szeletelt Füstölt Főtt sonka",100,"Füstölt Főtt sonka",,1,https://www.kifli.hu/102685-berger-szeletelt-fustolt-fott-sonka,4,75,2,2,92,1
+469,"Berger Wellness sonkatál variáció",180,"Sonkatál variáció",,1,https://www.kifli.hu/78510-berger-wellness-sonkatal-variacio,4,75,2,2,92,1
+470,"Berger Szeletelt pulykamellsonka variáció",180,"Pulykamellsonka ",,1,https://www.kifli.hu/98550-berger-szeletelt-pulykamellsonka-variacio,4,75,2,2,92,1
+471,"Berger Szeletelt Bio-Wellness sonka",100,"Bio-Wellness sonka",,1,https://www.kifli.hu/102689-berger-szeletelt-bio-wellness-sonka,4,75,2,2,92,1
+472,"Berger Szeletelt Tradicionális Selection sonka",130,"Selection sonka",,1,https://www.kifli.hu/102687-berger-szeletelt-tradicionalis-selection-sonka,4,75,2,2,92,1
+473,"Berger Csirkemell sonka",100,"Csirkemell sonka",,1,https://www.kifli.hu/41939-berger-csirkemell-sonka,4,75,2,2,92,1
+474,"Berger Szeletelt Tormás sonka",100,"Tormás sonka",,1,https://www.kifli.hu/102686-berger-szeletelt-tormas-sonka,4,75,2,2,92,1
+475,"Berger Szeletelt Chilis sonka",100,"Chilis sonka",,1,https://www.kifli.hu/102773-berger-szeletelt-chilis-sonka,4,75,2,2,92,1
+476,"Berger Pástétom áfonyás",125,"Pástétom áfonyás",,1,https://www.kifli.hu/86044-berger-pastetom-afonyas,4,75,2,2,92,1
+477,"Berger Pikáns felvágott",150,"Pikáns felvágott",,1,https://www.kifli.hu/78508-berger-pikans-felvagott,4,75,2,2,92,1
+478,"Berger Pástétom mini trilógia",130,"Pástétom ",,1,https://www.kifli.hu/102688-berger-pastetom-mini-trilogia,4,75,2,2,92,1
+479,"Berger Finom borjúmájas",125,Borjúmájas,,1,https://www.kifli.hu/90979-berger-finom-borjumajas,4,75,2,2,92,1
+480,"Berger Frankfurti sertés virsli, 79% hústartalommal",375,"Frankfurti sertés virsli",,1,https://www.kifli.hu/78507-berger-frankfurti-sertes-virsli-79-hustartalommal,4,75,2,2,92,1
+481,"Berger Wellness frankfurti virsli, csökkentett zsírtartalommal",240,"Wellness virsli",,1,https://www.kifli.hu/86042-berger-wellness-frankfurti-virsli-csokkentett-zsirtartalommal,4,75,2,2,92,1
+482,"Master Good gyorsfagyasztott, panírozott, elősütött csirkefánk",500," Panírozott csirkefánk",,1,https://www.spar.hu/onlineshop/master-good-gyorsfagyasztott-panirozott-elosutott-csirkefank-500-g/p/527362001,4,61,2,2,70,1
+483,"Sága Füstli Klasszik füst ízesítésű virsli csirkehúsból 350 ",350,"Sága Füstli ",,1,https://www.spar.hu/onlineshop/saga-fustli-klasszik-fust-izesitesu-virsli-csirkehusbol-350-g/p/128371006,4,61,2,2,70,1
+484,"Master Good szeletelt pulyka combsonka",100,"Pulyka combsonka",,1,https://www.spar.hu/onlineshop/master-good-szeletelt-pulyka-combsonka-100-g/p/327633004,4,61,2,2,70,1
+485,"Master Good Fini Dino Dinoszaurusz Nuggets gyorsfagyasztott panírozott csirke mellhús ",800,"Nuggets ",,1,https://www.spar.hu/onlineshop/master-good-fini-dino-dinoszaurusz-nuggets-gyorsfagyasztott-panirozott-csirke-mellhus-800-g/p/454615003,4,61,2,14,70,1
+486,"Master Good szeletelt selyemsonka pulykamellhúsból",80,"Szeletelt selyemsonka ",,1,https://www.spar.hu/onlineshop/master-good-szeletelt-selyemsonka-pulykamellhusbol-80-g/p/453753003,4,61,2,2,70,1
+487,"Master Good Füstli sajtos, füst ízesítésű virsli csirkehúsból",140,"Füstli sajtos",,1,https://www.spar.hu/onlineshop/master-good-fustli-sajtos-fust-izesitesu-virsli-csirkehusbol-140-g/p/205597008,4,61,2,2,70,1
+488,"Master Good bécsi virsli csirkehúsból ",360,"Bécsi virsli ",,1,https://www.spar.hu/onlineshop/master-good-becsi-virsli-csirkehusbol-2-x-180-g-360-g/p/515515006,4,61,2,2,70,1
+489,"Master Good Füstlizer sajtos párizsi",2200,"Sajtos párizsi",,1,https://www.spar.hu/onlineshop/master-good-fustlizer-sajtos-parizsi-2200-g/p/231883007,4,61,2,2,70,1
+490,"Master Good Royal sárvári csípős kolbász ",230,"Sárvári  kolbász ",,1,https://www.spar.hu/onlineshop/master-good-royal-sarvari-csipos-kolbasz-230-g/p/540492006,4,61,2,2,70,1
+491,"Master Good Royal füstölt sertésvirsli juhbélben ",400,"Sertésvirsli juhbélben ",,1,https://www.spar.hu/onlineshop/master-good-royal-fustolt-sertesvirsli-juhbelben-2-x-200-g-400-g/p/506262001,4,61,2,2,70,1
+492,"Master Good Royal sárvári sajtos kolbász",230,"Sajtos kolbász",,1,https://www.spar.hu/onlineshop/master-good-royal-sarvari-sajtos-kolbasz-230-g/p/540489006,4,61,2,2,70,1
+493,"24/7 füstölt virsli",500,"Füstölt virsli",,1,https://www.spar.hu/onlineshop/247-fustolt-virsli-500-g/p/537186000,4,61,2,2,70,1
+494,"Master Good szeletelt, sültízű csirkemell sonka",80,"Csirkemell sonka",,1,https://www.spar.hu/onlineshop/master-good-szeletelt-sultizu-csirkemell-sonka-80-g/p/382908000,4,61,2,2,70,1
+495,"Master Good Life szeletelt csirkemell sonka",80,"Csirkemell sonka",,1,https://www.spar.hu/onlineshop/master-good-life-szeletelt-csirkemell-sonka-80-g/p/518223007,4,61,2,2,70,1
+496,"Master Good Füstlizer szeletelt sajtos párizsi ",90,"Sajtos párizsi ",,1,https://www.spar.hu/onlineshop/master-good-fustlizer-szeletelt-sajtos-parizsi-90-g/p/395328000,4,61,2,2,70,1
+497,"Master Good Royal szeletelt csirkemell sonka ",80,"Csirkemell sonka ",,1,https://www.spar.hu/onlineshop/master-good-royal-szeletelt-csirkemell-sonka-80-g/p/520552003,4,61,2,2,70,1
+498,"Master Good vegán szelet grillezett zöldségekkel",90,"vegán szelet",,1,https://www.spar.hu/onlineshop/master-good-vegan-szelet-grillezett-zoldsegekkel-90-g/p/528431003,4,61,2,4,70,1
+499,"Master Good Mini Kijev gyorsfagyasztott készre sütött csirkéből formázott hús töltelékkel",500,"Mini Kijev",,1,https://www.spar.hu/onlineshop/master-good-mini-kijev-gyorsfagyasztott-keszre-sutott-csirkebol-formazott-hus-toltelekkel-500-g/p/546177006,4,61,2,2,70,1
+500,"Master Good Fini Dino szeletelt csirkemell sonka",80,"Csirkemell sonka",,1,https://www.spar.hu/onlineshop/master-good-fini-dino-szeletelt-csirkemell-sonka-80-g/p/538710006,4,61,2,2,70,1
+501,"Master Good Fini Dino virsli",140,"Fini Dino virsli",,1,https://www.spar.hu/onlineshop/master-good-fini-dino-virsli-140-g/p/353544008,4,61,2,2,70,1
+502,"Master Good füst ízesítésű vegán szelet",90,"Vegán szelet",,1,https://www.spar.hu/onlineshop/master-good-fust-izesitesu-vegan-szelet-90-g/p/528428003,4,61,2,4,70,1
+503,"Alpro csokoládés, növényi alapú kókuszdesszert",135,"Alpro  kókuszdesszert",,1,https://www.spar.hu/onlineshop/alpro-csokolades-novenyi-alapu-kokuszdesszert-135-g/p/536942003,4,36,2,3,93,1
+504,"Alpro UHT kávé karamellaízű szójaitallal",250,"Alpro UHT kávé ",,1,https://www.spar.hu/onlineshop/alpro-uht-kave-karamellaizu-szojaitallal-250-ml/p/541152008,4,36,5,3,93,1
+505,"Alpro zsírszegény étcsokoládé-ízű mandulaital hozzáadott kalciummal és vitaminokkal",1,"Alpro mandulaital",,1,https://www.spar.hu/onlineshop/alpro-zsirszegeny-etcsokolade-izu-mandulaital-hozzaadott-kalciummal-es-vitaminokkal-1-l/p/528918009,4,36,6,3,93,1
+506,"Alpro zabital hozzáadott kalciummal és vitaminokkal ",1,"Alpro zabital  ",,1,https://www.spar.hu/onlineshop/alpro-zabital-hozzaadott-kalciummal-es-vitaminokkal-1-l/p/388596003,4,36,6,3,93,1
+507,"Alpro mogyoróital hozzáadott kalciummal és vitaminokkal",1,"Alpro mogyoróital ",,1,https://www.spar.hu/onlineshop/alpro-mogyoroital-hozzaadott-kalciummal-es-vitaminokkal-1-l/p/501875008,4,36,6,3,93,1
+508,"Alpro Barista vaníliaízű zab- és szójaital hozzáadott kalciummal és vitaminokkal",750,"Alpro zab- és szójaital",,1,https://www.spar.hu/onlineshop/alpro-barista-vaniliaizu-zab-es-szojaital-hozzaadott-kalciummal-es-vitaminokkal-750-ml/p/543644006,4,36,5,3,93,1
+509,"Alpro vaníliaízű, növényi alapú manduladesszert",135,"Alpro manduladesszert",,1,https://www.spar.hu/onlineshop/alpro-vaniliaizu-novenyi-alapu-manduladesszert-135-g/p/536934008,4,36,2,3,93,1
+510,"Alpro zsírszegény cukormentes mandulaital hozzáadott kalciummal és vitaminokkal",1,"Alpro mandulaital ",,1,https://www.spar.hu/onlineshop/alpro-zsirszegeny-cukormentes-mandulaital-hozzaadott-kalciummal-es-vitaminokkal-1-l/p/401489008,4,36,6,3,93,1
+511,"ALPRO krémes karamellás desszert",125,"ALPRO desszert",,1,https://www.spar.hu/onlineshop/alpro-kremes-karamellas-desszert-125-g/p/494749003,4,36,2,3,93,1
+512,"Alpro kókuszital hozzáadott kalciummal és vitaminokkal ",1,"Alpro kókuszital ",,1,https://www.spar.hu/onlineshop/alpro-kokuszital-hozzaadott-kalciummal-es-vitaminokkal-1-l/p/498537002,4,36,6,3,93,1
+513,"ALPRO ördögien sötét étcsokoládés desszert ",125,"ALPRO desszert ",,1,https://www.spar.hu/onlineshop/alpro-ordogien-sotet-etcsokolades-desszert-125-g/p/369848008,4,36,2,3,93,1
+514,"Alpro fermentált szójakészítmény mangóval, hozzáadott kalciummal és vitaminokkal",135,"Alpro szójakészítmény",,1,https://www.spar.hu/onlineshop/alpro-fermentalt-szojakeszitmeny-mangoval-hozzaadott-kalciummal-es-vitaminokkal-135-g/p/524185009,4,36,2,3,93,1
+515,"ALPRO vanília ízű szójadesszert ",125,"ALPRO szójadesszert ",,1,https://www.spar.hu/onlineshop/alpro-vanilia-izu-szojadesszert-125-g/p/369853002,4,36,2,3,93,1
+516,"Alpro fermentált szójakészítmény, kékáfonyás hozzáadott kalciummal és vitaminokkal",150,"Alpro  szójakészítmény",,1,https://www.spar.hu/onlineshop/alpro-fermentalt-szojakeszitmeny-kekafonyas-hozzaadott-kalciummal-es-vitaminokkal-150-g/p/4769530,4,36,2,3,93,1
+517,"Alpro Plant Protein csokoládéízű szójadesszert hozzáadott kalciummal és vitaminokkal",200,"Alpro szójadesszert",,1,https://www.spar.hu/onlineshop/alpro-plant-protein-csokoladeizu-szojadesszert-hozzaadott-kalciummal-es-vitaminokkal-200-g/p/541155009,4,36,2,3,93,1
+518,"Alpro fermentált szójakészítmény eperrel, cseresznyével, datolyával",135,"Alpro szójakészítmény ",,1,https://www.spar.hu/onlineshop/alpro-fermentalt-szojakeszitmeny-eperrel-cseresznyevel-datolyaval-135-g/p/524187003,4,36,2,3,93,1
+519,"Alpro fermentált szójakészítmény, vörösáfonyás-málnás, hozzáadott kalciummal és vitaminokkal",150,"Alpro szójakészítmény",,1,https://www.spar.hu/onlineshop/alpro-fermentalt-szojakeszitmeny-vorosafonyas-malnas-hozzaadott-kalciummal-es-vitaminokkal-150-g/p/477050003,4,36,2,3,93,1
+520,"Alpro UHT csokoládéízű szójaital hozzáadott kalciummal és vitaminokkal",1,"Alpro szójaital",,1,https://www.spar.hu/onlineshop/alpro-uht-csokoladeizu-szojaital-hozzaadott-kalciummal-es-vitaminokkal-1-l/p/543648004,4,36,6,3,93,1
+521,"Alpro Shhh... this is not Milk cukormentes zabital hozzáadott kalciummal és D2-vitaminnal 3,5%",1,"Alpro not Milk ",,1,https://www.spar.hu/onlineshop/alpro-shhh-this-is-not-milk-cukormentes-zabital-hozzaadott-kalciummal-es-d2-vitaminnal-35-1-l/p/517721009,4,36,6,3,93,1
+522,"Alpro zsírszegény rizsital hozzáadott kalciummal és vitaminokkal",1,"Alpro rizsital ",,1,https://www.spar.hu/onlineshop/alpro-zsirszegeny-rizsital-hozzaadott-kalciummal-es-vitaminokkal-1-l/p/401488001,4,36,6,3,93,1
+523,"Alpro Barista mandulaital hozzáadott kalciummal",750,"Alpro mandulaital ",,1,https://www.spar.hu/onlineshop/alpro-barista-mandulaital-hozzaadott-kalciummal-750-ml/p/538407005,4,36,5,3,93,1
+524,"Alpro cukormentes mandulaital hozzáadott kalciummal és vitaminokkal",1,"Alpro mandulaital ",,1,https://www.spar.hu/onlineshop/alpro-cukormentes-mandulaital-hozzaadott-kalciummal-es-vitaminokkal-1-l/p/472308000,4,36,6,3,93,1
+525,"Alpro Plant Protein vaníliaízű szójadesszert hozzáadott kalciummal és vitaminokkal",200,"Alpro szójadesszert ",,1,https://www.spar.hu/onlineshop/alpro-plant-protein-vaniliaizu-szojadesszert-hozzaadott-kalciummal-es-vitaminokkal-200-g/p/541160003,4,36,2,3,93,1
+526,"Alpro Barista karamell ízű zab- és szójaital hozzáadott kalciummal és vitaminokkal",750,"Alpro szójaital ",,1,https://www.spar.hu/onlineshop/alpro-barista-karamell-izu-zab-es-szojaital-hozzaadott-kalciummal-es-vitaminokkal-750-ml/p/543646000,4,36,5,3,93,1
+527,"Alpro zsírszegény mandulaital hozzáadott kalciummal és vitaminokkal  l",1,"Alpro  mandulaital",,1,https://www.spar.hu/onlineshop/alpro-zsirszegeny-mandulaital-hozzaadott-kalciummal-es-vitaminokkal-1-l/p/369222006,4,36,6,3,93,1
+528,"Alpro őszibarackos fermentált szójakészítmény hozzáadott kalciummal és vitaminokkal ",150,"Alpro szójakészítmény ",,1,https://www.spar.hu/onlineshop/alpro-oszibarackos-fermentalt-szojakeszitmeny-hozzaadott-kalciummal-es-vitaminokkal-150-g/p/476956009,4,36,2,3,93,1
+529,"Alpro zsírszegény kókuszos-mandulás ital hozzáadott kalciummal és vitaminokkal",1,"Alpro kókuszos-mandulás ital",,1,https://www.spar.hu/onlineshop/alpro-zsirszegeny-kokuszos-mandulas-ital-hozzaadott-kalciummal-es-vitaminokkal-1-l/p/414482003,4,36,6,3,93,1
+530,"Alpro fermentált kókuszkészítmény",120,"Alpro kókuszkészítmény",,1,https://www.spar.hu/onlineshop/alpro-fermentalt-kokuszkeszitmeny-120-g/p/503085009,4,36,2,3,93,1
+531,"Alpro Barista kókuszital szójával és hozzáadott kalciummal ",750,"Alpro Barista szójával ",,1,https://www.spar.hu/onlineshop/alpro-barista-kokuszital-szojaval-es-hozzaadott-kalciummal-750-ml/p/538406008,4,36,5,3,93,1
+532,"Alpro szójaital hozzáadott kalciummal és vitaminokkal ",1,"Alpro szójaital ",,1,https://www.spar.hu/onlineshop/alpro-szojaital-hozzaadott-kalciummal-es-vitaminokkal-1-l/p/298456008,4,36,6,3,93,1
+533,"Alpro UHT kávé mandulaitallal ",250,"Alpro kávé ",,1,https://www.spar.hu/onlineshop/alpro-uht-kave-mandulaitallal-250-ml/p/541151001,4,36,5,3,93,1
+534,"Alpro Barista gluténmentes zabital hozzáadott vitaminokkal",750,"Alpro Barista  zabital ",,1,https://www.spar.hu/onlineshop/alpro-barista-glutenmentes-zabital-hozzaadott-vitaminokkal-750-ml/p/538405001,4,36,5,3,93,1
+535,"Alpro zsírszegény vaníliaízű mandulaital hozzáadott kalciummal és vitaminokkal",1,"Alpro mandulaital ",,1,https://www.spar.hu/onlineshop/alpro-zsirszegeny-vaniliaizu-mandulaital-hozzaadott-kalciummal-es-vitaminokkal-1-l/p/498540002,4,36,6,3,93,1
+536,"Alpro fermentált szójakészítmény eperrel, hozzáadott kalciummal és vitaminokkal",150,"Alpro szójakészítmény ",,1,https://www.spar.hu/onlineshop/alpro-fermentalt-szojakeszitmeny-eperrel-hozzaadott-kalciummal-es-vitaminokkal-150-g/p/489720000,4,36,2,3,93,1
+537,"Alpro cukormentes zabital hozzáadott kalciummal és vitaminokkal",1,"Alpro zabital ",,1,https://www.spar.hu/onlineshop/alpro-cukormentes-zabital-hozzaadott-kalciummal-es-vitaminokkal-1-l/p/528922006,4,36,6,3,93,1
+538,"Alpro Shhh... this is not Milk cukormentes zabital hozzáadott kalciummal és D2-vitaminnal 1,8%",1,"Alpro not Milk ",,1,https://www.spar.hu/onlineshop/alpro-shhh-this-is-not-milk-cukormentes-zabital-hozzaadott-kalciummal-es-d2-vitaminnal-18-1-l/p/518025007,4,36,6,3,93,1
+539,"Alpro zab főzőkrém",250,"Alpro  főzőkrém",,1,https://www.spar.hu/onlineshop/alpro-zab-fozokrem-250-ml/p/512587006,4,36,5,3,93,1
+540,"Alpro kókuszital rizzsel, hozzáadott kalciummal és vitaminokkal",1,"Alpro kókuszital ",,1,https://www.spar.hu/onlineshop/alpro-kokuszital-rizzsel-hozzaadott-kalciummal-es-vitaminokkal-1-l/p/393772003,4,36,6,3,93,1
+541,"Alpro fermentált kókuszkészítmény málnával",120,"Alpro  kókuszkészítmény ",,1,https://www.spar.hu/onlineshop/alpro-fermentalt-kokuszkeszitmeny-malnaval-120-g/p/503083005,4,36,2,3,93,1
+542,"Alpro almás pite ízű fermentált szójakészítmény hozzáadott kalciummal és vitaminokkal ",150,"Alpro szójakészítmény ",,1,https://www.spar.hu/onlineshop/alpro-almas-pite-izu-fermentalt-szojakeszitmeny-hozzaadott-kalciummal-es-vitaminokkal-150-g/p/532825003,4,36,2,3,93,1
+543,"Alpro citromos sajttorta ízű fermentált szójakészítmény hozzáadott kalciummal és vitaminokkal ",150,"Alpro  szójakészítmény",,1,https://www.spar.hu/onlineshop/alpro-citromos-sajttorta-izu-fermentalt-szojakeszitmeny-hozzaadott-kalciummal-es-vitaminokkal-150-g/p/532820008,4,36,2,3,93,1
+544,"Nestlé Fitness Delice fehér csokoládés gabonapehely-szelet vitaminokkal és ásványi anyagokkal","22,5","Nestlé  gabonapehely-szelet",,1,https://www.spar.hu/onlineshop/nestle-fitness-delice-feher-csokolades-gabonapehely-szelet-vitaminokkal-es-asvanyi-anyagokkal-225-g/p/468894005,4,11,2,10,94,1
+545,"Nestlé Nesquik Alphabet betű formájú, kakaós ízű, ropogós gabonapehely vitaminokkal ",325,"Nesquik gabonapehely ",,1,https://www.spar.hu/onlineshop/nestle-nesquik-alphabet-betu-formaju-kakaos-izu-ropogos-gabonapehely-vitaminokkal-325-g/p/527516008,4,11,2,10,94,1
+546,"Nestlé Lion Wild Crush karamell- és csokoládéízű krémmel töltött ropogós gabonapehely",360,"Nestlé gabonapehely",,1,https://www.spar.hu/onlineshop/nestle-lion-wild-crush-karamell-es-csokoladeizu-kremmel-toltott-ropogos-gabonapehely-360-g/p/483153002,4,11,2,10,94,1
+547,"Nestlé Musli Chocolate tejcsokoládés müzliszelet reggelihez",35,"Nestlé müzliszelet ",,1,https://www.spar.hu/onlineshop/nestle-musli-chocolate-tejcsokolades-muzliszelet-reggelihez-35-g/p/454639009,4,11,2,10,94,1
+548,"Nestlé Trix gyümölcsös ízű ropogós gabonapehely vitaminokkal és ásványi anyagokkal ",300,"Nestlé gabonapehely",,1,https://www.spar.hu/onlineshop/nestle-trix-gyumolcsos-izu-ropogos-gabonapehely-vitaminokkal-es-asvanyi-anyagokkal-300-g/p/542910003,4,11,2,10,94,1
+549,"Nestlé Golden Minis ropogós, kekszes ízű gabonapehely-szelet",25,"Nestlé gabonapehely-szelet",,1,https://www.spar.hu/onlineshop/nestle-golden-minis-ropogos-kekszes-izu-gabonapehely-szelet-25-g/p/541918000,4,11,2,10,94,1
+550,"Nestlé Corn Flakes gluténmentes ropogós kukoricapehely vitaminokkal",375,"Nestlé kukoricapehely",,1,https://www.spar.hu/onlineshop/nestle-corn-flakes-glutenmentes-ropogos-kukoricapehely-vitaminokkal-375-g/p/510820006,4,11,2,10,94,1
+551,"Nestlé Nesquik Minis kakaós ízű ropogós mini gabonagolyók vitaminokkal és ásványi anyagokkal ",300,"Nestlé gabonagolyók",,1,https://www.spar.hu/onlineshop/nestle-nesquik-minis-kakaos-izu-ropogos-mini-gabonagolyok-vitaminokkal-es-asvanyi-anyagokkal-300-g/p/541806000,4,11,2,10,94,1
+552,"Nestlé Fitness Multigrain Protein Cocoa kakaós ízű gabonapehely-szelet édesítőszerrel",20,"Nestlé gabonapehely-szelet",,1,https://www.spar.hu/onlineshop/nestle-fitness-multigrain-protein-cocoa-kakaos-izu-gabonapehely-szelet-edesitoszerrel-20-g/p/535561007,4,11,2,10,94,1
+553,"Nestlé Fitness Cookies & Cream gabonapehely-szelet vitaminokkal és ásványi anyagokkal","23,5","Nestlé gabonapehely-szelet",,1,https://www.spar.hu/onlineshop/nestle-fitness-cookies-cream-gabonapehely-szelet-vitaminokkal-es-asvanyi-anyagokkal-235-g/p/523258001,4,11,2,10,94,1
+554,"Nestlé Musli tejcsokoládés-banános müzliszelet reggelihez ",35,"Nestlé müzliszelet ",,1,https://www.spar.hu/onlineshop/nestle-musli-tejcsokolades-bananos-muzliszelet-reggelihez-35-g/p/454642009,4,11,2,10,94,1
+555,"Nestlé Chocapic brownie ízű ropogós gabonapehely vitaminokkal és ásványi anyagokkal ",300,"Nestlé  gabonapehely ",,1,https://www.spar.hu/onlineshop/nestle-chocapic-brownie-izu-ropogos-gabonapehely-vitaminokkal-es-asvanyi-anyagokkal-300-g/p/53049,4,11,2,10,94,1
+556,"Nestlé Nesquik kakaós ízű, ropogós gabonapehely vitaminokkal és ásványi anyagokkal",225,"Nestlé  gabonapehely ",,1,https://www.spar.hu/onlineshop/nestle-nesquik-kakaos-izu-ropogos-gabonapehely-vitaminokkal-es-asvanyi-anyagokkal-225-g/p/342881008,4,11,2,10,94,1
+557,"Nestlé Nesquik Mix kakaós és vaníliaízű, ropogós gabonapehely vitaminokkal, ásványi anyagokkal",225,"Nestlé  gabonapehely ",,1,https://www.spar.hu/onlineshop/nestle-nesquik-mix-kakaos-es-vaniliaizu-ropogos-gabonapehely-vitaminokkal-asvanyi-anyagokkal-225-g/p/453827001,4,11,2,10,94,1
+558,"Nestlé Fitness granola áfonyával és tökmaggal",300,"Nestlé granola ",,1,https://www.spar.hu/onlineshop/nestle-fitness-granola-afonyaval-es-tokmaggal-300-g/p/500874002,4,11,2,10,94,1
+559,"Nestlé Cini Minis Churros ropogós, fahéjas gabonapehely teljes kiőrlésű búzával",300,"Nestlé  gabonapehely",,1,https://www.spar.hu/onlineshop/nestle-cini-minis-churros-ropogos-fahejas-gabonapehely-teljes-kiorlesu-buzaval-300-g/p/532781002,4,11,2,10,94,1
+560,"Nestlé KitKat kakaós ízű ropogós gabonapehely tejcsokoládéval",330,"Nestlé gabonapehely ",,1,https://www.spar.hu/onlineshop/nestle-kitkat-kakaos-izu-ropogos-gabonapehely-tejcsokoladeval-330-g/p/532203009,4,11,2,10,94,1
+561,"Nestlé Cookie Crisp süti formájú, csokiízű, ropogós gabonapehely",625,"Nestlé  gabonapehely",,1,https://www.spar.hu/onlineshop/nestle-cookie-crisp-suti-formaju-csokiizu-ropogos-gabonapehely-625-g/p/408634005,4,11,2,10,94,1
+562,"Nestlé Cini Minis fahéjas gabonapehely-szelet tejbevonó talppal vitaminokkal és kalciummal",25,"Nestlé gabonapehely-szelet",,1,https://www.spar.hu/onlineshop/nestle-cini-minis-fahejas-gabonapehely-szelet-tejbevono-talppal-vitaminokkal-es-kalciummal-25-g/p/222511001,4,11,2,10,94,1
+563,"Nestlé Chocapic csokiízű gabonapehely-szelet tejbevonó talppal vitaminokkal",25,"Nestlé gabonapehely-szelet ",,1,https://www.spar.hu/onlineshop/nestle-chocapic-csokiizu-gabonapehely-szelet-tejbevono-talppal-vitaminokkal-25-g/p/232959008,4,11,2,10,94,1
+564,"Nestlé Cini Minis ropogós fahéjas mini gabonagolyók teljes értékű búzával vitaminokkal, vassal",300,"Nestlé gabonagolyók",,1,https://www.spar.hu/onlineshop/nestle-cini-minis-ropogos-fahejas-mini-gabonagolyok-teljes-erteku-buzaval-vitaminokkal-vassal-300-g/p/541803009,4,11,2,10,94,1
+565,"Nestlé Fitness mézes granola ",300,"Nestlé  granola ",,1,https://www.spar.hu/onlineshop/nestle-fitness-mezes-granola-300-g/p/500876006,4,11,2,10,94,1
+566,"Nestlé Fitness epres gabonapehely-szelet vitaminokkal és ásványi anyagokkal reggelihez","23,5","Nestlé  gabonapehely-szelet",,1,https://www.spar.hu/onlineshop/nestle-fitness-epres-gabonapehely-szelet-vitaminokkal-es-asvanyi-anyagokkal-reggelihez-235-g/p/326218004,4,11,2,10,94,1
+567,"Nestlé Fitness tejcsokoládés-banános gabonapehely-szelet vitaminokkal és ásványi anyagokkal","23,5","Nestlé gabonapehely-szelet ",,1,https://www.spar.hu/onlineshop/nestle-fitness-tejcsokolades-bananos-gabonapehely-szelet-vitaminokkal-es-asvanyi-anyagokkal-235-g/p/489047008,4,11,2,10,94,1
+568,"Nestlé Musli meggyes müzliszelet reggelihez ",35,"Nestlé müzliszelet",,1,https://www.spar.hu/onlineshop/nestle-musli-meggyes-muzliszelet-reggelihez-35-g/p/454640005,4,11,2,10,94,1
+569,"Nestlé Cheerios mézes, ropogós gabonakarika vitaminokkal és ásványi anyagokkal ",375,"Nestlé gabonakarika",,1,https://www.spar.hu/onlineshop/nestle-cheerios-mezes-ropogos-gabonakarika-vitaminokkal-es-asvanyi-anyagokkal-375-g/p/527492005,4,11,2,10,94,1
+570,"Nestlé Fitness Protein kakaós ízű gabonapehely teljes értékű búzával, édesítőszerrel ",310,"Nestlé  gabonapehely ",,1,https://www.spar.hu/onlineshop/nestle-fitness-protein-kakaos-izu-gabonapehely-teljes-erteku-buzaval-edesitoszerrel-310-g/p/545990002,4,11,2,10,94,1
+571,"Nestlé Trix gyümölcsös ízű ropogós gabonapehely-szelet vitaminokkal és ásványi anyagokkal",17,"Nestlé gabonapehely-szelet ",,1,https://www.spar.hu/onlineshop/nestle-trix-gyumolcsos-izu-ropogos-gabonapehely-szelet-vitaminokkal-es-asvanyi-anyagokkal-17-g/p/542913004,4,11,2,10,94,1
+572,"Nestlé Corn Flakes gluténmentes gabonapehely-szelet vitaminokkal és ásványi anyagokkal",22,"Nestlé gabonapehely-szelet ",,1,https://www.spar.hu/onlineshop/nestle-corn-flakes-glutenmentes-gabonapehely-szelet-vitaminokkal-es-asvanyi-anyagokkal-22-g/p/510318008,4,11,2,10,94,1
+573,"Nestlé Chocapic csokiízű, ropogós gabonapehely vitaminokkal és ásványi anyagokkal",250,"Nestlé  gabonapehely ",,1,https://www.spar.hu/onlineshop/nestle-chocapic-csokiizu-ropogos-gabonapehely-vitaminokkal-es-asvanyi-anyagokkal-250-g/p/431340003,4,11,2,10,94,1
+574,"Nestlé Fitness Fiber méz ízű gabonapehely teljes értékű búzával, édesítőszerrel",310,"Nestlé Fitness gabonapehely ",,1,https://www.spar.hu/onlineshop/nestle-fitness-fiber-mez-izu-gabonapehely-teljes-erteku-buzaval-edesitoszerrel-310-g/p/545991009,4,11,2,10,94,1
+575,"Nestlé Fitness gabonapehely teljes értékű búzával és zabbal ",375,"Nestlé Fitness gabonapehely ",,1,https://www.spar.hu/onlineshop/nestle-fitness-gabonapehely-teljes-erteku-buzaval-es-zabbal-375-g/p/321169004,4,11,2,10,94,1
+576,"Nestlé Strawberry Minis ropogós, epres gabonapehely",375,"Nestlé  gabonapehely",,1,https://www.spar.hu/onlineshop/nestle-strawberry-minis-ropogos-epres-gabonapehely-375-g/p/527518002,4,11,2,10,94,1
+577,"Nestlé Fitness granola csokoládé darabokkal",300,"Nestlé granola",,1,https://www.spar.hu/onlineshop/nestle-fitness-granola-csokolade-darabokkal-300-g/p/512092005,4,11,2,10,94,1
+578,"Cerbona gluténmentes, laktózmentes epres-chia magos müzliszelet",35,"Cerbona  müzliszelet",,1,https://www.spar.hu/onlineshop/cerbona-glutenmentes-laktozmentes-epres-chia-magos-muzliszelet-35-g/p/544045000,4,76,2,10,95,1
+579,"Cerbona csokoládé-eper ízű zabkása",50,"Cerbona zabkása",,1,https://www.spar.hu/onlineshop/cerbona-csokolade-eper-izu-zabkasa-50-g/p/502870002,4,76,2,10,95,1
+580,"Cerbona csokis-kekszes müzliszelet",20,"Cerbona  müzliszelet",,1,https://www.spar.hu/onlineshop/cerbona-csokis-kekszes-muzliszelet-20-g/p/526199004,4,76,2,10,95,1
+581,"Cerbona Protein fehérjében gazdag pisztáciás müzliszelet",35,"Cerbona  müzliszelet",,1,https://www.spar.hu/onlineshop/cerbona-protein-feherjeben-gazdag-pisztacias-muzliszelet-35-g/p/545732008,4,76,2,10,95,1
+582,"Cerbona étcsokoládés-epres müzli ",200,"Cerbona  müzli ",,1,https://www.spar.hu/onlineshop/cerbona-etcsokolades-epres-muzli-200-g/p/526023002,4,76,2,10,95,1
+583,"Cerbona gluténmentes, laktózmentes csokoládés-meggyes müzliszelet",35,"Cerbona  müzliszelet",,1,https://www.spar.hu/onlineshop/cerbona-glutenmentes-laktozmentes-csokolades-meggyes-muzliszelet-35-g/p/429794009,4,76,2,10,95,1
+584,"Cerbona Rudi gluténmentes laktózmentes zabrúd epres töltelékkel kakaós bevonattal",30,"Cerbona Rudi zabrúd ",,1,https://www.spar.hu/onlineshop/cerbona-rudi-glutenmentes-laktozmentes-zabrud-epres-toltelekkel-kakaos-bevonattal-30-g/p/536699006,4,76,2,10,95,1
+585,"Cerbona Selection Flapjack zabszelet kókuszos marcipánnal, kakaós bevonó talppal",40,"Cerbona Selection zabszelet ",,1,https://www.spar.hu/onlineshop/cerbona-selection-flapjack-zabszelet-kokuszos-marcipannal-kakaos-bevono-talppal-40-g/p/533947001,4,76,2,10,95,1
+586,"Cerbona meggyes müzli",200,"Cerbona  müzli",,1,https://www.spar.hu/onlineshop/cerbona-meggyes-muzli-200-g/p/526025006,4,76,2,10,95,1
+587,"Cerbona meggyes müzliszelet",20,"Cerbona  müzliszelet",,1,https://www.spar.hu/onlineshop/cerbona-meggyes-muzliszelet-20-g/p/76232008,4,76,2,10,95,1
+588,"Cerbona Energy csokoládés-mandulás müzliszelet, magnéziummal ",35,"Cerbona  müzliszelet",,1,https://www.spar.hu/onlineshop/cerbona-energy-csokolades-mandulas-muzliszelet-magneziummal-35-g/p/472782008,4,76,2,10,95,1
+589,"Cerbona Protein fehérjében gazdag csokoládés-karamellás müzliszelet",35,"Cerbona müzliszelet",,1,https://www.spar.hu/onlineshop/cerbona-protein-feherjeben-gazdag-csokolades-karamellas-muzliszelet-35-g/p/472777004,4,76,2,10,95,1
+590,"Cerbona gyümölcsös müzliszelet",20,"Cerbona müzliszelet",,1,https://www.spar.hu/onlineshop/cerbona-gyumolcsos-muzliszelet-20-g/p/5142002,4,76,2,10,95,1
+591,"Cerbona instant zabpehely ",450,"Cerbona zabpehely ",,1,https://www.spar.hu/onlineshop/cerbona-instant-zabpehely-450-g/p/533950001,4,76,2,10,95,1
+592,"Cerbona diós zabszelet",40,"Cerbona zabszelet",,1,https://www.spar.hu/onlineshop/cerbona-dios-zabszelet-40-g/p/533879005,4,76,2,10,95,1
+593,"Cerbona csokoládés zabkása",55,"Cerbona zabkása",,1,https://www.spar.hu/onlineshop/cerbona-csokolades-zabkasa-55-g/p/506676006,4,76,2,10,95,1
+594,"Cerbona Müzli Max mogyorós-karamellás müzliszelet",30,"Cerbona  müzliszelet",,1,https://www.spar.hu/onlineshop/cerbona-muzli-max-mogyoros-karamellas-muzliszelet-30-g/p/542130005,4,76,2,10,95,1
+595,"Cerbona málnás sajttorta ízű müzliszelet",20,"Cerbona müzliszelet",,1,https://www.spar.hu/onlineshop/cerbona-malnas-sajttorta-izu-muzliszelet-20-g/p/542124004,4,76,2,10,95,1
+596,"Cerbona dupla csokis zabszelet",40,"Cerbona  zabszelet",,1,https://www.spar.hu/onlineshop/cerbona-dupla-csokis-zabszelet-40-g/p/533901003,4,76,2,10,95,1
+597,"Cerbona meggyes-vaníliás zabszelet",40,"Cerbona zabszelet",,1,https://www.spar.hu/onlineshop/cerbona-meggyes-vanilias-zabszelet-40-g/p/533865008,4,76,2,10,95,1
+598,"Cerbona Protein fehérjében gazdag banános müzliszelet ",35,"Cerbona müzliszelet ",,1,https://www.spar.hu/onlineshop/cerbona-protein-feherjeben-gazdag-bananos-muzliszelet-35-g/p/472784002,4,76,2,10,95,1
+599,"Cerbona kávés müzliszelet, fehér bevonó talppal",20,"Cerbona müzliszelet",,1,https://www.spar.hu/onlineshop/cerbona-kaves-muzliszelet-feher-bevono-talppal-20-g/p/377100006,4,76,2,10,95,1
+600,"Cerbona gluténmentes csokoládés-narancsos müzliszelet kakaós bevonó talppal",35,"Cerbona  müzliszelet ",,1,https://www.spar.hu/onlineshop/cerbona-glutenmentes-csokolades-narancsos-muzliszelet-kakaos-bevono-talppal-35-g/p/544056006,4,76,2,10,95,1
+601,"Cerbona Rudi gluténmentes laktózmentes zabrúd sárgabarackos töltelékkel kakaós bevonattal ",30,"Cerbona Rudi  zabrúd ",,1,https://www.spar.hu/onlineshop/cerbona-rudi-glutenmentes-laktozmentes-zabrud-sargabarackos-toltelekkel-kakaos-bevonattal-30-g/p/536701006,4,76,2,10,95,1
+602,"Cerbona piros gyümölcsös müzliszelet cukor hozzáadása nélkül, édesítőszerrel",20,"Cerbona müzliszelet ",,1,https://www.spar.hu/onlineshop/cerbona-piros-gyumolcsos-muzliszelet-cukor-hozzaadasa-nelkul-edesitoszerrel-20-g/p/331190005,4,76,2,10,95,1
+603,"Cerbona finomra őrölt zabpehelyliszt",500,"Cerbona zabpehelyliszt",,1,https://www.spar.hu/onlineshop/cerbona-finomra-orolt-zabpehelyliszt-500-g/p/416204009,4,76,2,10,95,1
+604,"Cerbona Müzli Max málnás-citromos müzliszelet ",30,"Cerbona  müzliszelet ",,1,https://www.spar.hu/onlineshop/cerbona-muzli-max-malnas-citromos-muzliszelet-30-g/p/542129009,4,76,2,10,95,1
+605,"Cerbona nagyszemű zabpehely",500,"Cerbona  zabpehely",,1,https://www.spar.hu/onlineshop/cerbona-nagyszemu-zabpehely-500-g/p/455072003,4,76,2,10,95,1
+606,"Cerbona Müzli dobostorta ízű müzliszelet",20,"Cerbona  müzliszelet",,1,https://www.spar.hu/onlineshop/cerbona-muzli-dobostorta-izu-muzliszelet-20-g/p/542123007,4,76,2,10,95,1
+607,"Cerbona Müzli Max csokoládés-karamellás müzliszelet",30,"Cerbona müzliszelet",,1,https://www.spar.hu/onlineshop/cerbona-muzli-max-csokolades-karamellas-muzliszelet-30-g/p/542125001,4,76,2,10,95,1
+608,"Cerbona Rudi gluténmentes laktózmentes zabrúd málnás töltelékkel kakaós bevonattal",30,"Cerbona Rudi  zabrúd ",,1,https://www.spar.hu/onlineshop/cerbona-rudi-glutenmentes-laktozmentes-zabrud-malnas-toltelekkel-kakaos-bevonattal-30-g/p/536700009,4,76,2,10,95,1
+609,"Cerbona Selection dobostorta ízű müzliszelet",22,"Cerbona  müzliszelet",,1,https://www.spar.hu/onlineshop/cerbona-selection-dobostorta-izu-muzliszelet-22-g/p/504494008,4,76,2,10,95,1
+610,"Cerbona Müzli Pumpkin Spice sütőtök fűszeres müzliszelet ",20,"Cerbona  müzliszelet ",,1,https://www.spar.hu/onlineshop/cerbona-muzli-pumpkin-spice-sutotok-fuszeres-muzliszelet-20-g/p/533909009,4,76,2,10,95,1
+611,"Cerbona Protein fehérjében gazdag csokoládés-banános zabkása édesítőszerekkel ",60,"Cerbona zabkása",,1,https://www.spar.hu/onlineshop/cerbona-protein-feherjeben-gazdag-csokolades-bananos-zabkasa-edesitoszerekkel-60-g/p/489405006,4,76,2,10,95,1
+612,"Durillo Spaghetti durum száraztészta ",500,"Durillo  száraztészta ",,1,https://www.spar.hu/onlineshop/durillo-spaghetti-durum-szarazteszta-500-g/p/42787006,4,76,2,12,96,1
+613,"Durillo Reginelle durum száraztészta",500,"Durillo száraztészta",,1,https://www.spar.hu/onlineshop/durillo-reginelle-durum-szarazteszta-500-g/p/42788003,4,76,2,12,96,1
+614,"Durillo Fusilli durum száraztészta",500,"Durillo  száraztészta",,1,https://www.spar.hu/onlineshop/durillo-fusilli-durum-szarazteszta-500-g/p/67023004,4,76,2,12,96,1
+615,"Durillo Penne durum száraztészta",500,"Durillo száraztészta",,1,https://www.spar.hu/onlineshop/durillo-penne-durum-szarazteszta-500-g/p/85297005,4,76,2,12,96,1
+616,"Durillo Farfalle durum száraztészta ",500,"Durillo száraztészta ",,1,https://www.spar.hu/onlineshop/durillo-farfalle-durum-szarazteszta-500-g/p/391930009,4,76,2,12,96,1
+617,"Durillo Chifferi Rigati durum száraztészta",500,"Durillo száraztészta",,1,https://www.spar.hu/onlineshop/durillo-chifferi-rigati-durum-szarazteszta-500-g/p/67022007,4,76,2,12,96,1
+618,"Gyermelyi Lasagne négytojásos durumtészta",500,"Gyermely durumtészta",,1,https://www.spar.hu/onlineshop/gyermelyi-lasagne-negytojasos-durumteszta-500-g/p/326059003,4,77,2,12,97,1
+619,"Gyermelyi hosszúmetélt 4 tojásos száraztészta 500 g",500,"Gyermelyi száraztészta ",,1,https://www.spar.hu/onlineshop/gyermelyi-hosszumetelt-4-tojasos-szarazteszta-500-g/p/493000,4,77,2,12,97,1
+620,"Gyermelyi pizzaliszt 00 típusú",1,"Pizzaliszt ",,1,https://www.spar.hu/onlineshop/gyermelyi-pizzaliszt-00-tipusu-1-kg/p/511825000,4,77,3,13,97,1
+621,"Gyermelyi olaszcsavart 4 tojásos száraztészta",500,"Gyermelyi száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-olaszcsavart-4-tojasos-szarazteszta-500-g/p/526319006,4,77,2,12,97,1
+622,"Gyermelyi Spaghetti teljes kiőrlésű durum száraztészta ",500,"Gyermelyi  száraztészta ",,1,https://www.spar.hu/onlineshop/gyermelyi-spaghetti-teljes-kiorlesu-durum-szarazteszta-500-g/p/533519000,4,77,2,12,97,1
+623,"Gyermelyi Vita Pasta Farfalle durum száraztészta",500,"Gyermelyi száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-vita-pasta-farfalle-durum-szarazteszta-500-g/p/326064007,4,77,2,12,97,1
+624,"Gyermelyi dörzstarhonya 4 tojásos száraztészta",500,"Gyermelyi  száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-dorzstarhonya-4-tojasos-szarazteszta-500-g/p/309068008,4,77,2,12,97,1
+625,"Gyermelyi cérnametélt 4 tojásos száraztészta",500,"Gyermelyi  száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-cernametelt-4-tojasos-szarazteszta-500-g/p/492003,4,77,2,12,97,1
+626,"Gyermelyi csipet 8 tojásos száraztészta",250,"Gyermelyi  száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-csipet-8-tojasos-szarazteszta-250-g/p/128049004,4,77,2,12,97,1
+627,"Gyermelyi Vita Pasta Fusilli durum száraztészta",500,"Gyermelyi  száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-vita-pasta-fusilli-durum-szarazteszta-500-g/p/414094008,4,77,2,12,97,1
+628,"Gyermelyi Vita Pasta Fusilli Tricolore durum száraztészta",500,"Gyermelyi  száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-vita-pasta-fusilli-tricolore-durum-szarazteszta-500-g/p/326063000,4,77,2,12,97,1
+629,"Gyermelyi copfocska 4 tojásos száraztészta ",500,"Gyermelyi száraztészta ",,1,https://www.spar.hu/onlineshop/gyermelyi-copfocska-4-tojasos-szarazteszta-500-g/p/2172002,4,77,2,12,97,1
+630,"Gyermelyi búzarétesliszt BFF 55",1,"Gyermelyi búzarétesliszt ",,1,https://www.spar.hu/onlineshop/gyermelyi-buzaretesliszt-bff-55-1-kg/p/312833006,4,77,3,13,97,1
+631,"Gyermelyi orsó 4 tojásos száraztészta",500,"Gyermelyi  száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-orso-4-tojasos-szarazteszta-500-g/p/2179001,4,77,2,12,97,1
+632,"Gyermelyi spagetti 4 tojásos száraztészta",500,"Gyermelyi száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-spagetti-4-tojasos-szarazteszta-500-g/p/491006,4,77,2,12,97,1
+633,"Gyermelyi fehér búzakenyérliszt BL 80",1,"Gyermelyi  búzakenyérliszt",,1,https://www.spar.hu/onlineshop/gyermelyi-feher-buzakenyerliszt-bl-80-1-kg/p/397777004,4,77,3,13,97,1
+634,"Gyermelyi szarvacska 4 tojásos száraztészta",500,"Gyermelyi  száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-szarvacska-4-tojasos-szarazteszta-500-g/p/2173009,4,77,2,12,97,1
+635,"Gyermelyi nagykocka 4 tojásos száraztészta",500,"Gyermelyi  száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-nagykocka-4-tojasos-szarazteszta-500-g/p/2168005,4,77,2,12,97,1
+636,"Gyermelyi makaróni 4 tojásos száraztészta",500,"Gyermelyi száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-makaroni-4-tojasos-szarazteszta-500-g/p/494007,4,77,2,12,97,1
+637,"Gyermelyi tarhonya 4 tojásos száraztészta",500,"Gyermelyi  száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-tarhonya-4-tojasos-szarazteszta-500-g/p/2166001,4,77,2,12,97,1
+638,"Gyermelyi étkezési búzadara BD",1,"Gyermelyi  búzadara ",,1,https://www.spar.hu/onlineshop/gyermelyi-etkezesi-buzadara-bd-1-kg/p/312832009,4,77,3,13,97,1
+639,"Gyermelyi csiga 8 tojásos száraztészta",500,"Gyermelyi  száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-csiga-8-tojasos-szarazteszta-250-g/p/154260008,4,77,2,12,97,1
+640,"Gyermelyi fusilli teljes kiőrlésű durum száraztészta",500,"Gyermelyi száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-fusilli-teljes-kiorlesu-durum-szarazteszta-500-g/p/533514005,4,77,2,12,97,1
+641,"Gyermelyi rövidmetélt 4 tojásos száraztészta",500,"Gyermelyi  száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-rovidmetelt-4-tojasos-szarazteszta-500-g/p/2170008,4,77,2,12,97,1
+642,"Gyermelyi kiskagyló 4 tojásos száraztészta",500,"Gyermelyi száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-kiskagylo-4-tojasos-szarazteszta-500-g/p/2167008,4,77,2,12,97,1
+643,"Gyermelyi csusza 4 tojásos száraztészta ",500,"Gyermelyi  száraztészta ",,1,https://www.spar.hu/onlineshop/gyermelyi-csusza-4-tojasos-szarazteszta-500-g/p/309069005,4,77,2,12,97,1
+644,"Gyermelyi cérnácska 8 tojásos száraztészta",250,"Gyermelyi  száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-cernacska-8-tojasos-szarazteszta-250-g/p/128051007,4,77,2,12,97,1
+645,"Gyermelyi Vita Pasta Spaghetti durum száraztészta",500,"Gyermelyi száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-vita-pasta-spaghetti-durum-szarazteszta-500-g/p/326061006,4,77,2,12,97,1
+646,"Gyermelyi Vita Pasta Reginelle durum száraztészta",500,"Gyermelyi  száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-vita-pasta-reginelle-durum-szarazteszta-500-g/p/344272002,4,77,2,12,97,1
+647,"Gyermelyi Expressz Spaghetti durum száraztészta",500,"Gyermelyi  száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-expressz-spaghetti-durum-szarazteszta-500-g/p/546231005,4,77,2,12,97,1
+648,"Gyermelyi Vita Pasta Tagliatelle durum száraztészta",400,"Gyermelyi  száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-vita-pasta-tagliatelle-durum-szarazteszta-400-g/p/512966009,4,77,2,12,97,1
+649,"Gyermelyi rövidcső 4 tojásos száraztészta",500,"Gyermelyi  száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-rovidcso-4-tojasos-szarazteszta-500-g/p/2171005,4,77,2,12,97,1
+650,"Gyermelyi gyufametélt 8 tojásos száraztészta",250,"Gyermelyi  száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-gyufametelt-8-tojasos-szarazteszta-250-g/p/214216006,4,77,2,12,97,1
+651,"Gyermelyi Expressz Chifferini durum száraztészta",500,"Gyermelyi  száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-expressz-chifferini-durum-szarazteszta-500-g/p/546232002,4,77,2,12,97,1
+652,"Gyermelyi Vita Pasta Chifferi Rrigati durum száraztészta ",500,"Gyermelyi  száraztészta ",,1,https://www.spar.hu/onlineshop/gyermelyi-vita-pasta-chifferi-rrigati-durum-szarazteszta-500-g/p/429642003,4,77,2,12,97,1
+653,"Gyermelyi Vita Pasta Penne durum száraztészta",500,"Gyermelyi  száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-vita-pasta-penne-durum-szarazteszta-500-g/p/326062003,4,77,2,12,97,1
+654,"Gyermelyi szélesmetélt 8 tojásos száraztészta",250,"Gyermelyi száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-szelesmetelt-8-tojasos-szarazteszta-250-g/p/258494002,4,77,2,12,97,1
+655,"Gyermelyi búzafinomliszt BL 55 ",1,"Búzafinomliszt BL 55 ",,1,https://www.spar.hu/onlineshop/gyermelyi-buzafinomliszt-bl-55-1-kg/p/271787006,4,77,3,13,97,1
+656,"Gyermelyi Expressz Fusilli durum száraztészta",500,"Gyermelyi száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-expressz-fusilli-durum-szarazteszta-500-g/p/546224007,4,77,2,12,97,1
+657,"Gyermelyi eperlevél 8 tojásos száraztészta",250,"Gyermelyi  száraztészta",,1,https://www.spar.hu/onlineshop/gyermelyi-eperlevel-8-tojasos-szarazteszta-250-g/p/128050000,4,77,2,12,97,1
+658,"Globus párolt csemegekukorica",340,"Párolt csemegekukorica",,1,https://www.spar.hu/onlineshop/globus-parolt-csemegekukorica-340-g/p/331411001,4,79,2,14,99,1
+659,"Globus Mix zöldborsó bébirápával ",400,"Zöldborsó bébirápával ",,1,https://www.spar.hu/onlineshop/globus-mix-zoldborso-bebirapaval-400-g/p/467970007,4,79,2,14,99,1
+660,"Globus Zsenge és finom vágott vajbab",660,"Zsenge  vajbab",,1,https://www.spar.hu/onlineshop/globus-zsenge-es-finom-vagott-vajbab-660-g/p/131315004,4,79,2,14,99,1
+661,"Globus Mix chilis zöldségkeverék ",400,"Chilis zöldségkeverék ",,1,https://www.spar.hu/onlineshop/globus-mix-chilis-zoldsegkeverek-400-g/p/467975002,4,79,2,14,99,1
+662,"Globus párolt csicseriborsó ",300,"Párolt csicseriborsó ",,1,https://www.spar.hu/onlineshop/globus-parolt-csicseriborso-300-g/p/472391002,4,79,2,14,99,1
+663,"Globus párolt szuperédes csemegekukorica ",340,"Párolt csemegekukorica ",,1,https://www.spar.hu/onlineshop/globus-parolt-szuperedes-csemegekukorica-340-g/p/356934004,4,79,2,14,99,1
+664,"Globus zöldborsó",400,Zöldborsó,,1,https://www.spar.hu/onlineshop/globus-zoldborso-400-g/p/516874003,4,79,2,14,99,1
+665,"Globus Gondosan válogatva zöldborsó",660,Zöldborsó,,1,https://www.spar.hu/onlineshop/globus-gondosan-valogatva-zoldborso-660-g/p/481276000,4,79,2,14,99,1
+666,"Globus nagyszemű fehérbab",326,"Nagyszemű fehérbab",,1,https://www.kifli.hu/26419-globus-nagyszemu-feherbab-326-g,4,79,2,14,99,1
+667,"Globus vágott zöldbab",400,"Vágott zöldbab",,1,https://www.kifli.hu/26422-globus-vagott-zoldbab-400-g,4,79,2,14,99,1
+668,"Globus vörös kidney bab",326,"Vörös kidney bab",,1,https://www.kifli.hu/26428-globus-voros-kidney-bab-326-g?q=globus&companyId=1&source=%7B%22favorite%22%3Afalse%2C%22touchpoint%22%3A%22Search%20Results%22%2C%22searchQuery%22%3A%22globus%22%7D,4,79,2,14,99,1
+669,"Naturfood Tropi Mix kandírozott trópusi gyümölcsök keveréke ",100,"Trópusi gyümölcsök keveréke ",,1,https://www.spar.hu/onlineshop/naturfood-tropi-mix-kandirozott-tropusi-gyumolcsok-kevereke-100-g/p/50267002,4,80,2,9,100,1
+670,"Naturfood Jumbo arany mazsola",150,"Arany mazsola",,1,https://www.spar.hu/onlineshop/naturfood-jumbo-arany-mazsola-150-g/p/480140005,4,80,2,9,100,1
+671,"Naturfood blansírozott mandulabél",100,Mandulabél,,1,https://www.spar.hu/onlineshop/naturfood-blansirozott-mandulabel-100-g/p/395327003,4,80,2,9,100,1
+672,"Naturfood Magmix diófélék keveréke ",100,"Diófélék keveréke ",,1,https://www.spar.hu/onlineshop/naturfood-magmix-diofelek-kevereke-100-g/p/263327005,4,80,2,9,100,1
+673,"Naturfood aszalt ananász",80,"Aszalt ananász",,1,https://www.spar.hu/onlineshop/naturfood-aszalt-ananasz-80-g/p/372516000,4,80,2,9,100,1
+674,"Naturfood Magkoktél olajos magvak keveréke salátához ",100,"Magkoktél salátához ",,1,https://www.spar.hu/onlineshop/naturfood-magkoktel-olajos-magvak-kevereke-salatahoz-100-g/p/276445000,4,80,2,9,100,1
+675,"Naturfood aszalt mangó",80,"Aszalt mangó",,1,https://www.spar.hu/onlineshop/naturfood-aszalt-mango-80-g/p/394655008,4,80,2,9,100,1
+676,"Naturfood banán chips",150,"Naturfood banán chips",,1,https://www.spar.hu/onlineshop/naturfood-banan-chips-150-g/p/502172007,4,80,2,10,100,1
+677,"Naturfood Csemege Mix aszalt gyümölcsök és diófélék",100,"Aszalt csemege",,1,https://www.spar.hu/onlineshop/naturfood-csemege-mix-aszalt-gyumolcsok-es-diofelek-100-g/p/423788004,4,80,2,9,100,1
+678,"Tolle Mini zsíros, félkemény trappista sajt 300 g",300,"Tolle trappista sajt ",,1,https://www.spar.hu/onlineshop/tolle-mini-zsiros-felkemeny-trappista-sajt-300-g/p/530542001,4,38,2,3,44,1
+679,"Tolle laktózmentes ömlesztett sajtkrém ",100,"Laktózmentes sajtkrém ",,1,https://www.spar.hu/onlineshop/tolle-laktozmentes-omlesztett-sajtkrem-100-g/p/481521001,4,38,2,3,44,1
+680,"Tolle Light zsírszegény félkemény trappista sajt",1,"Light trappista sajt",,1,https://www.spar.hu/onlineshop/tolle-light-zsirszegeny-felkemeny-trappista-sajt/p/288529002,4,38,3,3,44,1
+681,"Tolle szeletelt trappista sajt ",125,"Szeletelt trappista sajt ",,1,https://www.spar.hu/onlineshop/tolle-szeletelt-trappista-sajt-125-g/p/235980009,4,38,2,3,44,1
+682,"Tolle füst ízű szeletelt trappista sajt 125 g",125,"Tolle szeletelt trappista sajt",,1,https://www.spar.hu/onlineshop/tolle-fust-izu-szeletelt-trappista-sajt-125-g/p/248713007,4,38,2,3,44,1
+683,"Tolle UHT zsírszegény tej 1,5%",1,"UHT  tej 1,5%",,1,https://www.spar.hu/onlineshop/tolle-uht-zsirszegeny-tej-15-1-l/p/482977005,4,38,6,3,44,1
+684,"Tolle tejföl 20% ",325,"Tejföl 20% ",,1,https://www.spar.hu/onlineshop/tolle-tejfol-20-325-g/p/342157004,4,38,2,3,44,1
+685,"Tolle natúr vajkrém ",200,"Natúr vajkrém ",,1,https://www.spar.hu/onlineshop/tolle-natur-vajkrem-200-g/p/477493008,4,38,2,3,44,1
+686,"Tolle UHT félzsíros tej 2,8% ",1,"Tolle tej 2,8% ",,1,https://www.spar.hu/onlineshop/tolle-uht-felzsiros-tej-28-1-l/p/482979009,4,38,6,3,44,1
+687,"Tolle UHT habtejszín 30%",500,"Habtejszín 30%",,1,https://www.spar.hu/onlineshop/tolle-uht-habtejszin-30-05-l/p/482976008,4,38,5,3,44,1
+688,"Tolle Light szeletelt trappista sajt",125,"Szeletelt trappista sajt",,1,https://www.spar.hu/onlineshop/tolle-light-szeletelt-trappista-sajt-125-g/p/288527008,4,38,2,3,44,1
+689,"Tolle Szeletelt óvári sajt",125,"Szeletelt óvári sajt",,1,https://www.kifli.hu/16243-tolle-szeletelt-ovari-sajt,4,38,2,3,44,1
+690,"Tolle Teavaj",100,Teavaj,,1,https://www.kifli.hu/16384-tolle-teavaj,4,38,2,3,44,1
+691,"Cornexi citrom-lime töltött zabrudi ",30,"Cornexi  zabrudi ",,1,https://www.spar.hu/onlineshop/cornexi-citrom-lime-toltott-zabrudi-30-g/p/531835003,4,81,2,10,103,1
+692,"Cornexi sárgabarackos töltött zabrudi ",30,"Cornexi  zabrudi ",,1,https://www.spar.hu/onlineshop/cornexi-sargabarackos-toltott-zabrudi-30-g/p/515661000,4,81,2,10,103,1
+693,"Cornexi sós karamellás instant zabkása proteinnel",60,"Cornexi  zabkása",,1,https://www.spar.hu/onlineshop/cornexi-sos-karamellas-instant-zabkasa-proteinnel-60-g/p/496192005,4,81,2,10,103,1
+694,"Cornexi NEXI Piros gyümölcsös müzliszelet hozzáadott cukor nélkül ",25,"Cornexi müzliszelet ",,1,https://www.spar.hu/onlineshop/cornexi-nexi-piros-gyumolcsos-muzliszelet-hozzaadott-cukor-nelkul-25-g/p/487465002,4,81,2,10,103,1
+695,"Cornexi epres töltött zabrudi hozzáadott cukor nélkül ",30,"Cornexi  zabrudi ",,1,https://www.spar.hu/onlineshop/cornexi-epres-toltott-zabrudi-hozzaadott-cukor-nelkul-30-g/p/518209001,4,81,2,10,103,1
+696,"Cornexi többgabonás, vanília ízű instant zabkása chia maggal, édesítőszerrel",55,"Cornexi  zabkása ",,1,https://www.spar.hu/onlineshop/cornexi-tobbgabonas-vanilia-izu-instant-zabkasa-chia-maggal-edesitoszerrel-55-g/p/534218001,4,81,2,10,103,1
+697,"Cornexi málnás-citromos instant zabkása proteinnel, édesítőszerrel",50,"Cornexi  zabkása ",,1,https://www.spar.hu/onlineshop/cornexi-malnas-citromos-instant-zabkasa-proteinnel-edesitoszerrel-50-g/p/496193002,4,81,2,10,103,1
+698,"Cornexi kókuszos-mandulás instant zabkása chia maggal, édesítőszerrel",55,"Cornexi zabkása ",,1,https://www.spar.hu/onlineshop/cornexi-kokuszos-mandulas-instant-zabkasa-chia-maggal-edesitoszerrel-55-g/p/534208002,4,81,2,10,103,1
+699,"Cornexi almás-fahéjas instant zabkása édesítőszerrel",55,"Cornexi  zabkása ",,1,https://www.spar.hu/onlineshop/cornexi-almas-fahejas-instant-zabkasa-edesitoszerrel-55-g/p/534215000,4,81,2,10,103,1
+700,"Cornexi vörös áfonyás-meggyes instant zabkása proteinnel, édesítőszerrel",50,"Cornexi zabkása ",,1,https://www.spar.hu/onlineshop/cornexi-voros-afonyas-meggyes-instant-zabkasa-proteinnel-edesitoszerrel-50-g/p/496194009,4,81,2,10,103,1
+701,"Cornexi málnás töltött zabrudi",30,"Cornexi  zabrudi",,1,https://www.spar.hu/onlineshop/cornexi-malnas-toltott-zabrudi-30-g/p/526314001,4,81,2,10,103,1
+702,"Cornexi kék áfonyás töltött zabrudi",30,"Cornexi  zabrudi",,1,https://www.spar.hu/onlineshop/cornexi-kek-afonyas-toltott-zabrudi-30-g/p/532619008,4,81,2,10,103,1
+703,"Cornexi NEXI Kókuszos müzliszelet kakaós tejbevonó talppal hozzáadott cukor nélkül",25,"Cornexi  müzliszelet ",,1,https://www.spar.hu/onlineshop/cornexi-nexi-kokuszos-muzliszelet-kakaos-tejbevono-talppal-hozzaadott-cukor-nelkul-25-g/p/487467006,4,81,2,10,103,1
+704,"Müller Müllermilch Zero csokoládé ízű zsírszegény tejital édesítőszerekkel",387,"Müllermilch Zero  tejital ",,1,https://www.spar.hu/onlineshop/muller-mullermilch-zero-csokolade-izu-zsirszegeny-tejital-edesitoszerekkel-387-ml/p/522299005,4,13,5,3,104,1
+705,"Müller Riso tejberizs desszert csokoládé-mogyoró ízű készítménnyel",200,"Riso tejberizs desszert ",,1,https://www.spar.hu/onlineshop/muller-riso-tejberizs-desszert-csokolade-mogyoro-izu-keszitmennyel-200-g/p/466595003,4,13,2,3,104,1
+706,"Müller Riso tejberizs desszert vanília ízű készítménnyel 200 g",200,"Riso tejberizs ",,1,https://www.spar.hu/onlineshop/muller-riso-tejberizs-desszert-vanilia-izu-keszitmennyel-200-g/p/216254006,4,13,2,3,104,1
+707,"Müller Müllermilch banán ízű zsírszegény tejital",400,"Müllermilch  tejital",,1,https://www.spar.hu/onlineshop/muller-mullermilch-banan-izu-zsirszegeny-tejital-400-g/p/428839008,4,13,2,3,104,1
+708,"Müller Müllermilch csokoládé ízű zsírszegény tejital",400,"Müllermilch  tejital",,1,https://www.spar.hu/onlineshop/muller-mullermilch-csokolade-izu-zsirszegeny-tejital-400-g/p/247446005,4,13,2,3,85,1
+709,"Müller Riso tejberizs desszert áfonya készítménnyel",175,"Riso tejberizs ",,1,https://www.spar.hu/onlineshop/muller-riso-tejberizs-desszert-afonya-keszitmennyel-175-g/p/529754002,4,13,2,3,104,1
+710,"Müller Müllermilch csokoládé-karamell-keksz ízű zsírszegény tejital",400,"Müllermilch  tejital",,1,https://www.spar.hu/onlineshop/muller-mullermilch-csokolade-karamell-keksz-izu-zsirszegeny-tejital-400-g/p/520238006,4,13,2,3,104,1
+711,"Müller Mix vanília ízesítésű joghurt csokoládéval bevont puffasztott rizsgolyókkal",130,"Müller Mix  joghurt ",,1,https://www.spar.hu/onlineshop/muller-mix-vanilia-izesitesu-joghurt-csokoladeval-bevont-puffasztott-rizsgolyokkal-130-g/p/483931006,4,13,2,3,104,1
+712,"Müller Riso tejberizs desszert csokoládé ízű készítménnyel ",200,"Riso tejberizs ",,1,https://www.spar.hu/onlineshop/muller-riso-tejberizs-desszert-csokolade-izu-keszitmennyel-200-g/p/216187007,4,13,2,3,104,1
+713,"Müller Riso tejberizs desszert fahéj készítménnyel",200,"Riso tejberizs ",,1,https://www.spar.hu/onlineshop/muller-riso-tejberizs-desszert-fahej-keszitmennyel-200-g/p/216249002,4,13,2,3,104,1
+714,"Müller Riso tejberizs desszert eper készítménnyel",200,"Riso tejberizs ",,1,https://www.spar.hu/onlineshop/muller-riso-tejberizs-desszert-eper-keszitmennyel-200-g/p/216192001,4,13,2,3,104,1
+715,"Müller Riso tejberizs desszert meggy készítménnyel",200,"Riso tejberizs ",,1,https://www.spar.hu/onlineshop/muller-riso-tejberizs-desszert-meggy-keszitmennyel-200-g/p/216252002,4,13,2,3,104,1
+716,"Pacific Light kajszibarack extradzsem cukorral és édesítőszerrel ",200,"Pacific extradzsem ",,1,https://www.spar.hu/onlineshop/pacific-light-kajszibarack-extradzsem-cukorral-es-edesitoszerrel-200-g/p/360916003,4,82,2,14,105,1
+717,"Pacific sütésálló sárgabarack készítmény",500,"Sárgabarack készítmény",,1,https://www.spar.hu/onlineshop/pacific-sutesallo-sargabarack-keszitmeny-500-g/p/527987006,4,82,2,14,105,1
+718,"Pacific Ízemlékek prémium sárgabarack lekvár ",360,"Sárgabarack lekvár ",,1,https://www.spar.hu/onlineshop/pacific-izemlekek-premium-sargabarack-lekvar-360-g/p/358537005,4,82,2,14,105,1
+719,"Pacific sütésálló vegyes gyümölcs készítmény",500,"Gyümölcs készítmény",,1,https://www.spar.hu/onlineshop/pacific-sutesallo-vegyes-gyumolcs-keszitmeny-500-g/p/527994004,4,82,2,14,105,1
+720,"Pacific narancs marmelád csökkentett energiatartalommal, cukorral és édesítőszerrel",400,"Narancs marmelád ",,1,https://www.spar.hu/onlineshop/pacific-narancs-marmelad-csokkentett-energiatartalommal-cukorral-es-edesitoszerrel-400-g/p/401443000,4,82,2,14,105,1
+721,"Pacific áfonya extradzsem csökkentett energiatartalommal, cukorral és édesítőszerrel",400,"Áfonya extradzsem ",,1,https://www.spar.hu/onlineshop/pacific-afonya-extradzsem-csokkentett-energiatartalommal-cukorral-es-edesitoszerrel-400-g/p/112532000,4,82,2,14,105,1
+722,"Pacific prémium áfonya lekvár",265,"Prémium lekvár",,1,https://www.spar.hu/onlineshop/pacific-premium-afonya-lekvar-265-g/p/465764004,4,82,2,14,105,1
+723,"Pacific sütésálló szilva készítmény",500,"Szilva készítmény",,1,https://www.spar.hu/onlineshop/pacific-sutesallo-szilva-keszitmeny-500-g/p/527991003,4,82,2,14,105,1
+724,"Pacific Light eper extradzsem cukorral és édesítőszerrel",200,"Eper extradzsem ",,1,https://www.spar.hu/onlineshop/pacific-light-eper-extradzsem-cukorral-es-edesitoszerrel-200-g/p/360917000,4,82,2,14,105,1
+725,"Pacific prémium eper lekvár",265,"Eper lekvár",,1,https://www.spar.hu/onlineshop/pacific-premium-eper-lekvar-265-g/p/465697005,4,82,2,14,105,1
+726,"Pacific Ízemlékek szilva extradzsem",360,"Szilva extradzsem",,1,https://www.spar.hu/onlineshop/pacific-izemlekek-szilva-extradzsem-360-g/p/358545000,4,82,2,14,105,1
+727,"Pacific szamóca extradzsem csökkentett energiatartalommal, cukorral és édesítőszerrel ",400,"Szamóca extradzsem ",,1,https://www.spar.hu/onlineshop/pacific-szamoca-extradzsem-csokkentett-energiatartalommal-cukorral-es-edesitoszerrel-400-g/p/74878000,4,82,2,14,105,1
+728,"Pacific fahéjas szilva extradzsem csökkentett energiatartalommal, cukorral és édesítőszerrel",400,"Fahéjas szilva extradzsem ",,1,https://www.spar.hu/onlineshop/pacific-fahejas-szilva-extradzsem-csokkentett-energiatartalommal-cukorral-es-edesitoszerrel-400-g/p/358541002,4,82,2,14,105,1
+729,"Pacific Ízemlékek csipkebogyó extradzsem",360,"Csipkebogyó extradzsem",,1,https://www.spar.hu/onlineshop/pacific-izemlekek-csipkebogyo-extradzsem-360-g/p/358544003,4,82,2,14,105,1
+730,"Pacific ribizli extradzsem csökkentett energiatartalommal, cukorral és édesítőszerrel ",400,"Ribizli extradzsem ",,1,https://www.spar.hu/onlineshop/pacific-ribizli-extradzsem-csokkentett-energiatartalommal-cukorral-es-edesitoszerrel-400-g/p/357778003,4,82,2,14,105,1
+732,"Viennetta sós karamell jégkrém",650,"Sós karamell jégkrém",,1,https://www.spar.hu/onlineshop/viennetta-sos-karamell-jegkrem-650-ml/p/541717009,4,41,5,3,106,1
+733,"Viennetta menta ízű jégkrém ",650,"Menta ízű jégkrém ",,1,https://www.spar.hu/onlineshop/viennetta-menta-izu-jegkrem-650-ml/p/541708007,4,41,5,3,106,1
+734,"Viennetta vanília jégkrém kakaós bevonó rétegekkel",650,"Vanília jégkrém ",,1,https://www.spar.hu/onlineshop/viennetta-vanilia-jegkrem-kakaos-bevono-retegekkel-650-ml/p/21935008,4,41,5,3,106,1
+735,"Viennetta vanília ízű jégkrém és eper ízű jégkrém kakaós bevonó rétegekkel ",650,"Vanília ízű jégkrém ",,1,https://www.spar.hu/onlineshop/viennetta-vanilia-izu-jegkrem-es-eper-izu-jegkrem-kakaos-bevono-retegekkel-650-ml/p/537687002,4,41,5,3,106,1
+736,"Viennetta kakaós és fehércsokoládés jégkrém kakaós bevonó rétegekkel",650,"Kakaós és fehércsokoládés jégkrém ",,1,https://www.spar.hu/onlineshop/viennetta-kakaos-es-fehercsokolades-jegkrem-kakaos-bevono-retegekkel-650-ml/p/21939006,4,41,5,3,106,1
+737,"Vivera előfőzött vegán ropogós falatok szója- és búzaproteinből",150,"Vegán ropogós falatok",,1,https://www.spar.hu/onlineshop/vivera-elofozott-vegan-ropogos-falatok-szoja-es-buzaproteinbol-150-g/p/505219006,4,83,2,4,107,1
+738,"Vivera előfőzött vegán szója és búzafehérje falatkák",200,"Vegán falatkák",,1,https://www.spar.hu/onlineshop/vivera-elofozott-vegan-szoja-es-buzafeherje-falatkak-200-g/p/476656008,4,83,2,4,107,1
+739,"Vivera vegán lazac stílusú filé ",200,"Vegán lazac stílusú filé ",,1,https://www.spar.hu/onlineshop/vivera-vegan-lazac-stilusu-file-200-g/p/529783002,4,83,2,4,107,1
+740,"Vivera vegán natúr szelet",180,"Vegán szelet",,1,https://www.spar.hu/onlineshop/vivera-vegan-natur-szelet-180-g/p/518876005,4,83,2,4,107,1
+741,"Vivera Vegán pikáns ´dobverő´ szója- és búzafehérje alapú, előfőzött növényi rudak",216,"Vegán növényi rudak",,1,https://www.spar.hu/onlineshop/vivera-vegan-pikans-dobvero-szoja-es-buzafeherje-alapu-elofozott-novenyi-rudak-216-g/p/543276009,4,83,2,4,107,1
+742,"Vivera vegetáriánus spenótos sajtos szelet ",200,"Vegetáriánus szelet ",,1,https://www.spar.hu/onlineshop/vivera-vegetarianus-spenotos-sajtos-szelet-200-g/p/529772006,4,83,2,4,107,1
+743,"DESPAR teljes kiőrlésű kétszersült 36 db",320,"Kétszersült ",,1,https://www.spar.hu/onlineshop/despar-teljes-kiorlesu-ketszersult-36-db-320-g/p/487208005,4,84,2,12,108,1
+744,"DESPAR sütemény csokoládédarabokkal",210,"DESPAR sütemény ",,1,https://www.spar.hu/onlineshop/despar-sutemeny-csokoladedarabokkal-6-x-35-g-210-g/p/517643004,4,4,2,12,90,1
+745,"DESPAR felezett articsóka napraforgó étolajban ",290,"Felezett articsóka ",,1,https://www.spar.hu/onlineshop/despar-felezett-articsoka-napraforgo-etolajban-290-g/p/314596008,4,4,2,10,90,1
+746,"DESPAR PREMIUM citrom lekvár",350,"Citrom lekvár",,1,https://www.spar.hu/onlineshop/despar-premium-citrom-lekvar-350-g/p/517301003,4,4,2,10,90,1
+747,"Rauch Juice Bar 100% alma-szőlő-málnalé C-vitaminnal",800,"Rauch Juice Bar ",,1,https://www.spar.hu/onlineshop/rauch-juice-bar-100-alma-szolo-malnale-c-vitaminnal-800-ml/p/600034009,4,85,5,11,109,1
+749,"FRoSTA gyorsfagyasztott lazacos tészta ",400,"FRoSTA lazacos tészta ",,1,https://www.spar.hu/onlineshop/frosta-gyorsfagyasztott-lazacos-teszta-400-g/p/513086003,4,86,2,10,15,1
+750,"Globus sólet füstölt marhahússal",860,"Sólet füstölt marhahússal",,1,https://www.spar.hu/onlineshop/globus-solet-fustolt-marhahussal-860-g/p/16009004,4,87,2,14,83,1
+751,"Globus mexikói melegszendvicskrém",290,Melegszendvicskrém,,1,https://www.spar.hu/onlineshop/globus-mexikoi-melegszendvicskrem-290-g/p/113495007,4,87,2,14,83,1
+762,"S-Budget készre sütött zsemle lenmaggal",360," Zsemle lenmaggal",,1,https://www.spar.hu/onlineshop/s-budget-keszre-sutott-zsemle-lenmaggal-360-g/p/500751006,4,4,2,12,90,1
+763,"Bombajóó gyorsfagyasztott, előkelesztett, kakaós mini csiga 500 g",500,"Kakaós mini csiga",,1,https://www.spar.hu/onlineshop/bombajoo-gyorsfagyasztott-elokelesztett-kakaos-mini-csiga-500-g/p/363691006,4,88,2,14,110,1
+764,"Bombajóó előkelesztett, gyorsfagyasztott tepertős aprósütemény",600,"Tepertős aprósütemény",,1,https://www.spar.hu/onlineshop/bombajoo-elokelesztett-gyorsfagyasztott-tepertos-aprosutemeny-600-g/p/363662006,4,88,2,14,110,1
+765,"Bombajóó gyorsfagyasztott mogyorókrémes mini gombóc 600 g",600,"Mogyorókrémes mini gombóc ",,1,https://www.spar.hu/onlineshop/bombajoo-gyorsfagyasztott-mogyorokremes-mini-gomboc-600-g/p/363674009,4,88,2,14,110,1
+766,"Bombajóó előkelesztett, gyorsfagyasztott sajtos pogácsa",600,"Sajtos pogácsa",,1,https://www.spar.hu/onlineshop/bombajoo-elokelesztett-gyorsfagyasztott-sajtos-pogacsa-600-g/p/363657002,4,88,2,14,110,1
+767,"Bombajóó gyorsfagyasztott sajtkrémes mini Barrita",600,"Sajtkrémes mini Barrita",,1,https://www.spar.hu/onlineshop/bombajoo-gyorsfagyasztott-sajtkremes-mini-barrita-600-g/p/437130004,4,88,2,14,110,1
+768,"Pöttyös Túró Rudi desszertkészítmény kakaós étbevonattal, epres töltelékkel ",30," Túró Rudi epres",,1,https://www.spar.hu/onlineshop/pottyos-turo-rudi-desszertkeszitmeny-kakaos-etbevonattal-epres-toltelekkel-30-g/p/362021002,4,18,2,3,111,1
+769,"Pöttyös Túró Rudi natúr túródesszert",30,"Túró Rudi natúr",,1,https://www.spar.hu/onlineshop/pottyos-turo-rudi-natur-turodesszert-30-g/p/75175009,4,18,2,3,111,1
+770,"Pöttyös UHT, zsírszegény, madártej ízű tejital",300,"madártej ízű tejital",,1,https://www.spar.hu/onlineshop/pottyos-uht-zsirszegeny-madartej-izu-tejital-300-ml/p/537000009,4,18,5,3,111,1
+771,"Pöttyös Túró Rudi mogyorókrémes desszertkészítmény",51,"Túró Rudi mogyorókrémes",,1,https://www.spar.hu/onlineshop/pottyos-turo-rudi-mogyorokremes-desszertkeszitmeny-51-g/p/402760007,4,18,2,3,111,1
+772,"Pöttyös #Rudikornis desszertkészítmény málnás-gránátalmás töltelékkel",30,"Rudikornis ",,1,https://www.spar.hu/onlineshop/pottyos-rudikornis-desszertkeszitmeny-malnas-granatalmas-toltelekkel-30-g/p/527068002,4,18,2,3,111,1
+773,"Pöttyös kakaó",300,"Pöttyös kakaó",,1,https://www.spar.hu/onlineshop/pottyos-kakao-300-ml/p/488337001,4,18,5,3,111,1
+774,"Pöttyös Túró Rudi desszertkészítmény kakaós étbevonattal, szilvalekvárral",35,"Túró Rudi szilvalekvárral",,1,https://www.spar.hu/onlineshop/pottyos-turo-rudi-desszertkeszitmeny-kakaos-etbevonattal-szilvalekvarral-35-g/p/524726004,4,18,2,3,111,1
+775,"Pöttyös Túró Rudi Brownie-ízű túródesszert kakaós étbevonattal édesítőszerekkel",35,"Túró Rudi Brownie-ízű",,1,https://www.spar.hu/onlineshop/pottyos-turo-rudi-brownie-izu-turodesszert-kakaos-etbevonattal-edesitoszerekkel-35-g/p/532610005,4,18,2,3,111,1
+776,"Pöttyös Tejsüti tejes krémmel töltött kakaós piskóta",28," Tejsüti tejes krémmel",,1,https://www.spar.hu/onlineshop/pottyos-tejsuti-tejes-kremmel-toltott-kakaos-piskota-28-g/p/410291005,4,18,2,3,17,1
+777,"Pöttyös Túró Rudi madártejes ízű",51,"Túró Rudi madártejes",,1,https://www.spar.hu/onlineshop/pottyos-turo-rudi-madartejes-izu-51-g/p/517826001,4,18,2,3,111,1
+778,"Pöttyös Guru karamellás desszertkészítmény ",38,"Pöttyös Guru karamellás ",,1,https://www.spar.hu/onlineshop/pottyos-guru-karamellas-desszertkeszitmeny-38-g/p/353911008,4,18,2,3,111,1
+779,"Pöttyös Protein Turó Rudi natúr túródesszert kakaós étbevonattal, édesítőszerekkel 51 ",51," Protein Turó Rudi ",,1,https://www.spar.hu/onlineshop/pottyos-protein-turo-rudi-natur-turodesszert-kakaos-etbevonattal-edesitoszerekkel-51-g/p/545803005,4,18,2,3,111,1
+780,"Pöttyös kakaó 0% hozzáadott cukorral",300,"Pöttyös kakaó",,1,https://www.spar.hu/onlineshop/pottyos-kakao-0-hozzaadott-cukorral-300-ml/p/495454005,4,18,5,3,17,1
+781,"Pöttyös Óriás Túró Rudi natúr túródesszert tejbevonóval",51,"Túró Rudi natúr",,1,https://www.spar.hu/onlineshop/pottyos-orias-turo-rudi-natur-turodesszert-tejbevonoval-51-g/p/281128004,4,18,2,3,111,1
+782,"Pöttyös Guru 0% túródesszert kakaós étbevonattal, citromos krémtöltelékkel",30,"Pöttyös Guru citromos ",,1,https://www.spar.hu/onlineshop/pottyos-guru-0-turodesszert-kakaos-etbevonattal-citromos-kremtoltelekkel-30-g/p/537797008,4,18,2,3,111,1
+783,"Pöttyös Túró Rudi desszertkészítmény kakaós étbevonattal, édesítőszerekkel",35,"Túró Rudi édesítőszerekkel",,1,https://www.spar.hu/onlineshop/pottyos-turo-rudi-desszertkeszitmeny-kakaos-etbevonattal-edesitoszerekkel-35-g/p/517164004,4,18,2,3,111,1
+784,"Pöttyös Óriás Túró Rudi desszertkészítmény kakaós tejbevonattal kókusszal",51,"Túró Rudi kókusszal",,1,https://www.spar.hu/onlineshop/pottyos-orias-turo-rudi-desszertkeszitmeny-kakaos-tejbevonattal-kokusszal-51g/p/503947000,4,18,2,3,111,1
+785,"Pöttyös Tejsüti tejes krémmel töltött kakaós piskóta csokoládé bevonattal ",28,"Tejsüti csokoládé bevonattal",,1,https://www.spar.hu/onlineshop/pottyos-tejsuti-tejes-kremmel-toltott-kakaos-piskota-csokolade-bevonattal-28-g/p/474330009,4,18,2,3,17,1
+786,"Pöttyös laktózmentes natúr desszertkészítmény kakaós étbevonattal ",51,"laktózmentes natúr",,1,https://www.spar.hu/onlineshop/pottyos-laktozmentes-natur-desszertkeszitmeny-kakaos-etbevonattal-51-g/p/509026006,4,18,2,10,111,1
+787,"Pöttyös Protein Túró Rudi málnás túródesszert kakaós étbevonattal, édesítőszerekkel ",51,"Protein Túró Rudi málnás",,1,https://www.spar.hu/onlineshop/pottyos-protein-turo-rudi-malnas-turodesszert-kakaos-etbevonattal-edesitoszerekkel-51-g/p/545806006,4,18,2,3,111,1
+792,"Miil Mozzarella",125,"Miil Mozzarella",,1,https://www.kifli.hu/68950-miil-mozzarella?filters=marka%2Fmiil&q=Miil&companyId=1&source=%7B%22favorite%22%3Afalse%2C%22touchpoint%22%3A%22Search%20Results%22%2C%22searchQuery%22%3A%22Miil%22%7D,4,68,2,3,80,1
+793,"MMM Eperlekvár mézzel",200,"MMM Eperlekvár mézzel",,1,https://www.kifli.hu/104458-mmm-eperlekvar-mezzel-80,4,90,2,10,115,1
+794,"MMM Sárgabarack lekvár mézzel (80%)",200,"Sárgabarack lekvár mézzel ",,1,https://www.kifli.hu/104457-mmm-sargabarack-lekvar-mezzel-80,4,90,2,10,115,1
+795,"Magyar Méz Manufaktúra - Gyömbéres krémméz",250,"MMM  Gyömbéres krémméz",,1,https://www.kifli.hu/21397-magyar-mez-manufaktura-gyoemberes-kremmez,4,90,2,10,115,1
+796,"MMM Feketecseresznye-meggy lekvár mézzel",200," Feketecseresznye-meggy lekvár mézzel",,1,https://www.kifli.hu/102493-mmm-feketecseresznye-meggy-lekvar-mezzel-80,4,90,2,10,115,1
+797,"Fruttamax Bubble12 málna gyümölcsszörp",500,"Fruttamax Bubble12  gyümölcsszörp",,1,https://www.kifli.hu/108706-fruttamax-bubble12-malna-gyuemoelcsszoerp?themeId=bormarketing-nyari-katalogus-2025&source=%7B%22touchpoint%22%3A%22Micr,4,91,5,11,116,1
+802,"Gyulai csípős, szeletelt mangalica húsos kolbász",80,"Gyulai csípős, kolbász",,1,https://www.kifli.hu/31075-gyulai-csipos-szeletelt-mangalica-husos-kolbasz,4,62,2,2,25,1

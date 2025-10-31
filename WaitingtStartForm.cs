@@ -98,7 +98,7 @@ namespace cibusAddFoodsToDatabase
                 }
                 else
                 {
-                    MessageBox.Show("HIBA:Nem fut a MariaDB adatbázis!");
+                    MessageBox.Show("HIBA:Nem fut az adatbázis!");
                 }
                 resultAction(result, this);
             }));
@@ -127,7 +127,7 @@ namespace cibusAddFoodsToDatabase
 
         public void probaMySQL(int count_a) => Invoke(() =>
         {
-            probalbl.Text = $"Kapcsolódás MariaDB:{count_a}";
+            probalbl.Text = $"Kapcsolódás Adatbázis:{count_a}";
         });
         public void probaFTP(int count_a) => Invoke(() =>
         {

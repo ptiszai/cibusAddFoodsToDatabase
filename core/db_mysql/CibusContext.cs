@@ -27,6 +27,7 @@ public class CibusContext : DbContext
     public DbSet<cKepek> ckepek { get; set; }
     public DbSet<cVitaminasvany> cvitaminasvany { get; set; }
     public DbSet<cAllergia> callergiak { get; set; }
+    public DbSet<cSystem> csystem { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -214,13 +215,25 @@ public class CibusContext : DbContext
         entity.Property(v => v.Jod_μg);
         //  entity.HasOne(v => v.cTermek).WithOne(t => t.cvitaminasvany).HasForeignKey<cVitaminasvany>(v => v.ctermekid).IsRequired();
     });
-        modelBuilder.Entity<cAllergia>(entity =>
-        {
-            entity.HasKey(a => a.id);
-            entity.Property(a => a.allergianev).IsRequired();
-            entity.Property(a => a.allergialeiras);           
-        });
-
+    modelBuilder.Entity<cAllergia>(entity =>
+    {
+        entity.HasKey(a => a.id);
+        entity.Property(a => a.allergianev).IsRequired();
+        entity.Property(a => a.allergialeiras);           
+    });
+    modelBuilder.Entity<cSystem>(entity =>
+    {
+        entity.HasKey(s => s.id);
+        entity.Property(s => s.prog_version).IsRequired();
+        entity.Property(s => s.web_version).IsRequired();
+        entity.Property(s => s.cibus_db_server).IsRequired();
+        entity.Property(s => s.db_version).IsRequired();
+        entity.Property(s => s.db_server_ip).IsRequired();
+        entity.Property(s => s.server).IsRequired();
+        entity.Property(s => s.web_host).IsRequired();
+        entity.Property(s => s.programer_name).IsRequired();
+        entity.Property(s => s.programer_email).IsRequired();
+    });
     }
 }
 

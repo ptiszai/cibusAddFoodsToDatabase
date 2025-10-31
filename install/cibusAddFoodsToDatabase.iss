@@ -9,7 +9,7 @@
 
 #define AppName "cibusAddFoodsToDatabase"
 #define AppExeName "cibusAddFoodsToDatabase.exe"
-#define AppVersion "1.2.1 versanus server"
+#define AppVersion "1.2.2. versanus server"
 #define AppNameVersion "cibusAddFoodsToDatabase program" + AppVersion 
 #define ConfigDir "c:\Users\Public\cibusAddFoodsToDatabase"
 ; #define ConfigAssetsDir "c:\Users\Public\cibusAddFoodsToDatabase\Assets"
@@ -20,7 +20,7 @@
 ; NOTE: The value of AppId uniquely identifies this application.
 ; Do not use the same AppId value in installers for other applications.
 ; (To generate a new GUID, click Tools | Generate GUID inside the IDE.)
-AppId={{C8077C65-59A3-4705-B5A9-94504F442C0A}
+AppId={{C8077C65-59A3-4705-B6A9-94504F442C0A}
 AppName={#AppName}
 AppVerName={#AppNameVersion}
 AppPublisher=----

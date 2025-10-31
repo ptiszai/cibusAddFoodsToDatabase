@@ -1,0 +1,2 @@
+id,prog_version,web_version,cibus_db_server,db_version,db_server_ip,server,web_host,programer_name,programer_email
+1,1.2.1,1.0.1,cibushungaricus_DB2,"Mysql 8.4.7",81.0.107.10,Versanus,foodsdbcibus.eu,"Tiszai Istvan",tiszaii@hotmail.com

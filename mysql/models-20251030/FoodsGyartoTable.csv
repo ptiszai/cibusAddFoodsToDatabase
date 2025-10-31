@@ -1,0 +1,111 @@
+id,gyarnev,gyarshortname,gyarcim,gyarURL,gyaradoszam,gyarengedelyszam,gyarFELIR,cusers_uid
+1,nincs,NULL,nincs,nincs,nincs,nincs,nincs,4
+2,"The Coca-Cola Company",NULL,,,,NULL,,4
+3,"Dominikai Köztársaság",NULL,,,,NULL,,4
+4,Észak-Tirol,NULL,,,,NULL,,4
+5,"Magyarország, húsüzem",NULL,,,,NULL,,4
+6,"GoodMills Magyarország Malomipari Kft",NULL,"2900 Komárom, Klapka György út 40",,,NULL,,4
+7,"Magyarországi rizs termelő",NULL,,,,NULL,,4
+8,"Maggi termék",NULL,,https://www.maggi.hu/,,NULL,,4
+9,"Savencia F&D HU Zrt. Répcelaki üzeme",NULL,"9653 Répcelak,Vörösmarty u. 5/a",https://www.savenciacheeseusa.com/,11345996-2-19,,,4
+10,"Farm Tojás Kft.",NULL,"9028 Győr, Tárogató út 9.",https://www.farmtojas.hu/,11612746-2-08,NULL,,4
+11,"Lecker márka",NULL,,,,NULL,,4
+12,"Master Good Kft.",NULL,"4600 Kisvárda, Ipari út 9.",https://mastergood.hu/,12467037-2-15,NULL,,4
+13,"Kometa 99 Zrt.",NULL,"7400 Kaposvár, Pécsi utca 67-69.",https://www.kometa.hu/,13749619-2-14,NULL,,4
+14,"SPAR Magyarország Kereskedelmi húsüzem Kft.",NULL,"2060 Bicske, SPAR út 0326/1.",https://www.spar.hu/,10485824-2-07,,,4
+15,"FRoSTA Sp.Zo.o",NULL,"Lengyelország,85-778 Bydgoszcz,Witebska 63",https://www.frosta.pl/,,NULL,,4
+16,"Bonduelle inc/Ltd",NULL,Franciaország,https://www.bonduelle.com/en/,,NULL,,4
+17,"FrieslandCampina Inc.",NULL,"Nederland,3818 LE Amersfoort, Stationsplein 4",https://www.frieslandcampina.com/,,NULL,,4
+18,"Ukrajna édesipar",NULL,,,,NULL,,4
+19,"Hungaro-Food 2009 Kft",NULL,"5561 Békésszentandrás, Batthyány u. 30/a",https://hungarofood.hu/tortenetunk/,14650684-2-04,NULL,,4
+20,"Wiesbauer-Dunahús Kft.",NULL,"9071 Gönyű, Dózsa György u. 4.",https://wiesbauer-dunahus.hu/,10894868-2-08,NULL,,4
+21,"Riso Scotti SpA",NULL,"Olaszország, Pavia, 27100, Via Angelo Scotti, 2",https://www.risoscotti.it/,,NULL,,4
+22,"Hungerit Zrt.",NULL,"6600 Szentes, Attila út 2",https://valdor.hu/hungerit-zrt,11591094-2-06,,,4
+23,"Nádudvari Élelmiszer Kft.",NULL,"H-4181 Nádudvar, Gutenberg u. 1.",https://nadudvari.hu/,11156026-2-09,NULL,,4
+24,"Maspex Olympos Kft.",NULL,"H-6032 Nyárlőrinc, Fő u. 1",https://maspex.hu/,11775197-2-03,NULL,,4
+25,"Gyulahús Kft.",NULL,"5700 Gyula, Béke út 50.",https://www.gyulahus.hu/,24229342-2-04,NULL,,4
+26,"Fer-Betta Kft.",NULL,"1074 Budapest,Csengery utca 23. 1. em. 5",https://www.ferbetta.hu/index.php/hu/#ferbetta,12005576-2-42,NULL,,4
+27,"Alföldi Tej Kft.",NULL,"8000 Székesfehérvár, Seregélyesi út 127.",https://atej.hu/,13044859-2-07,NULL,,4
+28,"Univer Product Termelő és Kereskedelmi Zrt.",NULL,"6000 Kecskemét, Szolnoki út 35.",https://www.univer.hu/hu/termekek,11576228-2-03,NULL,,4
+29,"Iglo Austria GmbH",NULL,"Marchfelder Stß 2 A-2301 Groß Enzersdorf Ausztria",https://www.iglo.at/,62784838,NULL,,4
+30,"PA-COMP Kft.",NULL,"4244 Újfehértó, Szent István út 144",http://www.pa-comp.hu/,11247953-2-15,NULL,,4
+31,"Nagykun 2000 Mezőgazdasági Zrt.",NULL,"5310 Kisújszállás, Petőfi Sándor utca 20-22",https://nagykun.hu/,11984371-2-16,NULL,,4
+32,"Jacobs Douwe Egberts",NULL,"Oosterdoksstraat 80 1011 DK, Amszterdam",https://www.jacobsdouweegberts.com/contact-us/,,NULL,,4
+33,"Alba-Méz Kft.",NULL,"8000, Székesfehérvár, Kaptár utca 5.",https://www.albamez.hu/,11603236-2-07,NULL,,4
+35,"Naszálytej Zrt.",NULL,"2643 Vác, Deákvári fasor 10.",https://naszalytej.hu/kuldetesunk/,12031304-2-13,NULL,,4
+36,"Lesaffre Magyarország Kft.",NULL,"1222 Budapest Gyár utca 5-9.",https://lesaffre.hu/rolunk/lesaffre-magyarorszag/," 12052097-2-43",NULL,,4
+37,"Ceres Zrt.",NULL,"Győr, Reptéri út 1, 9027 Magyarország",https://ceressuto.hu/kapcsolat/,13597821-2-08,NULL,,4
+38,"Kotányi Hungária Kft.",NULL,"2045 Törökbálint Tópark u. 6.",https://www.kotanyi.com/hu/,10780208-2-13,NULL,,4
+39,"Prima Maroni Kft. ",NULL,"1211 Budapest, Déli-bekötő út 8.",https://maroni.hu/hu,10317376-2-43,NULL,,4
+40,"Rajo s.r.o.",NULL,"Studená 1749/35, 823 55 Bratislava, Szlovákia",https://www.rajo.sk/en/about-us/meggle/vision-and-mission,SK2020328629,NULL,,4
+41,"SOLE-MIZO ZRT.",NULL,"6728 Szeged Budapesti út 6.",https://mizo.hu/,11090799406,NULL,,4
+42,Danone,NULL,"Ul. Redutowa 9/23, 01-103 Warszawa, Województwo mazowieckie",https://danone.pl/,,NULL,,4
+43,"Real Nature Kft.",NULL,"1023 Budapest, Ürömi utca 45. I/5.",hhttps://www.real-nature.com/hu/,14774205-2-41,NULL,,4
+44,"Tolnatej Zrt.",NULL,"7100 Szekszárd Keselyűsi út 26.",http://www.tolle.hu/,11285562-2-17,NULL,,4
+45,"Dr. Oetker Magyarország Élelmiszer Kft.",NULL,"9241 Jánossomorja Franck u. 38-40.",https://www.oetker.hu/,11121316-2-44,NULL,,4
+46,"Mokate S.A.,",NULL,"ul. Katowicka 265a, 43-450 Ustroń,",https://mokate.com/en/,,NULL,,4
+47,"NESTLÉ HUNGÁRIA KFT.",NULL,"3900 Szerencs Rákóczi u. 122.",https://www.nestle.hu/rolunk/nestle-magyarorszagon/gyaraink,10571086-2-44,,,4
+48,"Unilever Magyarország Kft.",NULL,"1138 Budapest, Váci út 121-127. D épület",https://www.unilever.hu/,10584473-2-44,NULL,,4
+49,"Ve-Kon-Bo '99 Kft.",NULL,"8456 Noszlop, Dózsa György utca 1.",,11808390-2-19,NULL,,4
+50,"Burg ecet",NULL,,https://www.burg-ecet.hu/,,NULL,,4
+51,"Biopont Kft.",NULL,"2451 Ercsi Biopont utca 1.",https://biopont.hu/,12295784-2-07,NULL,,4
+52,"Mayer Szörp Kft.",NULL,"2092 Budakeszi, József Attila utca 73.",https://www.mayerszorp.com/,23479702-2-13,NULL,,4
+53,"Sió-Eckes Kft",NULL,"8600. Siófok Május 1 u. 61.",https://www.eckes-granini.hu/,11223755-2-14,NULL,,4
+54,"Cserpes-Sajtműhely Kft.",NULL,"9330 Kapuvár, Ipartelepi út 14. ",https://cserpessajtmuhely.hu/a-sajtmuhelyrol.php,23567038-2-08,NULL,,4
+55,"Fevita Hungary Zrt",NULL,"8000 Székesfehérvár, Raktár u. 1.",https://www.fevita.hu/elerhetosegeink/,10564303-2-07,NULL,,4
+56,"Ludwig & Mentesi Kft.",NULL,"2084 Pilisszentiván, Erzsébet Ipari park 4.",https://jokenyer.hu/,10979563-2-13,NULL,,4
+57,"Rádi Pékség Sütőipari Kft  ",NULL,"3300 Eger, Kistályai u. 5.",https://www.radipekseg.hu/,11804413-2-10,NULL,,4
+58,"Mogyi Kft.",NULL,"6500 Baja, Napraforgó utca 1.",https://mogyi.com/hu/termekek.html,10411030-2-03,NULL,,4
+59,"Pita-Bakkerij Cairo B.V.",NULL,"Bijsterhuizen 5123, 6604 LX Wijchen",https://www.pitta.nl/,,NULL,,4
+60,"Roberto Industria Alimentare s.r.l.",NULL,"Via dei Colli, 145 31058 Susegana (TV) Italia",https://robertoalimentare.com/,,NULL,,4
+61,Wasa,NULL,"Celle Németország",https://www.wasa.com/de-de/kontakt/#/account,,NULL,,4
+62,"Abonett Kft.",NULL,"2740 Abony Füzesér dűlő 16.",https://abonett.hu,24960458-2-13,,,4
+63,"Marmorstein és Szinek Kft.",NULL,"1117 Budapest, Budafoki út 111-113.",https://www.marmorstein.hu/,11744766-2-43,NULL,,4
+64,"Maszlik-tej kft",NULL,"2655 Szente 036 hrsz",https://www.maszliktej.hu/,24665555-212,NULL,,4
+65,"Biorganik Online Kft.",NULL,"1097 Budapest, Gubacsi út 47.",https://www.biorganik.hu/,14801055-2-43,NULL,,4
+66,"Vegan Health Kft.",NULL,"2119 Pécel, Határ út 3.",https://veganhealth.org/,26088158-2-13,NULL,,4
+67,"Pick Szeged Zrt.",NULL,"6725 Szeged Szabadkai út 18.",https://pick.hu/,11081492-4-06,NULL,,4
+68,"Gallicoop Zrt",NULL,"5540 Szarvas Ipartelep 531/1.",https://www.gallicoop.hu/termekek/,10259669-2-04,NULL,,4
+69,"Cafe Frei Kft.",NULL,"3170 Szécsény Rákóczi út 73.",https://www.cafefrei.hu/,12547854-2-12,NULL,,4
+70,"Sága Foods Zrt.",NULL,"9600 Sárvár Soproni u. 15.",https://saga.hu/,11301109-2-18,NULL,,4
+71,"Szarvasi Mozzarella Kft.,",NULL,"5556 Örménykút VI. kk. 119.",https://szarvasimozzarella.hu/rolunk,11048053-2-13,NULL,,4
+72,"Alföldi Hús Zrt.",NULL,"5540 Szarvas Orosházi út 5.",https://alfoldihus.hu/,11057831-2-04,NULL,,4
+73,"Privatmolkerei Bauer",NULL,"D-83512 Wasserburg/Inn",https://www.bauer-natur.de/,,NULL,,4
+74,"Stallmeiszter Kristóf ev.",NULL,"1077 Budapest, Csányi utca 9-11.",https://ebredj.com/collections/all,,NULL,,4
+75,"Fuchs Tojás Kft.",NULL,"8468 Kolontár, Szabadság major 0200/4. hrsz.",www.fuchstojas.hu,23358469-2-19,NULL,,4
+76,"Agro Tami, a.s.",NULL,"Cabajská 10 949 01 Nitra Szlovákia",https://tami.sk/,SK2020021641,NULL,,4
+77,"Kőröstej Kft.,",NULL,"2745 Kőröstetétlen Abonyi út 2.",https://www.korostej.hu/,10637959-2-44,NULL,,4
+78,"Hajdúhús 2000 Kft.,",NULL,"4030 Debrecen Diószegi út 7.",https://www.hajduhus2000kft.hu/,11620956-2-09,NULL,,4
+80,"Lactalis International",NULL,,https://www.lactalis-international.com/,,NULL,,4
+81,"Polser Sp. z o.o.",NULL,"Lengyelország ul Armii Krajowej 18.17-300 Siemiatycze",https://polser.eu/pl/kontakt/,9562125711,NULL,,4
+82,"Kuntej Zrt.",NULL,"5350 Tiszafüred Igari út 57",https://kuntej.hu/,10699041-2-41,NULL,,4
+83,"Hamé s.r.o.,",NULL,"Na Drahách 814 686 04 Kunovice Csehország",https://hame.cz/,,NULL,,4
+84,"Zott Polska Sp. z o.o.;",NULL,"ul. Chłodnicza 6 45-315 Opole Lengyelország",https://www2.zott-dairy.com/pl/,,NULL,,4
+85,"Merian Foods Élelmiszeripari Kft.",NULL,"5900 Orosháza Szarvasi utca 16",http://www.orsi.hu/," 14704336-2-04",NULL,,4
+86,"eFeF Élelmiszeripari Kereskedelmi Kft.,",NULL,"7630 Pécs Edison u. 116.",https://efef.hu/,11002123-2-02,NULL,,4
+87,"Konkoly Hús Kft.",NULL,"5100 Jászberény Zagyvapart tanya 68.",https://konkolyhus.hu/fooldal/,11279206-2-16,NULL,,4
+88,"Wiesbauer Österreichische Wurstspezialitäten GmbH.,",NULL,"Laxenburger Straße 256 A-1230 Wien Ausztria",https://www.wiesbauer.at/,,NULL,,4
+89,"Jásztej Kft. Miskolci Tejüzem,",NULL,"3534 Miskolc Erdélyi u. 1.",https://naszalytej.hu/markaink/jasztej/,24670597-2-16,NULL,,4
+90,"SPAR Österr. Warenhandels-AG",NULL,"Europastraße 3 5015 Salzburg Österreich",https://www.spar.at/,,NULL,,4
+91,"Tranzit-Food Kft.",NULL,"4362 Nyírgelse Debreceni út 1.",https://tranzitfood.hu/,14987878-4-09,NULL,,4
+92,"Fleischwaren Berger GesmbH & CoKG,",NULL,"Koglerstraße 8 3443 Sieghartskirchen Ausztria",www.berger-schinken.at,,NULL,,4
+93,"Alpro C.V.A.",NULL,"Vlamingstraat 28 8560 Wevelgem Belgium",https://www.alpro.com,,NULL,,4
+94,"Cereal Partners Poland Toruń-Pacific Sp. z o.o.",NULL,"ul. Szosa Lubicka 38/58 87-100 Toruń Lengyelország","https://pracodawcy.pracuj.pl/profile/cereal-partners-poland-torun-pacific-sp-z-o-o,5pnatt9,pl",,NULL,,4
+95,"Cerbona Élelmiszergyártó Zrt",NULL,"8000 Székesfehérvár Váralja sor 1-3. Magyarország",www.cerbona.com,32058693-2-41,NULL,,4
+96,"Balogh Tészta Zrt.",NULL,"6060 Tiszakécske Szolnoki út 68.",www.baloghteszta.hu,23521988-2-03,NULL,,4
+97,"Gyermelyi Zrt.",NULL,"2821 Gyermely Bajnai út 1.",https://gyermelyi.hu/,10467024-4-11,NULL,,4
+98,"Soós Tészta Kft.",NULL,"2220 Vecsés, Almáskert út 2.",www.soosteszta.hu,10895498-2-13,NULL,,4
+99,"GLOBUS Konzervipari ZRT",NULL,"4030 Debrecen, Monostorpályi út 92.",www.globus.hu,10874406-2-09,NULL,,4
+100,"Natur-Food Kft.",NULL,"2011 Budakalász Pomázi út 68.",www.naturfood.hu,11860059-2-13,NULL,,4
+101,Nestlé,NULL,,https://www.nestle.com/,,NULL,,4
+103,"Cornexi Food Kft.",NULL,"Székesfehérvár 8000 Repkény utca 1.",www.cornexi.com,14961757-2-13,NULL,,4
+104,"Molkerei Alois Müller GmbH & Co. KG,",NULL,"Zollerstraße 7 86850 Aretsried Németország",www.muller-dairy.com,,NULL,,4
+105,"Pacific Óceán Kft.",NULL,"2600 Vác, Szent László út 21/1-3",www.pacific.hu,10482058-2-13,NULL,,4
+106,"Unilever Global",NULL,,https://www.unilever.com/,,NULL,,4
+107,Vivera,NULL,"Handelsweg 9 7451 PJ Holten Hollandia",https://vivera.com/,,NULL,,4
+108,"Il Vecchio Forno SRL",NULL,"Via Oltre Agno, 7 36070 Brogliano (VI) Italia",https://www.ilvecchioforno.com/,,NULL,,4
+109,"Rauch Fruchtsäfte GmbH & Co OG,",NULL,"Langgasse 1 A-6830 Rankweil Austria",www.rauch.cc,,NULL,,4
+110,"P&P Pékáru Kft.",NULL,"6100 Kiskunfélegyháza X. ker. 92/b.",www.pekaru.hu,11424372-2-03,NULL,,4
+111,"FrieslandCampina Hungária ZRt. Mátészalkai Tejüzeme,",NULL,"4700 Mátészalk Jármi út 24.",www.pottyos.hu,,NULL,,4
+115,"Magyar Méz Manufaktúra Kft.",NULL,"1104 Budapest, Mádi utca 100.",https://mmm.hu/,25898480-2-42,NULL,,4
+116,"Yuva Kereskedelmi és Szolgáltató KFT.",NULL,"7696 Hidas, Dózsa György u. 12.",www.yuva.hu,13265302202,NULL,,4

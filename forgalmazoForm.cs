@@ -182,7 +182,7 @@ namespace cibusAddFoodsToDatabase
                                 forURL = _URL,
                                 foradoszam = _adoszam,
                                 cusers_uid = 4,
-                                cuser = context.cusers.FirstOrDefault(x => x.uid == 4),
+                                //cuser = context.cusers.FirstOrDefault(x => x.uid == 4),
                             };
                             context.cforgalmazo.Add(_forgalmazo);
                             context.SaveChanges();

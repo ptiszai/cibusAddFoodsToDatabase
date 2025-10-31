@@ -16,7 +16,7 @@ namespace cibusAddFoodsToDatabase
         public CultureInfo Culture;
         public static FTPClientClass Ftp;
         public static FtpClient? FtpClientConnect;
-        private string version = "pt-server:1.2.1";
+        private string version = "pt-server:1.2.2";
         private string DebugText = "";
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
@@ -32,10 +32,14 @@ namespace cibusAddFoodsToDatabase
 
         private BindingSource egysegbindingSource = new BindingSource();
         private List<cEgyseg> egysegList;
-        private readonly BindingSource gyartocomboBoxBindingSource = new();
+        //private readonly BindingSource gyartocomboBoxBindingSource = new();
 
         private List<cOsszetevok> osszetevok;
         private readonly BindingSource osszetevokbindingSource = new();
+
+        private BindingSource systembindingSource = new BindingSource();
+        private List<cSystem> systemList;
+        
         public cMainForm()
         {
             CultureInfo huHu = new CultureInfo("hu-HU");
@@ -183,8 +187,10 @@ namespace cibusAddFoodsToDatabase
                     osszetevokbindingSource.DataSource = osszetevok;
                     osszetevokdataGridView.DataSource = osszetevokbindingSource;
                     osszetevokdataGridView.FirstDisplayedScrollingRowIndex = osszetevokdataGridView.RowCount - 1;
-                    //this.UseWaitCursor = false;
-                    //return true;
+
+                    cSystemServices systemServices = new cSystemServices();
+                    systemList = systemServices.GetSystemAllList();
+                    //this.UseWaitCursor = false;                    
                     _result = true;
                 }
                 catch (Exception ex)
@@ -220,20 +226,21 @@ namespace cibusAddFoodsToDatabase
         }
 
         private void aboutBtn_Click(object sender, EventArgs e)
-        {
+        {            
             string _text = $"Cibus Hungaricus Alapitvany\n" +
                            $"cibusAddFoodsToDatabase Application.\n" +
                            $"Copyright@Tiszaii\n" +
-                           $"Tiszai István programozó mérnök.\n" +
-                           $"Hiba esetén ide kell írni, ha tud, képet is küldjön: tiszaii@hotmail.com\n" +
+                           $"{systemList[0].programer_name} programozó mérnök\n" +
+                           $"Hiba esetén ide kell írni, ha tud, képet is küldjön: {systemList[0].programer_email}\n" +
                            $"https://ptiszai.com/ \n" +
-                           $"Program version: {version}\n" +
-                           $"2025.10.04\n" +
-                           $"MariaDB version: {cOptions.MySQLVersion}\n" +
-                           $"Cibus VPS Linux server IP address: {cOptions.MySQLIPAddress}\n" +
+                           $"Program version: {systemList[0].prog_version}\n" +
+                           $"2025.10.30\n" +
+                           $"Adatbázis version: {systemList[0].db_version}\n" +
+                           $"Cibus VPS Linux server IP address: {systemList[0].db_server_ip}\n" +
                            $"Display Scale: {GetWindowsScaling()} %\n" +
-                           $"Budapest Versanus servers.\n" +
-                           $"https://foodsdbcibus.eu\n";
+                           $"Budapest {systemList[0].server} servers.\n" +
+                           $"https://foodsdbcibus.eu\n" +
+                           $"Web version: {systemList[0].web_version}\n";
             DialogResult _result = MessageBox.Show(_text, "Kik vagyunk?", MessageBoxButtons.OKCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
             if (_result == DialogResult.Yes)
             {

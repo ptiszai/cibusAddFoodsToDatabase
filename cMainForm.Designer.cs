@@ -367,7 +367,7 @@
             sorbarendezesgrpBx.Controls.Add(termekSorbarendezesradioBtn);
             sorbarendezesgrpBx.Location = new Point(3, 522);
             sorbarendezesgrpBx.Name = "sorbarendezesgrpBx";
-            sorbarendezesgrpBx.Size = new Size(490, 53);
+            sorbarendezesgrpBx.Size = new Size(501, 53);
             sorbarendezesgrpBx.TabIndex = 8;
             sorbarendezesgrpBx.TabStop = false;
             sorbarendezesgrpBx.Text = "sorbarendezes";
@@ -375,7 +375,7 @@
             // gyartokSorbarendezesradioBtn
             // 
             gyartokSorbarendezesradioBtn.AutoSize = true;
-            gyartokSorbarendezesradioBtn.Location = new Point(408, 25);
+            gyartokSorbarendezesradioBtn.Location = new Point(434, 24);
             gyartokSorbarendezesradioBtn.Name = "gyartokSorbarendezesradioBtn";
             gyartokSorbarendezesradioBtn.Size = new Size(70, 21);
             gyartokSorbarendezesradioBtn.TabIndex = 4;
@@ -399,7 +399,7 @@
             // forgalmazokSorbarendezesradioBtn
             // 
             forgalmazokSorbarendezesradioBtn.AutoSize = true;
-            forgalmazokSorbarendezesradioBtn.Location = new Point(311, 25);
+            forgalmazokSorbarendezesradioBtn.Location = new Point(329, 25);
             forgalmazokSorbarendezesradioBtn.Name = "forgalmazokSorbarendezesradioBtn";
             forgalmazokSorbarendezesradioBtn.Size = new Size(99, 21);
             forgalmazokSorbarendezesradioBtn.TabIndex = 3;
@@ -411,7 +411,7 @@
             // kategoriaSorbarendezesradioBtn
             // 
             kategoriaSorbarendezesradioBtn.AutoSize = true;
-            kategoriaSorbarendezesradioBtn.Location = new Point(231, 25);
+            kategoriaSorbarendezesradioBtn.Location = new Point(242, 26);
             kategoriaSorbarendezesradioBtn.Name = "kategoriaSorbarendezesradioBtn";
             kategoriaSorbarendezesradioBtn.Size = new Size(81, 21);
             kategoriaSorbarendezesradioBtn.TabIndex = 2;
@@ -448,7 +448,7 @@
             // termekdeleteBtn
             // 
             termekdeleteBtn.Image = Properties.Resources.minus_32x32;
-            termekdeleteBtn.Location = new Point(537, 533);
+            termekdeleteBtn.Location = new Point(550, 533);
             termekdeleteBtn.Name = "termekdeleteBtn";
             termekdeleteBtn.Size = new Size(32, 36);
             termekdeleteBtn.TabIndex = 3;
@@ -458,7 +458,7 @@
             // termekaddBtn
             // 
             termekaddBtn.Image = (Image)resources.GetObject("termekaddBtn.Image");
-            termekaddBtn.Location = new Point(499, 533);
+            termekaddBtn.Location = new Point(512, 535);
             termekaddBtn.Name = "termekaddBtn";
             termekaddBtn.Size = new Size(32, 36);
             termekaddBtn.TabIndex = 1;

@@ -1,0 +1,5 @@
+uid,uname,upwd,ufullname,ulevel,ucomment
+1,ptiszai,3995c4b26e5e18146487735c69253ef8,"Tiszai Istvan",2,vorosko
+2,admin,b4b8daf4b8ea9d39568719e1e320076f,---,2,rootroot
+3,cibus,25d55ad283aa400af464c76d713c07ad,"Cibus AlapĂ­tvĂˇny",1,12345678
+4,user,user1,NULL,0,"only read"
