@@ -61,45 +61,43 @@ namespace cibusAddFoodsToDatabase
                             ts.Hours, ts.Minutes, ts.Seconds,
                             ts.Milliseconds / 10);
                 if (result == true)
-                { // FTP
- 
-                    _count = 1;
-                    result = false;
-                    stopWatch.Reset();
-                    stopWatch.Start();                    
-                    Thread.Sleep(1000);
-                    //result = true;// !!!!!!!!!!!!!!!!!!!
-                    probaFTP(_count);
-                    while ((result == false) && (_count < 5))
-                    //while ((result == true))
-                    {
-                        result = checkFTP_Conn();
-                        Thread.Sleep(500);
-                        if (result == true)
-                            break;
-                       /* if (result == false)
-                            break;*/
-                        _count++;
-                        probaFTP(_count);
-                    }
-                    if (!result)
-                    {
-                        stopWatch.Stop();
-                        MessageBox.Show("HIBA:Nem fut a FTP szerver!");                        
-                    }
-                    else
-                    {
-                        stopWatch.Stop();
-                        TimeSpan ts0 = stopWatch.Elapsed;
-                        elapsedTime_ftp = String.Format("{0:00}:{1:00}:{2:00}",
-                                    ts.Hours, ts0.Minutes, ts0.Seconds,
-                                    ts0.Milliseconds / 10);
-                    }
-                }
-                else
-                {
-                    MessageBox.Show("HIBA:Nem fut az adatbázis!");
-                }
+                 { // FTP
+                     _count = 1;
+                     result = false;
+                     stopWatch.Reset();
+                     stopWatch.Start();                    
+                     Thread.Sleep(1000);
+                     //result = true;// !!!!!!!!!!!!!!!!!!!
+                     probaFTP(_count);
+                     while ((result == false) && (_count < 5))
+                     //while ((result == true))
+                     {
+                         result = checkFTP_Conn();
+                         Thread.Sleep(500);
+                         if (result == true)
+                             break;                       
+                         _count++;
+                         probaFTP(_count);
+                     }
+                     if (!result)
+                     {
+                         stopWatch.Stop();
+                         MessageBox.Show("HIBA:Nem fut a FTP szerver!");                        
+                     }
+                     else
+                     {
+                         stopWatch.Stop();
+                         TimeSpan ts0 = stopWatch.Elapsed;
+                         elapsedTime_ftp = String.Format("{0:00}:{1:00}:{2:00}",
+                                     ts.Hours, ts0.Minutes, ts0.Seconds,
+                                     ts0.Milliseconds / 10);
+                     }
+                 }
+                 else
+                 {
+                     MessageBox.Show("HIBA:Nem fut az adatbázis!");
+                 }
+                result = true;
                 resultAction(result, this);
             }));
         }

@@ -122,10 +122,10 @@ namespace cibusAddFoodsToDatabase.core
                     cOptions.CulturinfoIndex = 0;
                 }               
                 //_value1 = dataIni["General"]["mysql_ip"];
-                _value1 = dataIni["General"]["mariaDB_ip"];
+                _value1 = dataIni["General"]["mysqlDB_ip"];
                 cOptions.MySQLIPAddress = _value1;
                 //_value1 = dataIni["General"]["mysql_version"];
-                _value1 = dataIni["General"]["mariaDB_version"];
+                _value1 = dataIni["General"]["mysqlDB_version"];
                 cOptions.MySQLVersion = _value1;
                 _value1 = dataIni["General"]["images_domain"];
                 cOptions.Domain = _value1;

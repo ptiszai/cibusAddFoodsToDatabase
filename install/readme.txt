@@ -25,6 +25,8 @@ verzio:1.1.21 : 2025.05.20  -- ptiszai ftp images szerver.
 verzio:1.2.0  : 2025.09.24  -- versanus, marioDB és ftp images szerver. Javítások.
 verzio:1.2.1  : 2025.10.07  -- versanus, marioDB.
 verzio:1.2.2  : 2025.10.30  -- versanus, MySql, system tábla.
+verzio:1.2.3  : 2025.11.03  -- bug fix
+verzio:1.2.4  : 2025.11.10  -- login rendszer
 
 
 

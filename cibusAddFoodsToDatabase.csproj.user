@@ -4,6 +4,9 @@
     <Compile Update="allergiaInfoForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="cLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="cMainForm.cs">
       <SubType>Form</SubType>
     </Compile>

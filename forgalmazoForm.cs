@@ -22,6 +22,16 @@ namespace cibusAddFoodsToDatabase
                 addormofified = true;
             }
             InitializeComponent();
+            if (parent.user.ulevel > 0)
+            {
+                savebtn.Enabled = true;
+                modificationbtn.Enabled = true;
+            }
+            else
+            {
+                savebtn.Enabled = false;
+                modificationbtn.Enabled = false;
+            }
             CenterToScreen();
         }
         private void forgalmazoForm_Load(object sender, EventArgs e)
@@ -31,14 +41,26 @@ namespace cibusAddFoodsToDatabase
             try
             {
                 if (addormofified)
-                {
+                {  // save
                     modificationbtn.Enabled = false;
-                    savebtn.Enabled = true;
+                    if (parent.user.ulevel > 0)
+                    {
+                        savebtn.Enabled = true;
+                    }
+                    else
+                    {
+                        savebtn.Enabled = false;
+                    }
+                    //savebtn.Enabled = true;
                     return;
                 }
                 else
                 { // modosit
-                    modificationbtn.Enabled = true;
+                    if (parent.user.ulevel > 0)
+                    { modificationbtn.Enabled = true; }
+                    else
+                    { modificationbtn.Enabled = false; }
+                   // modificationbtn.Enabled = true;
                     savebtn.Enabled = false;
                     forgalmazoNevtextBx.ReadOnly = true;
                     forgalmazoNevtextBx.Text = forgalmazo.fornev;
@@ -181,7 +203,8 @@ namespace cibusAddFoodsToDatabase
                                 forcim = _cim,
                                 forURL = _URL,
                                 foradoszam = _adoszam,
-                                cusers_uid = 4,
+                               // cusers_uid = 4,
+                                cusers_uid = parent.user.uid,
                                 //cuser = context.cusers.FirstOrDefault(x => x.uid == 4),
                             };
                             context.cforgalmazo.Add(_forgalmazo);

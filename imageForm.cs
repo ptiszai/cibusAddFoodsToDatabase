@@ -7,10 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using MySqlX.XDevAPI;
 using System.Windows.Forms;
-/*using Org.BouncyCastle.Crypto.IO;
-using System.Windows.Forms;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-*/
+
 
 namespace cibusAddFoodsToDatabase
 {
@@ -45,6 +42,20 @@ namespace cibusAddFoodsToDatabase
             toolTip.SetToolTip(formatgrpBx, "Kép tömörítõ formátum fájl kiterjesztése, legjobb az adatbázinak az *.avif tömörítés, mert legkisebb a kép");
             toolTip.SetToolTip(conversionBtn, "Végrehajtja a kép konverzóját, pl.*.jpg -> *.avif");
             toolTip.SetToolTip(saveBtn, "Menti a kép adatait az adatbázisba.");
+            if ((parent.user.ulevel > 0) && (termek!.cusers_uid == parent.user.uid))
+            {
+                saveBtn.Enabled = true;
+                clearBtn.Enabled = true;
+                conversionBtn.Enabled = true;
+                loadimagefilebtn.Enabled = true;              
+            }
+            else
+            {
+                saveBtn.Enabled = false;
+                clearBtn.Enabled = false;
+                conversionBtn.Enabled = false;
+                loadimagefilebtn.Enabled = false;
+            }
             CenterToScreen();
             DirectoryInfo di = new DirectoryInfo("c:/Users/Public/cibusAddFoodsToDatabase/temp_images");
 
@@ -241,13 +252,15 @@ namespace cibusAddFoodsToDatabase
                         if ((kepek.Image_large == "nincs") || (kepek.Image_large == ""))
                         {
                             MessageBox.Show("Nem tudja beolvasni a termék nagy képet\nüres vagy hibás 1!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                            loadimagefilebtn.Enabled = true;
+                            if ((parent.user.ulevel > 0) && (termek!.cusers_uid == parent.user.uid))
+                                loadimagefilebtn.Enabled = true;
                             return;
                         }
                         if ((kepek.Image_small == "nincs") || (kepek.Image_small == ""))
                         {
                             MessageBox.Show("Nem tudja beolvasni a termék kicsi képet\nüres vagy hibás 2!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                            loadimagefilebtn.Enabled = true;
+                            if ((parent.user.ulevel > 0) && (termek!.cusers_uid == parent.user.uid))
+                                loadimagefilebtn.Enabled = true;
                             return;
                         }
 
@@ -269,7 +282,8 @@ namespace cibusAddFoodsToDatabase
                                 if (!cMainForm.Ftp.FileExist(_rfile_large))                            
                                 {
                                     MessageBox.Show("Nem tudja beolvasni a termék nagy képet\nüres vagy hibás 3.!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                                    loadimagefilebtn.Enabled = true;
+                                    if ((parent.user.ulevel > 0) && (termek!.cusers_uid == parent.user.uid))
+                                        loadimagefilebtn.Enabled = true;
                                    // _ftp.Disconnect();
                                     return;
                                 }
@@ -282,7 +296,8 @@ namespace cibusAddFoodsToDatabase
                                 if (!cMainForm.Ftp.DownloadFile(_lfile, _rfile_large))
                                 {
                                     MessageBox.Show("Nem tudja beolvasni a termék nagy képet\nletöltés hibás, vagy leállítva 4!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                                    loadimagefilebtn.Enabled = true;
+                                    if ((parent.user.ulevel > 0) && (termek!.cusers_uid == parent.user.uid))
+                                        loadimagefilebtn.Enabled = true;
                                    // _ftp.Disconnect();
                                     return;
                                 }
@@ -307,7 +322,8 @@ namespace cibusAddFoodsToDatabase
                                 if (!cMainForm.Ftp.FileExist(_rfile_small))
                                 {
                                     MessageBox.Show("Nem tudja beolvasni a termék kicsi képet\nüres vagy hibás 1.!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                                    loadimagefilebtn.Enabled = true;
+                                    if ((parent.user.ulevel > 0) && (termek!.cusers_uid == parent.user.uid))
+                                        loadimagefilebtn.Enabled = true;
                                   //  _ftp.Disconnect();
                                     return;
                                 }
@@ -327,7 +343,8 @@ namespace cibusAddFoodsToDatabase
                         if (_magicimageFromFile == null)
                         {
                             MessageBox.Show("Nem tudja beolvasni a termék nagy képet\n! new MagickImage", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                            loadimagefilebtn.Enabled = true;
+                            if ((parent.user.ulevel > 0) && (termek!.cusers_uid == parent.user.uid))
+                                loadimagefilebtn.Enabled = true;
                             return;
                         }
                         filenamebase = Path.GetFileNameWithoutExtension(kepek!.Image_large!);                    
@@ -351,19 +368,24 @@ namespace cibusAddFoodsToDatabase
                         else
                         {
                             MessageBox.Show("Nem tudja beolvasni a termék képet\nformátum üres vagy hibás!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                            loadimagefilebtn.Enabled = true;
+                            if ((parent.user.ulevel > 0) && (termek!.cusers_uid == parent.user.uid))
+                                loadimagefilebtn.Enabled = true;
                             return;
                         }
                     
                         imagesizeinValue.Text = $"{_magicimageFromFile.Width} x {_magicimageFromFile.Height}";
-                        clearBtn.Enabled = true;
+                        if ((parent.user.ulevel > 0) && (termek!.cusers_uid == parent.user.uid))
+                        {
+                            clearBtn.Enabled = true;
+                        }
                         var data = _magicimageFromFile.ToByteArray();
                         var _memJpgStream = new MemoryStream(data);
                         Image _source = Bitmap.FromStream(_memJpgStream);
                         if (_source == null)
                         {
                             MessageBox.Show("Kép formátum üres vagy hibás!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                            loadimagefilebtn.Enabled = true;
+                            if ((parent.user.ulevel > 0) && (termek!.cusers_uid == parent.user.uid))
+                                loadimagefilebtn.Enabled = true;
                         }
                         else
                         {
@@ -372,7 +394,8 @@ namespace cibusAddFoodsToDatabase
                     }
                     else
                     {
-                        loadimagefilebtn.Enabled = true;
+                        if ((parent.user.ulevel > 0) && (termek!.cusers_uid == parent.user.uid))
+                            loadimagefilebtn.Enabled = true;
                     }
                 }
                 catch (Exception ex)
@@ -415,7 +438,7 @@ namespace cibusAddFoodsToDatabase
                             {
                                 _kepek = new cKepek();
                                 //_kepek.ctermekid = ctermek!.Id;
-                                _new = true;
+                                _new = true;                                
 
                             }
                             string _format = string.Empty;

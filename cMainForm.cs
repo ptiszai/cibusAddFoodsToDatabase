@@ -8,16 +8,20 @@ using System.Data;
 using System.Diagnostics;
 using System.Globalization;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
 
 namespace cibusAddFoodsToDatabase
 {
     public partial class cMainForm : Form
     {
         public CultureInfo Culture;
+        public cUser user;
+
         public static FTPClientClass Ftp;
         public static FtpClient? FtpClientConnect;
-        private string version = "pt-server:1.2.2";
+        private string version = "pt-server:1.2.4";
         private string DebugText = "";
+        
         private BindingSource termekbindingSource = new BindingSource();
         private List<cTermek> termekList;
 
@@ -39,7 +43,9 @@ namespace cibusAddFoodsToDatabase
 
         private BindingSource systembindingSource = new BindingSource();
         private List<cSystem> systemList;
-        
+       
+
+
         public cMainForm()
         {
             CultureInfo huHu = new CultureInfo("hu-HU");
@@ -86,6 +92,8 @@ namespace cibusAddFoodsToDatabase
                     Application.ExitThread();
                     return;
                 }
+                
+                
                 // _waitingStartForm.imageNumber;
                 string _text = $"Cibus Server Connected\n" +
                                $"Database elapsed time:{_waitingStartForm.elapsedTime_mysql} hours:mins:secundums\n" +
@@ -97,12 +105,26 @@ namespace cibusAddFoodsToDatabase
                     Close();
                 }
 
+               // return;
             }
             // stopWatch.Stop();
             /*  string elapsedTime = String.Format("{0:00}:{1:00}:{2:00}.{3:00}",
                               ts.Hours, ts.Minutes, ts.Seconds,
                               ts.Milliseconds / 10);
               Console.WriteLine("RunTime " + elapsedTime);*/
+
+            // cLogin _loginForm = new cLogin();
+            user = new cUser();
+            cLogin _loginForm = new cLogin(ref user);
+            {
+                _loginForm.ShowDialog();
+
+            }
+           // string _uname = _loginForm.login.GetUname();
+           // int _ulevel = _loginForm.login.GetLevel();
+
+            //   login _login = new login();
+            //  bool _r = _login.CurrentUser("cibus");
 
             this.Visible = true;
             this.Enabled = true;
@@ -115,6 +137,17 @@ namespace cibusAddFoodsToDatabase
             if (!LoadTables())
             {
                 return;
+            }
+            usernameLbl.Text = user.uname;
+            if (user.ulevel > 0)
+            {
+                termekaddBtn.Enabled = true;
+                termekdeleteBtn.Enabled = true;
+            }
+            else
+            {
+                termekaddBtn.Enabled = false;
+                termekdeleteBtn.Enabled = false;
             }
         }
         private float GetWindowsScaling()
@@ -234,7 +267,7 @@ namespace cibusAddFoodsToDatabase
                            $"Hiba esetén ide kell írni, ha tud, képet is küldjön: {systemList[0].programer_email}\n" +
                            $"https://ptiszai.com/ \n" +
                            $"Program version: {systemList[0].prog_version}\n" +
-                           $"2025.10.30\n" +
+                           $"2025.11.10\n" +
                            $"Adatbázis version: {systemList[0].db_version}\n" +
                            $"Cibus VPS Linux server IP address: {systemList[0].db_server_ip}\n" +
                            $"Display Scale: {GetWindowsScaling()} %\n" +
@@ -251,11 +284,23 @@ namespace cibusAddFoodsToDatabase
         private void termekdataGridView_CellFormatting(object sender, DataGridViewCellFormattingEventArgs ev)
         {
             DebugText = "";
-            //termekdataGridView.RowHeaderCell.
-            termekdataGridView.Rows[ev.RowIndex].HeaderCell.Value = "klikk";
-            termekdataGridView.RowHeadersWidth = 80;
             try
             {
+                if ((user.ulevel > 0) && (termekList[ev.RowIndex].cusers_uid == user.uid))
+                {
+                    termekdataGridView.Rows[ev.RowIndex].DefaultCellStyle.BackColor = Color.LightGreen;
+                    termekdeleteBtn.Enabled = true;
+                   // termekaddBtn.Enabled = true;
+                }
+                else
+                {
+                    termekdeleteBtn.Enabled = false;
+                   // termekaddBtn.Enabled = false;
+                }
+                termekdataGridView.Rows[ev.RowIndex].HeaderCell.Value = "klikk";
+                termekdataGridView.RowHeadersWidth = 80;
+           // try
+           // {
                 if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("Neve"))
                 {
                     termekdataGridView.Columns[ev.ColumnIndex].DefaultCellStyle.BackColor = Color.LightPink;
@@ -381,7 +426,6 @@ namespace cibusAddFoodsToDatabase
                     //   ev.Value = termekList[ev.RowIndex].cosszetevokLista!.Osszetevokbazis;
                     // return;
                 }
-
             }
             catch (Exception ex)
             {
@@ -1248,7 +1292,12 @@ namespace cibusAddFoodsToDatabase
                   //string _forgalmazoNev = (string)termekdataGridView.Rows[e.RowIndex].Cells[0].Value;
                     if (!string.IsNullOrWhiteSpace(termekList[e.RowIndex].cforgalmazo!.forURL))
                     {
-                        Process.Start(new ProcessStartInfo() { FileName = termekList[e.RowIndex].cforgalmazo!.forURL, UseShellExecute = true });
+                        bool _isExist = termekList[e.RowIndex].cforgalmazo!.forURL!.Contains("https") ||
+                            termekList[e.RowIndex].cforgalmazo!.forURL!.Contains("http");                        
+                        if (_isExist)
+                        {
+                            Process.Start(new ProcessStartInfo() { FileName = termekList[e.RowIndex].cforgalmazo!.forURL, UseShellExecute = true });
+                        }
                     }
                     else
                     {
@@ -1260,7 +1309,12 @@ namespace cibusAddFoodsToDatabase
                 { // gyarto link.             
                     if (!string.IsNullOrWhiteSpace(termekList[e.RowIndex].cgyarto!.gyarURL))
                     {
-                        Process.Start(new ProcessStartInfo() { FileName = termekList[e.RowIndex].cgyarto!.gyarURL, UseShellExecute = true });
+                        bool _isExist = termekList[e.RowIndex].cgyarto!.gyarURL!.Contains("https") ||
+                                                   termekList[e.RowIndex].cgyarto!.gyarURL!.Contains("http");
+                        if (_isExist)
+                        {
+                            Process.Start(new ProcessStartInfo() { FileName = termekList[e.RowIndex].cgyarto!.gyarURL, UseShellExecute = true });
+                        }
                     }
                     else
                     {
@@ -1304,11 +1358,31 @@ namespace cibusAddFoodsToDatabase
             if (ev.TabPageIndex == 1)
             { //  gyarto            
                 gyartodataGridView.FirstDisplayedScrollingRowIndex = gyartodataGridView.RowCount - 1;
+                if (user.ulevel > 0)
+                {
+                    gyartoaddBtn.Enabled = true;
+                    gyartominuszBtn.Enabled = true;
+                }
+                else
+                {
+                    gyartoaddBtn.Enabled = false;
+                    gyartominuszBtn.Enabled = false;
+                }
             }
             else
             if (ev.TabPageIndex == 2)
             { //  forgalmazo               
                 forgalmazodataGridView.FirstDisplayedScrollingRowIndex = forgalmazodataGridView.RowCount - 1;
+                if (user.ulevel > 0)
+                {
+                    forgalmazoaddBtn.Enabled = true;
+                    forgalmazominuszBtn.Enabled = true;
+                }
+                else
+                {
+                    forgalmazoaddBtn.Enabled = false;
+                    forgalmazominuszBtn.Enabled = false;
+                }
             }
             else
             if (ev.TabPageIndex == 3)

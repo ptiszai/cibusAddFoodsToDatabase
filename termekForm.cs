@@ -1,11 +1,10 @@
 ﻿using cibusAddFoodsToDatabase.core;
 using cibusAddFoodsToDatabase.core.db_mysql;
 using cibusAddFoodsToDatabase.core.db_mysql.models;
-//using Microsoft.EntityFrameworkCore;
-//using EFCore.BulkExtensions;
 using EntityFramework.Exceptions.Common;
 using ImageMagick;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.VisualBasic.ApplicationServices;
 using System.Collections.Immutable;
 
 
@@ -35,6 +34,16 @@ namespace cibusAddFoodsToDatabase
               toolTip.SetToolTip(termekdeleteBtn, "Forgalmazó törlés");
               toolTip.SetToolTip(gyartoaddBtn, "Új gyártó hozzáadás");
               toolTip.SetToolTip(gyartominuszBtn, "Gyártó törlés");*/
+            if ((parent.user.ulevel > 0) && (termek!.cusers_uid == parent.user.uid))
+            {
+                savebtn.Enabled = true;
+                modificationbtn.Enabled = true;
+            }
+            else 
+            { 
+                savebtn.Enabled = false;
+                modificationbtn.Enabled = false;
+            }
             CenterToScreen();
         }
 
@@ -82,14 +91,26 @@ namespace cibusAddFoodsToDatabase
                 //  string _kategoriaNev = kategoriaNevcbb.Text;
                 //  string _egysegNev = egysegNevcbb.Text;
                 if (addormofified)
-                {
+                {   // save
                     modificationbtn.Enabled = false;
-                    savebtn.Enabled = true;
+                    //if (parent.user.ulevel>0)
+                    if (parent.user.ulevel > 0)
+                    {
+                        savebtn.Enabled = true;
+                    }
+                    else 
+                    { 
+                        savebtn.Enabled = false; 
+                    }
                     egysegNevcbb.Text = "nincs";
                 }
                 else
                 { // modosit
-                    modificationbtn.Enabled = true;
+                    if ((parent.user.ulevel > 0) && (termek.cusers_uid == parent.user.uid))
+                    { modificationbtn.Enabled = true; }
+                    else 
+                    { modificationbtn.Enabled = false; }
+                    //modificationbtn.Enabled = true;
                     savebtn.Enabled = false;
                     termekNevtextBx.Text = termek.Neve;
                     termekShortnametextBx.Text = termek.NeveShort;
@@ -373,7 +394,7 @@ namespace cibusAddFoodsToDatabase
                                 cegysegekid = _egyseg.id,
                                 callergiaid = 1,
                                 //cosszetevokid = _osszetevokLista.Id,                           
-                                cusers_uid = 4,
+                                cusers_uid = parent.user.uid,
                             };
                             context.ctermek.Add(_termek);
                             context.SaveChanges();

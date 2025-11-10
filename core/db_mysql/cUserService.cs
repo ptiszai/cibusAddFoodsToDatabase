@@ -178,7 +178,7 @@ namespace cibusAddFoodsToDatabase.core
             }
         }
         //-------------------------------------------------------
-        public cUser UsersingleOrDefaultRecord(string? Uname_a)
+        public cUser UsersingleOrDefaultRecord(string? uname_a)
         {
             using (var context = new CibusContext(cOptions.MySQLConnectionString!))
             {
@@ -186,7 +186,7 @@ namespace cibusAddFoodsToDatabase.core
                 {
                     var track = context.cusers
                         .AsNoTracking()
-                        .Where(t => t.uname == Uname_a).SingleOrDefault();
+                        .Where(t => t.uname == uname_a).SingleOrDefault();
                     if (track != null)
                     {
                         return track;

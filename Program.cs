@@ -76,7 +76,7 @@ namespace cibusAddFoodsToDatabase
                 }
             }
             cOptions.Init();
-
+           
             //MessageBox.Show("Please wait...", "Loading", MessageBoxButtons.OK, MessageBoxIcon.Information);
             /*string? conn_info = cOptions.MySQLConnectionString;
             if (!checkDB_Conn(conn_info!))

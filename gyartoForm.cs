@@ -23,6 +23,16 @@ namespace cibusAddFoodsToDatabase
                 addormofified = true;
             }
             InitializeComponent();
+            if (parent.user.ulevel > 0)
+            {
+                savebtn.Enabled = true;
+                modificationbtn.Enabled = true;
+            }
+            else
+            {
+                savebtn.Enabled = false;
+                modificationbtn.Enabled = false;
+            }
             CenterToScreen();
         }
 
@@ -36,11 +46,24 @@ namespace cibusAddFoodsToDatabase
                 if (addormofified)
                 {
                     modificationbtn.Enabled = false;
-                    savebtn.Enabled = true;
+                    if (parent.user.ulevel > 0)
+                    {
+                        savebtn.Enabled = true;
+                    }
+                    else
+                    {
+                        savebtn.Enabled = false;
+                    }
+                    //  savebtn.Enabled = true;
+                    return;
                 }
                 else
                 { // modosit
-                    modificationbtn.Enabled = true;
+                    if (parent.user.ulevel > 0)
+                    { modificationbtn.Enabled = true; }
+                    else
+                    { modificationbtn.Enabled = false; }
+                  //  modificationbtn.Enabled = true;
                     savebtn.Enabled = false;
                     gyartoNevtextBx.ReadOnly = true;
                     gyartoNevtextBx.Text = gyarto.gyarnev;
@@ -177,7 +200,8 @@ namespace cibusAddFoodsToDatabase
                                 gyarURL = _URL,
                                 gyaradoszam = _adoszam,
                                 gyarFELIR = _FELIR,
-                                cusers_uid = 4,
+                                cusers_uid = parent.user.uid,
+                                //cusers_uid = 4,
                             };
                             context.cgyarto.Add(_gyarto);
                             context.SaveChanges();
