@@ -14,11 +14,24 @@ namespace cibusAddFoodsToDatabase.core.db_mysql.models
     {// Blog
         [Key]
         public int Id { get; set; }
+        [Column(TypeName = "varchar(128)")]
         public string? Neve { get; set; }
+        [Column(TypeName = "varchar(64)")]
         public string? Mennyiseg { get; set; }
+        [Column(TypeName = "varchar(255)")]
         public string? NeveShort { get; set; }
+        [Column(TypeName = "varchar(255)")]
         public string? JogszabalyiNev { get; set; }       
         public int cIsImage { get; set; }
+        //BLOB, TEXT	65,535	byte[]
+        //MEDIUMBLOB, MEDIUMTEXT	16,777,215	byte[]
+        //LONGBLOB, LONGTEXT	4,294,967,295	byte[]
+        //public Blob cSmallImage { get; set; }
+        [MaxLength(64 * 1024)]
+        public byte[]? cSmallImage { get; set; }
+
+        public string? csSmallImageType { get; set; }
+        [Column(TypeName = "varchar(512)")]
         public string? Forraslink { get; set; }
         [ForeignKey("cgyartoid")]
         public int cgyartoid { get; set; }

@@ -45,7 +45,7 @@ public class CibusContext : DbContext
             entity.Property(u => u.uname).IsRequired();
             entity.Property(u => u.ufullname);
             entity.Property(u => u.ulevel).IsRequired();
-            entity.Property(u => u.ucomment);
+            entity.Property(u => u.ucomment);           
             entity.HasMany(u => u.cForgalmazo) // Order has many OrderItems
                   .WithOne(f => f.cuser)    // Each OrderItem has one Order
                   .HasForeignKey(f => f.cusers_uid); // OrderId is the FK in OrderItem
@@ -107,7 +107,8 @@ public class CibusContext : DbContext
       entity.Property(t => t.Neve).IsRequired();
       entity.Property(t => t.Mennyiseg);
       entity.Property(t => t.NeveShort);
-      entity.Property(t => t.cIsImage).IsRequired();
+      entity.Property(t => t.cIsImage);
+      entity.Property(p => p.cSmallImage).HasColumnType("varbinary").HasMaxLength(64 * 1024); ;
       entity.Property(t => t.Forraslink);
       entity.Property(t => t.JogszabalyiNev);                        
           

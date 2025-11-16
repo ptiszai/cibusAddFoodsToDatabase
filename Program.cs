@@ -10,7 +10,9 @@ using cibusAddFoodsToDatabase.core.db_mysql;
 // https://dev.mysql.com/downloads/connector/net/
 //using User = cibusAddFoodsToDatabase.core.db_mysql.models.User;
 //using var userContext = new UserContext(Environment.GetEnvironmentVariable("Connection"));
-
+// https://github.com/karenpayneoregon/efcore-dapper-dataprovider
+// https://github.com/PomeloFoundation/Pomelo.EntityFrameworkCore.MySql
+// https://stackoverflow.com/questions/1568557/how-can-i-make-the-cursor-turn-to-the-wait-cursor      
 /*
  * <string>.Name.Contains("Neve")
  * bool string.Equals(string str1, string str2)
@@ -25,6 +27,7 @@ namespace cibusAddFoodsToDatabase
         [STAThread]
         static void Main()
         {
+            bool _result = Directory.Exists("c:/Users/Public/cibusAddFoodsToDatabase/temp_images");
             DirectoryInfo di = new DirectoryInfo("c:/Users/Public/cibusAddFoodsToDatabase/temp_images");
 
             foreach (FileInfo file in di.GetFiles())
@@ -183,8 +186,7 @@ namespace cibusAddFoodsToDatabase
             ci.NumberFormat.NumberDecimalSeparator = ".";
             Thread.CurrentThread.CurrentCulture = ci; 
             ApplicationConfiguration.Initialize();
-            Application.Run(new cMainForm());
-          
+            Application.Run(new cMainForm());          
         }
 
         //------------------------------------------------

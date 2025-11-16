@@ -131,6 +131,7 @@ namespace cibusAddFoodsToDatabase.core
                 cOptions.Domain = _value1;
                 _value1 = dataIni["General"]["ftp_address"];
                 cOptions.FTP_address = _value1;
+
                 try
                 {
                     _value1 = dataIni["General"]["ftpReadTimeout"];
@@ -138,7 +139,9 @@ namespace cibusAddFoodsToDatabase.core
                     _value1 = dataIni["General"]["ftpDataConnectionConnectTimeout"];
                     cOptions.FtpDataConnectionConnectTimeout  = int.Parse(_value1) * 1000;
                     _value1 = dataIni["General"]["ftpDataConnectionReadTimeout"];
-                    cOptions.FtpDataConnectionReadTimeout = int.Parse(_value1) * 1000   ;
+                    cOptions.FtpDataConnectionReadTimeout = int.Parse(_value1) * 1000;
+                    _value1 = dataIni["General"]["trop"]; // Mysql port 3306 + trop integer.
+                    cOptions.MysqlPortNumber = 3306 + int.Parse(_value1);
                 }
                 catch (FormatException)
                 {

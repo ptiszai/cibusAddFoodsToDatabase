@@ -25,21 +25,22 @@ namespace cibusAddFoodsToDatabase.core
         static public int FtpReadTimeout { get; set; }
         static public int FtpDataConnectionConnectTimeout { get; set; }
         static public int FtpDataConnectionReadTimeout { get; set; }
+        static public int MysqlPortNumber { get; set; } // 3306 + trop integer.
 
         static public void Init()
         {
             //Log_info_tofile = false;
             //MySQLIPAddress = "188.157.56.99"; // my PC.
-            //MySQLIPAddress = "localhost";
+            MySQLIPAddress = "localhost";
             //MySQLIPAddress = "80.64.64.30"; // ptiszai
             //MySQLIPAddress = "185.33.55.23"; // cibushungaricus.hu
+            MysqlPortNumber = 3306;
             // localhost, csak root
-           // MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port=3306;database=cibushungaricus_db2;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
+            MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port=3306;database=cibushungaricus_db2;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
             // ptiszai
             // MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port=3306;database=ptiszai_foods;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
             // cibus server             
-            MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port=3306;database=cibushungaricus_db2;uid=cibushungaricus_dbuser;persistsecurityinfo=False;allowuservariables=False;password=\"\";ConnectionTimeout=30;Command Timeout=30;"; // 60 sec  
-            //MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port=3306;database=root;uid=cibushungaricus_dbuser;persistsecurityinfo=False;allowuservariables=False;password=\"\";ConnectionTimeout=30;Command Timeout=30;"; // 60 sec  
+            //MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port={MysqlPortNumber};database=cibushungaricus_db2;uid=cibushungaricus_dbuser;persistsecurityinfo=False;allowuservariables=False;password=\"\";ConnectionTimeout=30;Command Timeout=30;"; // 60 sec             
             CultureInfo = "hu-HU";
             CulturinfoIndex = 0;
             // cibus VPN dedikalt szerver

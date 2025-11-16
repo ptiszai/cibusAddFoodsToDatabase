@@ -42,15 +42,27 @@ namespace cibusAddFoodsToDatabase.core.db_mysql
                 using (var context = new CibusContext(cOptions.MySQLConnectionString!))
                 {                         
                      var   _termekList = context.ctermek                                        
-                                   //     .Include(t => t.cuser)
+                                  //      .Include(t => t.cuser)
                                         .Include(t => t.cgyarto)
                                         .Include(t => t.cforgalmazo)
                                         .Include(t => t.ckategoria)
                                         .Include(t => t.cegysegek)
-                                        .Include(t => t.cosszetevok)
-                                      
+                                        .Include(t => t.cosszetevok)                                      
                                         .AsNoTracking()
-                                        .ToList();                    
+                                        .ToList();
+                    if (_termekList is null)
+                    {
+                        return null;
+                    }
+                   // if (Convert.IsDBNul
+                  /*  var imageData = item.Photo;
+
+                    using (var ms = new MemoryStream(imageData, 0, imageData.Length))
+                    {
+                        ms.Write(imageData, 0, imageData.Length);
+                        photoContainer.Picture = Image.FromStream(ms, true);
+                    }*/
+
                     return _termekList;
                 }
             }

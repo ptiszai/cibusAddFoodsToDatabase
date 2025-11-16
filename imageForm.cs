@@ -4,9 +4,6 @@ using cibusAddFoodsToDatabase.core.db_mysql.models;
 using FluentFTP;
 using ImageMagick;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
-using MySqlX.XDevAPI;
-using System.Windows.Forms;
 
 
 namespace cibusAddFoodsToDatabase

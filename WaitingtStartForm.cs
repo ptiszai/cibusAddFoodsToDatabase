@@ -3,6 +3,7 @@ using MySql.Data.MySqlClient;
 using FluentFTP;
 using System.Diagnostics;
 using cibusAddFoodsToDatabase.core.db_mysql;
+using System.Diagnostics.Eventing.Reader;
 
 namespace cibusAddFoodsToDatabase
 {
@@ -55,6 +56,13 @@ namespace cibusAddFoodsToDatabase
                     _count++;
                     probaMySQL(_count);
                 }
+                if (_count >= 5)
+                {
+                  //  MessageBox.Show("HIBA:Nem fut az adatbázis!","Bezáródik a program", MessageBoxButtons.OK);
+                    //    Application.Exit();
+                    Application.ExitThread();
+                    //return;
+                }
                 stopWatch.Stop();
                 TimeSpan ts = stopWatch.Elapsed;
                 elapsedTime_mysql = String.Format("{0:00}:{1:00}:{2:00}",
@@ -95,9 +103,11 @@ namespace cibusAddFoodsToDatabase
                  }
                  else
                  {
-                     MessageBox.Show("HIBA:Nem fut az adatbázis!");
+                    MessageBox.Show("HIBA:Nem fut az adatbázis!");
+                    result = false;
                  }
-                result = true;
+                 
+                  //  result = true;
                 resultAction(result, this);
             }));
         }
