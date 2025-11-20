@@ -15,7 +15,7 @@ namespace cibusAddFoodsToDatabase
         private cKepek kepek;
         private MagickImage magicimage = new MagickImage();
         // [Params("jpeg", "jpg" "png", "webp", "avif")]
-        string InputExtension { get; set; } = string.Empty;
+        //string InputExtension { get; set; } = string.Empty;
         // [Params("jpg", "webp", "avif")]
         string OutputExtension { get; set; } = string.Empty;
         string filename_out { get; set; } = string.Empty;
@@ -78,8 +78,9 @@ namespace cibusAddFoodsToDatabase
                     var _fileext = Path.GetExtension(filename);
                     inimagenameValue.Text = filenamebase + _fileext;
                     inimageextValue.Text = _fileext;                    
-                    conversionBtn.Enabled = true;
-                    formatgrpBx.Enabled = true;                   
+                    //conversionBtn.Enabled = true;
+                    formatgrpBx.Enabled = true;
+                    conversion(filename);
                 }
                 catch (Exception ex)
                 {
@@ -107,6 +108,10 @@ namespace cibusAddFoodsToDatabase
             Close();
         }
         private void conversionBtn_Click(object sender, EventArgs e)
+        {
+        }
+
+        private bool conversion(string filename)
         { 
             try
             {
@@ -214,11 +219,13 @@ namespace cibusAddFoodsToDatabase
                 loadimagefilebtn.Enabled = false;
                // loadimagefilebtn.Enabled = true;
                 saveBtn.Enabled = true;
+                return true;
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message + "\nConversio.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
             }
+            return false;
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -241,7 +248,7 @@ namespace cibusAddFoodsToDatabase
                     if (termek!.cIsImage == 1)
                     {
                         cKepekServices? ckepekServices = new cKepekServices();
-                        kepek = ckepekServices!.GetKepekSingle(termek!.Id);
+                        kepek = ckepekServices!.GetKepekSingle(termek!.Id)!;
                         if (kepek == null)
                         {
                             return;
@@ -359,8 +366,7 @@ namespace cibusAddFoodsToDatabase
                         if (string.Equals(kepek!.Format, "jpg"))
                         {
                             _magicimageFromFile.Format = MagickFormat.Jpg;
-                            inimageextValue.Text = "jpg";
-                        
+                            inimageextValue.Text = "jpg";                        
                         }
                         else
                         {
@@ -456,7 +462,6 @@ namespace cibusAddFoodsToDatabase
                             _kepek.Format = _format;
                             _kepek.kepNev = termek!.Neve;
                             //var _bytedata = magicimage.ToByteArray();
-
                             //_kepek.Image = _bytedata.ToArray();
                             exitBtn.Enabled = false;
                             using (var context = new CibusContext(cOptions.MySQLConnectionString!))
@@ -474,11 +479,20 @@ namespace cibusAddFoodsToDatabase
                                     context.Entry(termek).State = EntityState.Modified;
                                     context.Entry(_kepek).State = EntityState.Modified;                                
                                 }
+                                //  filenamebase = Path.GetFileNameWithoutExtension(kepek!.Image_large!);
                                 string _rfile_large = $"{cOptions.HTTP_images_dir_in_server}" + "tr" + _kepek.ctermekid.ToString() + "_large.jpg";
                                 _kepek.Image_large = _rfile_large;
                                 string _rfile_small = $"{cOptions.HTTP_images_dir_in_server}" + "tr" + _kepek.ctermekid.ToString() + "_small.jpg";
                                 _kepek.Image_small = _rfile_small;
-
+                                if (File.Exists(filename_out))
+                                {
+                                    _kepek.SmallImage = File.ReadAllBytes(filename_out);
+                                    //_kepek.SmallImage = File.ReadAllBytes(Path.Combine(_images_dir_from_dump, _rfile_small));
+                                }
+                                else 
+                                {
+                                    MessageBox.Show("filename_out empty!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                                }
                                 context.SaveChanges();
                                 // Ftp part begin
                                /* FtpConfig _config = new FtpConfig();

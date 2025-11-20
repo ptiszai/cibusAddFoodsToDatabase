@@ -184,7 +184,6 @@
             termekdataGridView.CellFormatting += termekdataGridView_CellFormatting;
             termekdataGridView.DataError += termekdataGridView_DataError;
             termekdataGridView.RowHeaderMouseDoubleClick += termekdataGridView_RowHeaderMouseDoubleClick;
-            termekdataGridView.RowsAdded += termekdataGridView_RowsAdded;
             termekdataGridView.RowsRemoved += termekdataGridView_RowsRemoved;
             termekdataGridView.SelectionChanged += termekdataGridView_SelectionChanged;
             // 
@@ -447,6 +446,7 @@
             dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleLeft;
             gyartodataGridView.RowsDefaultCellStyle = dataGridViewCellStyle7;
             gyartodataGridView.RowTemplate.Height = 50;
+            gyartodataGridView.ScrollBars = ScrollBars.Vertical;
             gyartodataGridView.Size = new Size(970, 512);
             gyartodataGridView.TabIndex = 0;
             gyartodataGridView.CellFormatting += gyartodataGridView_CellFormatting;
@@ -568,7 +568,8 @@
             dataGridViewCellStyle9.WrapMode = DataGridViewTriState.True;
             forgalmazodataGridView.RowsDefaultCellStyle = dataGridViewCellStyle9;
             forgalmazodataGridView.RowTemplate.Height = 50;
-            forgalmazodataGridView.Size = new Size(1395, 512);
+            forgalmazodataGridView.ScrollBars = ScrollBars.Vertical;
+            forgalmazodataGridView.Size = new Size(970, 512);
             forgalmazodataGridView.TabIndex = 0;
             forgalmazodataGridView.CellFormatting += forgalmazodataGridView_CellFormatting;
             forgalmazodataGridView.RowHeaderMouseDoubleClick += forgalmazodataGridView_RowHeaderMouseDoubleClick;
@@ -645,6 +646,7 @@
             dataGridViewCellStyle10.WrapMode = DataGridViewTriState.True;
             kategoriadataGridView.RowsDefaultCellStyle = dataGridViewCellStyle10;
             kategoriadataGridView.RowTemplate.Height = 40;
+            kategoriadataGridView.ScrollBars = ScrollBars.Vertical;
             kategoriadataGridView.Size = new Size(976, 581);
             kategoriadataGridView.TabIndex = 0;
             kategoriadataGridView.CellFormatting += kategoriadataGridView_CellFormatting;
@@ -943,7 +945,7 @@
             Neve.ReadOnly = true;
             Neve.Resizable = DataGridViewTriState.False;
             Neve.ToolTipText = "termék neve";
-            Neve.Width = 120;
+            Neve.Width = 125;
             // 
             // image
             // 

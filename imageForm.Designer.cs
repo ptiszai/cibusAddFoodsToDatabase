@@ -179,6 +179,7 @@
             conversionBtn.TabIndex = 12;
             conversionBtn.Text = "konverzió";
             conversionBtn.UseVisualStyleBackColor = true;
+            conversionBtn.Visible = false;
             conversionBtn.Click += conversionBtn_Click;
             // 
             // label5

@@ -44,6 +44,11 @@ namespace cibusAddFoodsToDatabase
             {
                 file.Delete();
             }
+            di = new DirectoryInfo("c:/Users/Public/cibusAddFoodsToDatabase/output_images");
+            foreach (FileInfo file in di.GetFiles())
+            {
+                file.Delete();
+            }
 
             if (!Directory.Exists(cOptions.Base_dir))
             {

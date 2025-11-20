@@ -27,11 +27,11 @@ namespace cibusAddFoodsToDatabase.core.db_mysql.models
         //MEDIUMBLOB, MEDIUMTEXT	16,777,215	byte[]
         //LONGBLOB, LONGTEXT	4,294,967,295	byte[]
         //public Blob cSmallImage { get; set; }
-        [MaxLength(64 * 1024)]
-        public byte[]? cSmallImage { get; set; }
+       /* [MaxLength(64 * 1024)]
+        public byte[]? cSmallImage { get; set; }*/
 
-        public string? csSmallImageType { get; set; }
-        [Column(TypeName = "varchar(512)")]
+      /*  public string? csSmallImageType { get; set; }
+        [Column(TypeName = "varchar(512)")]*/
         public string? Forraslink { get; set; }
         [ForeignKey("cgyartoid")]
         public int cgyartoid { get; set; }

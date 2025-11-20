@@ -1,5 +1,7 @@
 ﻿
 
+using System.Windows.Forms;
+
 namespace cibusAddFoodsToDatabase.core
 {
     static public class cOptions
@@ -31,16 +33,16 @@ namespace cibusAddFoodsToDatabase.core
         {
             //Log_info_tofile = false;
             //MySQLIPAddress = "188.157.56.99"; // my PC.
-            MySQLIPAddress = "localhost";
+            //MySQLIPAddress = "localhost";
             //MySQLIPAddress = "80.64.64.30"; // ptiszai
             //MySQLIPAddress = "185.33.55.23"; // cibushungaricus.hu
             MysqlPortNumber = 3306;
             // localhost, csak root
-            MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port=3306;database=cibushungaricus_db2;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
+            //MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port=3306;database=cibushungaricus_db2;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
             // ptiszai
             // MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port=3306;database=ptiszai_foods;uid=root;persistsecurityinfo=True;allowuservariables=True;password=Alma2024#alma";
             // cibus server             
-            //MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port={MysqlPortNumber};database=cibushungaricus_db2;uid=cibushungaricus_dbuser;persistsecurityinfo=False;allowuservariables=False;password=\"\";ConnectionTimeout=30;Command Timeout=30;"; // 60 sec             
+            MySQLConnectionString = $"server={cOptions.MySQLIPAddress};port={cOptions.MysqlPortNumber};database=cibushungaricus_db2;uid=cibushungaricus_dbuser;persistsecurityinfo=False;allowuservariables=False;password=\"\";ConnectionTimeout=30;Command Timeout=30;"; // 60 sec             
             CultureInfo = "hu-HU";
             CulturinfoIndex = 0;
             // cibus VPN dedikalt szerver
@@ -51,11 +53,13 @@ namespace cibusAddFoodsToDatabase.core
             //FTP_username = "ptiszai";
             //FTP_user_pwd = "86bj8CJlfPn3qfSdot";
             FTP_username = "cibus";
-            FTP_user_pwd = "cibus+!2024XYZ!&It6";
+            FTP_user_pwd = "cibus+!2025XYZ!&It6";
             HTTP_images_dir_in_server = $"https://{cOptions.Domain}/images/";
-           /* FtpReadTimeout = 15000;
-            FtpDataConnectionConnectTimeout = 10000;
-            FtpDataConnectionReadTimeout = 10000;*/
+            /* FtpReadTimeout = 15000;
+             FtpDataConnectionConnectTimeout = 10000;
+             FtpDataConnectionReadTimeout = 10000;*/
+            Console.WriteLine($"MySQLIPAddress: {cOptions.MySQLIPAddress}, port: {cOptions.MysqlPortNumber}, domain:{cOptions.Domain}");
+
             return;
         }
         #endregion

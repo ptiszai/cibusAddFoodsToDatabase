@@ -108,7 +108,7 @@ public class CibusContext : DbContext
       entity.Property(t => t.Mennyiseg);
       entity.Property(t => t.NeveShort);
       entity.Property(t => t.cIsImage);
-      entity.Property(p => p.cSmallImage).HasColumnType("varbinary").HasMaxLength(64 * 1024); ;
+      //entity.Property(p => p.cSmallImage).HasColumnType("varbinary").HasMaxLength(64 * 1024); ;
       entity.Property(t => t.Forraslink);
       entity.Property(t => t.JogszabalyiNev);                        
           
@@ -178,6 +178,7 @@ public class CibusContext : DbContext
         entity.HasKey(k => k.Id);
         entity.Property(k => k.kepNev);
         entity.Property(k => k.Format).IsRequired();
+        entity.Property(p => p.SmallImage).HasColumnType("varbinary").HasMaxLength(64 * 1024);
         entity.Property(k => k.Image_large).IsRequired();
         entity.Property(k => k.Image_small).IsRequired();
       //  entity.HasOne(k => k.cTermek).WithOne(c => c.ckepek).HasForeignKey<cKepek>(k => k.ctermekid).IsRequired();

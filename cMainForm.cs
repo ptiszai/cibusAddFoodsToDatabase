@@ -20,7 +20,7 @@ namespace cibusAddFoodsToDatabase
 
         public static FTPClientClass Ftp;
         public static FtpClient? FtpClientConnect;
-        private string version = "pt-server:1.2.4";
+        private string version = "pt-server:1.2.5";
         private string DebugText = "";
 
         private BindingSource termekbindingSource = new BindingSource();
@@ -280,7 +280,7 @@ namespace cibusAddFoodsToDatabase
                            $"Hiba esetén ide kell írni, ha tud, képet is küldjön: {systemList[0].programer_email}\n" +
                            $"https://ptiszai.com/ \n" +
                            $"Program version: {systemList[0].prog_version}\n" +
-                           $"2025.11.10\n" +
+                           $"2025.11.20\n" +
                            $"Adatbázis version: {systemList[0].db_version}\n" +
                            $"Cibus VPS Linux server IP address: {systemList[0].db_server_ip}\n" +
                            $"Display Scale: {GetWindowsScaling()} %\n" +
@@ -318,6 +318,14 @@ namespace cibusAddFoodsToDatabase
 
                 termekdataGridView.Rows[ev.RowIndex].HeaderCell.Value = termekList[ev.RowIndex].Id.ToString();
                 termekdataGridView.RowHeadersWidth = 65;
+                if (!kepekCheckBox.Checked)
+                {
+                    termekdataGridView.Rows[ev.RowIndex].Height = 45;                 
+                }
+                else 
+                {
+                    termekdataGridView.Rows[ev.RowIndex].Height = 150;                    
+                }
                 // try
                 // {
                 if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("Neve"))
@@ -336,12 +344,12 @@ namespace cibusAddFoodsToDatabase
                     //return;
                 }
                 else
-              /*  if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("JogszabalyiNev"))
-                {
-                    DebugText = "JogszabalyiNev";      //JogszabalyiNev
-                    ev.Value = termekList[ev.RowIndex].JogszabalyiNev;
-                }
-                else*/
+                /*  if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("JogszabalyiNev"))
+                  {
+                      DebugText = "JogszabalyiNev";      //JogszabalyiNev
+                      ev.Value = termekList[ev.RowIndex].JogszabalyiNev;
+                  }
+                  else*/
                 if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("gyartoNev"))
                 {
                     DebugText = "gyartoNev";
@@ -379,7 +387,25 @@ namespace cibusAddFoodsToDatabase
                     }
                     else
                     {
-                        if ((!Convert.IsDBNull(termekList[ev.RowIndex].cSmallImage)))
+                        using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                        {
+                            var kep = context.ckepek.SingleOrDefault(k => k.ctermekid == termekList[ev.RowIndex].Id);
+                            //var termek = context.ctermek.SingleOrDefault(t => t.Id == termekList[ii].Id);
+                            //   if ((!Convert.IsDBNull(kep)))
+                            if (kep != null)
+                            {
+                                if (kep!.SmallImage != null)
+                                {
+                                    using (MemoryStream ms = new MemoryStream(kep!.SmallImage!))
+                                    {
+                                        Bitmap productImage = new Bitmap(ms);
+                                        ev.Value = productImage;
+                                    }
+                                }
+                            }
+                            else { }
+                        }
+                        /*if ((!Convert.IsDBNull(termekList[ev.RowIndex].cSmallImage)))
                         {
                             byte[]? imageData = termekList[ev.RowIndex].cSmallImage;
                             using (MemoryStream ms = new MemoryStream(imageData!))
@@ -387,7 +413,16 @@ namespace cibusAddFoodsToDatabase
                                 Bitmap productImage = new Bitmap(ms);
                                 ev.Value = productImage;
                             }
-                        }
+                        }*/
+                        /*   if ((!Convert.IsDBNull(termekList[ev.RowIndex].cSmallImage)))
+                           {
+                               byte[]? imageData = termekList[ev.RowIndex].cSmallImage;
+                               using (MemoryStream ms = new MemoryStream(imageData!))
+                               {
+                                   Bitmap productImage = new Bitmap(ms);
+                                   ev.Value = productImage;
+                               }
+                           }*/
                     }
                     /* if (termekList[ev.RowIndex].cSmallImage == null)
                      {
@@ -733,17 +768,12 @@ namespace cibusAddFoodsToDatabase
             return;
         }
 
-        private void termekdataGridView_CellDoubleClick(object sender, DataGridViewCellEventArgs ev)
+        /*private void termekdataGridView_CellDoubleClick(object sender, DataGridViewCellEventArgs ev)
         {
             if ((ev.ColumnIndex <= 0) || (ev.RowIndex < 0))
             {
                 return;
             }
-          /*  if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("Neve"))
-            {
-                termekdataGridView_RowHeaderMouseDoubleClick(null, null);
-            }
-            else*/
             if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("osszetevokBazis"))
             {
                 cTermek? _termek = termekList[ev.RowIndex];
@@ -783,30 +813,8 @@ namespace cibusAddFoodsToDatabase
                     MessageBox.Show($"Row mumber: {ev.RowIndex} cella ERROR, termek üres vagy hibás", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                 }
             }
+        }*/
 
-        }
-
-        private void termekdataGridView_CellContentDoubleClick(object sender, DataGridViewCellEventArgs ev)
-        {
-            if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("Neve"))
-            {                
-                if (ev.RowIndex < 0)
-                {
-                    return;
-                }
-                cTermek? _termek = termekList[ev.RowIndex];
-                termekForm _termekForm = new termekForm(this, ref _termek);
-                {
-                    _termekForm.Show();
-                }
-            }
-            return;
-        }
-
-        private void termekdataGridView_RowsAdded(object sender, DataGridViewRowsAddedEventArgs e)
-        {
-            return;
-        }
         private void termekdataGridView_SelectionChanged(object sender, EventArgs ev)
         {
         }
@@ -1342,30 +1350,59 @@ namespace cibusAddFoodsToDatabase
             Enabled = true;
         }
 
-        private void termekdataGridView_CellClick(object? sender, DataGridViewCellEventArgs? e)
+        private void termekdataGridView_CellClick(object? sender, DataGridViewCellEventArgs? ev)
         {
-            if ((e.ColumnIndex <= 0) || (e.RowIndex < 0))
+            if ((ev.ColumnIndex < 0) || (ev.RowIndex < 0))
             {
                 return;
             }
             try
             {
-                if (e.ColumnIndex == 4)
-                { // image/kép
-                    string _termekNev = (string)termekdataGridView.Rows[e.RowIndex].Cells[0].Value!;
+                if (ev.ColumnIndex == 0)
+                { // termek nev.
+                    cTermek? _termek = termekList[ev.RowIndex];
+                    termekForm _termekForm = new termekForm(this, ref _termek);
+                    {
+                        //_termekForm.Show();
+                        _termekForm.ShowDialog();
+                    }
                     return;
                 }
                 else
-                if (e.ColumnIndex == 6)
-                { // forgalmazo link.
-                  //string _forgalmazoNev = (string)termekdataGridView.Rows[e.RowIndex].Cells[0].Value;
-                    if (!string.IsNullOrWhiteSpace(termekList[e.RowIndex].cforgalmazo!.forURL))
+                if (ev.ColumnIndex == 1)
+                { // image/kép
+                    if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("image"))
                     {
-                        bool _isExist = termekList[e.RowIndex].cforgalmazo!.forURL!.Contains("https") ||
-                            termekList[e.RowIndex].cforgalmazo!.forURL!.Contains("http");
+                        cTermek? _termek = termekList[ev.RowIndex];
+                        if (_termek != null)
+                        {
+                            if (_termek.Neve!.Contains("nincs"))
+                            {
+                                return;
+                            }
+                            imageForm _imageform = new imageForm(this, ref _termek);
+                            {
+                                _imageform.ShowDialog();
+                            }
+                        }
+                        else
+                        {
+                            MessageBox.Show($"Row mumber: {ev.RowIndex} cella ERROR, termek üres vagy hibás", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                        }
+                    }
+                    // string _termekNev = (string)termekdataGridView.Rows[ev.RowIndex].Cells[0].Value!;
+                    return;
+                }
+                else
+                if (ev.ColumnIndex == 4)
+                { // forgalmazo link.                 
+                    if (!string.IsNullOrWhiteSpace(termekList[ev.RowIndex].cforgalmazo!.forURL))
+                    {
+                        bool _isExist = termekList[ev.RowIndex].cforgalmazo!.forURL!.Contains("https") ||
+                            termekList[ev.RowIndex].cforgalmazo!.forURL!.Contains("http");
                         if (_isExist)
                         {
-                            Process.Start(new ProcessStartInfo() { FileName = termekList[e.RowIndex].cforgalmazo!.forURL, UseShellExecute = true });
+                            Process.Start(new ProcessStartInfo() { FileName = termekList[ev.RowIndex].cforgalmazo!.forURL, UseShellExecute = true });
                         }
                     }
                     else
@@ -1374,15 +1411,15 @@ namespace cibusAddFoodsToDatabase
                     }
                 }
                 else
-                if (e.ColumnIndex == 7)
+                if (ev.ColumnIndex == 5)
                 { // gyarto link.             
-                    if (!string.IsNullOrWhiteSpace(termekList[e.RowIndex].cgyarto!.gyarURL))
+                    if (!string.IsNullOrWhiteSpace(termekList[ev.RowIndex].cgyarto!.gyarURL))
                     {
-                        bool _isExist = termekList[e.RowIndex].cgyarto!.gyarURL!.Contains("https") ||
-                                                   termekList[e.RowIndex].cgyarto!.gyarURL!.Contains("http");
+                        bool _isExist = termekList[ev.RowIndex].cgyarto!.gyarURL!.Contains("https") ||
+                                                   termekList[ev.RowIndex].cgyarto!.gyarURL!.Contains("http");
                         if (_isExist)
                         {
-                            Process.Start(new ProcessStartInfo() { FileName = termekList[e.RowIndex].cgyarto!.gyarURL, UseShellExecute = true });
+                            Process.Start(new ProcessStartInfo() { FileName = termekList[ev.RowIndex].cgyarto!.gyarURL, UseShellExecute = true });
                         }
                     }
                     else
@@ -1391,16 +1428,28 @@ namespace cibusAddFoodsToDatabase
                     }
                 }
                 else
-                if (e.ColumnIndex == 8)
+                if (ev.ColumnIndex == 7)
                 { // osszetevok.
-                    string _termekNev = (string)termekdataGridView.Rows[e.RowIndex].Cells[0].Value;
+                    cTermek? _termek = termekList[ev.RowIndex];
+                    if (_termek != null)
+                    {
+                        if (_termek.Neve!.Contains("nincs"))
+                        {
+                            return;
+                        }
+                        osszetevokForm _osszetevokform = new osszetevokForm(this, ref _termek);
+                        {
+                            _osszetevokform.ShowDialog();
+                        }
+                        // string _termekNev = (string)termekdataGridView.Rows[ev.RowIndex].Cells[0].Value!;
+                    }
                 }
                 else
-                if (e.ColumnIndex == 10)
+                if (ev.ColumnIndex == 8)
                 { // termek link.             
-                    if (!string.IsNullOrWhiteSpace(termekList[e.RowIndex].Forraslink))
+                    if (!string.IsNullOrWhiteSpace(termekList[ev.RowIndex].Forraslink))
                     {
-                        Process.Start(new ProcessStartInfo() { FileName = termekList[e.RowIndex].Forraslink, UseShellExecute = true });
+                        Process.Start(new ProcessStartInfo() { FileName = termekList[ev.RowIndex].Forraslink, UseShellExecute = true });
                     }
                     else
                     {
@@ -1420,6 +1469,70 @@ namespace cibusAddFoodsToDatabase
                     MessageBox.Show(ex.Message + "\n" + "\nHIBA\nRossz az URL neve, vagy nincs.");
                 }
             }
+        }
+
+        private void termekdataGridView_CellDoubleClick(object sender, DataGridViewCellEventArgs ev)
+        {
+            if ((ev.ColumnIndex <= 0) || (ev.RowIndex < 0))
+            {
+                return;
+            }
+          /*  if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("osszetevokBazis"))
+            {
+                cTermek? _termek = termekList[ev.RowIndex];
+                if (_termek != null)
+                {
+                    if (_termek.Neve!.Contains("nincs"))
+                    {
+                        return;
+                    }
+                    osszetevokForm _osszetevokform = new osszetevokForm(this, ref _termek);
+                    {
+                        _osszetevokform.Show();
+                    }
+                }
+                else
+                {
+                    MessageBox.Show($"Row mumber: {ev.RowIndex} cella ERROR, termek üres vagy hibás", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                }
+            }*/
+        /*    else
+            if (termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("image"))
+            {
+                cTermek? _termek = termekList[ev.RowIndex];
+                if (_termek != null)
+                {
+                    if (_termek.Neve!.Contains("nincs"))
+                    {
+                        return;
+                    }
+                    imageForm _imageform = new imageForm(this, ref _termek);
+                    {
+                        _imageform.ShowDialog();
+                    }
+                }
+                else
+                {
+                    MessageBox.Show($"Row mumber: {ev.RowIndex} cella ERROR, termek üres vagy hibás", "HIBA", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                }
+            }*/
+        }
+
+        private void termekdataGridView_CellContentDoubleClick(object sender, DataGridViewCellEventArgs ev)
+        {
+            if ((ev.ColumnIndex == -1) || termekdataGridView.Columns[ev.ColumnIndex].Name.Contains("Neve"))
+            {
+                if (ev.RowIndex < 0)
+                {
+                    return;
+                }
+                cTermek? _termek = termekList[ev.RowIndex];
+                termekForm _termekForm = new termekForm(this, ref _termek);
+                {
+                    _termekForm.Show();
+                }
+            }
+            return;
         }
 
         private void tabControl_Selected(object sender, TabControlEventArgs ev)
@@ -1554,40 +1667,45 @@ namespace cibusAddFoodsToDatabase
         }
         private void fill_tr_small_images()
         {
-
+            //return;
             DialogResult _result = MessageBox.Show("Akarod a termék lista small képeit feltõlteni ?", "Töltés?", MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
-            if (_result != DialogResult.No)
+            if (_result == DialogResult.No)
             {
                 return;
             }
-            string _rfile_small;
-            for (int ii = 0; ii < termekList.Count; ii++)
+            using (var context = new CibusContext(cOptions.MySQLConnectionString!))
             {
-                _rfile_small = "tr" + termekList[ii].Id.ToString() + "_small.jpg";
-                if (File.Exists(Path.Combine(cOptions.Images_dir_in_local!, _rfile_small)) == false)
+                string _rfile_small;
+                string? _images_dir_from_dump = @"c:\\Users\\HP\\Documents\\dumps\\Dump20251030\\images\";    
+                for (int ii = 0; ii < termekList.Count; ii++)
                 {
-                    Console.WriteLine($"Nincs meg a termék kis kép fájl: {termekList[ii].Id} - {_rfile_small}");
-                    continue;
-                }
-                using (var context = new CibusContext(cOptions.MySQLConnectionString!))
-                {
-                    var termek = context.ctermek.SingleOrDefault(t => t.Id == termekList[ii].Id);
-                    if (termek != null)
+                    _rfile_small = "tr" + termekList[ii].Id.ToString() + "_small.jpg";
+                    if (File.Exists(Path.Combine(_images_dir_from_dump, _rfile_small)) == false)
                     {
-                        if (termek.cSmallImage == null)
+                        Console.WriteLine($"Nincs meg a termék kis kép fájl: {termekList[ii].Id} - {_rfile_small}");
+                        continue;
+                    }
+                    // using (var context = new CibusContext(cOptions.MySQLConnectionString!))
+                    // {
+                    var kep = context.ckepek.SingleOrDefault(k => k.ctermekid == termekList[ii].Id);
+                    //var termek = context.ctermek.SingleOrDefault(t => t.Id == termekList[ii].Id);
+                    if (kep != null)
+                    {
+                        if (kep.SmallImage == null)
                         {
-                            if (File.Exists(Path.Combine(cOptions.Images_dir_in_local!, _rfile_small)))
+                            if (File.Exists(Path.Combine(_images_dir_from_dump, _rfile_small)))
                             {
                                 // 150 x 150 pixels jpg
-                                byte[] blobData = File.ReadAllBytes(Path.Combine(cOptions.Images_dir_in_local!, _rfile_small));
-                                context.ctermek.Attach(termek); // State = Unchanged
-                                termek.cSmallImage = blobData;
+                                byte[] blobData = File.ReadAllBytes(Path.Combine(_images_dir_from_dump, _rfile_small));
+                                context.ckepek.Attach(kep); // State = Unchanged
+                                kep.SmallImage = blobData;
                                 //termek.cSmallImage = new Blob(blobData, blobData.Length);
                                 context.SaveChanges();
-                                Console.WriteLine($"Termék kis kép feltöltve: {termek.Id} - {_rfile_small}");
+                                Console.WriteLine($"Termék kis kép feltöltve: {kep.Id} - {_rfile_small}");
                             }
                         }
                     }
+                    //}
                 }
             }
 
